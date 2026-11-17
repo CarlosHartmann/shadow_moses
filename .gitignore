@@ -1,90 +1,34 @@
+# macOS, Python, Excel lock files
 .DS_Store
-0-assets/raw_data/main/01-extraction_stage/comment_extraction_from_RC_2005-12.zst_executed-at_2026-09-11_at_15h-26m-50s_RC_2005-12.zst.jsonl
-0-assets/raw_data/main/02-filtering/filtered_comments.jsonl
-0-assets/raw_data/main/03-grouping/baseline.jsonl
-0-assets/raw_data/main/01-extraction_stage/comment_extraction_from_RC_2005-12.zst_executed-at_2026-09-30_at_21h-43m-00s_RC_2005-12.zst.jsonl
-0-assets/raw_data/main/03-grouping/political_progressive.xlsx
-0-assets/raw_data/main/03-grouping/political_progressive.xlsx
-0-assets/raw_data/main/03-grouping/political_conservative.xlsx
-0-assets/raw_data/main/03-grouping/gender_political_progressive.xlsx
-0-assets/raw_data/main/03-grouping/gender_political_conservative.xlsx
-0-assets/raw_data/main/03-grouping/gender_male.xlsx
-0-assets/raw_data/main/03-grouping/gender_female_or_diverse.xlsx
-0-assets/raw_data/main/03-grouping/age_young.xlsx
-0-assets/raw_data/main/03-grouping/age_old.xlsx
-0-assets/raw_data/main/03-grouping/political_conservative.xlsx
-0-assets/raw_data/main/03-grouping/grouped_subreddit_data/age_old.jsonl
-0-assets/raw_data/main/03-grouping/grouped_subreddit_data/age_young.jsonl
-0-assets/raw_data/main/03-grouping/grouped_subreddit_data/baseline.jsonl
-0-assets/raw_data/main/03-grouping/grouped_subreddit_data/gender_female_or_diverse.jsonl
-0-assets/raw_data/main/03-grouping/grouped_subreddit_data/gender_male.jsonl
-0-assets/raw_data/main/03-grouping/grouped_subreddit_data/gender_political_conservative.jsonl
-0-assets/raw_data/main/03-grouping/grouped_subreddit_data/gender_political_progressive.jsonl
-0-assets/raw_data/main/03-grouping/grouped_subreddit_data/grouping_runtime.log
-0-assets/raw_data/main/03-grouping/grouped_subreddit_data/political_conservative.jsonl
-0-assets/raw_data/main/03-grouping/grouped_subreddit_data/political_progressive.jsonl
-0-assets/raw_data/main/01-extraction_stage/first-attempt.jsonl
-0-assets/raw_data/main/01-extraction_stage/second-attempt.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/political_progressive.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/political_conservative.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/gender_political_progressive.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/gender_political_conservative.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/gender_male.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/gender_female_or_diverse.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/baseline.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/age_young.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/age_old.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/cross_subreddit_data/age_old.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/cross_subreddit_data/age_young.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/cross_subreddit_data/baseline.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/cross_subreddit_data/cross_subreddit_runtime.log
-0-assets/raw_data/main/04-cross-subreddit-data/cross_subreddit_data/gender_female_or_diverse.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/cross_subreddit_data/gender_male.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/cross_subreddit_data/gender_political_conservative.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/cross_subreddit_data/gender_political_progressive.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/cross_subreddit_data/political_conservative.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/cross_subreddit_data/political_progressive.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/cross_subreddit_data/quarterly_statistics.xlsx
-0-assets/raw_data/main/03b-age-grouping/age_Z.jsonl
-0-assets/raw_data/main/03b-age-grouping/age_X.jsonl
-0-assets/raw_data/main/03b-age-grouping/age_young.jsonl
-0-assets/raw_data/main/03b-age-grouping/age_silent.jsonl
-0-assets/raw_data/main/03b-age-grouping/age_old.jsonl
-0-assets/raw_data/main/03b-age-grouping/age_millennial.jsonl
-0-assets/raw_data/main/03b-age-grouping/age_boomer.jsonl
-0-assets/raw_data/main/03b-age-grouping/age.jsonl
-0-assets/raw_data/main/03a-grouping/grouped_subreddit_data/political_progressive.jsonl
-0-assets/raw_data/main/03a-grouping/grouped_subreddit_data/political_conservative.jsonl
-0-assets/raw_data/main/03a-grouping/grouped_subreddit_data/grouping_runtime.log
-0-assets/raw_data/main/03a-grouping/grouped_subreddit_data/gender_political_progressive.jsonl
-0-assets/raw_data/main/03a-grouping/grouped_subreddit_data/gender_political_conservative.jsonl
-0-assets/raw_data/main/03a-grouping/grouped_subreddit_data/gender_male.jsonl
-0-assets/raw_data/main/03a-grouping/grouped_subreddit_data/gender_female_or_diverse.jsonl
-0-assets/raw_data/main/03a-grouping/grouped_subreddit_data/baseline.jsonl
-0-assets/raw_data/main/03a-grouping/grouped_subreddit_data/age.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/cross_subreddit_data/age_Z.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/cross_subreddit_data/age_X.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/cross_subreddit_data/age_silent.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/cross_subreddit_data/age_millennial.jsonl
-0-assets/raw_data/main/04-cross-subreddit-data/cross_subreddit_data/age_boomer.jsonl
-0-assets/raw_data/main/05-baseline-reduction/reduced_baseline.jsonl
-0-assets/raw_data/main/06-unique-usernames-and-subreddits/.progress.sqlite3
-0-assets/raw_data/main/06-baseline-reduction/reduced_baseline.jsonl
-0-assets/raw_data/main/07-unique-usernames-and-subreddits/.progress.sqlite3
-0-assets/raw_data/main/04-cross-subreddit-data/cross_subreddit_data/gender_female.jsonl
-0-assets/raw_data/main/03a-grouping/grouped_subreddit_data/gender_female.jsonl
 __pycache__/
 *.pyc
 ~$*
-0-assets/raw_data/main/07-unique-usernames-and-subreddits/unique_comment_ids.txt
 
+# Large data that the steps read or write (paths under 0-assets/raw_data/main/).
+# Step 1: the otacon extraction, provided from outside the repo
+0-assets/raw_data/main/01-extraction_stage/*.jsonl
+# Step 2
+0-assets/raw_data/main/02-filtering/filtered_comments.jsonl
+# Steps 3a, 3b and 4: the group files and run logs
+0-assets/raw_data/main/03a-grouping/grouped_subreddit_data/*.jsonl
+0-assets/raw_data/main/03a-grouping/grouped_subreddit_data/grouping_runtime.log
+0-assets/raw_data/main/03b-age-grouping/*.jsonl
+0-assets/raw_data/main/04-cross-subreddit-data/cross_subreddit_data/
+# Step 5: copies of overlap_audit.xlsx that derive_age_decisions.py makes before rewriting it
+0-assets/raw_data/main/05-overlap-audit/backup/
+# Steps 6 and 7
+0-assets/raw_data/main/06-baseline-reduction/reduced_baseline.jsonl
+0-assets/raw_data/main/07-unique-usernames-and-subreddits/.progress.sqlite3
+0-assets/raw_data/main/07-unique-usernames-and-subreddits/unique_comment_ids.txt
+# Steps 8, 9 and 10
 0-assets/raw_data/main/08-full-contexts/programmatic/work/
+0-assets/raw_data/main/08-full-contexts/programmatic/otacon_output/
 0-assets/raw_data/main/09-native-speakers/evidence/
 0-assets/raw_data/main/09-native-speakers/lists/
-0-assets/raw_data/main/08-full-contexts/programmatic/otacon_output/
 0-assets/raw_data/main/10-discussion-users/data/
 0-assets/raw_data/main/10-discussion-users/annotation_backup/
-# archives of large files (0-assets/raw_data/main/optional/compress_large_files.py)
+
+# Archives of large files and the run log (0-assets/raw_data/main/optional/compress_large_files.py)
 *.jsonl.zst
 *.zst.tmp
 0-assets/raw_data/main/optional/*.log
