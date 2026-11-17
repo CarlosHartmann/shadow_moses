@@ -37,6 +37,26 @@ class DiscussionUsersTests(unittest.TestCase):
         self.assertEqual(kept["gender_male"], {("askmen", "male"): {"relevant": "X"}, ("askmen", "ninja"): {"checked": "n"}})
         self.assertEqual(kept["age"], {("teenagers", "16"): {"given_age": 16}})
 
+    def test_late_flairs_must_be_known_combinations(self):
+        from openpyxl import Workbook
+        known = {group: set() for group in du.SHEET_GROUPS}
+        known["gender_political_conservative"] = {("tumblrinaction", "xe/xir/xirself"), ("tumblrinaction", "pizzakin")}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "late_flairs.xlsx"
+            self.assertEqual(du.load_late_flairs(path, known), {})  # no workbook, nothing late
+            workbook = Workbook()
+            sheet = workbook.active
+            sheet.title = "gender_political_conservative"
+            for row in (["subreddit", "flair", "relevant"], ["tumblrinaction", "xe/xir/xirself", "X"],
+                        ["tumblrinaction", "pizzakin", None]):
+                sheet.append(row)
+            workbook.save(path)
+            self.assertEqual(du.load_late_flairs(path, known),
+                             {"gender_political_conservative": (2, {("tumblrinaction", "xe/xir/xirself")})})
+            sheet.append(["tumblrinaction", "never seen in step 3", "X"])
+            workbook.save(path)
+            with self.assertRaises(ValueError):
+                du.load_late_flairs(path, known)
 
 if __name__ == "__main__":
     unittest.main()

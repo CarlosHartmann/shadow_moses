@@ -17,6 +17,9 @@ Flair annotations are read from two workbooks: ../03a-grouping/grouped_flairs.xl
 new_flairs.xlsx in this folder, which lists the subreddit and flair combinations that the first
 one does not have. new_flairs.xlsx is annotated by hand, bit by bit; the script can be rerun at
 any time (about 1 min), keeps every annotation and only refreshes the other columns.
+A third workbook, late_flairs.xlsx in this folder, lists combinations that grouped_flairs.xlsx has
+but leaves unmarked and that count as relevant from this step on (see notes.txt); steps 3-9 do not
+read it.
 
 Authors, by kind:
 - additional: not a study user (no study comment), not a bot account;
@@ -39,7 +42,8 @@ Outputs:
 - baseline_users_moved.tsv, conflicts.tsv, summary.txt.
 - data/user_groups.parquet (gitignored): every study user and every admitted additional user
   with their final groups and how they were found (route).
-- data/admitted_comments.parquet (gitignored): the flaired comments that admit users.
+- data/admitted_comments.parquet (gitignored): the flaired comments that admit users, and whether
+  an annotation of this step (new_flairs.xlsx or late_flairs.xlsx) was needed for it.
 """
 
 from __future__ import annotations
@@ -69,6 +73,7 @@ import grouping  # noqa: E402
 WORK = MAIN / "08-full-contexts" / "programmatic" / "work"
 GROUPED_FLAIRS = MAIN / "03a-grouping" / grouping.GROUPED_FLAIRS_NAME
 NEW_FLAIRS_NAME = "new_flairs.xlsx"
+LATE_FLAIRS_NAME = "late_flairs.xlsx"
 FAMILIES = {  # groups that exclude each other for one user
     "gender": ("gender_male", "gender_female"),
     "political": ("political_conservative", "political_progressive"),
@@ -124,6 +129,31 @@ def load_new_annotations(path: Path) -> dict[str, dict[tuple[str, str], dict]]:
                 kept[group][(str(row[0] or ""), str(row[1] or ""))] = cells
     workbook.close()
     return kept
+
+
+def load_late_flairs(path: Path, known: dict[str, set[tuple[str, str]]]) -> dict[str, tuple[int, set[tuple[str, str]]]]:
+    """group -> (rows listed, relevant pairs) of late_flairs.xlsx: sheets like those of grouped_flairs.xlsx
+    (subreddit, flair, relevant; not for age). Every marked pair must be a combination of grouped_flairs.xlsx."""
+    late: dict[str, tuple[int, set[tuple[str, str]]]] = {}
+    if not path.exists():
+        return late
+    workbook = load_workbook(path, read_only=True)
+    for group in workbook.sheetnames:
+        if group not in SHEET_GROUPS or group == grouping.AGE_GROUP:
+            raise ValueError(f"{path.name}: unexpected sheet {group!r}")
+        listed, pairs = 0, set()
+        for row in workbook[group].iter_rows(min_row=2, max_col=3, values_only=True):
+            row = (*row, None, None, None)
+            listed += 1
+            if str(row[2] or "").strip():
+                pairs.add((str(row[0] or ""), str(row[1] or "")))
+        unknown = sorted(pairs - known[group])
+        if unknown:
+            raise ValueError(f"{path.name}, {group}: not in {grouping.GROUPED_FLAIRS_NAME} (annotate it in "
+                             f"{NEW_FLAIRS_NAME} instead): {unknown[:5]}")
+        late[group] = (listed, pairs)
+    workbook.close()
+    return late
 
 
 def is_relevant(group: str, cells: dict) -> bool:
@@ -236,6 +266,9 @@ def main() -> None:
     new_path = out / NEW_FLAIRS_NAME
     kept = load_new_annotations(new_path)
     base_relevant = {group: set(pairs) for group, pairs in relevant.items()}
+    late = load_late_flairs(out / LATE_FLAIRS_NAME, known)
+    for group, (_listed, pairs) in late.items():
+        relevant[group] |= pairs
     for group in SHEET_GROUPS:
         relevant[group] |= {pair for pair, cells in kept[group].items()
                             if pair not in known[group] and is_relevant(group, cells)}
@@ -388,6 +421,11 @@ def main() -> None:
         first_open = next((i for i, state in enumerate(states) if state is None), len(states))
         frontier = f"{rows_of[group][first_open - 1]['gain']:.3f} (first {first_open:,} rows)" if first_open else "-"
         lines.append(f"{group}\t{len(states):,}\t{states.count('relevant'):,}\t{states.count('checked'):,}\t{frontier}")
+    if late:
+        lines += ["", "late_flairs.xlsx (combinations of grouped_flairs.xlsx judged again for this step)",
+                  "sheet\tlisted\trelevant\tof them already relevant in grouped_flairs.xlsx"]
+        lines += [f"{group}\t{listed:,}\t{len(pairs):,}\t{len(pairs & base_relevant[group]):,}"
+                  for group, (listed, pairs) in late.items()]
     (out / "summary.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

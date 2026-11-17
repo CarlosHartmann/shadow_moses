@@ -22,6 +22,7 @@ gender_female stands for everyone socialized as female: cis women, trans men (FT
 political_conservative, political_progressive, gender_political_conservative, gender_political_progressive:
 Only include comments with score at or above 5.
 Only include comments if their flair is marked as relevant in grouped_flairs.xlsx.
+tumblrinaction on the gender_political_conservative sheet was only judged for the first 417 of its 3,863 flairs (in the sheet's order, up to "But sweaty, you can be lesbian and like girl dick"; 57 relevant) and three later ones. The others were judged on 2026-11-17 and count from step 10 on only (../10-discussion-users/late_flairs.xlsx; the reasons are in the notes there). Leave them unmarked here unless steps 3-9 are to be redone.
 
 
 
