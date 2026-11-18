@@ -1,41 +1,44 @@
-Run of 2026-11-17 22:51 UTC.
-Authors in the discussions: 2,331,295 additional, 664,984 baseline (study users of the groups and bot accounts left out).
-Their comments in group subreddits: 1,636,115.
+Run of 2026-11-18 10:50 UTC.
+Authors in the discussions: 2,333,157 additional, 665,991 baseline (bot accounts left out); 67,249 study users of the groups.
+Their comments in group subreddits: 1,661,889.
 
 Final groups: users, and their comments shown in the discussions (of which with "OP")
-group	found through an OP comment	moved from the baseline	found in the discussions
-age_X	1,794 users, 223,334 comments (119,487)	218 users, 6,664 comments (840)	765 users, 5,839 comments (153)
-age_Z	36,556 users, 1,024,827 comments (508,819)	1,600 users, 20,236 comments (2,739)	25,399 users, 147,138 comments (826)
-age_boomer	263 users, 35,931 comments (18,837)	30 users, 811 comments (105)	104 users, 726 comments (8)
-age_millennial	7,816 users, 616,328 comments (316,714)	689 users, 17,241 comments (2,336)	3,602 users, 27,677 comments (457)
-age_old	2,080 users, 264,583 comments (140,730)	251 users, 7,888 comments (980)	878 users, 6,596 comments (161)
-age_silent	12 users, 1,696 comments (853)	1 users, 69 comments (12)	4 users, 20 comments (0)
-age_young	44,372 users, 1,641,155 comments (825,533)	2,289 users, 37,477 comments (5,075)	29,001 users, 174,815 comments (1,283)
-baseline	660,198 users, 5,607,763 comments (1,400,456)	-	-
-gender_female	9,989 users, 846,269 comments (432,659)	1,093 users, 31,385 comments (5,169)	4,915 users, 37,217 comments (877)
-gender_male	12,901 users, 1,203,990 comments (616,453)	1,311 users, 32,147 comments (4,288)	5,253 users, 40,648 comments (704)
-gender_political_conservative	1,223 users, 152,990 comments (64,727)	172 users, 7,412 comments (1,079)	299 users, 5,081 comments (169)
-gender_political_progressive	3,853 users, 263,756 comments (122,928)	236 users, 7,893 comments (987)	1,306 users, 11,874 comments (284)
-political_conservative	1,226 users, 142,205 comments (62,838)	270 users, 8,478 comments (929)	763 users, 9,493 comments (162)
-political_progressive	2,376 users, 309,405 comments (140,758)	320 users, 12,583 comments (1,369)	993 users, 13,095 comments (292)
+group	found through an OP comment	moved from the baseline	found in the discussions	study users of other groups, by a flair in the discussions
+age_X	1,794 users, 223,334 comments (119,487)	225 users, 7,287 comments (927)	766 users, 5,889 comments (156)	68 users, 10,769 comments (5,165)
+age_Z	36,556 users, 1,024,827 comments (508,819)	1,601 users, 20,253 comments (2,744)	25,399 users, 147,138 comments (826)	71 users, 4,169 comments (1,858)
+age_boomer	263 users, 35,931 comments (18,837)	30 users, 811 comments (105)	104 users, 726 comments (8)	12 users, 1,812 comments (691)
+age_millennial	7,816 users, 616,328 comments (316,714)	694 users, 17,594 comments (2,416)	3,603 users, 27,688 comments (461)	167 users, 28,745 comments (13,062)
+age_old	2,080 users, 264,583 comments (140,730)	258 users, 8,511 comments (1,067)	879 users, 6,646 comments (164)	81 users, 12,689 comments (5,866)
+age_silent	12 users, 1,696 comments (853)	1 users, 69 comments (12)	4 users, 20 comments (0)	1 users, 108 comments (10)
+age_young	44,372 users, 1,641,155 comments (825,533)	2,295 users, 37,847 comments (5,160)	29,002 users, 174,826 comments (1,287)	238 users, 32,914 comments (14,920)
+baseline	661,840 users, 5,667,186 comments (1,411,995)	-	-	-
+gender_female	8,104 users, 796,298 comments (417,371)	697 users, 19,271 comments (3,373)	3,350 users, 26,391 comments (606)	171 users, 16,725 comments (7,092)
+gender_male	12,293 users, 1,186,248 comments (611,386)	1,175 users, 27,830 comments (3,718)	4,851 users, 37,670 comments (630)	340 users, 21,006 comments (9,052)
+gender_political_conservative	1,223 users, 152,990 comments (64,727)	173 users, 7,433 comments (1,086)	299 users, 5,081 comments (169)	81 users, 16,924 comments (8,697)
+gender_political_progressive	3,340 users, 236,171 comments (113,103)	126 users, 3,504 comments (477)	912 users, 9,076 comments (214)	369 users, 19,414 comments (7,683)
+political_conservative	1,199 users, 141,447 comments (62,588)	267 users, 8,320 comments (917)	747 users, 9,385 comments (160)	36 users, 9,138 comments (3,789)
+political_progressive	2,343 users, 308,468 comments (140,500)	313 users, 12,366 comments (1,336)	973 users, 12,950 comments (290)	49 users, 8,622 comments (3,954)
 
-Baseline users moved out of the baseline: 5,399 (25 of them into no group: a conflict or no birth year).
-Conflicts: 137 (conflicts.tsv).
+Baseline users moved out of the baseline: 4,764 (16 of them into no group: a conflict or no birth year).
+Users whom only the pre-2012 subreddit rule puts in a group (pre2012_rule_users.tsv), by group, through a study comment / a comment in the discussions: gender_female 1,847 / 2,054, gender_male 594 / 623, gender_political_progressive 502 / 549, political_conservative 26 / 20, political_progressive 30 / 31.
+Study users of the groups who gain a further group: 1,344 of 67,249 with comments shown in the discussions.
+Study users of the groups who lose a group to a contradicting flair: 18 (10 of them left without a group and out of user_groups).
+Conflicts: 125 (conflicts.tsv), 18 of them study users of the groups.
 
 Comments shown in the discussions by users of the groups, per year
 year	found through an OP comment	added by this step	increase
-2010	13,626	3,555	26.1%
-2011	42,803	12,748	29.8%
-2012	110,727	10,657	9.6%
-2013	261,394	22,244	8.5%
-2014	391,436	31,655	8.1%
-2015	415,489	33,906	8.2%
-2016	387,877	31,075	8.0%
-2017	375,539	26,402	7.0%
-2018	427,657	32,395	7.6%
-2019	601,144	69,703	11.6%
-2020	605,778	72,416	12.0%
-2021	402,782	56,595	14.1%
+2010	7,810	314	4.0%
+2011	27,273	1,502	5.5%
+2012	104,706	6,550	6.3%
+2013	255,684	18,801	7.4%
+2014	385,951	28,335	7.3%
+2015	410,840	31,176	7.6%
+2016	384,728	29,184	7.6%
+2017	373,266	24,818	6.6%
+2018	425,300	31,107	7.3%
+2019	598,820	68,307	11.4%
+2020	603,802	71,391	11.8%
+2021	401,548	55,862	13.9%
 
 Annotation of new_flairs.xlsx
 sheet	combinations	relevant	checked, not relevant	annotated without a gap down to gain

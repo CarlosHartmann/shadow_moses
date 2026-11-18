@@ -9,9 +9,13 @@ too, and a baseline user with such a flair does not belong in the baseline.
 For every author whose comments appear in the rendered discussions (comment_ids of
 ../08-full-contexts/programmatic/work/discussions/), this script looks at all their extracted
 comments (../08-full-contexts/programmatic/work/texts/RC/) in the group subreddits and applies the
-rules of step 3a (../03a-grouping/grouping.py: subreddit lists, score filter, relevant flairs, the
-pre-2012 high-likelihood rule, user_group_overrides) and, for age, the birth-year deduction of
-step 3b (../03b-age-grouping/deduce_birthyear.py).
+rules of step 3a (../03a-grouping/grouping.py: subreddit lists, score filter, relevant flairs,
+user_group_overrides) and, for age, the birth-year deduction of step 3b
+(../03b-age-grouping/deduce_birthyear.py). Only a relevant flair is evidence here, on a comment of
+any year: the rule of step 3a that counts comments before 2012 from high-likelihood subreddits
+without a flair is not used, and a group of steps 3-5 that rests on that rule alone is not kept
+(notes.txt, "The pre-2012 subreddit rule"; the users are listed in pre2012_rule_users.tsv for
+step 11).
 
 Flair annotations are read from two workbooks: ../03a-grouping/grouped_flairs.xlsx and
 new_flairs.xlsx in this folder, which lists the subreddit and flair combinations that the first
@@ -21,11 +25,12 @@ A third workbook, late_flairs.xlsx in this folder, lists combinations that group
 but leaves unmarked and that count as relevant from this step on (see notes.txt); steps 3-9 do not
 read it.
 
-Authors, by kind:
-- additional: not a study user (no study comment), not a bot account;
+Authors, by kind (after the groups that rest on the pre-2012 rule alone are taken away):
+- additional: not a study user (no study comment that counts), not a bot account;
 - baseline: a study user whose study comments are all baseline;
-- study users of the groups keep the groups of steps 3-5; bot accounts
-  (../08-full-contexts/programmatic/work/bots/) are left out everywhere.
+- study: a study user of one or more groups. They can gain further groups here (an age group
+  for a gender_male user, say) and lose one that a flair in the discussions contradicts.
+Bot accounts (../08-full-contexts/programmatic/work/bots/) are left out everywhere.
 
 Final groups (user_groups):
 - A user admitted to both groups of a family (male/female, political or gender-political
@@ -34,15 +39,22 @@ Final groups (user_groups):
   generation and young/old follow as in step 3b. Without a common year the user gets no age group.
 - A baseline user with a relevant group flair leaves the baseline, also when a conflict leaves
   them without a group.
+- A study user of the groups with a flair for the other group of a family they are in is put in
+  neither group of that family, like everyone else, and keeps their other groups; one left without
+  a group is not in user_groups. Age flairs are not used if they have an age group already.
 
 Outputs:
 - new_flairs.xlsx: one sheet per group, with the annotation columns of grouped_flairs.xlsx, then
   checked (fill in anything to mark a combination as looked at and not relevant), gain (see
   notes.txt; the sheet is sorted by it), users, comments, first_year and an example comment link.
 - baseline_users_moved.tsv, conflicts.tsv, summary.txt.
+- pre2012_rule_users.tsv: the users whom only the pre-2012 rule of step 3a puts in a group, through
+  a study comment (they were study users of the group in steps 3-5) or a comment in the
+  discussions' threads. Step 11 looks for other evidence about them.
 - data/user_groups.parquet (gitignored): every study user and every admitted additional user
-  with their final groups and how they were found (route).
-- data/admitted_comments.parquet (gitignored): the flaired comments that admit users, and whether
+  with their final groups, how they were found (route) and, for study users, the groups added
+  here (groups_added).
+- data/admitted_comments.parquet (gitignored): the comments whose flair admits a user, and whether
   an annotation of this step (new_flairs.xlsx or late_flairs.xlsx) was needed for it.
 """
 
@@ -94,6 +106,28 @@ def to_base36(n: int) -> str:
         n, digit = divmod(n, 36)
         out = digits[digit] + out
     return out or "0"
+
+
+def fetch_in_batches(cursor, size: int = 100_000):
+    """The rows of a DuckDB result, without holding them all in memory."""
+    while rows := cursor.fetchmany(size):
+        yield from rows
+
+
+def rule_only_groups(rows, relevant: dict[str, set[tuple[str, str]]], decided: dict) -> set[tuple[str, str]]:
+    """The (author, group) pairs for which none of the given study comments carries a relevant flair.
+
+    rows: (author, group, subreddit, flair_text) of the study comments of users whose comments in the
+    group are all from before 2012; decided: the users whom a decision of step 5 puts in a group
+    (user_group_overrides), who keep it.
+    """
+    backed, seen = set(), set()
+    for author, group, subreddit, flair_text in rows:
+        seen.add((author, group))
+        pair = (str(subreddit).casefold(), grouping.flair_of({"author_flair_text": flair_text}))
+        if (pair[1] and pair in relevant[group]) or group in decided.get(author, ()):
+            backed.add((author, group))
+    return seen - backed
 
 
 def sheet_group(study_group: str) -> str:
@@ -195,6 +229,38 @@ def age_groups(ranges: set[tuple[int, int]]) -> tuple[list[str], tuple[int, int]
     return [f"age_{name}" for name in names if name], (low, high)
 
 
+def further_groups(own: set[str], admitted: set[str], ranges: set[tuple[int, int]],
+                   ) -> tuple[list[str], list[str], tuple[int, int] | None, list[tuple[str, str]]]:
+    """What flairs in the discussions change about the groups a user has.
+
+    own: the user's groups of steps 3-5 (empty for other users); admitted: the step 3a groups their
+    flairs admit them to; ranges: the birth-year ranges of their age flairs. Returns the groups to
+    add, the groups of own to take away (the other group of the family is admitted: the user is
+    put in neither), the birth-year range if an age group is added, and the conflicts (family, text).
+    """
+    new = admitted - {grouping.AGE_GROUP} - own
+    lost: set[str] = set()
+    conflicts = []
+    for family, members in FAMILIES.items():
+        fresh, held = new & set(members), own & set(members)
+        if fresh and held:
+            conflicts.append((family, f"loses {', '.join(sorted(held))}: a flair for {', '.join(sorted(fresh))} "
+                                      f"in the discussions"))
+            new -= fresh
+            lost |= held
+        elif len(fresh) == len(members):
+            conflicts.append((family, "admitted to both groups"))
+            new -= fresh
+    birth_range = None
+    if grouping.AGE_GROUP in admitted and ranges and not any(group.startswith("age_") for group in own):
+        age, birth_range = age_groups(ranges)
+        new |= set(age)
+        if not age:
+            spans = ", ".join(f"{lo}-{hi}" for lo, hi in sorted(ranges))
+            conflicts.append(("age", f"no common birth year ({spans})"))
+    return sorted(new), sorted(lost), birth_range, conflicts
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-dir", type=Path, default=WORK)
@@ -212,10 +278,32 @@ def main() -> None:
     log("study users, bots and the comments shown in the discussions")
     con.execute(f"""CREATE TABLE bots AS SELECT lower(author) AS author
                     FROM read_csv('{w / 'bots' / 'bot_accounts.tsv'}', delim='\t', header=true)""")
-    con.execute(f"""CREATE TABLE study_groups AS
-        SELECT DISTINCT lower(r.author) AS author, unnest(string_split(s.groups, ',')) AS study_group
+    con.execute(f"""CREATE TABLE study_comments AS
+        SELECT lower(r.author) AS author, unnest(string_split(s.groups, ',')) AS study_group,
+               r.subreddit, r.flair_text, r.created_utc
         FROM read_parquet('{w / 'seeds.parquet'}') s JOIN {texts} r ON r.id = s.id
         WHERE lower(r.author) NOT IN (SELECT author FROM bots)""")
+    con.execute("CREATE TABLE study_groups AS SELECT DISTINCT author, study_group FROM study_comments")
+    # new_flairs.xlsx keeps the rows and the order it was annotated with: its yardstick and its users
+    # follow the groups of steps 3-5 as they are, the ones resting on the pre-2012 rule included.
+    con.execute("CREATE TABLE groups_of_steps_3_to_5 AS SELECT * FROM study_groups WHERE study_group <> 'baseline'")
+    in_a_group_before = {author for (author,) in con.execute("SELECT DISTINCT author FROM groups_of_steps_3_to_5").fetchall()}
+
+    known, relevant = grouping.load_relevant_flairs(GROUPED_FLAIRS)
+    exclusions, inclusions = grouping.load_user_overrides(GROUPED_FLAIRS)
+    # A group of steps 3-5 needs a relevant flair on a study comment (or a decision of step 5). From
+    # 2012 on steps 3a and 4 give no group without one, so only users whose comments in the group are
+    # all older can hold it through the pre-2012 subreddit rule alone. Those groups are taken away.
+    rule_only = rule_only_groups(con.execute(f"""
+        SELECT author, study_group, subreddit, flair_text FROM study_comments
+        WHERE study_group <> 'baseline' AND study_group NOT LIKE 'age_%'
+        QUALIFY max(created_utc) OVER (PARTITION BY author, study_group) < {grouping.FLAIR_START}""").fetchall(),
+        relevant, inclusions)
+    con.execute("CREATE TABLE rule_only (author VARCHAR, study_group VARCHAR)")
+    if rule_only:
+        con.executemany("INSERT INTO rule_only VALUES (?, ?)", sorted(rule_only))
+    con.execute("DELETE FROM study_groups g WHERE EXISTS (SELECT 1 FROM rule_only r WHERE r.author = g.author AND r.study_group = g.study_group)")
+    log(f"{len(rule_only):,} groups of {len({author for author, _group in rule_only}):,} study users rest on the pre-2012 rule alone")
     # comment_ids are "t1_" + base 36; the texts have the integer ids
     con.execute(f"""CREATE TABLE shown AS
         SELECT lower(r.author) AS author, year(to_timestamp(r.created_utc)) AS year, count(*) AS comments,
@@ -229,21 +317,24 @@ def main() -> None:
         WHERE r.author NOT IN ('', '[deleted]', '[removed]') AND lower(r.author) NOT IN (SELECT author FROM bots)
         GROUP BY 1, 2""")
     con.execute("""CREATE TABLE candidates AS
-        SELECT a.author, CASE WHEN s.author IS NULL THEN 'additional' ELSE 'baseline' END AS kind
+        SELECT a.author, CASE WHEN s.author IS NULL THEN 'additional' WHEN s.baseline_only THEN 'baseline'
+                              ELSE 'study' END AS kind
         FROM (SELECT DISTINCT author FROM shown) a
         LEFT JOIN (SELECT author, bool_and(study_group = 'baseline') AS baseline_only
-                   FROM study_groups GROUP BY author) s USING (author)
-        WHERE s.author IS NULL OR s.baseline_only""")
+                   FROM study_groups GROUP BY author) s USING (author)""")
     kinds = dict(con.execute("SELECT kind, count(*) FROM candidates GROUP BY 1").fetchall())
-    log(f"{kinds.get('additional', 0):,} additional and {kinds.get('baseline', 0):,} baseline authors")
+    log(f"{kinds.get('additional', 0):,} additional, {kinds.get('baseline', 0):,} baseline and "
+        f"{kinds.get('study', 0):,} study authors")
+    kind_of = dict(con.execute("SELECT author, kind FROM candidates").fetchall())
+    study = defaultdict(set)  # author -> groups of steps 3-5
+    for author, study_group in con.execute("SELECT author, study_group FROM study_groups").fetchall():
+        study[author].add(study_group)
+    # The sheets on which a study user of the groups needs no further evidence.
+    owned = {author: {sheet_group(group) for group in groups - {"baseline"}}
+             for author, groups in study.items() if groups != {"baseline"}}
 
     con.execute("CREATE TABLE targets (subreddit VARCHAR)")
     con.executemany("INSERT INTO targets VALUES (?)", [(s,) for s in sorted(grouping.ALL_TARGET_SUBREDDITS)])
-    rows = con.execute(f"""
-        SELECT r.id, lower(r.author), r.subreddit, r.flair_text, r.score, r.created_utc, r.link_id
-        FROM {texts} r JOIN candidates c ON c.author = lower(r.author)
-        WHERE lower(r.subreddit) IN (SELECT subreddit FROM targets)""").fetchall()
-    log(f"{len(rows):,} of their comments are in group subreddits")
     shown: dict[str, Counter] = defaultdict(Counter)  # author -> year -> comments shown
     with_op: Counter = Counter()
     for author, year, comments, mentions in con.execute("SELECT * FROM shown").fetchall():
@@ -252,15 +343,13 @@ def main() -> None:
     # The yardstick for the gain: each group's study users with comments in the discussions, per year.
     volume: dict[str, Counter] = defaultdict(Counter)
     for study_group, year, users in con.execute("""
-            SELECT g.study_group, s.year, count(DISTINCT author) FROM study_groups g JOIN shown s USING (author)
-            WHERE g.study_group <> 'baseline' GROUP BY 1, 2""").fetchall():
+            SELECT g.study_group, s.year, count(DISTINCT author) FROM groups_of_steps_3_to_5 g JOIN shown s USING (author)
+            GROUP BY 1, 2""").fetchall():
         if study_group in ("age_young", "age_old"):  # the same users as the generations
             volume[grouping.AGE_GROUP][year] += users
         elif not study_group.startswith("age_"):
             volume[study_group][year] += users
 
-    known, relevant = grouping.load_relevant_flairs(GROUPED_FLAIRS)
-    exclusions, _inclusions = grouping.load_user_overrides(GROUPED_FLAIRS)
     annotations, _problems = birthyear.load_annotations(GROUPED_FLAIRS)
     age_overrides = birthyear.load_user_overrides(GROUPED_FLAIRS)
     new_path = out / NEW_FLAIRS_NAME
@@ -280,19 +369,31 @@ def main() -> None:
     admitted = defaultdict(set)   # author -> step 3a groups, with all annotations
     ranges = defaultdict(set)     # author -> birth-year ranges from age flairs
     admitted_rows = []
+    rule_seen = set()             # (author, step 3a group) that only the pre-2012 rule would admit
     carriers = {group: defaultdict(set) for group in SHEET_GROUPS}  # new combination -> its users
     examples = {}
-    for cid, author, subreddit, flair_text, score, created, link in rows:
+    cursor = con.execute(f"""
+        SELECT r.id, lower(r.author), r.subreddit, r.flair_text, r.score, r.created_utc, r.link_id
+        FROM {texts} r JOIN candidates c ON c.author = lower(r.author)
+        WHERE lower(r.subreddit) IN (SELECT subreddit FROM targets)""")
+    rows_read: Counter = Counter()  # comments in group subreddits, by kind of author
+    for cid, author, subreddit, flair_text, score, created, link in fetch_in_batches(cursor):
+        own = owned.get(author)
+        rows_read["study" if own is not None else "other"] += 1
         comment = {"subreddit": subreddit, "score": score, "created_utc": created,
                    "author_flair_text": flair_text, "author": author}
         pair = (str(subreddit).casefold(), grouping.flair_of(comment))
         for group in grouping.matching_groups(comment):
-            if group in exclusions.get(author, ()):
+            if group in exclusions.get(author, ()) or (own is not None and group in own):
                 continue
-            if pair[1] and pair not in known[group]:
+            # new_flairs.xlsx only lists the combinations of users without a group (its gain is theirs)
+            if author not in in_a_group_before and pair[1] and pair not in known[group]:
                 carriers[group][pair].add(author)
-                examples.setdefault(pair, f"https://www.reddit.com/comments/{to_base36(link)}/_/{to_base36(cid)}/")
-            if grouping.flair_admits(group, comment, pair, relevant):
+                if pair not in examples or cid < examples[pair][0]:  # the earliest comment, whatever the row order
+                    examples[pair] = (cid, link)
+            # Only a relevant flair admits, in any year: grouping.flair_admits would also take a comment
+            # before 2012 from a high-likelihood subreddit (notes.txt, "The pre-2012 subreddit rule").
+            if pair[1] and pair in relevant[group]:
                 admitted[author].add(group)
                 lo = hi = None
                 if group == grouping.AGE_GROUP:
@@ -303,7 +404,11 @@ def main() -> None:
                         lo, hi = result
                         ranges[author].add((lo, hi))
                 admitted_rows.append({"id": cid, "author": author, "group": group, "birth_lo": lo, "birth_hi": hi,
-                                      "by_new_flair": not grouping.flair_admits(group, comment, pair, base_relevant)})
+                                      "by_new_flair": pair not in base_relevant[group]})
+            elif grouping.flair_admits(group, comment, pair, relevant):
+                rule_seen.add((author, group))
+    log(f"{rows_read['other']:,} comments of the additional and baseline authors are in group subreddits, "
+        f"{rows_read['study']:,} of the study authors")
 
     log("writing new_flairs.xlsx")
     rows_of = {}
@@ -319,7 +424,8 @@ def main() -> None:
                 "pair": pair, "cells": kept[group].get(pair, {}), "users": len(users),
                 "comments": sum(years.values()), "first_year": min(years) if years else None,
                 "gain": 100 * sum(count / max(volume[group][year], 1) for year, count in active.items()),
-                "example": examples.get(pair)})
+                "example": (f"https://www.reddit.com/comments/{to_base36(examples[pair][1])}/_/{to_base36(examples[pair][0])}/"
+                            if pair in examples else None)})
         sheet_rows.sort(key=lambda row: (-row["gain"], row["pair"]))
         rows_of[group] = sheet_rows
     if any(kept.values()):
@@ -328,44 +434,41 @@ def main() -> None:
     write_new_flairs(new_path, rows_of, sheet_columns(GROUPED_FLAIRS))
 
     log("final groups")
-    kind_of = dict(con.execute("SELECT author, kind FROM candidates").fetchall())
-    final: dict[str, tuple[list[str], str, tuple[int, int] | None]] = {}
+    final: dict[str, tuple[list[str], str, tuple[int, int] | None, list[str]]] = {}
     conflicts, moved = [], []
+    reduced, emptied = 0, 0  # study users who lose a group, and those of them left without any
     for author, groups in admitted.items():
-        result = set(groups) - {grouping.AGE_GROUP}
-        for family, members in FAMILIES.items():
-            if set(members) <= result:
-                result -= set(members)
-                conflicts.append((author, kind_of[author], family, "admitted to both groups"))
-        birth_range = None
-        if grouping.AGE_GROUP in groups and ranges[author]:
-            age, birth_range = age_groups(ranges[author])
-            result |= set(age)
-            if not age:
-                spans = ", ".join(f"{lo}-{hi}" for lo, hi in sorted(ranges[author]))
-                conflicts.append((author, kind_of[author], "age", f"no common birth year ({spans})"))
+        if author in owned:
+            continue
+        result, _lost, birth_range, problems = further_groups(set(), groups, ranges[author])
+        conflicts += [(author, kind_of[author], family, text) for family, text in problems]
         if kind_of[author] == "baseline":
-            moved.append((author, sorted(result), sum(shown[author].values())))
+            moved.append((author, result, sum(shown[author].values())))
         if result:
             route = "baseline_moved" if kind_of[author] == "baseline" else "discussion"
-            final[author] = (sorted(result), route, birth_range)
+            final[author] = (result, route, birth_range, [])
     moved_authors = {author for author, _groups, _comments in moved}
-    study = defaultdict(set)
-    for author, study_group in con.execute("SELECT author, study_group FROM study_groups").fetchall():
-        study[author].add(study_group)
     for author, groups in study.items():
         if groups == {"baseline"}:
             if author not in moved_authors:
-                final[author] = (["baseline"], "baseline", None)
+                final[author] = (["baseline"], "baseline", None, [])
         else:
-            final[author] = (sorted(groups - {"baseline"}), "op_comment", None)
-    table = [{"author": author, "groups": groups, "route": route,
+            own = groups - {"baseline"}
+            added, lost, birth_range, problems = further_groups(own, admitted.get(author, set()), ranges.get(author, set()))
+            conflicts += [(author, "study", family, text) for family, text in problems]
+            result = sorted((own - set(lost)) | set(added))
+            reduced += bool(lost)
+            if result:
+                final[author] = (result, "op_comment", birth_range, added)
+            else:
+                emptied += 1
+    table = [{"author": author, "groups": groups, "route": route, "groups_added": added,
               "birth_lo": birth[0] if birth else None, "birth_hi": birth[1] if birth else None,
               "comments_shown": sum(shown[author].values()), "comments_shown_with_op": with_op[author]}
-             for author, (groups, route, birth) in sorted(final.items())]
+             for author, (groups, route, birth, added) in sorted(final.items())]
     pq.write_table(pa.Table.from_pylist(table, schema=pa.schema([
         ("author", pa.string()), ("groups", pa.list_(pa.string())), ("route", pa.string()),
-        ("birth_lo", pa.int32()), ("birth_hi", pa.int32()), ("comments_shown", pa.int64()),
+        ("groups_added", pa.list_(pa.string())), ("birth_lo", pa.int32()), ("birth_hi", pa.int32()), ("comments_shown", pa.int64()),
         ("comments_shown_with_op", pa.int64())])), out / "data" / "user_groups.parquet", compression="zstd")
     pq.write_table(pa.Table.from_pylist(admitted_rows, schema=pa.schema([
         ("id", pa.int64()), ("author", pa.string()), ("group", pa.string()), ("birth_lo", pa.int32()),
@@ -374,20 +477,31 @@ def main() -> None:
         handle.write("author\tgroups\tcomments_shown\n")
         for author, groups, comments in sorted(moved, key=lambda item: (-item[2], item[0])):
             handle.write(f"{author}\t{','.join(groups) or '(none)'}\t{comments}\n")
+    # For step 11: the users whom only the pre-2012 rule puts in a group (no flair admits them to it).
+    listed = {pair: "study comment" for pair in rule_only}
+    for pair in rule_seen:
+        listed.setdefault(pair, "comment in the discussions")
+    family_of = {group: set(members) for members in FAMILIES.values() for group in members}
+    listed = {(author, group): source for (author, group), source in listed.items()  # not if a flair settles the family
+              if not family_of[group] & (admitted.get(author, set()) | set(final[author][0] if author in final else ()))}
+    with open(out / "pre2012_rule_users.tsv", "w") as handle:
+        handle.write("author\tgroup\tfound_through\n")
+        handle.writelines(f"{author}\t{group}\t{source}\n" for (author, group), source in sorted(listed.items()))
     with open(out / "conflicts.tsv", "w") as handle:
         handle.write("author\tkind\tfamily\tconflict\n")
         handle.writelines("\t".join(conflict) + "\n" for conflict in sorted(conflicts))
 
     lines = [f"Run of {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC.",
              f"Authors in the discussions: {kinds.get('additional', 0):,} additional, {kinds.get('baseline', 0):,} baseline "
-             f"(study users of the groups and bot accounts left out).",
-             f"Their comments in group subreddits: {len(rows):,}.", "",
+             f"(bot accounts left out); {kinds.get('study', 0):,} study users of the groups.",
+             f"Their comments in group subreddits: {rows_read['other']:,}.", "",
              "Final groups: users, and their comments shown in the discussions (of which with \"OP\")",
-             "group\tfound through an OP comment\tmoved from the baseline\tfound in the discussions"]
+             "group\tfound through an OP comment\tmoved from the baseline\tfound in the discussions"
+             "\tstudy users of other groups, by a flair in the discussions"]
     by_group: dict[str, dict[str, list[int]]] = defaultdict(lambda: defaultdict(lambda: [0, 0, 0]))
     for row in table:
         for group in row["groups"]:
-            cell = by_group[group][row["route"]]
+            cell = by_group[group]["added" if group in row["groups_added"] else row["route"]]
             cell[0] += 1
             cell[1] += row["comments_shown"]
             cell[2] += row["comments_shown_with_op"]
@@ -396,13 +510,23 @@ def main() -> None:
     for group in sorted(by_group):
         routes = by_group[group]
         if group == "baseline":
-            lines.append(f"baseline\t{cell_text(routes['baseline'])}\t-\t-")
+            lines.append(f"baseline\t{cell_text(routes['baseline'])}\t-\t-\t-")
         else:
             lines.append(f"{group}\t{cell_text(routes['op_comment'])}\t{cell_text(routes['baseline_moved'])}\t"
-                         f"{cell_text(routes['discussion'])}")
+                         f"{cell_text(routes['discussion'])}\t{cell_text(routes['added'])}")
     lines += ["", f"Baseline users moved out of the baseline: {len(moved):,} "
                   f"({sum(1 for _a, groups, _c in moved if not groups):,} of them into no group: a conflict or no birth year).",
-              f"Conflicts: {len(conflicts):,} (conflicts.tsv).", "",
+              "Users whom only the pre-2012 subreddit rule puts in a group (pre2012_rule_users.tsv), by group, "
+              "through a study comment / a comment in the discussions: " + ", ".join(
+                  f"{group} {sum(1 for (_a, g), s in listed.items() if g == group and s == 'study comment'):,} / "
+                  f"{sum(1 for (_a, g), s in listed.items() if g == group and s != 'study comment'):,}"
+                  for group in sorted({g for _a, g in listed})) + ".",
+              f"Study users of the groups who gain a further group: {sum(1 for row in table if row['groups_added']):,} "
+              f"of {kinds.get('study', 0):,} with comments shown in the discussions.",
+              f"Study users of the groups who lose a group to a contradicting flair: {reduced:,} "
+              f"({emptied:,} of them left without a group and out of user_groups).",
+              f"Conflicts: {len(conflicts):,} (conflicts.tsv), {sum(1 for c in conflicts if c[1] == 'study'):,} of them "
+              f"study users of the groups.", "",
               "Comments shown in the discussions by users of the groups, per year",
               "year\tfound through an OP comment\tadded by this step\tincrease"]
     per_year: dict[int, Counter] = defaultdict(Counter)

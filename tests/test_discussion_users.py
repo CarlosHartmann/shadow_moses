@@ -37,6 +37,34 @@ class DiscussionUsersTests(unittest.TestCase):
         self.assertEqual(kept["gender_male"], {("askmen", "male"): {"relevant": "X"}, ("askmen", "ninja"): {"checked": "n"}})
         self.assertEqual(kept["age"], {("teenagers", "16"): {"given_age": 16}})
 
+    def test_further_groups_and_contradictions(self):
+        # a user without groups: both groups of a family give neither
+        self.assertEqual(du.further_groups(set(), {"gender_male", "political_conservative"}, set()),
+                         (["gender_male", "political_conservative"], [], None, []))
+        self.assertEqual(du.further_groups(set(), {"gender_male", "gender_female"}, set()),
+                         ([], [], None, [("gender", "admitted to both groups")]))
+        # a study user gains groups of other families and an age group if they have none
+        self.assertEqual(du.further_groups({"gender_male"}, {"gender_male", "political_progressive", "age"}, {(1998, 1999)}),
+                         (["age_Z", "age_young", "political_progressive"], [], (1998, 1999), []))
+        # a flair for the other group of a family takes away the group they have (neither is left);
+        # age flairs next to an age group are not used
+        added, lost, birth, conflicts = du.further_groups({"gender_male", "age_Z", "age_young"}, {"gender_female", "age"}, {(1970, 1971)})
+        self.assertEqual((added, lost, birth), ([], ["gender_male"], None))
+        self.assertEqual(conflicts, [("gender", "loses gender_male: a flair for gender_female in the discussions")])
+        # age flairs without a common year give no age group
+        self.assertEqual(du.further_groups({"gender_male"}, {"age"}, {(1990, 1991), (1970, 1971)}),
+                         ([], [], None, [("age", "no common birth year (1970-1971, 1990-1991)")]))
+
+    def test_groups_without_a_flair_on_a_study_comment_rest_on_the_rule(self):
+        relevant = {"gender_female": {("askwomen", "♀")}, "gender_political_progressive": set()}
+        rows = [("ann", "gender_female", "TwoXChromosomes", None),          # no flair: the rule alone
+                ("bea", "gender_female", "TwoXChromosomes", None),
+                ("bea", "gender_female", "AskWomen", " ♀ "),               # one flair is enough
+                ("cyd", "gender_female", "AskWomen", "something else"),     # a flair, but not a relevant one
+                ("dee", "gender_political_progressive", "TwoXChromosomes", None)]  # decided in step 5
+        decided = {"dee": {"gender_political_progressive": ("gender_male", "gender_female")}}
+        self.assertEqual(du.rule_only_groups(rows, relevant, decided), {("ann", "gender_female"), ("cyd", "gender_female")})
+
     def test_late_flairs_must_be_known_combinations(self):
         from openpyxl import Workbook
         known = {group: set() for group in du.SHEET_GROUPS}
