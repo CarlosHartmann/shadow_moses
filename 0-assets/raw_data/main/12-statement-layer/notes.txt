@@ -1,0 +1,33 @@
+Written 2026-11-18, before the pilot was run. The sections "Purpose", "Display levels" and "Pilot" record what was decided beforehand; results are added below them with their dates.
+
+Purpose
+The groups of the study rest on flairs (steps 3-5 and 10; the table of step 10 is the table of the groups). A flair is an identity that the user chose to show next to their comments, which is why it was chosen as the basis: someone who declares an identity openly is more likely to project it in ways they deem significant (third-wave sociolinguistics). Step 11 showed that what users say about themselves in their comment histories ("I'm a guy", "I'm 26 years old") settles age and gender reliably, and the political groups less so.
+This step adds those statements as a second layer beside the flair groups, for age and gender only, and for every user with a history, not for a subset. The layer is kept in a table of its own and is never merged into the groups. It is meant for two things that flairs cannot give:
+- Crossover. A flair seldom declares more than one identity. Statements can give a user with a gender flair an age and the reverse, so that groups can be crossed (gender by age) among the flair users.
+- A control group. Users whose age or gender is known from statements but who never show it in a flair. Flairs alone only allow comparing the comments of flair users with and without the flair on them; whether flair users differ as people from those who do not show an identity needs users whose identity is known and not shown.
+It is not meant to enlarge the groups, to replace the flairs, or to empty the baseline. The baseline is not a neutral group: its users have an age and a gender like everyone else, they are only not shown. It describes how Reddit at large refers to OP per subreddit and year, which is what a group's use is compared against; it is not the other level of a gender or age contrast.
+The political and gender-political groups are not decided in this layer. In the author's test sample of step 11 about one such decision in ten was wrong, and those groups are too small there to be checked again (step 11, notes.txt). The evidence for them is collected in the same pass, since that costs nothing, and is not used.
+
+Display levels (the coding that the layer makes possible; per comment and family)
+1. The identity is known from a flair, and the flair is on this comment.
+2. The identity is known from a flair, and this comment does not carry it (another subreddit, or before the flair was set).
+3. The identity is known from statements only: never shown in a flair.
+4. The identity is stated in this comment or earlier in the same thread (few comments; the most local way of showing it).
+1 against 2 compares the same users with and without the display. 2 against 3 asks whether flair users differ from other users when nothing is shown. The display is confounded with the community (a flair is only visible in its own subreddit, where OP's gender is also most predictable); comments of the same user in the same subreddit before the flair was set, and whether OP states their gender in the post, are the controls to look at.
+
+Pilot (planned 2026-11-18)
+Questions: (1) how often the decisions for age and gender are right among users at large (the 3,611 users of step 11 disclose far more than most); (2) the yield: how many flair users gain a second family, how many baseline users become "known, not shown", per year; (3) how often statements and flairs agree where a user has both, which checks the rules on many users without annotation; (4) what the run for all users would cost.
+- Users: 5% of the 735,803 users with a history (step 7's list, which the histories of step 9 cover), by the sha1 of the name in lower case as a fraction in [0, 0.05), without the bot accounts of step 8: 37,070 users (draw_slice.py). In step 10's table 33,377 of them are baseline users, 3,337 study users of the groups, 272 moved from the baseline; 1,163 have a gender group by flair and 2,450 an age group. 153 are users of the pre-2012 rule, on whom the rules of step 11 were developed; they stay out of the samples.
+- Rules: those of step 11 (statements.py and the decisions of decide_groups.py for age and gender), corrected first for what the author's annotation of step 11's test sample showed, then frozen. That test sample thereby becomes a third development sample.
+- Development: the lower half of the slice ([0, 0.025)) is for a sample annotated blind by Claude, as in steps 9 and 11, to find what goes wrong among users at large. Rules may still change after it.
+- Test: the upper half ([0.025, 0.05)): about 120 random users with a gender decision from statements and 120 with an age decision (a user can be both), annotated by the author after the rules are final. The sheet shows the decision, statements that support it and every statement that speaks against it; the author marks what is wrong. The sample is random within each family, so its share of right decisions is the estimate for all users.
+- Criteria, fixed before the run. The layer is built for all users only if, in the author's test sample, at least 0.97 of the gender decisions and at least 0.97 of the age decisions are right, and if statements and flairs agree for at least 0.95 of the users who have both (gender: the same group; age: the same of young and old; the agreement on the generation is reported as well). The yield is reported per year and extrapolated to all users; whether it suffices for the two purposes is the author's decision.
+- The pilot does not look at how the users refer to OP. No figure about the anaphora is computed before the layer is final.
+- Relevant flairs that the histories show outside the study data are counted and reported; they are not part of the layer.
+- All users: the histories have 3.07 billion comments and submissions. A copy of them does not fit on the local disk (about 375 GB for all, 368 GB free), so a run for all users has to collect the evidence while reading the history files, without copying the texts. The pilot copies the histories of its users (extract_histories.py of step 11) and measures the time.
+
+Scripts (run from anywhere with the repo's poetry environment, in this order)
+1. draw_slice.py: data/slice_users.tsv (author, fraction, rule_user).
+2. ../11-pre-2012-history-check/extract_histories.py --users data/slice_users.tsv --output data (paths from the repo root: 0-assets/raw_data/main/12-statement-layer/data): copies the histories of the slice from the two history disks to data/histories/.
+3. ../11-pre-2012-history-check/find_evidence.py --data data: data/evidence/.
+(the parts that decide and check are added when they are written)

@@ -204,6 +204,28 @@ class ToolTests(unittest.TestCase):
         post = {"id": "p1", "author": "A", "subreddit": "s", "created_utc": 1433116800, "title": "T", "selftext": "body"}
         self.assertEqual(extract_histories.row_of(post, "submissions")["text"], "T\n\nbody")
 
+    def test_extraction_keeps_the_listed_users_in_parts(self):
+        import json
+        import tempfile
+
+        import pyarrow.parquet as pq
+        with tempfile.TemporaryDirectory() as folder:
+            source, batch = Path(folder) / "x_RC_2015-06.zst.jsonl", extract_histories.BATCH
+            with open(source, "w", encoding="utf-8") as handle:
+                for number in range(7):
+                    handle.write(json.dumps({"author": "Kept" if number % 2 else "other", "id": f"c{number}", "subreddit": "s",
+                                             "created_utc": 1433116800 + number, "body": f"text {number}"}) + "\n")
+            try:
+                extract_histories.BATCH = 2  # three kept rows: one full part and a rest
+                for users, expected in ((frozenset({b"kept"}), ["t1_c1", "t1_c3", "t1_c5"]), (frozenset({b"nobody"}), [])):
+                    target = Path(folder) / f"{len(expected)}.parquet"
+                    _target, lines, kept, _seconds = extract_histories.extract((str(source), "comments", str(target), users))
+                    self.assertEqual((lines, kept), (7, len(expected)))
+                    self.assertEqual(pq.read_table(target).column("name").to_pylist(), expected)
+                    self.assertEqual(pq.read_schema(target).names, extract_histories.SCHEMA.names)
+            finally:
+                extract_histories.BATCH = batch
+
     def test_annotations_become_groups(self):
         self.assertEqual(check_sample.gold_groups({"gender": "male"}), ({"gender_male"}, None))
         self.assertEqual(check_sample.gold_groups({"gender": "female", "trans": "mtf"}), ({"gender_political_progressive"}, None))

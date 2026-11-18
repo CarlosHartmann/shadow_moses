@@ -20,7 +20,7 @@ __pycache__/
 0-assets/raw_data/main/06-baseline-reduction/reduced_baseline.jsonl
 0-assets/raw_data/main/07-unique-usernames-and-subreddits/.progress.sqlite3
 0-assets/raw_data/main/07-unique-usernames-and-subreddits/unique_comment_ids.txt
-# Steps 8, 9, 10 and 11
+# Steps 8 to 12
 0-assets/raw_data/main/08-full-contexts/programmatic/work/
 0-assets/raw_data/main/08-full-contexts/programmatic/otacon_output/
 0-assets/raw_data/main/09-native-speakers/evidence/
@@ -28,6 +28,7 @@ __pycache__/
 0-assets/raw_data/main/10-discussion-users/data/
 0-assets/raw_data/main/10-discussion-users/annotation_backup/
 0-assets/raw_data/main/11-pre-2012-history-check/data/
+0-assets/raw_data/main/12-statement-layer/data/
 
 # Archives of large files and the run log (0-assets/raw_data/main/optional/compress_large_files.py)
 *.jsonl.zst

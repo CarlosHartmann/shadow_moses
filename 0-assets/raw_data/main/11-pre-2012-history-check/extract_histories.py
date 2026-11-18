@@ -14,6 +14,7 @@ data/extract.log. A file that is already there is not read again, so the run can
 started again at any time.
 
 Run: poetry run python 0-assets/raw_data/main/11-pre-2012-history-check/extract_histories.py [--workers N]
+Step 12 runs it for its own users with --users and --output.
 """
 
 from __future__ import annotations
@@ -40,6 +41,7 @@ import scan_histories  # noqa: E402  (the list of history files)
 USERS = MAIN / "10-discussion-users" / "pre2012_rule_users.tsv"
 OUTPUT = HERE / "data"
 AUTHOR_KEY = b'"author": "'
+BATCH = 50_000  # rows written at a time
 MONTH = re.compile(r"_(R[CS]_\d{4}-\d{2})\.zst\.jsonl")  # the month and stream in the name of a history file
 SCHEMA = pa.schema([("name", pa.string()), ("author", pa.string()), ("subreddit", pa.string()),
                     ("created_utc", pa.int64()), ("flair", pa.string()), ("score", pa.int64()),
@@ -88,24 +90,30 @@ def open_lines(path: Path):
 
 def extract(task: tuple[str, str, str, frozenset[bytes]]) -> tuple[str, int, int, float]:
     source, stream, target, users = task
-    started, lines, rows = time.monotonic(), 0, []
-    with open_lines(Path(source)) as handle:
+    started, lines, kept, rows = time.monotonic(), 0, 0, []
+    temporary = Path(target).with_suffix(".tmp")
+    with open_lines(Path(source)) as handle, pq.ParquetWriter(temporary, SCHEMA, compression="zstd") as writer:
         for line in handle:
             lines += 1
             if author_of(line) in users:
                 rows.append(row_of(json.loads(line), stream))
-    temporary = Path(target).with_suffix(".tmp")
-    pq.write_table(pa.Table.from_pylist(rows, schema=SCHEMA), temporary, compression="zstd")
+                if len(rows) == BATCH:  # written in parts: a month of many users does not fit in memory
+                    writer.write_table(pa.Table.from_pylist(rows, schema=SCHEMA))
+                    kept, rows = kept + len(rows), []
+        if rows:
+            writer.write_table(pa.Table.from_pylist(rows, schema=SCHEMA))
     temporary.rename(target)
-    return target, lines, len(rows), time.monotonic() - started
+    return target, lines, kept + len(rows), time.monotonic() - started
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--users", type=Path, default=USERS,
+                        help="a tab-separated table with a header line and the user names in its first column")
     args = parser.parse_args()
-    users = load_users()
+    users = load_users(args.users)
     files = scan_histories.discover_files()
     tasks, targets = [], set()
     for file in sorted(files, key=lambda f: -f["size"]):

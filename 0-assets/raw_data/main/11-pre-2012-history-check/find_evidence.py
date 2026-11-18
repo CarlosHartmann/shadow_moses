@@ -72,7 +72,7 @@ def scan(path: str) -> tuple[list[dict], dict[str, list[int]], dict[tuple[str, s
         NOTES = step10.flair_annotations(step10.HERE)
     is_comment = Path(path).parent.name == "comments"
     rows, users, flairs = [], defaultdict(lambda: [0, 0, 2**62, 0]), defaultdict(int)
-    for row in pq.read_table(path).to_pylist():
+    for row in (row for batch in pq.ParquetFile(path).iter_batches(batch_size=20_000) for row in batch.to_pylist()):
         user = users[row["author"]]
         user[0 if is_comment else 1] += 1
         user[2], user[3] = min(user[2], row["created_utc"]), max(user[3], row["created_utc"])
