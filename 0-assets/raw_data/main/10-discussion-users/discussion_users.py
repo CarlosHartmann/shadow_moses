@@ -1,5 +1,5 @@
-"""Step 10: the users of the discussions, what their flairs say about their groups, and the final
-group of every user.
+"""Step 10: the users of the discussions, what their flairs say about their groups, and the groups
+of every user (step 11 adds to them).
 
 The study users were found through comments that contain "OP" and carry a relevant flair (steps
 2-4). The discussions (step 8) also contain comments by other people, and comments without "OP"
@@ -50,10 +50,11 @@ Outputs:
 - baseline_users_moved.tsv, conflicts.tsv, summary.txt.
 - pre2012_rule_users.tsv: the users whom only the pre-2012 rule of step 3a puts in a group, through
   a study comment (they were study users of the group in steps 3-5) or a comment in the
-  discussions' threads. Step 11 looks for other evidence about them.
+  discussions' threads, with the number of their comments shown in the discussions. Step 11
+  looks for other evidence about them.
 - data/user_groups.parquet (gitignored): every study user and every admitted additional user
-  with their final groups, how they were found (route) and, for study users, the groups added
-  here (groups_added).
+  with their groups, how they were found (route) and, for study users, the groups added here
+  (groups_added). Step 11 adds users and groups to it; later steps read step 11's table.
 - data/admitted_comments.parquet (gitignored): the comments whose flair admits a user, and whether
   an annotation of this step (new_flairs.xlsx or late_flairs.xlsx) was needed for it.
 """
@@ -190,6 +191,41 @@ def load_late_flairs(path: Path, known: dict[str, set[tuple[str, str]]]) -> dict
     return late
 
 
+def flair_annotations(folder: Path) -> dict:
+    """The flair annotations as this step uses them (step 11 reads them through this function too).
+
+    known: the combinations of grouped_flairs.xlsx per group; base_relevant: its relevant ones;
+    relevant: those plus the relevant ones of late_flairs.xlsx and new_flairs.xlsx in folder; ages: the
+    age annotations of grouped_flairs.xlsx and new_flairs.xlsx; kept, late: what the two workbooks of
+    folder hold; exclusions, inclusions, age_overrides: the per-user decisions of step 5.
+    """
+    known, base_relevant = grouping.load_relevant_flairs(GROUPED_FLAIRS)
+    exclusions, inclusions = grouping.load_user_overrides(GROUPED_FLAIRS)
+    ages, _problems = birthyear.load_annotations(GROUPED_FLAIRS)
+    new_path = folder / NEW_FLAIRS_NAME
+    kept = load_new_annotations(new_path)
+    late = load_late_flairs(folder / LATE_FLAIRS_NAME, known)
+    relevant = {group: set(pairs) for group, pairs in base_relevant.items()}
+    for group, (_listed, pairs) in late.items():
+        relevant[group] |= pairs
+    for group in SHEET_GROUPS:
+        relevant[group] |= {pair for pair, cells in kept[group].items()
+                            if pair not in known[group] and is_relevant(group, cells)}
+    if new_path.exists():
+        new_ages, _problems = birthyear.load_annotations(new_path)
+        for pair, annotation in new_ages.items():
+            ages.setdefault(pair, annotation)
+    return {"known": known, "base_relevant": base_relevant, "relevant": relevant, "ages": ages, "kept": kept, "late": late,
+            "exclusions": exclusions, "inclusions": inclusions, "age_overrides": birthyear.load_user_overrides(GROUPED_FLAIRS)}
+
+
+def flair_birth_range(comment: dict, pair: tuple[str, str], author: str, notes: dict) -> tuple[int, int] | None:
+    """The birth-year range that an age flair gives (step 3b), or the range decided for the user in step 5."""
+    annotation = notes["ages"].get(pair)
+    return notes["age_overrides"].get(author) or (
+        birthyear.birth_range_for(annotation, birthyear.flair_year(comment)) if annotation else None)
+
+
 def is_relevant(group: str, cells: dict) -> bool:
     """As in grouping.load_relevant_flairs: any annotation makes a combination relevant."""
     if group == grouping.AGE_GROUP:
@@ -289,8 +325,9 @@ def main() -> None:
     con.execute("CREATE TABLE groups_of_steps_3_to_5 AS SELECT * FROM study_groups WHERE study_group <> 'baseline'")
     in_a_group_before = {author for (author,) in con.execute("SELECT DISTINCT author FROM groups_of_steps_3_to_5").fetchall()}
 
-    known, relevant = grouping.load_relevant_flairs(GROUPED_FLAIRS)
-    exclusions, inclusions = grouping.load_user_overrides(GROUPED_FLAIRS)
+    notes = flair_annotations(out)
+    known, relevant, base_relevant, kept, late = (notes[key] for key in ("known", "relevant", "base_relevant", "kept", "late"))
+    exclusions, new_path = notes["exclusions"], out / NEW_FLAIRS_NAME
     # A group of steps 3-5 needs a relevant flair on a study comment (or a decision of step 5). From
     # 2012 on steps 3a and 4 give no group without one, so only users whose comments in the group are
     # all older can hold it through the pre-2012 subreddit rule alone. Those groups are taken away.
@@ -298,7 +335,7 @@ def main() -> None:
         SELECT author, study_group, subreddit, flair_text FROM study_comments
         WHERE study_group <> 'baseline' AND study_group NOT LIKE 'age_%'
         QUALIFY max(created_utc) OVER (PARTITION BY author, study_group) < {grouping.FLAIR_START}""").fetchall(),
-        relevant, inclusions)
+        base_relevant, notes["inclusions"])
     con.execute("CREATE TABLE rule_only (author VARCHAR, study_group VARCHAR)")
     if rule_only:
         con.executemany("INSERT INTO rule_only VALUES (?, ?)", sorted(rule_only))
@@ -350,22 +387,6 @@ def main() -> None:
         elif not study_group.startswith("age_"):
             volume[study_group][year] += users
 
-    annotations, _problems = birthyear.load_annotations(GROUPED_FLAIRS)
-    age_overrides = birthyear.load_user_overrides(GROUPED_FLAIRS)
-    new_path = out / NEW_FLAIRS_NAME
-    kept = load_new_annotations(new_path)
-    base_relevant = {group: set(pairs) for group, pairs in relevant.items()}
-    late = load_late_flairs(out / LATE_FLAIRS_NAME, known)
-    for group, (_listed, pairs) in late.items():
-        relevant[group] |= pairs
-    for group in SHEET_GROUPS:
-        relevant[group] |= {pair for pair, cells in kept[group].items()
-                            if pair not in known[group] and is_relevant(group, cells)}
-    if new_path.exists():
-        new_age, _problems = birthyear.load_annotations(new_path)
-        for pair, annotation in new_age.items():
-            annotations.setdefault(pair, annotation)
-
     admitted = defaultdict(set)   # author -> step 3a groups, with all annotations
     ranges = defaultdict(set)     # author -> birth-year ranges from age flairs
     admitted_rows = []
@@ -397,9 +418,7 @@ def main() -> None:
                 admitted[author].add(group)
                 lo = hi = None
                 if group == grouping.AGE_GROUP:
-                    annotation = annotations.get(pair)
-                    result = age_overrides.get(author) or (
-                        birthyear.birth_range_for(annotation, birthyear.flair_year(comment)) if annotation else None)
+                    result = flair_birth_range(comment, pair, author, notes)
                     if result:
                         lo, hi = result
                         ranges[author].add((lo, hi))
@@ -485,8 +504,9 @@ def main() -> None:
     listed = {(author, group): source for (author, group), source in listed.items()  # not if a flair settles the family
               if not family_of[group] & (admitted.get(author, set()) | set(final[author][0] if author in final else ()))}
     with open(out / "pre2012_rule_users.tsv", "w") as handle:
-        handle.write("author\tgroup\tfound_through\n")
-        handle.writelines(f"{author}\t{group}\t{source}\n" for (author, group), source in sorted(listed.items()))
+        handle.write("author\tgroup\tfound_through\tcomments_shown\tcomments_shown_with_op\n")
+        handle.writelines(f"{author}\t{group}\t{source}\t{sum(shown[author].values())}\t{with_op[author]}\n"
+                          for (author, group), source in sorted(listed.items()))
     with open(out / "conflicts.tsv", "w") as handle:
         handle.write("author\tkind\tfamily\tconflict\n")
         handle.writelines("\t".join(conflict) + "\n" for conflict in sorted(conflicts))

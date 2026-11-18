@@ -1,0 +1,87 @@
+uid	gender	trans	political	gender_political	birth	confidence	note
+D001	male		conservative		1977	sure	Many 'as a guy/man', single dad; 'I'm an American conservative', right-winger 2011-2022; 35 in 2012, 40 in 2017, almost 45 in 2022 agree on 1977.
+D002	female	mtf	progressive		1981	likely	mtf trans woman, many times; 'as a leftist' + Progressive flair. 30 in 2011 and 2012 -> 1981; 'I'm 24' (2011) an outlier. 'I'm Pregnant' is a file title, 'busy woman' a quote, 'right wing' mockery.
+D003	male		progressive	conservative		likely	Male, MRA, anti-feminist: clear. 'I'm an anarchist too' (2011) sincere; 'real anarchist' is sarcasm. 'As a black woman/lesbian/feminist' are about or quote others. 'In my thirties' too vague.
+D004	male		conservative		1985-1986	sure	'I am a 28 year old male' etc; 'I am a Republican' repeatedly 2010-2011; ages 26 (2012), 27 (2013), 28 (2014), 32 (2018), born mid 80s all agree.
+D005	female				1983-1984	sure	'I'm 27 and female', 'I'm a woman myself', boyfriend; 27 in 2011. Feminist alone is not enough for political.
+D006	male		progressive		1985	likely	Straight male; lifelong liberal/progressive/Democrat many times; the lone 'Im a conservative' in r/Conservative 2021 looks like posing. 'I'm a little lad' is an ad jingle. Ages agree on 1985.
+D007						likely	Only 'I'm already a cat lady' - an idiom about cats, not a gender statement; probably female (TwoX) but not settled by the evidence.
+D008	female	mtf			1985-1986	sure	'I'm 26 and a trans girl' (2012), flairs 'wants boobs', 'Mr. T to Mrs. E'. The 2011 'I'm truely trans/transsexual' lines are doubts, but the 2012 one is clear. 25 in 2011, 26 in 2012.
+D009	male				1986	sure	'I'm male', 'I'm a husband', 'I'm a 6' man'. Ages 25 (2011), 27 (2013), 30 (2017), 32 (2019), 33 (2020), 36 (2022) agree on 1986. Subreddit rule (female) is wrong.
+D010	male		progressive		1988	sure	'I am a man', wife; 'pretty left-wing, standard Greens voter' 2015 and 2021; says he is cis. 23 and 24 in 2012, 24 in 2013 -> 1988. Rule (female) is wrong.
+D011	male		progressive		1991	sure	Male many times; anarchist/socialist + flairs. 'As a small woman' addresses another user, 'I'm a GIRL' mocks a comedian, 'conservative' is a stereotype he rejects. 20 in 2011, 27 in 2018/2019.
+D012	male	ftm	progressive		1992	likely	Trans man 2012-2019 (100+ statements, FtM flairs); in 2022 detransitioning ('Im afab, on T 10 years', 'as a woman who just turned 30'). Coded for the long ftm period. 'hardcore leftist'. Born 1992.
+D013					1986	sure	No gender or political statement shown. 26 in 2012, 29 in 2016, born in the 80s -> 1986.
+D014	female				1990	sure	Female flairs and many statements ('I am a 21 year-old female', '22-year-old woman', 25F). 21 and 22 in 2012, 25 in 2015 -> 1990.
+D015	female					sure	'I'm a woman who is naturally kind of muscular' - one clear serious statement.
+D016	male			conservative		sure	'I'm a guy', 'as a man', 'I'm a white male'; 'I'm an MRA' twice in 2013, seriously meant.
+D017						likely	Only 'I'm a Dapper Dan man' - a film quote / product preference, not a gender statement. Nothing settled.
+D018	male				1980-1982	sure	'As a dude', 'I'm a dude who works in health care', many. Early 30s in 2014, mid-thirties in 2016. 'I'm a Bull Moose man' is a political quip, not gender or a clear stance. Rule (female) wrong.
+D019	male				1978-1979	sure	'I am a gay man' many times, cisgender. 33 in 2012, mid-30s in 2013. 'i'm a liberal idiooooot' is mocking someone else's voice; feminist alone not enough.
+D020	male		progressive		1989	sure	'As a male', 'straight guy here'; 'I am a liberal' several times. 20 and 21 in 2010 -> 1989. Rule (female) is wrong.
+D021	female				1987-1988	sure	'i'm female', 'as a female student at York', happily married lady; 23 in 2011.
+D022	male		progressive		1987-1991	sure	'I'm a cis guy', straight male; 'as a leftist', 'I am an anarchist'. Early 20s in 2011 gives the range. Male feminist alone would not be enough.
+D023	female				1985-1986	sure	'I'm female' twice (software engineering degree), 'I am a woman'; 25 in 2011.
+D024	male		conservative	conservative	1986	likely	Male; MRA many times; Trump supporter/Conservative 2017-2019 (liberal in 2012, since left). 'I'm a girl/woman' are parody; 'I'm 22' and 'I'm 37' are mockery. 25 in 2011, 30 in 2017.
+D025		mtf	progressive		1989-1992	likely	2012 'I'm a trans girl'/'I'm a girl', later lives as male ('As a man' 2017) but still 'I am transgender': gender left open. Ages disagree by 2 yrs (21 in 2013, 29 in 2019). Leftist clear.
+D026	male				1986	sure	Ages 24 (2011), 26 (2012, 2013), 27 (2014) agree on 1986. 'I'm a guy and I pick the girls' plus 'Another CF guy here' are serious.
+D027	male			conservative	1986	sure	Many serious 'as a man' statements; 25 and 26 in 2012, 27 in 2013 give 1986. 'I'm an MRA' / 'I'm still an MRA' are clear self-labels.
+D028	female		progressive		1984	sure	Many 'I'm a girl/woman'; Bride flair. 26 (2011), 30 (2014), 31 (2015) give 1984. 'I am 18' 2013 is past narrative; 'I'm a guy' 2010 is a reply she scripts for a man. 'I am a liberal' twice.
+D029	female	mtf			1980-1990	likely	Flair 'woman, trans, dates girls'; 'As a trans woman', 'I'm a lesbian'. Only age evidence is 'in my 30s' in 2020 (decade only). Sanders sub flair is a location, not a stance.
+D030	male		progressive		1984	likely	'25 year old male' 2009; ages give 1984. 'I'm a girl' (2012, 2018) quotes bad fanfiction. 'I'm a Democrat'/'we Democrats' but also 'Christian Democrat, a conservative ideology': political likely.
+D031	male				1980-1989	likely	Five serious 'I am a man/guy' statements. 'I am a girl' 2010 reports what others say to him. Age only 'born in the 80s' (decade only).
+D032	female	mtf				sure	'I'm a pansexual trans woman' 2012, 'As a trans woman' 2014, many 'I'm a woman'. 'But baby, I'm an anarchist!' is a joke/quote; feminist alone not enough.
+D033	female		progressive		1992-1993	sure	'17 year old girl' 2010 (x4), 23 in 2016. 'I'm a liberal (social) democrat, I guess' at 17, hedged but a self-description. guessthemovie flairs 25/31 are scores, not ages.
+D034						sure	No flairs or statements shown; the subreddit rule alone does not count.
+D035	male				1980-1981	sure	Flair 'man 40 - 44'; 'I'm a 40 year white guy' 2021; father. 'I am 32 years old' 2015 is a suggested wording for someone else; 'I'm a black gay man' 2021 is an imagined scenario.
+D036	female					sure	Single but clear 'As a woman, I can't wait to see birth control pills for men'; subreddit rule agrees.
+D037	male					likely	Serious: 'I'm a guy, but...' 2011, 'I'm a grown man' 2012, 'Since I'm a man' 2019. 'I'm a girl/woman/transgender too' and 'stupid/edgy liberal' are sarcasm; 'I'm right-wing?' is rhetorical.
+D038	female					sure	AskWomen flair female sign; 'as a female myself', 'I'm a female', 'I'm a girl'. No age or politics.
+D039						sure	Only sports/college flairs (Boston College '08 is a class year, not an age statement). Nothing about gender, age or politics.
+D040	female	nb afab			1994	sure	Flairs 19/F, 'not exactly a woman', 'genderfucked'; 'I'm genderqueer' (x5), 'agender or genderfluid, but am female'. 17 in 2011 and 2012, 18 in 2012-13 give 1994. Feminist alone not enough.
+D041	female				1983-1984	sure	'27 year old female' 2011, 28 in 2012; 'I'm a cis girl', many 'as a girl'. Cis, so trans empty.
+D042	male					sure	Single clear 'I'm male with blond hair' describing himself for a costume request.
+D043						sure	'us democrats' is 'US Democrats' (the American party) written by a self-described foreigner, not 'we Democrats'. Nothing else shown.
+D044	male		progressive	conservative	1973-1974	sure	Ages 36 (2010) to 45 (2019). 'I am an MGTOW', 'I'm an MRA'; also 'Im a democrat. Straight up', 'left wing, progressive'. 'im a woman' 2013 mocks an attitude; flair 'trans-crunk' is a joke.
+D045	female		conservative		1987-1988	sure	Many 'I'm a woman'; 22 in 2010; 'I'm a Republican', 'I'm a conservative and a Tea Party supporter'.
+D046	male				1990	sure	'Swedish 21 y/o guy' 2011, 'as a gay man'; 21 in 2011 and 2012, 22 in 2012 give 1990. Feminist (statements and flair) alone is not enough for political.
+D047	female					sure	'As a femme bi woman' and 'cisgendered ... female-bodied person' (cis, so trans empty). No age or politics.
+D048						sure	No flairs or statements shown; the subreddit rule alone does not count.
+D049	male		progressive		1986	sure	Many serious male statements; ages 26 (2013) to 35 (2022) agree on 1986. 'I'm also a teen girl' 2015 is a joke, 'I am a woman who...' 2020 paraphrases another user. 'very left wing liberal'.
+D050						likely	'as a woman in America I think you should feel fortunate' most likely describes the addressee; the user also says they do not declare a gender online. Feminist alone not enough.
+D051	female				1990-1991	sure	'I am a first time mom', 'when I was pregnant'; 'I'm 26' in early 2017.
+D052	male				1975	likely	'As a guy that lived in Arizona', 'Guy taking out loans here'; 35/36 in 2010-11, 37 in 2012 give 1975. the_donald flair is only 'USA' and no stance statement is shown, so political empty.
+D053					1992	sure	'Im 19' 2011 and 'I'm 20' 2013 give 1992 (flair CS 2014 fits). Nothing on gender; the subreddit rule alone does not count.
+D054	male				1991	sure	'I was born in 1991', 21 in 2012, 23 in 2014. Several serious 'I'm a guy'. 'I'm a girl and I pee in urinals standing up' 2010 is a joke.
+D055	male					sure	Single clear 'Asian male here' introducing a serious question.
+D056	male				1982	sure	'I'm a gay man' repeatedly; 27 (2009), 30 (2013), 32 (2014), 34 (2017), 36 (2019) agree on 1982; age flairs 30-34 and 35-39 fit.
+D057	male	ftm			1988-1989	likely	Early 'I'm a girl/lesbian' (2010-11), then ftm flairs (T, hysto, top), 'I'm a trans dude', 'I'm FTM'; also 'AFAB and genderqueer' 2019, so ftm vs nb afab unclear. 21 in 2010, 22 in 2011, 33 in 2022.
+D058	male					likely	Father of two (2009), 'I am a man' 2019. 'straight woman/lesbian/I am a woman' are hypotheticals in a self-ID argument. 'liberal individual' is UK small-l liberal, not settled.
+D059					1988-1989	sure	'I'm 23' in 2012, clear. No gender statement or flair; subreddit rule alone is not enough.
+D060	male				1962-1963	likely	AskWomen male flair, 'I am a man', 'as a guy'. 'I'm 58 years old' (2021) sits in an italicised block, probably his own letter; user also role-plays Nixon, so age only likely.
+D061	female		progressive		1988	sure	AskWomen female flair, many 'I'm female'. Ages 23 (2011), 23 almost 24 and 24 (2012), just turned 25 (2013) agree on 1988. Bleeding-heart liberal. 'ignorant liberal' is someone else's insult.
+D062	male		conservative	conservative	1989	sure	Gay cis man, AskMen flairs. Republican/'as a conservative', later 'right-wing guest' flair. 'definitely anti-feminist'. 'I'm a Democrat' is in a list of others' assumptions. Ages agree on 1989.
+D063						sure	No flairs or statements shown; rule suggestion alone does not count.
+D064	male				1991	sure	'I was born in 1991', 'I'm 26M' (2018), 'I'm 20' (2012) all consistent.
+D065	female				1989-1990	sure	'I'm actually a white woman' (aside clarifying a dream) and 'I'm 20 now' in 2010.
+D066	male				1987	sure	Many clear 'I'm a man/guy' in 2XC. 'I'm 24' in both 2011 and 2012 gives 1987. Feminist alone is not a political label.
+D067	male				1983	sure	AskWomen male flair, 'I am a man' 2016. Ages 29 (2012), 30 and 31 (2014) agree on 1983. Rejected: 'I am a girl' (charity name), 'blues man' (Cornel West quote), 'gym guy' (copied text).
+D068	female				1983	sure	'I am a female redditor named Joanna', 'I'm a girl', 'petite woman'. 26 and 27 both in 2010 gives 1983.
+D069	male		progressive		1964	sure	Witch male flair, 'married man', 'middle-aged guy'. 51 in 2015 and 57 in 2022 agree on 1964. 'I'm a Liberal' repeatedly, Sanders flairs. 'download guy' is not a gender statement but harmless.
+D070	male				1989	sure	'I'm male', 'As a man', 'I'm a man'. Ages 21 and 22 in 2011, 22 and 23 in 2012, 23 in 2013 agree on 1989.
+D071	female	mtf			1983-1984	sure	'I'm a trans woman' repeatedly, 'I'm 27 now' in 2011. 'I'm a real woman' is a paraphrase of Lady Gaga, rejected; no political label.
+D072	female	mtf	conservative		1977	likely	MtF stated many times, 39F in 2016; ages agree on 1977. 'right wing', 'As a Tory'. 'redpilled' in r/european is the political sense, not counted. 'glad I'm a man' is a Kinks lyric.
+D073	female			conservative	1991	sure	'I'm a cis woman', many female statements; 'female MRA' several times. 19 and 20 in 2011, 20 and 21 in 2012 give 1991. 'I'm neither trans' is a negation.
+D074	female				1975	sure	Keto flair F/40, 'cis female', many statements. 39 and 40 in 2015, 40 in 2016, 46 in 2022 agree on 1975. Feminist alone not political.
+D075	male		conservative	conservative	1960-1961	sure	MRA/antifeminist, right-winger, cis man. 'I'm 50' (2011) fits '20 years an MRA'. Rejected: 'I am 35' (x-post title), 'mid-late-twenties guy' (quoted comment), 'I'm a woman' (others' argument).
+D076	male					sure	Single clear 'I'm a guy' (2012, cycling shorts advice). No age.
+D077	female				1988-1989	likely	'I'm a woman, and a feminist' plus 2XC comments; the 2013 'As a straight man' conflicts (rhetorical or joke?). Ages 22 (2011), 22 (2012), 25 (2013) are off by one year; 1988-1989 is nearest.
+D078	female	mtf	progressive		1983	sure	Trans woman many times, flairs Transgender and Genderqueer ('genderqueer trans pan lady'). 26 in 2010, 27 and 28 in 2011 give 1983. 'dirty socialist' plus Sanders flair.
+D079	female					sure	'I'm a middle-aged white lady' (2014) is a clear self-description; middle-aged is too vague for birth.
+D080	male					likely	Only 'I am a boy. I loved these books.' (2011); reads as a sincere reply about books for girls, but single short statement.
+D081			progressive		1982-1983	likely	27 in 2010 and 28 in 2011 give 1982-1983. PCM flair 'Left' taken as stance flair (only 10 comments). 'I'm a mechanical man' is a lyric/joke, so no gender.
+D082	male		progressive			sure	'I'm a white guy', 'I'm a guy on the internet'. 'Dude, I'm a socialist' twice, flairs Socialist and Tankie. 'I'm a liberal, but [list]' is a mock template; 'dumb leftist' is sarcastic.
+D083	male				1985-1986	sure	Many 'As a man', 'I'm a guy' in 2XC; 'I'm 25' in 2011. SRS flair is a joke, no political label.
+D084						sure	Only match 'As a Christian guy' is the quoted text of a modesty petition, not the user speaking.
+D085	male	ftm			1986	sure	Trans guy/FtM many times, on testosterone. 28 in 2015 and 35 in 2021 agree on 1986; 'mid-20s' 2011-2013 fits. 'I'm a KARATE MAN' is a joke/quote.
+D086						sure	No statements; only an MLS flair. Rule suggestion alone does not count.

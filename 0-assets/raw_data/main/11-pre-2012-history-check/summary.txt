@@ -1,0 +1,54 @@
+Run of 2026-11-18 13:06 UTC.
+Users listed by step 10: 6,032; with a history (those who also wrote a comment with 'OP'): 3,611, with 27,673,256 comments and submissions.
+Users who gain a group here: 3,028; who lose one to a contradiction: 0. Conflicts: 44 (conflicts.tsv).
+
+Groups added, by what they rest on
+group	flair in the history	two or more statements	one statement	all	of them: the group the subreddit rule had suggested
+age_X	24	397	25	446	0
+age_Z	1	0	0	1	0
+age_boomer	5	35	3	43	0
+age_millennial	51	1,699	116	1,866	0
+age_old	29	432	29	490	0
+age_silent	0	0	1	1	0
+age_young	52	1,699	116	1,867	0
+gender_female	87	1,268	0	1,355	1,240
+gender_male	51	1,234	0	1,285	475
+gender_political_conservative	6	60	0	66	0
+gender_political_progressive	15	139	0	154	116
+political_conservative	7	30	0	37	6
+political_progressive	19	362	0	381	17
+
+What became of the group that the subreddit rule had suggested
+group	users checked	confirmed here	the other group of the family instead	neither
+gender_female	2,306	1,240	590	476
+gender_male	795	475	63	257
+gender_political_progressive	656	116	12	528
+political_conservative	30	6	8	16
+political_progressive	41	17	1	23
+
+Final table (data/user_groups.parquet): users by route, before and after this step
+route	step 10	step 11
+baseline	661,840	660,295
+baseline_moved	4,748	4,748
+discussion	37,835	37,835
+history	0	2,923
+op_comment	67,246	67,246
+
+Users per group, before and after this step
+group	step 10	step 11
+age_X	2,853	3,299
+age_Z	63,627	63,628
+age_boomer	409	452
+age_millennial	12,280	14,146
+age_old	3,298	3,788
+age_silent	18	19
+age_young	75,907	77,774
+baseline	661,840	660,295
+gender_female	12,322	13,677
+gender_male	18,659	19,944
+gender_political_conservative	1,776	1,842
+gender_political_progressive	4,747	4,901
+political_conservative	2,249	2,286
+political_progressive	3,678	4,059
+
+Not used: 390 checked users call themselves feminists and have no political group.
