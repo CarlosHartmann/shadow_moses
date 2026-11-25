@@ -1,9 +1,10 @@
-"""Step 11, part 3: decide the groups of the checked users from the evidence in their histories,
-and write the final table of all users.
+"""Step 11, part 3: decide the groups of the checked users from the evidence in their histories.
 
 Reads data/evidence/ (find_evidence.py), ../10-discussion-users/pre2012_rule_users.tsv (the users
 to check and the group that the pre-2012 subreddit rule suggested) and
-../10-discussion-users/data/user_groups.parquet. The rules are described in notes.txt; in short:
+../10-discussion-users/data/user_groups.parquet (the groups the users have). The result shows what
+the pre-2012 subreddit rule was worth; it is not added to the table of the groups, which stays
+step 10's (notes.txt). The rules are described in notes.txt; in short:
 - A relevant flair anywhere in the history counts as in step 10.
 - Statements of the user about themselves count if two or more comments say the same and (almost)
   none say the opposite. One statement is enough only for an age group, if it is explicit
@@ -13,10 +14,8 @@ to check and the group that the pre-2012 subreddit rule suggested) and
 
 Writes
 - data/history_groups.parquet (gitignored): one row per checked user, with the groups, what each
-  rests on, and the counts of statements;
-- data/user_groups.parquet (gitignored): the table of step 10 with the groups of this step added
-  (column groups_by_history; new users have the route "history"). Later steps take the users'
-  groups from this table;
+  rests on, the groups among them that the user does not have in step 10's table (groups_added),
+  and the counts of statements;
 - conflicts.tsv and summary.txt.
 
 Run: poetry run python 0-assets/raw_data/main/11-pre-2012-history-check/decide_groups.py
@@ -26,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -47,9 +47,32 @@ MIN_STATEMENTS = 2          # comments that must say the same
 DOMINANCE = 5               # gender: at least this many statements for every statement of the other gender
 POLITICAL_DOMINANCE = 10    # the same for the political groups
 AGE_SHARE = 0.75            # age: the share of the age statements that must agree on a birth year
+SAME_LINE = 30              # letters and digits around a match that must be the same for a repeated line
 FLAIR, STATEMENTS, ONE_STATEMENT = "flair", "statements", "one statement"
 # The age statements that are enough alone. "I'm 57" and "I just turned 15" are also said of levels and ranks in games.
 EXPLICIT_AGE = {"age_years_old", "age_a_year_old", "age_born", "age_born_decade", "age_in_my", "age_code", "age_generation"}
+
+
+def statement_key(row: dict) -> str | None:
+    """What a repeated line is known by: the match and the text around it, if there is enough of that text."""
+    context = row.get("context") or ""
+    start, end = context.find("⟦"), context.find("⟧")
+    if start < 0 or end < 0:
+        return None
+    before, match, after = (re.sub(r"[^a-z0-9]", "", part.lower()) for part in (context[:start], context[start:end], context[end:]))
+    if len(before[-60:]) + len(after[:60]) < SAME_LINE:  # "I'm 20." can be the whole of many comments
+        return None
+    return f"{before[-60:]}|{match}|{after[:60]}"
+
+
+def collapse_repeats(rows: list[dict]) -> list[dict]:
+    """A line that a user posts again word for word is one statement: its later copies get the name of the first."""
+    first, collapsed = {}, []
+    for row in sorted(rows, key=lambda row: (row.get("created_utc") or 0, row["name"])):
+        key = statement_key(row) if row["family"] != "flair" else None
+        name = first.setdefault((row["family"], row["value"], key), row["name"]) if key else row["name"]
+        collapsed.append(row if name == row["name"] else {**row, "name": name})
+    return collapsed
 
 
 def texts_by_claim(rows: list[dict]) -> dict[tuple[str, str], set[str]]:
@@ -83,6 +106,7 @@ def birth_years(ranges: list[tuple[int, int]], minimum: int = MIN_STATEMENTS) ->
 
 def statement_groups(rows: list[dict]) -> tuple[dict[str, str], tuple[int, int] | None, Counter, str | None]:
     """What a user's statements give: group -> basis, the birth-year range, the counts, and the basis of the range."""
+    rows = collapse_repeats(rows)
     texts = texts_by_claim(rows)
     count = Counter({f"{family}:{value}": len(names) for (family, value), names in texts.items() if family != "age"})
     groups: dict[str, str] = {}
@@ -90,11 +114,20 @@ def statement_groups(rows: list[dict]) -> tuple[dict[str, str], tuple[int, int] 
     masc = texts[("trans", "trans_masc")] | texts[("trans", "afab")]
     trans = fem | masc | texts[("trans", "nonbinary")] | texts[("trans", "trans")]
     male, female = len(texts[("gender", "male")]), len(texts[("gender", "female")])
-    if len(trans) >= MIN_STATEMENTS:
+    # "I'm cis" speaks against being trans if it is said after the first statement of being trans; before it, the user
+    # may not have come out yet.
+    said = lambda row: row.get("created_utc") or 0  # noqa: E731
+    first_trans = min((said(row) for row in rows if row["family"] == "trans" and row["value"] != "cis"), default=None)
+    cis_after = {row["name"] for row in rows if row["family"] == "trans" and row["value"] == "cis"
+                 and first_trans is not None and said(row) >= first_trans}
+    is_trans = len(trans) >= MIN_STATEMENTS and len(trans) >= DOMINANCE * len(cis_after)
+    # Both said often ("a cisgender woman with a transsexual body"): neither trans nor a gender is settled.
+    contested = len(trans) >= MIN_STATEMENTS and not is_trans and len(cis_after) < DOMINANCE * len(trans)
+    if is_trans:
         groups["gender_political_progressive"] = STATEMENTS
         if len(masc) >= max(1, DOMINANCE * len(fem)):  # trans men and non-binary people assigned female: socialized as female
             groups["gender_female"] = STATEMENTS
-    else:
+    elif not contested:
         for group, own, other in (("gender_male", male, female), ("gender_female", female, male)):
             if trans and own < DOMINANCE:  # one statement of being trans: left open, unless it is a stray among many
                 continue
@@ -106,7 +139,7 @@ def statement_groups(rows: list[dict]) -> tuple[dict[str, str], tuple[int, int] 
         if enough(own, other, POLITICAL_DOMINANCE):
             groups[group] = STATEMENTS
     anti = len(texts[("gender_political", "conservative")])  # not for those who call themselves feminists as often
-    if anti >= MIN_STATEMENTS and len(trans) < MIN_STATEMENTS and anti > len(texts[("political", "feminist")]):
+    if anti >= MIN_STATEMENTS and not is_trans and anti > len(texts[("political", "feminist")]):
         groups["gender_political_conservative"] = STATEMENTS
     by_text = defaultdict(list)
     for row in rows:
@@ -117,7 +150,8 @@ def statement_groups(rows: list[dict]) -> tuple[dict[str, str], tuple[int, int] 
         ranges = {(row["birth_lo"], row["birth_hi"]) for row in rows if row["family"] == "age"}
         low, high = max(lo for lo, _hi in ranges), min(hi for _lo, hi in ranges)
         explicit = any(row["rule"] in EXPLICIT_AGE for row in rows if row["family"] == "age")
-        settled = any(first <= low and high <= last for _name, first, last in step10.group_by_generation.GENERATIONS)
+        settled = low <= high and any(first <= low and high <= last  # low > high: the comment contradicts itself
+                                      for _name, first, last in step10.group_by_generation.GENERATIONS)
         return groups, (low, high) if explicit and settled else None, count, ONE_STATEMENT
     return groups, birth_years([birth for births in by_text.values() for birth in sorted(set(births))]), count, STATEMENTS
 
@@ -183,17 +217,16 @@ def main() -> None:
     args = parser.parse_args()
     with open(RULE_USERS, encoding="utf-8", newline="") as handle:
         listed = list(csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE))
-    suggested, shown = defaultdict(set), {}
+    suggested = defaultdict(set)
     for row in listed:
         suggested[row["author"]].add(row["group"])
-        shown[row["author"]] = (int(row["comments_shown"]), int(row["comments_shown_with_op"]))
     evidence = defaultdict(list)
     for row in pq.read_table(args.data / "evidence" / "claims.parquet").to_pylist():
         evidence[row["author"]].append(row)
     history = {row["author"]: row for row in pq.read_table(args.data / "evidence" / "users.parquet").to_pylist()}
     table = {row["author"]: row for row in pq.read_table(STEP10_TABLE).to_pylist()}
 
-    decided, conflicts, final_rows = [], [], dict(table)
+    decided, conflicts, final = [], [], {}  # final: author -> the groups of step 10 with those found here
     for author in sorted(suggested):
         if author not in history:
             continue
@@ -203,7 +236,7 @@ def main() -> None:
         own = set(current["groups"]) - {"baseline"} if current else set()
         added, lost, problems = merge(own, result["groups"])
         conflicts += [(author, family, text) for family, text in problems]
-        birth = result["birth"] if any(group.startswith("age_") for group in added) else None
+        final[author] = (own - set(lost)) | set(added)
         decided.append({"author": author, "suggested": sorted(suggested[author]), "groups": sorted(result["groups"]),
                         "basis": [f"{group}: {basis}" for group, basis in sorted(result["groups"].items())],
                         "birth_lo": result["birth"][0] if result["birth"] else None,
@@ -211,22 +244,6 @@ def main() -> None:
                         "groups_added": added, "groups_lost": lost,
                         "statements": [f"{key} {n}" for key, n in sorted(result["count"].items()) if n],
                         "items": history[author]["comments"] + history[author]["submissions"]})
-        if not added and not lost:
-            continue
-        groups = sorted((own - set(lost)) | set(added))
-        if current and own:
-            row = dict(current, groups=groups, groups_by_history=added)
-            if birth:
-                row.update(birth_lo=birth[0], birth_hi=birth[1])
-            if groups:
-                final_rows[author] = row
-            else:
-                del final_rows[author]
-        elif groups:  # not in the table of step 10, or a baseline user there
-            final_rows[author] = {"author": author, "groups": groups, "route": "history", "groups_added": [],
-                                  "birth_lo": birth[0] if birth else None, "birth_hi": birth[1] if birth else None,
-                                  "comments_shown": shown[author][0], "comments_shown_with_op": shown[author][1],
-                                  "groups_by_history": added}
 
     (args.data).mkdir(parents=True, exist_ok=True)
     pq.write_table(pa.Table.from_pylist(decided, schema=pa.schema([
@@ -234,9 +251,6 @@ def main() -> None:
         ("basis", pa.list_(pa.string())), ("birth_lo", pa.int32()), ("birth_hi", pa.int32()),
         ("groups_added", pa.list_(pa.string())), ("groups_lost", pa.list_(pa.string())),
         ("statements", pa.list_(pa.string())), ("items", pa.int64())])), args.data / "history_groups.parquet", compression="zstd")
-    schema = pq.read_schema(STEP10_TABLE).append(pa.field("groups_by_history", pa.list_(pa.string())))
-    rows = [dict(row, groups_by_history=row.get("groups_by_history") or []) for _author, row in sorted(final_rows.items())]
-    pq.write_table(pa.Table.from_pylist(rows, schema=schema), args.data / "user_groups.parquet", compression="zstd")
     with open(args.out / "conflicts.tsv", "w", encoding="utf-8") as handle:
         handle.write("author\tfamily\tconflict\n")
         handle.writelines("\t".join(conflict) + "\n" for conflict in sorted(conflicts))
@@ -245,9 +259,11 @@ def main() -> None:
     lines = [f"Run of {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC.",
              f"Users listed by step 10: {len(suggested):,}; with a history (those who also wrote a comment with 'OP'): {checked:,}, "
              f"with {sum(row['items'] for row in decided):,} comments and submissions.",
-             f"Users who gain a group here: {sum(1 for row in decided if row['groups_added']):,}; who lose one to a "
-             f"contradiction: {sum(1 for row in decided if row['groups_lost']):,}. Conflicts: {len(conflicts):,} (conflicts.tsv).", "",
-             "Groups added, by what they rest on",
+             f"Users whose history gives a group that they do not have in step 10's table: "
+             f"{sum(1 for row in decided if row['groups_added']):,}; whose history contradicts a group they have: "
+             f"{sum(1 for row in decided if row['groups_lost']):,}. Conflicts: {len(conflicts):,} (conflicts.tsv).",
+             "These groups are not added to the table of the groups (notes.txt).", "",
+             "Groups found that the users do not have in step 10's table, by what they rest on",
              "group\tflair in the history\ttwo or more statements\tone statement\tall"
              "\tof them: the group the subreddit rule had suggested"]
     by_group = defaultdict(Counter)
@@ -265,22 +281,13 @@ def main() -> None:
     family_of = {group: set(members) for members in step10.FAMILIES.values() for group in members}
     outcome = defaultdict(Counter)
     for row in decided:
-        final = set(final_rows[row["author"]]["groups"]) if row["author"] in final_rows else set()
+        groups = final[row["author"]]
         for group in row["suggested"]:
             other = family_of[group] - {group}
-            outcome[group]["confirmed" if group in final else "other" if final & other else "neither"] += 1
+            outcome[group]["confirmed" if group in groups else "other" if groups & other else "neither"] += 1
     for group in sorted(outcome):
         cell = outcome[group]
         lines.append(f"{group}\t{sum(cell.values()):,}\t{cell['confirmed']:,}\t{cell['other']:,}\t{cell['neither']:,}")
-    routes = Counter(row["route"] for row in rows)
-    before = Counter(row["route"] for row in table.values())
-    lines += ["", "Final table (data/user_groups.parquet): users by route, before and after this step",
-              "route\tstep 10\tstep 11"]
-    lines += [f"{route}\t{before[route]:,}\t{routes[route]:,}" for route in sorted(set(routes) | set(before))]
-    lines += ["", "Users per group, before and after this step", "group\tstep 10\tstep 11"]
-    groups_before = Counter(group for row in table.values() for group in row["groups"])
-    groups_after = Counter(group for row in rows for group in row["groups"])
-    lines += [f"{group}\t{groups_before[group]:,}\t{groups_after[group]:,}" for group in sorted(set(groups_before) | set(groups_after))]
     feminist = sum(1 for row in decided if any(item.startswith("political:feminist") for item in row["statements"])
                    and "political_progressive" not in row["groups"] and "political_conservative" not in row["groups"])
     lines += ["", f"Not used: {feminist:,} checked users call themselves feminists and have no political group."]

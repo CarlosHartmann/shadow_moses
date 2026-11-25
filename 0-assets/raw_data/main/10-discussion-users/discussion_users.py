@@ -1,5 +1,5 @@
 """Step 10: the users of the discussions, what their flairs say about their groups, and the groups
-of every user (step 11 adds to them).
+of every user.
 
 The study users were found through comments that contain "OP" and carry a relevant flair (steps
 2-4). The discussions (step 8) also contain comments by other people, and comments without "OP"
@@ -54,7 +54,7 @@ Outputs:
   looks for other evidence about them.
 - data/user_groups.parquet (gitignored): every study user and every admitted additional user
   with their groups, how they were found (route) and, for study users, the groups added here
-  (groups_added). Step 11 adds users and groups to it; later steps read step 11's table.
+  (groups_added). This is the table of the groups for the later steps.
 - data/admitted_comments.parquet (gitignored): the comments whose flair admits a user, and whether
   an annotation of this step (new_flairs.xlsx or late_flairs.xlsx) was needed for it.
 """

@@ -94,8 +94,8 @@ def evidence_lines(author: str, suggested: set[str], rows: list[dict], flairs: l
     """(source, text) lines for one user, in a fixed order."""
     year = lambda utc: datetime.fromtimestamp(utc, tz=timezone.utc).year  # noqa: E731
     lines = [("activity", f"{history['comments']:,} comments, {history['submissions']:,} submissions, "
-                          f"{year(history['first_utc'])}-{year(history['last_utc'])}; the subreddit rule suggested: "
-                          f"{', '.join(sorted(suggested))}")]
+                          f"{year(history['first_utc'])}-{year(history['last_utc'])}"
+                          + (f"; the subreddit rule suggested: {', '.join(sorted(suggested))}" if suggested else ""))]
     for flair in sorted(flairs, key=lambda f: (-f["n"], f["subreddit"], f["flair"]))[:SHOWN_FLAIRS]:
         lines.append((f"flair r/{flair['subreddit']} ({flair['n']})", flair["flair"]))
     if len(flairs) > SHOWN_FLAIRS:

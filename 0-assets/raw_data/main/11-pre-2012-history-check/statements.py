@@ -9,7 +9,8 @@ dict with
 - rule: the rule that matched; start, end: the position of the match in the cleaned text.
 
 The rules are written for precision: a statement counts only in the forms listed here, in the first
-person and the present tense, and not after words that make it hypothetical or someone else's.
+person and the present tense, not after words that make it hypothetical or someone else's, and not
+inside quotation marks.
 """
 
 from __future__ import annotations
@@ -53,8 +54,13 @@ TRANS_MASC = (r"trans[\s-]*(?:man|guy|dude|boy|male|masc\w*)|ftm|f2m|female[\s-]
 NONBINARY = (r"non[\s-]?binary|enby|gender[\s-]?queer|gender[\s-]?fluid|agender|bigender|demi[\s-]?(?:girl|boy)|neutrois"
              r"|androgyne")
 TRANS_ANY = r"trans\*?|transgender(?:ed)?|transsexual"
+# "I'm a transgender male" is said by trans men and, of the body, by trans women ("male, transitioning to female"):
+# such a statement says that the user is trans, not which way. "trans man", "trans woman", "FtM" and "MtF" do.
+WHICH_WAY_UNCLEAR = re.compile(r"trans\w*[\s-]*(?:fe)?male", re.I)
+# In "I'm trans* positive" the star belongs to the word: without (?!\*) the match would stop before it and miss "positive".
 TRANS_WORDS = (r"(?P<fem>" + TRANS_FEM + r")|(?P<masc>" + TRANS_MASC + r")|(?P<nb>" + NONBINARY + r")"
-               r"|(?P<amab>[ad]mab)|(?P<afab>[ad]fab)|(?P<cis>cis(?:gender(?:ed)?|het)?)|(?P<trans>" + TRANS_ANY + r")")
+               r"|(?P<amab>[ad]mab)|(?P<afab>[ad]fab)|(?P<cis>cis(?:gender(?:ed)?|het)?)"
+               r"|(?P<trans>trans\*?(?!\*)|transgender(?:ed)?|transsexual)")
 
 # "a trans ally", "a cis-passing ...", "pro-trans": not the speaker's own gender.
 NOT_TRANS = (r"(?![\w-])(?!\s+(?:all(?:y|ies)|friendly|inclusive|rights?|issues?|positive|supportive|activists?|advocates?"
@@ -95,7 +101,10 @@ HYPOTHETICAL = re.compile(
     r"|\btil|\bapparently|\bturns\s+out|\bbefore|\bafter|\bby\s+the\s+time|\bfrom\s+the\s+time|\bso\s+now|\btill|\bhere"
     r"|(?<!\bfact )(?<!\bgiven )(?<!\bconsidering )(?<!\bseeing )(?<!\bnow )(?<!\bbeing )\bthat)(?:\s+that)?\s*,?\s*[\"“'‘*]?\s*$", re.I)
 OPEN_LINK = re.compile(r"\[[^\]\n]*$")  # inside the text of a link: usually a title
-UNCLOSED_QUOTE = re.compile(r"[\"“][^\"”]*$")
+# Quotation marks in the paragraph before a match. Not the inch mark of 5'10", and not the apostrophe of 'cause or I'm.
+DOUBLE_QUOTE = re.compile(r'(?<!\d)"')
+SINGLE_OPEN = re.compile(r"(?:^|(?<=[\s(\[—–-]))['‘](?=[A-Za-z])(?!(?:cause|cuz|em|til|tis|twas|bout|round|n|nother|kay|sup|course)\b)")
+SINGLE_CLOSE = re.compile(r"(?<=[\w.,!?…])['’](?=[\s.,!?;:)\]]|$)")
 # Before "as a ...": the role is put on, compared with or belongs to someone else.
 AS_OFF = re.compile(
     r"\b(?:such|same|twice|well|much|far|long|soon|good|bad|liv(?:e|es|ed|ing)|dress(?:ed|es|ing)?|pass(?:ed|es|ing)?"
@@ -130,7 +139,7 @@ MEMES = re.compile(r"barbie\s+girl|material\s+girl|real\s+boy|strong,?\s+indepen
                    r"|soul\s+man|and\s+(?:what\s+is\s+this|this\s+is\s+deep)|attack\s+helicopter|dude\s+playing\s+(?:a|the)\s+dude"
                    r"|little\s+teapot|lumberjack|sexually\s+identify|simple\s+man"
                    r"|lesbian\s+(?:trapped\s+)?in\s+a\s+man|pregnant\s+with\s+(?:your|his|ur)\b|penguin\s+of\s+doom"
-                   r"|back\s+door\s+man|shy\s+guy", re.I)
+                   r"|back\s+door\s+man|shy\s+guy|man\s+of\s+culture|just\s+a\s+poor\s+boy|trapped\s+in\s+a\s+(?:wo)?man", re.I)
 SARCASM = re.compile(r"\s*\?|[^\n]{0,150}(?:^|\s)/s\b")  # after a match: a question, or marked as sarcasm
 FIRST_TIME_MOM = re.compile(r"pregnan|\bbab(?:y|ies)\b|newborn|\bLO\b|breastfe|postpartum|trimester|midwife|\bSTM\b|toddler")
 BABY_SUBREDDITS = re.compile(r"(?i)baby|bump|pregnan|parent|mom|mum|ttc|tryingfor|birth|toddler|breastfeed|infertility")
@@ -263,7 +272,7 @@ def trans_value(groups: dict) -> str | None:
     for key, value in (("fem", "trans_fem"), ("masc", "trans_masc"), ("nb", "nonbinary"), ("amab", "amab"), ("afab", "afab"),
                        ("cis", "cis"), ("trans", "trans")):
         if groups.get(key):
-            return value
+            return "trans" if key in ("fem", "masc") and WHICH_WAY_UNCLEAR.fullmatch(groups[key]) else value
     return None
 
 
@@ -288,9 +297,17 @@ def is_enthusiast(adjectives: str, noun: str) -> bool:
     return bool(proper or ENTHUSIAST.fullmatch(last.lower()))
 
 
+def inside_quotation(paragraph: str) -> bool:
+    """Whether what follows this start of a paragraph stands inside quotation marks: a voice, often not the user's own."""
+    if len(DOUBLE_QUOTE.findall(paragraph)) % 2 or paragraph.rfind("“") > paragraph.rfind("”"):
+        return True
+    opened = [match.end() for match in SINGLE_OPEN.finditer(paragraph)]
+    return bool(opened) and not SINGLE_CLOSE.search(paragraph, opened[-1])
+
+
 def off_before(before: str) -> bool:
     line = before.rsplit("\n", 1)[-1]
-    return bool(HYPOTHETICAL.search(before) or UNCLOSED_QUOTE.search(line) or OPEN_LINK.search(line))
+    return bool(HYPOTHETICAL.search(before) or OPEN_LINK.search(line))
 
 
 def as_a_is_self(before: str, after: str) -> bool:
@@ -322,6 +339,8 @@ def claims(text: str, subreddit: str | None, created_utc: int) -> list[dict]:
             groups = match.groupdict()
             phrase = match.group(0)
             if MEMES.search(phrase + after[:40]) or SARCASM.match(after):
+                continue
+            if inside_quotation(text[text.rfind("\n", 0, match.start()) + 1:match.start()]):
                 continue
             if len(phrase) > 10 and phrase == phrase.upper():  # shouting: a mock voice
                 continue
@@ -356,7 +375,9 @@ def claims(text: str, subreddit: str | None, created_utc: int) -> list[dict]:
                     continue
                 if NOT_OWN.search(adjectives + " "):  # "a non-trans gay man"
                     trans = None
-                if trans:
+                if trans and groups["noun"].lower() in ("male", "female"):  # "a 25 year old transgender male"
+                    add("trans", "trans", rule, match)
+                elif trans:
                     add("trans", "trans_fem" if gender == "female" else "trans_masc", rule, match)
                 elif re.search(r"\b(?:" + NONBINARY + r")\b", adjectives, re.I):
                     add("trans", "nonbinary", rule, match)

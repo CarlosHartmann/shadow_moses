@@ -1,0 +1,77 @@
+uid	gender	trans	birth	confidence	note
+D001	male		1990-1991	sure	2019 "I'm a 28 year old guy"; 2016 "As a bearded man"
+D002	female		1983	sure	many consistent statements (chick, woman, 31 year old female); ages 29 in 2012, 31 in 2014, both 31 and 32 in 2015, 33 in 2016 intersect at 1983
+D003	male		1994	sure	2021 "I (26M)" and twice "27" in 2021 intersect at 1994; 2018 "As a male in early 20s" fits
+D004	male			likely	single casual statement "I am a pretty happy guy" (2013), about himself; no age evidence
+D005	male		1990-1991	sure	2022 "I'm a 31 year old man" (gay man, southern USA); 27 in 2018 fits
+D006	female		1980-1989	likely	repeatedly girl/gal about herself; "in my 30's" 2019 and "in my thirties" 2020 give 1980-1989; within that the statements disagree: "I'm 35 now" (2019, would be 1983-1984) versus "way south of 35" (2019), so no narrower range
+D007	male		1995	sure	"19m here" 2015, "big physical guy", beards/malehairadvice; 19 in 2014, 19 and 20 in 2015 intersect at 1995
+D008	male		1979-1980	sure	many self-statements as a man, flair "M" in r/deadbedrooms; 35 in 2015, 36 in 2016; the female matches are quotations or mockery of other people's words and do not count; "im 17" (2017) is a joke; "As a married man, married ... for almost 25 years" looks like a quoted text (he is 35-36 and common-law)
+D009	male		1941	sure	no automatic gender match, but "I am gay and a father of two sons" plus flair in r/askgaybrosover30 "70-79"; 79 in 2021 (several times) and 81 in 2022 intersect at 1941
+D010	female			sure	"I'm a straight female", "As a girl" (2015); no age evidence
+D011	female			likely	gender only from the flair "étudiante" (feminine form, r/french, 1 comment), weak; the male match "As a guy that didn't have much to be proud of, those seats were his" describes the father and does not count; birth empty: "I'm a 24 year old college grad" (2012) contradicts the r/teenagers flair "16" (59 comments, year unknown), no dominant reading
+D012	male			sure	"I am a guy, and I think..." (2019), clearly meant; no age evidence
+D013	male			sure	"As a brown man I'm scared for my life" (2015); no age evidence
+D014	male		1989	sure	several statements (a man, a male, straight male, large bearded man), flairs "male 30 - 34" and "♂"; 23 in 2012 (twice) and 27 in 2017 intersect at 1989
+D015	female		2004-2005	sure	many statements (girl irl, female), flairs "Female"/"F" in r/feemagers; 17 in 2022; r/teenagers flair "14" during 2019-2022 activity and "As a Gen Z" fit
+D016	male			sure	"Sorry I'm a dude" (2019); no age evidence
+D017	male		1986	sure	"I am 31, male", "me (32M)", single dad, father; 31 and 32 both in 2018 intersect at 1986
+D018	female		1987	sure	many statements (girl, female, 32 year old woman); the two male matches are song lyrics and do not count; 24 in 2011, "just turned 30 earlier this month" in 2017, 32 in 2019 all fit 1987 (wishlist flair name ends in 87); only "I'm 30" in 2016 is one year off, read as rounding
+D019	female		1994-1995	sure	"Me (23F)" 2018, "I (24F)" 2019, "23 now" 2018
+D020	male		1981-1996	likely	Gender is sure (I'm a dude; as a straight man; as a man myself). Birth rests on one joking-toned aside (Ackshuelley I am a millennial), so only the generation range and only likely.
+D021	male			sure	Single clear statement (I'm a dude!) in a product discussion; no age evidence.
+D022	male		1995	sure	As a man, as a white man, I'm a bi guy, name James. 22 in 2018, 24 (twice) in 2019, 24 (twice) in 2020 intersect at 1995.
+D023			1984-1988	likely	Only age evidence: in my early 30s in 2018 (taken as 30-33). Flair Exo Male Warlock is a game character and does not count for gender; no self-statement on gender.
+D024	male		1986	sure	Gay man, Danish. 32 in 2018 and 32 (twice) in 2019 intersect at 1986.
+D025	female			sure	Single but clearly meant statement (I'm a female of my species) given as the reason for playing female characters; no age evidence.
+D026	female		1986	sure	Woman, pregnancies, mother, 33yo woman. 33 and 34 in 2020 and now 34 in 2021 intersect at 1986.
+D027	male		1995	sure	States born in 1995; black dude from NYC, mixed race man. Not counted: old chinese man (about someone else, a quoted anecdote) and I'm a grown boy (song lyrics, twice).
+D028	male			likely	All four matches are the idiom X guy (infantry only guy, controller fps guy, fps shooter guy, saw cleaver guy), not explicit gender statements; consistent self-reference as guy over 2016-2019 makes male likely but not sure. No age evidence.
+D029	male		1996	sure	I'm 16, male; I am male, yes; askmen flair Male. Ages 16 and 17 in 2013, 18 in 2014, 19 and 20 in 2016, 20 in 2017 intersect at 1996. I'm a cable guy is a job title and was not needed.
+D030			1980-1990	likely	Only evidence: in my 30's in 2020, giving 1980-1990 (essentially millennial, 1980 at the edge). No gender evidence.
+D031	male		2004	sure	States born in 2004, matching the 2004 flair on r/genz and a 2022 college-admission post; a 2008 flair on 2 comments conflicts and is disregarded. Heterosexual male, White male.
+D032	male		1996	sure	Dad, has a wife. 22 and 23 in 2019, 23 in 2020, 24 in 2021 intersect at 1996. Single dad is a joke about the wife being away, but dad is genuine.
+D033	male		1986-1987	sure	I (34M) in 2021, mentions wife.
+D034	male		1964-1974	sure	Forty-something year old guy in 2014 (40-49), mostly Gen X. I am a truly evil man is a joke and was not needed.
+D035	male			sure	Single clear statement (I'm actually a slightly liberal dude) in a serious discussion; no age evidence.
+D036					Only match is the meme phrase I am a man of culture, which does not count as a self-description; nothing else on gender or age.
+D037					Only match is a game character (Im a hyur male for my PLD, FFXIV); flairs settle nothing; no age evidence.
+D038	male			sure	Several clear statements (I'm a dude, I'm a virgin dude, as a Latino ... as a man). Not counted: Let's presume I'm female (hypothetical) and I am a man of great evil (joke). Active in r/teenagers in 2021 but no age statement, so birth empty.
+D039	female		1996-1997	sure	Many clear self-statements (I'm a girl, as a woman) plus askwomen female flair; I'm 17 three times in 2014; r/teenagers flair 15 fits. The "my Pregnancy" match is a worry list, not a pregnancy, and was not needed.
+D040	female		1990	sure	I'm a woman (2015) and 27F (2018); 24 in 2014, both 27 and 28 in 2018 (27 before a September appointment), so birthday in 2018 and born 1990.
+D041			1990	sure	No gender evidence (flairs are game characters). Single clear age statement: turning 23 tomorrow in 2013, so born 1990.
+D042	male		1997	sure	askmen Male flair and many self-statements (I am a man, as an asian man). Turning 20 in 3 months (2016), turning 20 next month and just turned 20 (both 2017), 22 in 2019: born early 1997. The 2020 "I just turned 21" match is about a girl in a video, not the user.
+D043	female		1993-1994	likely	16 natural, context-bound female statements in r/premed 2017-2018 (I'm a female, I'm a girl and I lift, I'm a chick) against one "I'm a 24M" in r/Trichsters 2018; female taken as the dominant reading, the M as typo or obfuscation, hence only likely. Age 24 stated twice in 2018; "late 20s" in 2019 is slightly older than that implies but vague.
+D044	female		1992-1993	sure	As a woman, I'm a girl, as a lifelong lesbian. 25 in 2018 and 26 in 2019. The 2020 "I'm 83" is a Fortnite battle pass level, not an age.
+D045	male		1995-1996	sure	Gender from askmen male flair only (no statement shown). High school senior saying I'm 17 in 2013.
+D046	male		1981-1982	sure	I am a 32 year old man (2014); 32 in 2014, 33 in 2015, 34 in 2016, all consistent; askmenover30 flair male 30 - 34 fits.
+D047	female	mtf	1987	sure	States mtf twice, posts in MtF subs about own HRT (started 31/3/21). 33 in several 2021 comments and 34 later in 2021, 34 in 2022: birthday in 2021, born 1987.
+D048	male		1997	sure	I'm a guy, 17/m. 16 in 2013, turned 17 a couple of weeks ago in 2014, both 18 and 19 in 2016: born 1997.
+D049			1992-1993	sure	No gender evidence. Single clear statement: 22 year old recent graduate in 2015.
+D050	male		1996	sure	I'm a guy, 21m, 19/m/eng. 17 in 2014, 19 turning 20 this year and also 20 in 2016, 20 in 2017, 21 in 2018: born 1996.
+D051	male		1996	sure	I'm a guy several times (the "penis guy" and "ok guy" matches are weak or jokey but not needed). 16 in 2012, 17 in 2013, both 18 and 19 in 2015, 20 in 2016: born 1996.
+D052	female		1996-1997	sure	I'm a girl several times, as an asian girl, flairs 16/F and 16F; also says she is a lesbian. 16 in 2013, 17 in 2014.
+D053	male		1981-1996	sure	I'm a guy, as a black guy, askmen male flair, mentions wife. Only age evidence is "I'm also a millennial" (2016), so birth is given as the generation range only.
+D054			1993-1994	likely	The only gender match ("As a lady, I'd be wanting to talk to her too") follows "If I were a northern lord" and reads as a hypothetical within the Game of Thrones scene; possibly female but not settled, female-character flairs are not evidence. I'm 25 in 2019 is a single clear statement.
+D055	male			sure	Several clear statements over 2011-2022 (I'm a dude, I'm a guy). The 2018 r/nyc match sits inside a sarcastic made-up story and was not relied on. No age statement.
+D056	male		1989-1990	sure	One clear statement each: as a man who's had hemorrhoids (2019); I'm 28 in 2018.
+D057	female	mtf	1989	sure	I'm a trans woman repeatedly, on HRT, calls herself a binary trans person. Both 24 and 25 stated in 2014: born 1989.
+D058			1970-1979	sure	Only "I was born in the 70s" (2018); the remark that MCA (born 1964) was within 5 years of own age points to the very early 70s but is not exact. No gender statement; car flairs say nothing.
+D059	male		1995	sure	Ages 17 (2013), 18 (2014), 20 next month (2015), 25 (2020), recently turned 26 (2021) all fit 1995. Male from "I am also male", "I'm a man", "I'm a guy"; flair name Steve/Stephen. "I'm just a poor boy" is a song lyric and "as a gentleman" is storytelling; neither counts.
+D060	male		1984-1985	sure	Single but explicit "26M here" (2011, r/sex) gives both gender and age. The askwomen flair "Ø" says nothing.
+D061	male		1996	sure	19 (2016), 20 (2017), 21 and "22 today" (2018), 23 (2019) fit 1996. Male stated several times ("20 years old male", "21 year old male", "i'm a guy"). "i'm a boomer" (2021) is gamer slang/joke and does not count.
+D062	female		1983-1984	sure	36 (2020), 37 (2021), 38 (2022), "I'm a millennial". Many clear statements as a (black) woman; says "I'm cis/hetero".
+D063	male		1985-1986	sure	"I am 31" (2017). Male from "I am a guy", "I am a white guy with glasses", "Dad here". "I am a MAN that made the Eiffel tower out of steel and brawn" is a quotation/joke and "multi-family guy" is an idiom; neither counts.
+D064	male		1996	sure	"I was born in '96", 15 (2011), 16 (2012), teenagers flair 16. Gender rests on one plain statement "Too bad I'm a guy" (2012).
+D065		mtf	1993	likely	Assigned male, says "I'm trans, not a girl yet", "I'm male, I want to be female", "I'm trans, so I want to become a girl": direction is male-to-female, not transitioned. "transgender male" is the user's wording for this, so the automatic trans_masc match is wrong. Gender left empty because the user calls themself male/guy/man (2015-2016) while wanting to be female, and one 2017 comment says "I thought I was transgender" until last March (truncated). "I'm a woman trapped in a mans body" is half joking. Birth: 21 and 22 (2015), 24 (2017, twice incl. post title) fit 1993; "25 year old" (2017) is an outlier.
+D066	male		1996	sure	16 and "17 year old male" (2013), 21M (2018), 23 (2020), 25 (2022), teenagers flairs 17/18 fit 1996. Male stated repeatedly ("17 year old male", "teenage boy", "I'm a guy", "21M").
+D067	male		1982-1985	likely	One age statement "I'm in my mid 30s" (2019), read as 34-36. Gender only from "As a husband to someone that suffers from depression" (2019), which is serious and first person.
+D068	female		1954	sure	"62yo woman" and "63" (both 2017), 64 (2018), "65yo female" (2019), 66 (2020) fit 1954. Says "i'm a cis female" and "I'm cis" (2021). The r/conspiracy match "as a woman" is inside a hypothetical ("let's say i'm a man") and does not count. Flairs in r/detrans ("questioning own gender transition" on 19 comments, "desisted" on 1) conflict with the cis statements; trans left empty.
+D069	female		1985-1986	sure	35 (2021), 36 (2022), "older millennial". Female stated many times ("I'm a woman", "Female here", "as a girl" about childhood). "physically 98" is figurative, not an age.
+D070			1998-1999	sure	Single statement "even I am 20 years old" (2019), supported by teenagers flair 19 and lawschool flairs 1L then 3L. No gender statement; football player flairs say nothing.
+D071	female		2006-2007	likely	"I'm 15" (2022) with teenagers flairs 13, 14, 15 over 2020-2022. "I'm 65 and half way towards being able to retire" (2022) is a joke and does not count. Female from repeated "I'm a girl" incl. a serious 2022 post about her grandfather. "I'm just a boy with boobs and long hair" (r/cats 2022) looks like a joke but with lgbt flairs it leaves a little doubt, hence likely; "shallow dumbass girl /j" is marked as a joke.
+D072	male		1988-1991	sure	Male stated plainly ("I'm male", "I'm a dude", "5'6'' dude"). Birth only from "I'm in my mid 20s" (2015), read as 24-26.
+D073			1997	sure	16 (2014), 17 and 18 (2015), teenagers flairs 16/17 fit 1997. "I'm 18 myself ha ha ha" (2017, dankmemes) is a joke and does not count. Gender not settled: "i am a happy man" is an idiom and the mention of a future "wife" is only a weak hint.
+D074			1984-1994	likely	Only "I'm in my 20s" (2014); wide range but all millennial. No gender statement.
+D075			1971-1974	likely	Only "I'm in my mid 40s" (2018), read as 44-46. No gender statement.
+D076	male		1989	sure	24 (2013), 28 (2017), "I turn 29 this year" and 29 (2018), 30 (2019) fit 1989; "30 year old man" (2018) is rounded up. "I'm in my 50s stat wise" is about game stats and "I'm an old man" is exaggeration; neither counts. Male from "I'm a white man", "30 year old man", "white straight cis male" (also says cis). "I'm a gin man" and "Browns fan second man" are not gender statements.

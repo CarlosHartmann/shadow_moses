@@ -108,6 +108,53 @@ class StatementTests(unittest.TestCase):
             self.assertEqual(found(text), set(), text)
 
 
+class CorrectionTests(unittest.TestCase):
+    """What the author's annotation of the test sample showed (2026-11-18)."""
+
+    def test_statements_inside_quotation_marks_are_someone_elses_voice(self):
+        for text in ('I hear this all the time. "I don\'t agree with them on most things, but I voted for them because '
+                     'I\'m a Republican" or whatever.',
+                     'Your daughter says "Mum, dad, I want you to know I\'m still a virgin, but a ghost came in and now '
+                     'I\'m pregnant!" Would you believe her?',
+                     "People are amazed when he says 'No, I'm a girl!' and nobody believes it.",
+                     "“I'm a liberal” is what they all say."):
+            self.assertEqual(found(text), set(), text)
+
+    def test_quotation_marks_that_are_closed_or_no_quotation_marks(self):
+        self.assertEqual(found('He called it "fine". I\'m a woman and I disagree.'), {("gender", "female")})
+        self.assertEqual(found("I'm 5'10\" and I'm a guy who lifts."), {("gender", "male")})
+        self.assertEqual(found("'cause I'm a guy, that's why"), {("gender", "male")})
+        self.assertEqual(found("My friends' advice was bad. I'm a woman, so I know."), {("gender", "female")})
+        self.assertEqual(found("As a woman, I think the 'nice guy' label is overused."), {("gender", "female")})
+
+    def test_trans_positive_is_not_trans(self):
+        self.assertEqual(found("I'm trans* positive :)"), set())
+        self.assertEqual(found("I'm trans* and bisexual"), {("trans", "trans")})
+        self.assertIn(("trans", "trans_fem"), found("I'm a trans* woman"))
+
+    def test_cis_after_trans_speaks_against_trans(self):
+        at = lambda row, when: dict(row, created_utc=when)  # noqa: E731
+        male = [at(claim("gender", "male", f"m{number}"), number) for number in range(8)]
+        stray = [at(claim("trans", "trans_fem", "t1"), 10), at(claim("trans", "trans_masc", "t2"), 11)]
+        cis = [at(claim("trans", "cis", f"c{number}"), 20 + number) for number in range(10)]
+        self.assertEqual(decide.statement_groups(male + stray)[0], {"gender_political_progressive": "statements"})
+        self.assertEqual(decide.statement_groups(male + stray + cis)[0], {"gender_male": "statements"})
+        # as many of the one as of the other: nothing is settled
+        self.assertEqual(decide.statement_groups(male + stray + cis[:3])[0], {})
+        # said before coming out: no objection
+        early = [at(claim("trans", "cis", f"c{number}"), number) for number in range(10)]
+        self.assertEqual(decide.statement_groups(male + stray + early)[0], {"gender_political_progressive": "statements"})
+
+    def test_a_line_posted_again_is_one_statement(self):
+        line = "this is the same long line that I post again and again: ⟦I'm a woman⟧ and I think that it is true in every thread"
+        copies = [dict(claim("gender", "female", f"g{number}"), context=line, created_utc=number) for number in range(4)]
+        self.assertEqual(decide.statement_groups(copies)[0], {})
+        other = dict(claim("gender", "female", "g9"), context="another comment where ⟦I'm a woman⟧ comes with other words around it")
+        self.assertEqual(decide.statement_groups(copies + [other])[0], {"gender_female": "statements"})
+        short = [dict(claim("gender", "female", f"s{number}"), context="⟦I'm a woman⟧.", created_utc=number) for number in range(2)]
+        self.assertEqual(decide.statement_groups(short)[0], {"gender_female": "statements"})
+
+
 class DecisionTests(unittest.TestCase):
     def test_birth_years_need_agreement(self):
         self.assertEqual(decide.birth_years([(1984, 1985), (1985, 1986)]), (1985, 1985))
@@ -234,6 +281,24 @@ class ToolTests(unittest.TestCase):
         self.assertEqual(check_sample.gold_groups({"trans": "nb afab"}), ({"gender_political_progressive", "gender_female"}, None))
         self.assertEqual(check_sample.gold_groups({"political": "progressive", "birth": "1984-1985"}),
                          ({"political_progressive", "age_millennial", "age_young"}, (1984, 1985)))
+
+
+class LayerDevelopmentTests(unittest.TestCase):
+    """What the development sample of step 12 showed (2026-11-18)."""
+
+    def test_transgender_male_does_not_say_which_way(self):
+        for text in ("Actually, I'm a 25 year old transgender male", "I'm a transgender male", "As a trans female, I get this a lot.",
+                     "I'm a transsexual female"):
+            self.assertEqual({pair for pair in found(text) if pair[0] == "trans"}, {("trans", "trans")}, text)
+        self.assertIn(("trans", "trans_masc"), found("I'm a trans man"))
+        self.assertIn(("trans", "trans_fem"), found("I'm a transgender woman"))
+        self.assertIn(("trans", "trans_fem"), found("I'm male to female and proud of it"))
+        self.assertIn(("trans", "trans_masc"), found("I'm FtM"))
+
+    def test_lyrics_and_set_phrases(self):
+        for text in ("I am a man of culture, s'wit", "I'm just a poor boy, nobody loves me",
+                     "Ok, you got me. I'm a woman trapped in a mans body"):
+            self.assertEqual(found(text), set(), text)
 
 
 if __name__ == "__main__":
