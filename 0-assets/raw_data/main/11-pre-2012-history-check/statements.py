@@ -19,7 +19,7 @@ import html
 import re
 from datetime import datetime, timezone
 
-QUOTE_LINE = re.compile(r"^\s*>.*$", re.MULTILINE)
+QUOTE_LINE = re.compile(r"^\s*\\?>.*$", re.MULTILINE)  # also "\>", as the editor of new Reddit stores a typed ">"
 AGE_MIN, AGE_MAX = 15, 89  # below 15 ("I'm 13") and above 89 almost only jokes and copypasta
 GENERATIONS = {"silent": (1928, 1945), "boomer": (1946, 1964), "x": (1965, 1980), "millennial": (1981, 1996),
                "z": (1997, 2012)}  # as in ../03b-age-grouping
@@ -43,7 +43,11 @@ NOT_A_PERSON = (r"(?![\s-]*(?:haters?|eaters?|killers?|magnets?|friends?|lovers?
 ENTHUSIAST = re.compile(r"tech|cocktail|tablet|car|city|software|hardware|numbers|dog|cat|computer|math|science|beer|wine|whiskey"
                         r"|coffee|tea|pc|mac|xbox|playstation|console|android|iphone|apple|linux|windows|gun|truck|bike|music"
                         r"|movie|film|book|sports?|football|baseball|hockey|soccer|basketball|data|ideas?|details?|people"
-                        r"|morning|night|word|gadget|outdoors|country|beach|mountain|jeans|kinda|sorta|type|sort|kind|it")
+                        r"|morning|night|word|gadget|outdoors|country|beach|mountain|jeans|kinda|sorta|type|sort|kind|it"
+                        # from the test sample of step 12: tastes in games, gear and tools
+                        r"|switch|profile|keyboard|keycap|rifle|shotgun|pistol|sword|shield|armou?r|fishing|play|oculus|vr|phone"
+                        r"|db|database|tank|healer|dps|support|melee|stealth|sniper|controller|fps|rpg|strategy|guitar|bass"
+                        r"|drums?|vinyl|camera|lens|film|analog|digital|tele|strat|fender|gibson|\d+k|f2p|p2w|[a-z]{18,}")
 # A capitalised word before "guy" is a brand, a place or a name unless it is a nationality, an ethnicity or a religion.
 DEMONYM = re.compile(r"[a-z]{3,}(?:an|ish|ese)|[a-z]{4,}(?:i|ern|ic)|french|dutch|greek|swiss|czech|welsh|scots?|brit|thai|arab"
                      r"|kiwi|aussie|latin[oax]|black|white|gay|bi|jewish|muslim|mormon")
@@ -99,6 +103,10 @@ HYPOTHETICAL = re.compile(
     r"|\beven\s+if|\bbelieves?|\bbelieved|\btold\s+\w+|\bdoesn['’]?t\s+mean|\bmean(?:s|ing)?|\bsuggest\w*|\bimpl(?:y|ies|ied|ying)"
     r"|\baccus\w+|\bcall(?:s|ed|ing)?\s+me|\binsist\w*|\bconvinc\w+(?:\s+\w+)?|\btell(?:s|ing)?\s+\w+|\bdecid(?:e|es|ed)|\bfigur(?:e|es|ed)|="
     r"|\btil|\bapparently|\bturns\s+out|\bbefore|\bafter|\bby\s+the\s+time|\bfrom\s+the\s+time|\bso\s+now|\btill|\bhere"
+    # "by that logic I am ...", "by trans rhetoric I am ..." (not "by American standards I'm ...", which is meant);
+    # "how do you know I'm ...?" (not "how did you know", which confirms)
+    r"|\bby\s+(?:\w+\s+){1,3}?(?:rhetoric|logic|definitions?|reasoning|arguments?)"
+    r"|\bhow\s+(?:do|would|could|can)\s+(?:you|u|they|he|she|anyone)\s+(?:even\s+)?know"
     r"|(?<!\bfact )(?<!\bgiven )(?<!\bconsidering )(?<!\bseeing )(?<!\bnow )(?<!\bbeing )\bthat)(?:\s+that)?\s*,?\s*[\"“'‘*]?\s*$", re.I)
 OPEN_LINK = re.compile(r"\[[^\]\n]*$")  # inside the text of a link: usually a title
 # Quotation marks in the paragraph before a match. Not the inch mark of 5'10", and not the apostrophe of 'cause or I'm.
@@ -139,10 +147,12 @@ MEMES = re.compile(r"barbie\s+girl|material\s+girl|real\s+boy|strong,?\s+indepen
                    r"|soul\s+man|and\s+(?:what\s+is\s+this|this\s+is\s+deep)|attack\s+helicopter|dude\s+playing\s+(?:a|the)\s+dude"
                    r"|little\s+teapot|lumberjack|sexually\s+identify|simple\s+man"
                    r"|lesbian\s+(?:trapped\s+)?in\s+a\s+man|pregnant\s+with\s+(?:your|his|ur)\b|penguin\s+of\s+doom"
-                   r"|back\s+door\s+man|shy\s+guy|man\s+of\s+culture|just\s+a\s+poor\s+boy|trapped\s+in\s+a\s+(?:wo)?man", re.I)
+                   r"|back\s+door\s+man|shy\s+guy|man\s+of\s+culture|just\s+a\s+poor\s+boy|trapped\s+in\s+a\s+(?:wo)?man"
+                   r"|house\s+is\s+in\s+the\s+northeast", re.I)  # the last: "My name is Yoshikage Kira. I'm 33 years old. My house ..."
 SARCASM = re.compile(r"\s*\?|[^\n]{0,150}(?:^|\s)/s\b")  # after a match: a question, or marked as sarcasm
-FIRST_TIME_MOM = re.compile(r"pregnan|\bbab(?:y|ies)\b|newborn|\bLO\b|breastfe|postpartum|trimester|midwife|\bSTM\b|toddler")
-BABY_SUBREDDITS = re.compile(r"(?i)baby|bump|pregnan|parent|mom|mum|ttc|tryingfor|birth|toddler|breastfeed|infertility")
+FIRST_TIME_MOM = re.compile(r"pregnan|\bbab(?:y|ies)\b|newborn|\bLO\b|breastfe|postpartum|trimester|midwife|\bSTM\b|toddler"
+                            r"|\bmoms\b|\bregistry\b|\bdiapers?\b|\bdue\s+(?:date|in)\b")
+BABY_SUBREDDITS = re.compile(r"(?i)baby|bump|pregnan|parent|mom|mum|ttc|tryingfor|birth|toddler|breastfeed|infertility|diap|nursing")
 NOT_A_SEX_CODE = {"m14", "m16", "m60", "f15", "f16", "f18", "f22", "f35"}  # rifles and jets
 
 # Before the noun: "an ass man" is about a taste, and "a fan boy", "a bad guy" or "a nice guy" are said by and of anyone.
@@ -165,7 +175,7 @@ RULES = [  # (rule, pattern)
                       r"(?:years?[\s-]*old\b|yrs?\.?[\s-]*old\b|y\s?/?\s?o\b|years?\s+of\s+age\b)"),
     ("age_a_year_old", r"(?:" + I_AM + r"\s+" + ADV + r"|\bas\s+)an?\s+(?P<age>\d{2})[\s-]*(?:(?:year|yr)s?[\s-]*old|y\s?/?\s?o)\b"),
     ("age_bare", I_AM + r"\s+" + ADV + r"(?P<age>\d{2})(?=\s*(?:[,;:!?)\]]|\.(?!\d)|$|(?:and|but|so|now|myself|too|as\s+well"
-                 r"|right\s+now|this\s+year|tomorrow|today|next\s+(?:week|month)|btw|though|tho|lol|with)\b))(?!\s*,\s*\d)"),
+                 r"|right\s+now|this\s+year|tomorrow|today|next\s+(?:week|month)|btw|though|tho|lol|with)\b))(?!\s*,\s*(?:\d|[xX*#]{2,}))"),
     ("age_code", r"(?:\b(?:I|me|myself)|" + I_AM + r"(?:\s+an?)?)\s*[(\[]\s*(?:(?P<age>\d{2})\s*/?\s*(?P<sex>" + SEX + r")"
                  r"|(?P<sex2>" + SEX + r")\s*/?\s*(?P<age2>\d{2}))\s*[)\]]"),
     ("age_code", I_AM + r"\s+(?:an?\s+)?(?P<age>\d{2})\s*/?\s*(?P<sex>[mf])\b(?!['’]|\s*/|\s*(?:pp|post))"),
@@ -215,6 +225,40 @@ RULES = [  # (rule, pattern)
                               r"(?P<gpc>" + GP_CONSERVATIVE + r")(?![\w-])" + NOT_A_STANCE),
 ]
 COMPILED = [(rule, re.compile(pattern, FLAGS)) for rule, pattern in RULES]
+
+# What a text must contain for a rule to have any chance: two digits in a row, and one of some words (in lower case).
+# Every pattern is still tried wherever it could match; skipping the others saves about half of the time, which the
+# scan of all users needs (step 12). A rule that is not listed here is always tried.
+POLITICAL_WORDS = ("conservative", "republican", "winger", "tory", "neo", "paleo", "trump", "liberal", "progressive", "leftist",
+                   "lefties", "socialist", "communist", "marxist", "anarchist", "democrat", "dems", "bernie", "sanders", "feminist")
+TRANS_LITERALS = ("trans", "mtf", "m2f", "ftm", "f2m", "male", "binary", "enby", "queer", "fluid", "agender", "bigender", "demi",
+                  "neutrois", "androgyn", "mab", "fab", "cis")
+NOUN_WORDS = tuple((MALE_NOUNS + "|" + FEMALE_NOUNS).split("|"))
+NEEDS = {  # rule: (two digits needed, one of these words needed)
+    "age_years_old": (True, ()), "age_a_year_old": (True, ()), "age_bare": (True, ()), "age_code": (True, ()),
+    "age_turned": (True, ("turned",)), "age_turning": (True, ("turn",)), "age_born": (False, ("born",)),
+    "age_born_decade": (False, ("born",)), "age_in_my": (False, ("my",)), "age_generation": (False, ("mil", "gen", "zoomer", "boomer")),
+    "gender_i_am": (False, NOUN_WORDS), "gender_as_a": (False, NOUN_WORDS), "gender_i_am_adj": (False, ("male",)),
+    "gender_here": (False, ("here",)), "gender_pregnant": (False, ("pregnan", "birth")),
+    "trans_i_am": (False, TRANS_LITERALS), "trans_as_a": (False, TRANS_LITERALS), "trans_identify": (False, TRANS_LITERALS),
+    "political_i_am": (False, POLITICAL_WORDS), "political_as_a": (False, POLITICAL_WORDS), "political_we": (False, POLITICAL_WORDS),
+    "political_here": (False, ("here",)), "political_wing": (False, ("politically", "wing")),
+    "gender_political_i_am": (False, ("mra", "right", "feminist", "pill", "mgtow", "terf", "critical", "sjw")),
+}
+PLAN = [(rule, pattern) + NEEDS.get(rule, (False, ())) for rule, pattern in COMPILED]
+TWO_DIGITS = re.compile(r"\d\d")
+# The four letters outside ASCII that a pattern matches when case is ignored (the "I" of "I'm" matches "ı"): a text
+# with one of them is tried with every rule, so that looking for the words in lower case cannot miss a match.
+FOLDED = re.compile("[\u0130\u0131\u212a\u017f]")
+
+
+def rules_for(text: str) -> list[tuple[str, re.Pattern]]:
+    """The rules that can match in a text, in their order."""
+    if FOLDED.search(text):
+        return COMPILED
+    low, digits = text.lower(), bool(TWO_DIGITS.search(text))
+    return [(rule, pattern) for rule, pattern, needs_digits, words in PLAN
+            if (digits or not needs_digits) and (not words or any(word in low for word in words))]
 # A text can only match if one of these occurs in it (lower case), which saves most of the work.
 TRIGGERS = ("i'm", "i’m", "i am", " im ", "as a", " here", "i was born", "i turn", "i just turned", "i recently turned",
             "i finally turned", "pregnan", "i gave birth", "i identify", "came out", "come out", "i (", "i [", "me (", "me [",
@@ -294,7 +338,9 @@ def is_enthusiast(adjectives: str, noun: str) -> bool:
         return False
     last = words[-1].strip("'’*")
     proper = last[:1].isupper() and not DEMONYM.fullmatch(last.lower())
-    return bool(proper or ENTHUSIAST.fullmatch(last.lower()))
+    # "an r/ggplot/plotly guy", "a free-to-play guy"; not every word with a slash: "a 26 y/o guy", "a tall/big guy"
+    compound = last.lower().startswith("r/") or last.lower().endswith(("-to-play", "-profile"))
+    return bool(proper or compound or ENTHUSIAST.fullmatch(last.lower()))
 
 
 def inside_quotation(paragraph: str) -> bool:
@@ -321,7 +367,8 @@ def as_a_is_self(before: str, after: str) -> bool:
     return bool(first and (not other or first.start() < other.start()))
 
 
-def claims(text: str, subreddit: str | None, created_utc: int) -> list[dict]:
+def claims(text: str, subreddit: str | None, created_utc: int, every_rule: bool = False) -> list[dict]:
+    """The statements in a text. every_rule: try each pattern without looking first whether it can match (for the tests)."""
     low = text.lower()
     if not (low.startswith("im ") or any(trigger in low for trigger in TRIGGERS)) or PLAY_SUBREDDITS.search(subreddit or ""):
         return []
@@ -333,7 +380,7 @@ def claims(text: str, subreddit: str | None, created_utc: int) -> list[dict]:
             taken.add((family, value))
             found.append({"family": family, "value": value, "rule": rule, "start": match.start(), "end": match.end()})
 
-    for rule, pattern in COMPILED:
+    for rule, pattern in (COMPILED if every_rule else rules_for(text)):
         for match in pattern.finditer(text):
             before, after = text[max(0, match.start() - 60):match.start()], text[match.end():match.end() + 120]
             groups = match.groupdict()
@@ -375,7 +422,10 @@ def claims(text: str, subreddit: str | None, created_utc: int) -> list[dict]:
                     continue
                 if NOT_OWN.search(adjectives + " "):  # "a non-trans gay man"
                     trans = None
-                if trans and groups["noun"].lower() in ("male", "female"):  # "a 25 year old transgender male"
+                if trans and gender == "female" and re.fullmatch(r"(?i)\W*ftm\W*", trans.group(0)) and re.fullmatch(
+                        r"(?i)mom|mother|mum|mommy", groups["noun"]):  # "a FTM mom": a first-time mom
+                    add("gender", "female", rule, match)
+                elif trans and groups["noun"].lower() in ("male", "female"):  # "a 25 year old transgender male"
                     add("trans", "trans", rule, match)
                 elif trans:
                     add("trans", "trans_fem" if gender == "female" else "trans_masc", rule, match)

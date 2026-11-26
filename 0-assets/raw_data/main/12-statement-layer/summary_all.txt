@@ -1,0 +1,40 @@
+Run of 2026-11-26 13:13 UTC.
+Users: 735,722 (fractions 0.0000 to 1.0000); with a history: 735,722, with 3,053,943,550 comments and submissions and 8,923,793 pieces of evidence.
+
+Users by what their statements settle (the layer)
+users	all	gender	of them female	male	age	of them on one statement	gender and age	trans by statements
+flair	72,010	38,095	12,679	25,416	41,412	3,377	29,346	5,523
+baseline	661,840	260,747	72,837	187,910	266,699	35,969	181,847	7,837
+not in the table of the groups	1,872	1,184	733	451	1,025	95	839	79
+all	735,722	300,026	86,249	213,777	309,136	39,441	212,032	13,439
+
+Users whose statements settle birth years: 311,692. The years lie on both sides of a generation boundary for 7,288 of them (no generation), and on both sides of 1980/1981 for 2,556 (neither young nor old, so no age in the layer).
+
+Yield
+Flair users who gain a family they have no flair for: 34,108 of 72,010 (47.4%); gender 21,080, age 15,453.
+Flair users with both gender and age: 7,212 by flairs alone, 38,774 with the layer.
+Baseline users whose statements settle age or gender (known, not shown): 345,599 of 661,840 (52.2%); gender 260,747, age 266,699, both 181,847.
+
+Agreement of statements and flairs (users who have both)
+family	users	same	different	agreement
+gender	17,015	16,952	63	0.996
+age	25,959	25,425	534	0.979
+generation	25,496	24,090	1,406	0.945
+age: the same of young and old; generation: the same generation. Users with a gender flair whose statements say they are trans (no gender is compared): gender_female 838, gender_male 178.
+
+Comments shown in the discussions per year, by these users (of them with 'OP')
+year	all	flair users	of them: users who gain a family	baseline users	of them: known, not shown
+2010	28,332 (9,084)	8,025	5,765 (2,817)	17,874	15,128 (3,382)
+2011	94,044 (30,177)	28,284	21,502 (10,575)	58,685	49,045 (10,472)
+2012	261,475 (89,175)	107,737	82,340 (40,614)	152,134	124,429 (25,244)
+2013	547,922 (187,616)	262,130	193,114 (90,555)	284,435	227,885 (43,985)
+2014	818,991 (272,402)	395,930	282,773 (130,840)	421,735	332,308 (59,928)
+2015	984,595 (321,992)	423,690	298,383 (140,710)	559,996	429,305 (79,304)
+2016	972,276 (320,304)	397,170	273,153 (131,706)	574,628	432,215 (83,464)
+2017	993,382 (323,820)	384,427	256,433 (124,181)	608,507	449,786 (88,175)
+2018	1,114,080 (374,210)	438,001	280,845 (136,389)	675,344	496,163 (102,408)
+2019	1,457,474 (534,609)	615,687	375,681 (189,750)	841,362	627,452 (148,700)
+2020	1,459,874 (557,154)	618,740	373,606 (189,488)	840,711	609,553 (159,467)
+2021	1,042,972 (410,203)	411,015	258,455 (130,352)	631,775	446,051 (127,855)
+
+Not part of the layer: users whose history shows a relevant flair for a family that they have no group for in the table of the groups: gender 16,905, age 16,462.

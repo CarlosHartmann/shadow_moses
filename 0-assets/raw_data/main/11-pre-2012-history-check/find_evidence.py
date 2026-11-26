@@ -66,6 +66,32 @@ def flair_claims(row: dict, notes: dict) -> list[dict]:
     return found
 
 
+def claims_of(row: dict, is_comment: bool, notes: dict) -> list[dict]:
+    """The pieces of evidence in one comment or submission (a row as extract_histories.py writes it)."""
+    rows = []
+    base = {"author": row["author"], "name": row["name"], "subreddit": row["subreddit"], "created_utc": row["created_utc"]}
+    if is_comment:  # flairs count on comments only, as in steps 3-10
+        for claim in flair_claims(row, notes):
+            birth = claim.pop("birth")
+            rows.append({**base, **claim, "birth_lo": birth[0] if birth else None, "birth_hi": birth[1] if birth else None})
+    text = row["text"] or ""
+    if text in REMOVED:
+        return rows
+    found = statements.claims(text, row["subreddit"], row["created_utc"])
+    if found:
+        cleaned = statements.clean(text)
+        for claim in found:
+            start, end = claim["start"], claim["end"]
+            context = (cleaned[max(0, start - CONTEXT):start] + "⟦" + cleaned[start:end] + "⟧"
+                       + cleaned[end:end + CONTEXT]).replace("\n", " ")
+            birth = claim["value"] if claim["family"] == "age" else None
+            rows.append({**base, "family": claim["family"],
+                         "value": f"{birth[0]}-{birth[1]}" if birth else claim["value"],
+                         "birth_lo": birth[0] if birth else None, "birth_hi": birth[1] if birth else None,
+                         "rule": claim["rule"], "context": context})
+    return rows
+
+
 def scan(path: str) -> tuple[list[dict], dict[str, list[int]], dict[tuple[str, str, str], int]]:
     global NOTES
     if NOTES is None:
@@ -76,28 +102,9 @@ def scan(path: str) -> tuple[list[dict], dict[str, list[int]], dict[tuple[str, s
         user = users[row["author"]]
         user[0 if is_comment else 1] += 1
         user[2], user[3] = min(user[2], row["created_utc"]), max(user[3], row["created_utc"])
-        base = {"author": row["author"], "name": row["name"], "subreddit": row["subreddit"], "created_utc": row["created_utc"]}
         if is_comment and row["flair"]:
             flairs[(row["author"], str(row["subreddit"]).casefold(), str(row["flair"]).strip())] += 1
-        if is_comment:  # flairs count on comments only, as in steps 3-10
-            for claim in flair_claims(row, NOTES):
-                birth = claim.pop("birth")
-                rows.append({**base, **claim, "birth_lo": birth[0] if birth else None, "birth_hi": birth[1] if birth else None})
-        text = row["text"] or ""
-        if text in REMOVED:
-            continue
-        found = statements.claims(text, row["subreddit"], row["created_utc"])
-        if found:
-            cleaned = statements.clean(text)
-            for claim in found:
-                start, end = claim["start"], claim["end"]
-                context = (cleaned[max(0, start - CONTEXT):start] + "⟦" + cleaned[start:end] + "⟧"
-                           + cleaned[end:end + CONTEXT]).replace("\n", " ")
-                birth = claim["value"] if claim["family"] == "age" else None
-                rows.append({**base, "family": claim["family"],
-                             "value": f"{birth[0]}-{birth[1]}" if birth else claim["value"],
-                             "birth_lo": birth[0] if birth else None, "birth_hi": birth[1] if birth else None,
-                             "rule": claim["rule"], "context": context})
+        rows += claims_of(row, is_comment, NOTES)
     return rows, dict(users), dict(flairs)
 
 

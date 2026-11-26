@@ -19,10 +19,12 @@ Writes
   the birth years lie on one side of its boundaries), basis ("group:
   statements" or "group: one statement"), birth_lo, birth_hi, trans (the statements say so),
   statements (the counts), items (comments and submissions in the history), rule_user;
-- summary.txt: the yield, the agreement with the flairs, and the comments per year.
+- summary.txt (--summary for another name): the yield, the agreement with the flairs, and the comments per year.
 The layer is a table of its own: it is not merged into the groups.
 
 Run: poetry run python 0-assets/raw_data/main/12-statement-layer/decide_layer.py
+For all users (after scan_all.py): ... decide_layer.py --data .../12-statement-layer/data/all --summary summary_all.txt
+The evidence is read one user at a time (it is sorted by user), so the table for all users does not have to fit in memory.
 """
 
 from __future__ import annotations
@@ -101,8 +103,8 @@ def agreement(flair_groups, layer) -> dict[str, str]:
 def shown_per_year(authors: set[str], work: Path) -> dict[str, dict[int, tuple[int, int]]]:
     """author -> year -> (comments shown in the discussions, of them with "OP"), as step 10 counts them."""
     con = duckdb.connect()
-    con.execute("CREATE TABLE users (author VARCHAR)")
-    con.executemany("INSERT INTO users VALUES (?)", [(author,) for author in sorted(authors)])
+    con.register("listed", pa.table({"author": sorted(authors)}))
+    con.execute("CREATE TABLE users AS SELECT author FROM listed")
     con.execute(f"""CREATE TABLE mine AS
         SELECT r.id, lower(r.author) AS author, year(to_timestamp(r.created_utc)) AS year
         FROM read_parquet('{work / 'texts' / 'RC' / '*.parquet'}') r WHERE lower(r.author) IN (SELECT author FROM users)""")
@@ -120,6 +122,23 @@ def shown_per_year(authors: set[str], work: Path) -> dict[str, dict[int, tuple[i
     return shown
 
 
+def evidence_by_author(path: Path):
+    """(author, their pieces of evidence), one author at a time: the table is sorted by author and need not fit in memory."""
+    current, rows, seen = None, [], set()
+    for batch in pq.ParquetFile(path).iter_batches(batch_size=50_000):
+        for row in batch.to_pylist():
+            if row["author"] != current:
+                if rows:
+                    yield current, rows
+                if row["author"] in seen:
+                    raise SystemExit(f"{path} is not sorted by author ({row['author']})")
+                seen.add(row["author"])
+                current, rows = row["author"], []
+            rows.append(row)
+    if rows:
+        yield current, rows
+
+
 def share(part: int, whole: int) -> str:
     return f"{part:,} of {whole:,} ({part / whole:.1%})" if whole else f"{part:,} of 0"
 
@@ -129,22 +148,19 @@ def main() -> None:
     parser.add_argument("--data", type=Path, default=DATA)
     parser.add_argument("--out", type=Path, default=HERE)
     parser.add_argument("--work-dir", type=Path, default=WORK)
+    parser.add_argument("--summary", default="summary.txt", help="the name of the summary in --out (summary_all.txt for all users)")
     args = parser.parse_args()
     with open(args.data / "slice_users.tsv", encoding="utf-8", newline="") as handle:
         listed = {row["author"]: row for row in csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE)}
     low, high = min(float(row["fraction"]) for row in listed.values()), max(float(row["fraction"]) for row in listed.values())
-    evidence = defaultdict(list)
-    for row in pq.read_table(args.data / "evidence" / "claims.parquet").to_pylist():
-        evidence[row["author"]].append(row)
     history = {row["author"]: row for row in pq.read_table(args.data / "evidence" / "users.parquet").to_pylist()}
     table = {row["author"]: row for row in pq.read_table(decide.STEP10_TABLE).to_pylist() if row["author"] in listed}
 
-    rows, layer, flair_in_history = [], {}, Counter()
-    for author in sorted(listed):
-        if author not in history:
-            continue
-        result = layer_groups(evidence.get(author, []))
-        layer[author] = result
+    rows, layer, flair_in_history, pieces = [], {}, Counter(), 0
+
+    def settle(author: str, evidence: list[dict]) -> None:
+        result = layer_groups(evidence)
+        layer[author] = {"groups": result["groups"], "birth": result["birth"], "trans": result["trans"]}
         rows.append({"author": author, "groups": sorted(result["groups"]),
                      "basis": [f"{group}: {basis}" for group, basis in sorted(result["groups"].items())],
                      "birth_lo": result["birth"][0] if result["birth"] else None,
@@ -154,11 +170,20 @@ def main() -> None:
                      "rule_user": listed[author]["rule_user"] == "1"})
         # Not part of the layer: relevant flairs that the history shows and the study data do not.
         own = set(table[author]["groups"]) if author in table else set()
-        groups, birth, _conflicts = decide.flair_groups(evidence.get(author, []))
+        groups, birth, _conflicts = decide.flair_groups(evidence)
         if set(groups) & set(GENDER) and not own & set(GENDER):
             flair_in_history["gender"] += 1
         if birth and not families(own) & {"age"}:
             flair_in_history["age"] += 1
+
+    for author, evidence in evidence_by_author(args.data / "evidence" / "claims.parquet"):
+        if author in listed and author in history:
+            pieces += len(evidence)
+            settle(author, evidence)
+    for author in sorted(set(listed) & set(history) - set(layer)):  # users with a history and no evidence
+        settle(author, [])
+    rows.sort(key=lambda row: row["author"])
+    layer = {row["author"]: layer[row["author"]] for row in rows}
     args.data.mkdir(parents=True, exist_ok=True)
     pq.write_table(pa.Table.from_pylist(rows, schema=SCHEMA), args.data / "statement_layer.parquet", compression="zstd")
 
@@ -169,8 +194,9 @@ def main() -> None:
 
     scale = 1 / (high - low) if high > low else 1.0
     lines = [f"Run of {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC.",
-             f"Users of the slice: {len(listed):,} (fractions {low:.4f} to {high:.4f}); with a history: {len(rows):,}, with "
-             f"{sum(row['items'] for row in rows):,} comments and submissions and {sum(len(v) for v in evidence.values()):,} "
+             f"{'Users of the slice' if scale > 1.5 else 'Users'}: {len(listed):,} (fractions {low:.4f} to {high:.4f}); with a history: "
+             f"{len(rows):,}, with "
+             f"{sum(row['items'] for row in rows):,} comments and submissions and {pieces:,} "
              f"pieces of evidence.", "",
              "Users by what their statements settle (the layer)",
              "users\tall\tgender\tof them female\tmale\tage\tof them on one statement\tgender and age\ttrans by statements"]
@@ -200,7 +226,7 @@ def main() -> None:
     crossed_after = sum(len(own[author] | families(layer[author]["groups"])) == 2 for author in flair_users)
     baseline = by_kind.get("baseline", [])
     known = [author for author in baseline if layer[author]["groups"]]
-    lines += ["", "Yield (in the slice; for all users about the figure times " + f"{scale:.0f})",
+    lines += ["", "Yield (in the slice; for all users about the figure times " + f"{scale:.0f})" if scale > 1.5 else "Yield",
               f"Flair users who gain a family they have no flair for: {share(sum(bool(g) for g in gains.values()), len(flair_users))}; "
               f"gender {sum('gender' in g for g in gains.values()):,}, age {sum('age' in g for g in gains.values()):,}.",
               f"Flair users with both gender and age: {crossed_before:,} by flairs alone, {crossed_after:,} with the layer.",
@@ -244,7 +270,7 @@ def main() -> None:
                     cell["known_op"] += with_op
             elif kind(author) == "flair":
                 cell["flair"] += comments
-    lines += ["", "Comments shown in the discussions per year, by users of the slice (of them with 'OP')",
+    lines += ["", f"Comments shown in the discussions per year, by {'users of the slice' if scale > 1.5 else 'these users'} (of them with 'OP')",
               "year\tall\tflair users\tof them: users who gain a family\tbaseline users\tof them: known, not shown"]
     for year in sorted(per_year):
         cell = per_year[year]
@@ -252,7 +278,7 @@ def main() -> None:
                      f"\t{cell['baseline']:,}\t{cell['known']:,} ({cell['known_op']:,})")
     lines += ["", "Not part of the layer: users whose history shows a relevant flair for a family that they have no group for "
                   f"in the table of the groups: gender {flair_in_history['gender']:,}, age {flair_in_history['age']:,}."]
-    (args.out / "summary.txt").write_text("\n".join(lines) + "\n")
+    (args.out / args.summary).write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 

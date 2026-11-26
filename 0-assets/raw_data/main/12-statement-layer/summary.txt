@@ -1,40 +1,40 @@
-Run of 2026-11-25 16:49 UTC.
-Users of the slice: 37,070 (fractions 0.0000 to 0.0500); with a history: 37,070, with 153,636,241 comments and submissions and 2,237,341 pieces of evidence.
+Run of 2026-11-26 13:12 UTC.
+Users of the slice: 37,070 (fractions 0.0000 to 0.0500); with a history: 37,070, with 153,636,241 comments and submissions and 456,830 pieces of evidence.
 
 Users by what their statements settle (the layer)
 users	all	gender	of them female	male	age	of them on one statement	gender and age	trans by statements
-flair	3,611	1,948	649	1,299	2,094	168	1,464	278
-baseline	33,377	13,221	3,710	9,511	13,650	1,809	9,323	394
+flair	3,611	1,947	649	1,298	2,089	157	1,466	278
+baseline	33,377	13,202	3,710	9,492	13,645	1,796	9,317	393
 not in the table of the groups	82	57	35	22	51	6	43	5
-all	37,070	15,226	4,394	10,832	15,795	1,983	10,830	677
+all	37,070	15,206	4,394	10,812	15,785	1,959	10,826	676
 
-Users whose statements settle birth years: 15,916. The years lie on both sides of a generation boundary for 365 of them (no generation), and on both sides of 1980/1981 for 121 (neither young nor old, so no age in the layer).
+Users whose statements settle birth years: 15,906. The years lie on both sides of a generation boundary for 365 of them (no generation), and on both sides of 1980/1981 for 121 (neither young nor old, so no age in the layer).
 
 Yield (in the slice; for all users about the figure times 20)
-Flair users who gain a family they have no flair for: 1,748 of 3,611 (48.4%); gender 1,070, age 785.
-Flair users with both gender and age: 352 by flairs alone, 1,966 with the layer.
-Baseline users whose statements settle age or gender (known, not shown): 17,548 of 33,377 (52.6%); gender 13,221, age 13,650, both 9,323.
+Flair users who gain a family they have no flair for: 1,747 of 3,611 (48.4%); gender 1,069, age 785.
+Flair users with both gender and age: 352 by flairs alone, 1,965 with the layer.
+Baseline users whose statements settle age or gender (known, not shown): 17,530 of 33,377 (52.5%); gender 13,202, age 13,645, both 9,317.
 
 Agreement of statements and flairs (users who have both)
 family	users	same	different	agreement
 gender	878	873	5	0.994
-age	1,309	1,293	16	0.988
-generation	1,276	1,206	70	0.945
+age	1,304	1,288	16	0.988
+generation	1,271	1,214	57	0.955
 age: the same of young and old; generation: the same generation. Users with a gender flair whose statements say they are trans (no gender is compared): gender_female 39, gender_male 14.
 
 Comments shown in the discussions per year, by users of the slice (of them with 'OP')
 year	all	flair users	of them: users who gain a family	baseline users	of them: known, not shown
 2010	1,200 (338)	177	124 (76)	941	808 (165)
 2011	4,440 (1,306)	868	678 (383)	3,159	2,723 (550)
-2012	13,124 (4,457)	5,466	4,293 (2,086)	7,487	6,068 (1,198)
-2013	29,279 (10,102)	14,883	11,504 (5,305)	14,251	11,407 (2,138)
-2014	44,486 (15,602)	23,624	17,591 (8,356)	20,796	16,230 (3,141)
-2015	53,577 (17,794)	24,851	18,364 (8,599)	28,702	22,054 (4,085)
-2016	51,041 (16,603)	22,099	15,519 (7,305)	28,909	21,574 (4,152)
-2017	50,946 (16,592)	19,503	12,863 (6,320)	31,429	23,270 (4,653)
-2018	58,122 (18,600)	22,470	14,458 (6,645)	35,485	26,518 (5,256)
-2019	74,311 (26,363)	29,800	18,312 (9,188)	44,386	33,425 (7,764)
-2020	72,797 (27,093)	29,626	18,278 (9,109)	43,034	31,307 (8,037)
-2021	54,414 (20,618)	22,646	14,927 (6,706)	31,750	22,803 (6,531)
+2012	13,124 (4,457)	5,466	4,293 (2,086)	7,487	6,067 (1,197)
+2013	29,279 (10,102)	14,883	11,504 (5,305)	14,251	11,423 (2,139)
+2014	44,486 (15,602)	23,624	17,591 (8,356)	20,796	16,235 (3,142)
+2015	53,577 (17,794)	24,851	18,364 (8,599)	28,702	22,067 (4,088)
+2016	51,041 (16,603)	22,099	15,519 (7,305)	28,909	21,675 (4,179)
+2017	50,946 (16,592)	19,503	12,863 (6,320)	31,429	23,346 (4,676)
+2018	58,122 (18,600)	22,470	14,458 (6,645)	35,485	26,602 (5,275)
+2019	74,311 (26,363)	29,800	18,301 (9,181)	44,386	33,428 (7,758)
+2020	72,797 (27,093)	29,626	18,266 (9,106)	43,034	31,307 (8,026)
+2021	54,414 (20,618)	22,646	14,925 (6,705)	31,750	22,767 (6,530)
 
 Not part of the layer: users whose history shows a relevant flair for a family that they have no group for in the table of the groups: gender 872, age 846.

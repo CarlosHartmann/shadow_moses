@@ -1,6 +1,6 @@
-Run of 2026-11-25 16:49 UTC.
+Run of 2026-11-25 19:56 UTC.
 Users listed by step 10: 6,032; with a history (those who also wrote a comment with 'OP'): 3,611, with 27,673,256 comments and submissions.
-Users whose history gives a group that they do not have in step 10's table: 3,038; whose history contradicts a group they have: 0. Conflicts: 43 (conflicts.tsv).
+Users whose history gives a group that they do not have in step 10's table: 3,037; whose history contradicts a group they have: 0. Conflicts: 43 (conflicts.tsv).
 These groups are not added to the table of the groups (notes.txt).
 
 Groups found that the users do not have in step 10's table, by what they rest on
@@ -16,7 +16,7 @@ gender_male	51	1,245	0	1,296	483
 gender_political_conservative	6	61	0	67	0
 gender_political_progressive	15	133	0	148	110
 political_conservative	7	30	0	37	6
-political_progressive	19	365	0	384	18
+political_progressive	19	364	0	383	18
 
 What became of the group that the subreddit rule had suggested
 group	users checked	confirmed here	the other group of the family instead	neither

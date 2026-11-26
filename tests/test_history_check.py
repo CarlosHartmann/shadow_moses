@@ -301,5 +301,55 @@ class LayerDevelopmentTests(unittest.TestCase):
             self.assertEqual(found(text), set(), text)
 
 
+class LayerTestSampleTests(unittest.TestCase):
+    """What the author's test sample of step 12 showed (2026-11-25)."""
+
+    def test_escaped_quotation_line(self):
+        self.assertEqual(found("\\>Now I'm 26, own and operate my own little 40 room on the beach\n\nThat sounds amazing."), set())
+        self.assertEqual(found("> I'm a woman and I disagree\n\nFair enough."), set())
+
+    def test_first_time_mom(self):
+        self.assertEqual(found("I am a FTM mom too and no one close to me has ever breastfed", "breastfeeding"), {("gender", "female")})
+        self.assertEqual(found("I'm a FTM this summer. I have picked out the bulk of my stash for my registry", "clothdiaps"), set())
+        self.assertIn(("trans", "trans_masc"), found("I'm FTM and started T last year", "ftm"))
+
+    def test_a_place_in_a_queue_is_not_an_age(self):
+        self.assertEqual(found("I'm late to this thread, but I'm 24,xxx and I haven't received mine yet"), set())
+        self.assertEqual({family for family, _value in found("I'm 24, and I haven't received mine yet")}, {"age"})
+
+    def test_tastes_in_lower_case(self):
+        for text in ("I'm a heavy switch guy, but Clears sound good too.", "Though I am a GMK/Cherry profile guy, that looks sweet",
+                     "I'm a heavyarmorswordandshield guy", "because I'm a free-to-play guy.", "I'm an r/ggplot/plotly guy"):
+            self.assertEqual(found(text), set(), text)
+        self.assertEqual(found("I'm a pretty quiet guy."), {("gender", "male")})
+        self.assertEqual(found("I'm a late 20s guy."), {("gender", "male")})
+        self.assertEqual(found("I'm a 26 y/o guy from Texas.") - {("age", (1988, 1989))}, {("gender", "male")})
+        self.assertEqual(found("I'm a tall/big guy."), {("gender", "male")})
+
+    def test_reported_or_asked_statements_of_being_trans(self):
+        self.assertEqual(found("I'll always be gender critical because by trans rhetoric I am a closeted trans man just because"), set())
+        self.assertEqual(found("How do you know I am trans or not trans? Are you just assuming?"), set())
+        self.assertEqual(found("Lmao. You know I'm a dude, right?"), {("gender", "male")})  # "know" alone does not report
+        self.assertEqual(found("By American standards I am very left wing, but still."), {("political", "progressive")})
+        self.assertEqual(found("By that logic, I am a dedicated husband and a car."), set())
+        self.assertEqual(found("I don't know if it's because I'm a girl or not, but it's ridiculous."), {("gender", "female")})
+        self.assertEqual(found("How did you know I turned 50 this year!")
+                         , {("age", (1964, 1965))})
+
+    def test_copypasta(self):
+        self.assertEqual(found("My name is Yoshikage Kira. I'm 33 years old. My house is in the  northeast section of Morioh"), set())
+
+
+class RulePlanTests(unittest.TestCase):
+    def test_every_rule_has_its_needs_and_the_shortcut_changes_nothing(self):
+        self.assertEqual({rule for rule, _pattern in statements.COMPILED}, set(statements.NEEDS))
+        texts = ["I'm a 26 year old guy and I was born in 1989.", "As a woman, I think so. Liberal here. I'm pregnant.",
+                 "I'm trans and we liberals know it. I (26F) am in my late twenties. I'm an MRA. I'm a millennial.",
+                 "I'm left-wing, I just turned 30, I'm turning 31 next month, 22M here", "ım a guy", "I\u2019m a KING, a man"]
+        for text in texts:
+            self.assertEqual(statements.claims(text, "AskReddit", IN_2015), statements.claims(text, "AskReddit", IN_2015, every_rule=True))
+        self.assertGreater(len(statements.claims(texts[2], "AskReddit", IN_2015)), 4)
+
+
 if __name__ == "__main__":
     unittest.main()
