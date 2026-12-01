@@ -13,13 +13,13 @@ The repository holds the data pipeline of a study on how Reddit commenters refer
 - Python 3.11 to 3.14 and Poetry: `poetry install` in the repository root (`poetry.lock` is tracked).
 - Run every script from the repository root as `poetry run python 0-assets/raw_data/main/<step>/<script>.py`. The scripts find their files relative to their own location.
 - Tests: `poetry run python -m unittest discover -s tests` (about a second; they need none of the large data).
-- Of the dependencies, `pandas` and `matplotlib` are used only by the preliminary study in `0-assets/raw_data/preliminary/`; `spacy` and its model `en-core-web-trf` by the preliminary study and by one comparison of step 14 (`score.py senses`); `openai` is the client with which step 14 reaches OpenRouter (key in the environment variable `OPENROUTER_SHADOWMOSES_KEY`).
+- Of the dependencies, `pandas` and `matplotlib` are used only by the preliminary study in `0-assets/raw_data/preliminary/`; `spacy` and its model `en-core-web-trf` by the preliminary study and by one comparison of step 16's pilot (`score.py senses`); `openai` is the client with which that pilot reaches OpenRouter (key in the environment variable `OPENROUTER_SHADOWMOSES_KEY`).
 
 ## Data that the repository does not produce
 - The Reddit comment and submission dumps, and the tool otacon that extracts from them (a separate repository). Step 1 is such an extraction; step 8 has a second one for the texts of the discussions.
 - An index of the subreddits by comment id, built with otacon outside this repository (step 8 reads it from `/Volumes/rdisk2`; described in `08-full-contexts/programmatic/forest_recon_index.md`).
 - The comment histories of the 735,803 users of `07-unique-usernames-and-subreddits/unique_usernames.txt` (416 files, 3.07 billion comments and submissions) on two external disks: `/Volumes/Limbo/reddit-OPsayerhistories` (2005-06 to 2021-05) and `/Volumes/dissertationhorse/OP_sayer_histories` (2021-06 to 2022-12). Steps 9, 11 and 12 read them; the paths are set in `09-native-speakers/scan_histories.py`.
-- The annotation done by hand, which is tracked: `03a-grouping/grouped_flairs.xlsx`, `05-overlap-audit/overlap_audit.xlsx`, `10-discussion-users/new_flairs.xlsx` and `late_flairs.xlsx`, and the `annotation/` folders of steps 9, 11, 12 and 14.
+- The annotation done by hand, which is tracked: `03a-grouping/grouped_flairs.xlsx`, `05-overlap-audit/overlap_audit.xlsx`, `10-discussion-users/new_flairs.xlsx` and `late_flairs.xlsx`, and the `annotation/` folders of steps 9, 11, 12, 14, 15 and 16.
 
 Large files that the steps write are not tracked (`.gitignore` lists them per step); each is written by the script that its step's notes name.
 
@@ -40,7 +40,9 @@ The folders in `0-assets/raw_data/main/` are numbered in the order in which the 
 12. `11-pre-2012-history-check`: a check of the users whom only a rule for the years before flairs existed had put in a group. Its result is not added to the groups.
 13. `12-statement-layer`: age and gender from what users say about themselves, as a layer beside the flair groups (`data/all/statement_layer.parquet`).
 14. `13-display-test` (`find_display_discussions.py`): the comments and discussions for the test of whether a user refers to OP differently where their flair shows who they are.
-15. `14-anaphora-annotation`: the comments in which a reference to OP can be annotated and their numbers per group and month; a pilot of the annotation itself (a guide, a reference sample, language models and rules measured against it) and the plan that follows from it. The annotation of the whole material has not been run.
+15. `14-op-meaning`: the comments with "OP" by the users of the groups and their numbers per group and month; the sample in which the author says what each "OP" means, as the benchmark for the filter that takes out the "OP" that are not the original poster. The filter has not been built.
+16. `15-op-knowledge`: what a commenter could know about the gender of OP when writing. So far only the workbook for the author's benchmark (`knowledge_benchmark.py`).
+17. `16-anaphora-annotation`: the anaphora for OP. So far the workbook for the author's benchmark (`anaphora_benchmark.py`), and a pilot of 2026-11-30, made before the study's definition of anaphora was fixed (a reference sample annotated by Claude, language models and rules measured against it, a plan of yield and cost). The annotation of the material has not been run.
 
 Beside the steps: `optional/` (compressing the largest files in place; no step depends on it), `shared/` (reading those files in either form), `0-assets/raw_data/preliminary/` (the preliminary study: three years of sampled comments annotated with a language model), `1-article_src/` (the article).
 
