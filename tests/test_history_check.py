@@ -2,7 +2,11 @@ import sys
 import unittest
 from pathlib import Path
 
-SCRIPT_DIR = Path(__file__).resolve().parents[1] / "0-assets" / "raw_data" / "main" / "11-pre-2012-history-check"
+MAIN = Path(__file__).resolve().parents[1] / "0-assets" / "main_study"
+sys.path.insert(0, str(MAIN / "shared"))
+from steps import step_dir  # noqa: E402
+
+SCRIPT_DIR = step_dir("11")
 sys.path.insert(0, str(SCRIPT_DIR))
 
 import check_sample  # noqa: E402

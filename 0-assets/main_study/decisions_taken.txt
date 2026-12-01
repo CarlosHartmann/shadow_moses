@@ -1,0 +1,157 @@
+The search was for comments who refer to "OP" (Original Poster) that are identifiable along sociolinguistically relevant metadata.
+The first attempt at finding relevant data was by using the automatic SpaCy analysis to filter out uses of "OP" as adjectives. This proved insufficiently precise as the resulting dataset was much too small.
+
+The second attempt removed this filter step, instead moving it to a later stage when an LLM would assess this.
+There, only the first mention of "OP" as standalone word (case-sensitive) was considered a datapoint and extracted.
+Still, the whole JSONL file was retained.
+
+The workflow for the following steps was to create a file "notes.txt" for all instructions for transparency once finished but also for an LLM agent to implement the code, the last version of which I would manually review.
+
+In the filtering step, an additional deduplication was implemented, the string "i'm a bot" was used to filter out comments,
+a filtering rule was implemented to remove comments from AutoModerator and users whose names end in "Bot" (case-sensitive), "Mod", or "Moderator" (a list is kept for transparency and later double-checking),
+October 2021 was removed to keep a clean quartal-based grouping of the data,
+subreddits beginning with "u_" were removed to exclude user-specific pages that are not actual subreddits,
+any data from before January 2010 was removed,
+a raw text of unique subreddits was created to later find more subreddits of interest.
+
+This filtering step, generally speaking, is only for broad (i.e. unsupervised) cleaning and doesn't analyze any data yet.
+
+The next step was grouping. Now, the groups of users were defined that the linguistic analysis will be based on.
+The groups are:
+baseline – as a neutral comparison, will contain anything from subreddits not contained in the other groups
+age – taken from subreddits where age-containing flairs are either expected or were found when annotating the other groups. Annotations here will help to guess users' birth year and thus assign them to age-related groups.
+gender_male – defined as including all users who identify as male.
+gender_female – defined as including all users who identify as cis female.
+[Corrected 2026-11-30: these two definitions were changed later. gender_male is cis men only; gender_female is everyone socialized as female: cis women, trans men and non-binary people assigned female at birth. See "At this late point in time ..." and the two paragraphs of 2026-10-17 below.]
+political_conservative – defined as including all users who identify as politically conservative.
+political_progressive – defined as including all users who identify as politically progressive.
+gender_political_conservative – defined as all users who are conservative specifically with regards to gender politics.
+gender_political_progressive – defined as all users who are progressive specifically with regards to gender politics.
+
+The selection for all groups works as such:
+1. Subreddits are identified in which potentially relevant users participate.
+2. All the unique flairs are extracted by the grouping.py script.
+3. The flairs are manually annotated according to the defined groups.
+4. Users are then assigned to groups based on their categorized flairs.
+5. Unflaired users (clear majority) and users whose flairs make them ambiguous or irrelevant are filtered out (NOT assigned to baseline but removed altogether).
+6. Only the political and gender-political groups are further filtered for score: only relatively popular comments (score of at least and including 5) are considered.
+
+The grouping script also creates statistics showing how many comments are left per group per quartal. The broad goal is to end up with a dataset of at least 100 comments per group per quartal.
+While this is generous for linguistics standards (analysis at a time-level below a year is very seldomly done and 400 per year is considered abundant), I cannot at the moment say how many comments would still have to be removed, e.g. because the used "OP" does not mean original poster, or for other reasons.
+The process was done iteratively: when the statistics showed a dearth for a group, more relevant subreddits were searched for.
+Finding more subreddits happened in 5 ways:
+1. Searching for keywords in the subreddits.txt file created by the filtering script.
+2. Using my own knowledge of relevant subreddits, including ones that have been banned in the meantime.
+3. Browsing related subreddits suggested by Reddit itself and reading enough posts to determine their relevance.
+4. Using the subreddits included in my FlairShare corpus (https://doi.org/10.48656/4xzy-gc80).
+5. During annotation for one group, if a flair showed that the commenter could also belong to another group, this was noted and the subreddit added to the list of relevant subreddits for that other group.
+
+The latter strategy bears a certain risk: the data will then overlap. The same comment will be included in multiple groups, potentially affecting the independence of the datasets. This needs further reflection and discussion.
+
+As flairs were introduced in January 2012, the data in 2010 & 2011 could not be filtered based on user self-assignments, i.e. flairs. For this very early part of the data, it was decided to include all comments as communities were small anyway and it was hoped that the data would still show something worthwhile.
+This was later narrowed (2026-10-17): including everything only makes sense for "high-likelihood" communities, where most commenters can be expected to belong to the group, and only together with the 5-vote score threshold. The subreddit lists aggregate high-likelihood communities with mixed ones (listed for rare cases such as a progressive user commenting on a conservative subreddit), and taking everything from the mixed ones before 2012 had put the same comments into opposing groups (e.g. r/asktransgender into both gender groups, r/conservative into the progressive groups). So before 2012, a group now takes comments from its high-likelihood subreddits (subreddit_lists/high_likelihood) with a score of at least 5, plus any comment with a relevant flair. For age, no high-likelihood lists were made: users whose birth year is known from 2012+ data have their older comments added in the cross-subreddit step anyway.
+[Superseded on 2026-11-18 for the final groups ("pre-2012 moratorium", 2-speakers/10-discussion-users/notes.txt): measured against the users' own flairs, the high-likelihood rule put about a quarter to a third of the users who could be checked into the wrong group. Step 3a still applies the rule to its group files, but the table of the groups that all later steps use (2-speakers/10-discussion-users/data/user_groups.parquet) keeps a group only if a relevant flair or a decision of step 5 backs it. Step 11 looked at the comment histories of the users concerned; what it found is not added to the groups.]
+Flairs do appear on some pre-2012 comments. They are not from the time of posting: the data were scraped (monthly) from about 2015 on, and a scraped comment shows the author's flair at scraping time, so flair changes are only recorded from then on. Pre-2012 comments thus only carry a flair if the user stayed on the platform for 3+ years and chose a flair then; most users switched accounts, lost interest, etc. and never chose one. Such flairs are still informative and are used like later ones.
+
+-flairs like "halfway there" are imprecise but tells us about their age in a qualitative way. The person feels old and that's kind of what matters (ageing as something done in socially but not biologically meaningful ways)
+
+[cross-subreddit data collection, to follow]
+[Added 2026-11-30: the cross-subreddit collection is described in 2-speakers/04-cross-subreddit-data/notes.txt.]
+
+Once I sample the data for the final linguistic analysis, I should mind that there is a fair balance among users to prevent one super-user being included too often. Perhaps even a 1-item-per-user limit – or perhaps not 1-item-per-user, but equal amount of items per user in the sample.
+
+The gender distinction is about people being in the gender-related non-male camp, or being male. I see gender_male as exclusively cis men then, and trans men being included in the "diverse" part of "gender_female_or_diverse" (since renamed gender_female and redefined as "socialized as female", which includes trans men; see the end of this file). However, I cannot completely guarantee this.
+
+It was ensured that users with, e.g., one relevant flair and one irrelevant (e.g. only one flair disclosed their gender but the other didn't) would still have all their comments considered in the end. This is done through the cross-subreddit-data collection that took the usernames and collected all other comments by them.
+
+-I will have to check for overlap between young and old users as nobody should be in both. It could happen, however, if someone aged over the threshhold and kept their flair up-to-date. In that case, I might have to add some additional processing step to divide their comments and assign them to the appropriate age group based on the timestamp of each comment.
+-Going one further, it might even make sense to turn age into continuous variable rather than discrete groups, assigning each comment an age based on the timestamp and the user's flair-indicated age.
+
+Pronouns in flair were not enough evidence to include in gender_male as someone could be a trans man and thus belong in "diverse". However, "she/her" pronouns are enough evidence to be included in the female/diverse group because all possibilities there are either that it's a cis woman or someone from the diverse category.
+
+"Queerness" was not taken as a sign for assigning a user to either gender group. Unless further specified, "queer" can refer to either gender identity or sexual orientation. The latter alone was not considered as a relevant category in this study.
+
+The use of feminine suffixes was sometimes the only hint at femaleness but considered enough. E.g., "anarcha", "Social Justice Sorceress".
+
+"HRT" was enough to classify someone as "diverse" as it indicates hormone replacement therapy, which is typically associated with transgender or non-cisgender identities.
+(It can in theory be used by people who lack certain hormones due to a medical condition, but using the word "HRT" on a transgender subreddit is almost always indicative of being transgender.)
+
+"Got a Caterpillar Body and a Butterfly Brain" - wonderful quote, might use it.
+
+"Questioning" was not judged to be sufficient to be included in the "diverse" group because questioning can be part of cis-gendered experiences as well.
+
+LLM-annotated the ages because it became very tedious so I opted for it to convert my "X"-relevant tags to actual ages.
+The following example wowed me: "sdrawkcab siht dear: 61 became given_age 16 (the digits are reversed)."
+
+Even if a birth year is a person-property, it is expected that people fail to update their flairs. Since we are blindly trusting flair information, it is possible that a user will be saved as being one age over, e.g., 2 years of posting.
+
+Generations defined as: silent 1928-1945, Boomer 1946-1964, X 1965-1980, Millennial 1981-1996, Z 1997-2012, xennial 1975-1985 (not standardized).
+
+Political conservative:
+Did not feel comfortable classifying Christian flairs as conservative unless they included something additional to indicate it. But Christianity by itself comes in too many flavors to allow a Christian=conservative assumption.
+
+-it could be an idea to compare the rate of sg.they usage within the group-aligned communities and outside of them (cf. third-wave sociolinguist theory of projecting identities situationally)
+
+Questions for supervisor:
+Should I go through all included users' comment history to search for strings that self-identify as being from a English-speaking country/region?
+Age variable: binary (young/old), generation (silent, Boomer, X, Millennial, Z, xennial), or continuous variable based on birth year?
+Is group-overlap an issue or not? Is there a good way to handle it, e.g. by the choice of a modelling approach that accounts for overlapping groups? The question of how to encode age is also relevant here.
+Should I do both(!) the score thresshold and flair-annotation for the clearly-aligned subreddits like redpill etc?
+[Added 2026-11-30: where these stand. Question 1 was taken up in step 9 (2-speakers/09-native-speakers: L1/L2 labels from the comment histories). Question 2: both the generations and young/old are built (step 3b), and the birth-year range is kept per user. Question 3: contradictory memberships within a family were decided per user in step 5; overlap between families remains (a user can be in a gender, an age and a political group). Question 4 is open.]
+
+I was pretty liberal/generous with including people from gendercritical. Their flairs did not always indicate anti-trans sentiment, but calling oneself a proud militant feminist (and similar) on GC is a fairly clear anti-trans message.
+Anti-porn was also taken as gender-political conservative stance.
+
+-some redpill subreddits have a system of "endorsed contributors" that are marked in the flair. This was of course used for annotation.
+
+-I had (currently still have) transgender subreddits in the female_or_diverse_group. But there is obvious overlap with the gender-politically-progressive group, which by and large could be defined as pro-trans. Removing the trans subreddits would minimize the "diverse" part of the group but it would also minimize the obvious overlap between the two groups.
+-Closely related to this point, I need to ensure a balance between subreddits when sampling for processing. How exactly that will be done, still needs to be determined.
+
+I added tumblrinaction to the gender_political_conservative group. It was an especially large group of 3.8K flairs. I figured this could risk skewing the group. And I didn't have the time at the time so I had a look at the first 544 flairs and ended it there.
+Also, while most "-kin" and mock pronoun flairs could be taken as a sign to include a user, I opted to be stricter as most people on there were self-hating trans people and edgy teenagers. I included only very specifically and somehwat "cleverly"/discourse-aware flairs to justify the "gender-politically conservative" categorization.
+I included some that claimed to be actually trans as that contrasts with the gender-progressive group while counterbalancing the many trans people there a bit.
+
+I realized that the 5-vote-score filter does not work: the excluded comments are added back in by the cross-subreddit-data addition step. It only works if there are no on-subreddit comments for a user that go over the 5-vote threshhold. So it's fair enough but could also be removed, maybe.
+
+At this late point in time, I pivoted to making the female group just gender_female and to define it as "socialized as female", meaning that cis women and trans men were included, but no genderqueer, non-binary, trans-women, and others anymore.
+The annotations were then corrected to match (2026-10-17): 81 flairs were removed from gender_female (trans women, non-binary/agender/genderqueer/genderfluid flairs without a stated man identity, cis men, and flairs with no gender information) and 14 from gender_male (trans women, trans men, non-binary flairs); one trans-man flair was added to gender_female. Flairs that also state a man identity ("nb trans man", "nonbinary ftm") were kept as trans men. Trans men in the overlap audit who had been decided "diverse" or "delete" were re-decided as female, since transitioning does not change being socialized as female. Flairs whose only gender evidence is "she/her" (16) were removed from gender_female as well: the earlier rule accepted them only because trans women were part of the group. Lesbian flairs were kept.
+Refinement of "socialized as female" (2026-10-17): non-binary people assigned female at birth were socialized as women too, so their flairs (51, e.g. "NB on T", "AFAB genderqueer", "transmasc non-binary") were put back into gender_female. Flairs that only mention testosterone are likely trans men and belong there either way. Non-binary flairs without a sign of being assigned female at birth stay out. Also dropped: "wot" (no gender information), "14/M/Bi/Slightly trans" (from all gender sheets, to be safe; its age annotation stays), and the gendercritical flairs "AGP Male" and "AGP male crossdresser" from gender_male (whether they are male is hard to judge; they stay in gender_political_conservative). seinedurchlaucht and lazagnaampersand were decided as trans men.
+
+Further decisions after a review of the pipeline (2026-10-17):
+-Age arithmetic: flairs are snapshots from the time of scraping. From January 2015 on, flairs can be assumed to have been up to date at the moment of posting. For older comments, the flair is assumed to have been set at the time of the user's first comment in 2015, so a stated age is counted from 2015 rather than from the year of the comment (before, users of 2012-2014 came out 1-3 years too young). The rule-based age decisions of the overlap audit were re-derived with this (2-speakers/05-overlap-audit/derive_age_decisions.py); decisions made by hand were kept.
+-"Generation X" annotations ("X" in given_generation) had been mistaken for the old "X" relevance marker and the flairs dropped; fixed.
+-Comments without a known author ([deleted], [removed]) are excluded from the baseline and from all groups, since they cannot be balanced per user.
+-The baseline sample is drawn only from subreddits that were already handed off to the indexing process (2-speakers/07-unique-usernames-and-subreddits/indexed_subreddits.txt), so that re-drawing it adds no subreddits that would still have to be indexed.
+-Diverse users (decided in the overlap audit) are forced into gender_political_progressive only with their comments from the gender subreddits; their other comments follow the normal rules and the cross-subreddit step.
+-In the cross-subreddit step, a comment that is in one group is now also added to the author's other groups (e.g. a man's comment in an age subreddit to gender_male), but not to a group that contradicts one it is already in.
+-Two age annotations were corrected: "Born in the 1960s" (to 1960-1969) and "Born late 1960s" (to 1965-1969); both had been annotated as the single year 1960.
+-Young users without a common birth year (not even by each flair's first appearance) get the average of the midpoints of their flair-derived ranges, as before.
+
+Displayed against undisclosed identity (2026-11-26; 2-speakers/13-display-test/notes.txt):
+-Only two display levels are compared: a comment that carries the user's relevant flair (displayed) against a comment of a flair user in a completely unrelated subreddit (undisclosed). Comments without the flair in the subreddit where it is set are in neither.
+-Only comments from June 2015 on, when the flair in the data can be trusted to be the one at the time of writing. (The age arithmetic above takes January 2015 as the date from which flairs are up to date; June leaves a margin.)
+-In the tables of comments per group and month, a group's comments are all comments of its users anywhere in the discussions, with the share that carries the flair beside it; the statement layer of step 12 ("known, not shown") is shown in columns of its own.
+
+What the study counts (2026-12-01; 4-item-selection/14-op-meaning/notes.txt, 5-annotation/16-anaphora-annotation/notes.txt):
+-The study is about the anaphora that are used for the token "OP" in the meaning "original poster" (the author of the post under which the comment stands). A comment in which "OP" has another meaning is irrelevant, unless an "OP" with the relevant meaning comes later in the comment. An "OP" that stands for another person (the starter of a comment thread, the author of a linked post) is not the original poster; it and its anaphora are left out.
+-Anaphora are more than pronouns. The preliminary work found five: "they", "she", "he", "OP" itself (any repeated use, not the first) and the user name of the post's author (usually but not always with "u/" or "/u/"). The double forms ("he or she" and its other spellings) and other expressions for the post's author ("this guy", "the girl") are anaphora just as much and are counted. Some are gendered and are grouped in the analysis, e.g. "he" and "this guy" as male anaphora.
+-Only anaphora in the third person. Addressing the post's author ("you", "someone like you", "Thanks OP") counts towards nothing. Third-person anaphora to an "OP" that is spoken to are not expected to occur; no step of its own keeps them out.
+-Only anaphora that follow the first "OP" of the comment, none that precede it. A comment without "OP" is not part of the study even if it refers to the post's author: in terms of linguistic theory the presence of the genderless "OP" is not trivial. "The first OP" is the first use of "OP" that means the original poster: if an "overpowered" OP comes before it, the later one counts as the first (confirmed by the author, 2026-12-01).
+-What the commenter could know about the post's author is a filter or grouping of its own, on what was there to be seen: the post, the author's flair, and the author's comments that precede the studied comment in time (the commenter is assumed to have read them). This is what the discussions of step 8 were built for. The main goal of the study is the contexts in which the gender is fully unknown. Contexts in which the gender is known (is "they" used more and more there too?) and contexts with weak signs only are of interest but come later, if at all.
+-The outcome is a share: whenever a commenter had the choice of how to refer to OP in a context where the gender is unknown, how likely was "they"; beside it, the shares of the expressions that assume a gender.
+-Order of the work: step 14 takes out the "OP" that do not mean the original poster; step 15 is likely to be the knowledge about OP; step 16 the anaphora. Whatever does the annotation (a language model or another method) is developed and measured against the author's own judgment on a random sample, for each of the three steps, before it is run on the material.
+
+Structure of the repository (2026-12-01):
+-The steps no longer lie in "raw_data/main": data are not raw any more once they have been given a new structure. The folders of the steps are grouped by the kind of work (0-assets/main_study/): 1-raw (step 1, the extraction as it came), 2-speakers (steps 2 to 7 and 9 to 13: who the speakers are), 3-discussion-threads (step 8: the data restructured into discussions), 4-item-selection (steps 14 and 15: which comments count, decided by their content and no longer only by their context), 5-annotation (step 16), 6-analysis (empty so far). The preliminary study is in 0-assets/preliminary_study/.
+-The steps keep their numbers. The numbers say in which order the steps were built; the run order is in README.md. Where each step is, is written in one place, shared/steps.py, which the scripts ask.
+-Records (logs, the briefs of annotators, past commands) keep the old paths as they were written.
+
+Terms used in the notes of the later steps (added 2026-11-30):
+-Family: a set of groups about the same property: gender (gender_male, gender_female), political (political_conservative, political_progressive), gender_political (gender_political_conservative, gender_political_progressive) and age (the generations and young/old). Within gender, political and gender_political a user has at most one group. In the evidence tables of steps 11 and 12 (claims.parquet) the column "family" names the kind of evidence instead (age, gender, trans, political, gender_political, flair).
+-Display levels (defined in 2-speakers/12-statement-layer/notes.txt), per comment and family: 1, the user's flair is on the comment; 2, the user has a flair group and this comment does not carry the flair; 3, the identity is known from statements only; 4, it is stated in the comment or thread. "Undisclosed" in the decision of 2026-11-26 above is level 2, narrowed to unrelated subreddits. "Known, not shown" is something else: users without a flair group of a family whose age or gender the statement layer of step 12 gives.
+
+Decisions that are recorded in the notes of the steps (added 2026-11-30, as an index; the dates are those of the decisions):
+-Bot accounts and template comments are judged by what an account writes and are taken out in step 8, not by the user names of step 2 alone (2026-10-29); long discussions are pruned, cut or dropped by fixed caps (2026-11-16). 3-discussion-threads/08-full-contexts/programmatic/notes.txt.
+-L1/L2 labels come from rules on the users' comment histories, not from a language model (2026-10-30); the rules were tested twice against the author's annotation and then closed (2026-11-16). 2-speakers/09-native-speakers/notes.txt.
+-Users found only through flairs on other comments in the discussions are admitted to the groups; baseline users with a relevant group flair leave the baseline (2026-10-30, 2026-11-16); a group that rests only on the pre-2012 subreddit rule is not kept (2026-11-18). The table of the groups for all later steps is 2-speakers/10-discussion-users/data/user_groups.parquet. 2-speakers/10-discussion-users/notes.txt.
+-The groups rest on flairs alone. What users say about their age and gender in their comment histories is a layer of its own, for every user with a history, never merged into the groups; political and gender-political statements are not used (2026-11-18). The layer was built for all users after a pilot met criteria fixed beforehand (2026-11-26). In the layer, trans men and non-binary users assigned female at birth are in gender_female, as in the flair annotation, and birth years on both sides of a generation boundary give no generation (2026-11-25). 2-speakers/11-pre-2012-history-check/notes.txt, 2-speakers/12-statement-layer/notes.txt.

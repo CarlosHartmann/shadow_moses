@@ -3,8 +3,12 @@ import unittest
 from pathlib import Path
 
 
+MAIN = Path(__file__).resolve().parents[1] / "0-assets" / "main_study"
+sys.path.insert(0, str(MAIN / "shared"))
+from steps import step_dir  # noqa: E402
+
 SCRIPT_DIR = (
-    Path(__file__).resolve().parents[1] / "0-assets" / "raw_data" / "main" / "03b-age-grouping"
+    step_dir("03b")
 )
 sys.path.insert(0, str(SCRIPT_DIR))
 

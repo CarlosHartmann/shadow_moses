@@ -1,0 +1,155 @@
+Rates from the pilot's reference annotation (whole sample, not per group)
+Comments with 'OP' in which at least one 'OP' means the post's author: 394 of 480 (0.821; 95% interval 0.784 to 0.853)
+Comments with 'OP' and a third-person pronoun that hold a pronoun for the post's author: 89 of 248 (0.359; 95% interval 0.302 to 0.420)
+Comments without 'OP' and with a third-person pronoun that hold one: 20 of 160 (0.125; 95% interval 0.082 to 0.185)
+Comments with a pronoun for the post's author that the word filter (he, she, they forms) would not have sent: 0
+Kind of pronoun in those comments: he 63, she 30, they 13, mixed 2, double 1
+Share of 'they' among the comments with one kind of pronoun (he, she or they): 13 of 106 (0.123; 95% interval 0.073 to 0.199)
+What the writer could know of the author's gender, in those comments: unclear 52, male 21, unknown 21, female 15
+Kind of pronoun by what the writer could know (stated: male, female or other; a description of the 109 pilot comments, too few for a result):
+  stated: he 20, she 15, they 1
+  unclear (weak signs only): he 32, she 12, they 7, mixed 1
+  unknown: he 11, they 5, she 3, double 1, mixed 1
+
+Expected comments with a pronoun for the post's author, and the smallest difference in the share of 'they' that can be found (share in the pilot 0.12; two-sided 5%, power 80%)
+
+Per column of the table of comments (all years): users with a candidate comment, expected comments, effective numbers
+column	users	expected comments	effective, rho 0.0	effective, rho 0.1	effective, rho 0.3
+gender_female	10,296	119,476	119,476	30,778	17,009
+gender_male	15,409	133,976	133,976	43,616	24,619
+age_young	46,694	153,627	153,627	72,189	49,084
+age_old	2,904	36,896	36,896	9,304	4,951
+age_Z	36,863	75,043	75,043	46,666	34,302
+age_millennial	9,831	78,585	78,585	25,523	14,782
+age_X	2,506	31,636	31,636	8,041	4,274
+age_boomer	367	4,672	4,672	1,138	615
+political_conservative	1,951	16,344	16,344	5,485	3,086
+political_progressive	3,248	34,883	34,883	10,100	5,525
+gender_political_conservative	1,668	21,772	21,772	5,867	3,113
+gender_political_progressive	4,113	29,399	29,399	10,942	6,522
+baseline	446,476	425,400	425,400	355,108	308,020
+baseline, nothing known	179,782	108,352	108,352	101,378	95,261
+known, not shown: gender_female	65,365	139,993	139,993	84,964	64,155
+known, not shown: gender_male	163,951	265,051	265,051	180,252	143,981
+
+Group against group (first / second)
+comparison	users	expected comments	users	expected comments	smallest difference, rho 0.0	smallest difference, rho 0.1	smallest difference, rho 0.3
+gender_female / gender_male	10,296	119,476	15,409	133,976	0.004	0.007	0.009
+age_young / age_old	46,694	153,627	2,904	36,896	0.005	0.010	0.014
+age_Z / age_millennial	36,863	75,043	9,831	78,585	0.005	0.007	0.009
+age_millennial / age_X	9,831	78,585	2,506	31,636	0.006	0.012	0.016
+age_X / age_boomer	2,506	31,636	367	4,672	0.014	0.029	0.040
+political_conservative / political_progressive	1,951	16,344	3,248	34,883	0.009	0.015	0.021
+gender_political_conservative / gender_political_progressive	1,668	21,772	4,113	29,399	0.008	0.015	0.020
+
+Displayed against undisclosed, within a group, from 2015-06 on (step 13): level 1 = the comment carries the flair; level 2 = a subreddit on none of step 3a's lists and no flair at all on the comment
+group	users	expected comments	users	expected comments	smallest difference, rho 0.0	smallest difference, rho 0.1	smallest difference, rho 0.3
+gender_female	5,334	5,909	6,825	56,290	0.013	0.016	0.018
+gender_male	8,751	7,375	10,864	60,933	0.011	0.013	0.015
+age_young	28,318	17,431	26,358	74,693	0.008	0.009	0.010
+age_old	2,230	1,888	2,200	18,987	0.022	0.026	0.029
+age_Z	22,495	12,397	19,829	34,972	0.010	0.010	0.011
+age_millennial	5,823	5,034	6,529	39,721	0.014	0.016	0.018
+age_X	1,927	1,629	1,911	16,292	0.024	0.028	0.032
+age_boomer	280	243	266	2,378	0.062	0.074	0.084
+political_conservative	1,463	2,231	1,410	7,594	0.022	0.029	0.035
+political_progressive	2,423	4,070	2,370	15,171	0.016	0.022	0.026
+gender_political_conservative	1,204	3,727	1,069	7,015	0.019	0.027	0.034
+gender_political_progressive	3,161	4,488	2,664	12,301	0.016	0.020	0.024
+
+The same, only users who have comments of both levels (a comparison within users)
+group	users	expected comments	users	expected comments	smallest difference, rho 0.0	smallest difference, rho 0.1	smallest difference, rho 0.3
+gender_female	4,011	5,202	4,011	45,332	0.013	0.017	0.020
+gender_male	6,460	6,519	6,460	47,318	0.012	0.015	0.016
+age_young	14,428	11,919	14,428	55,160	0.009	0.011	0.012
+age_old	1,652	1,627	1,652	16,760	0.024	0.028	0.032
+age_Z	10,314	7,741	10,314	22,950	0.012	0.013	0.015
+age_millennial	4,114	4,177	4,114	32,210	0.015	0.018	0.021
+age_X	1,435	1,433	1,435	14,470	0.025	0.030	0.035
+age_boomer	200	180	200	2,018	0.071	0.083	0.094
+political_conservative	1,022	1,904	1,022	6,325	0.024	0.033	0.039
+political_progressive	1,782	3,564	1,782	13,419	0.017	0.023	0.028
+gender_political_conservative	813	2,810	813	6,128	0.021	0.030	0.038
+gender_political_progressive	2,074	3,597	2,074	10,521	0.018	0.023	0.027
+
+L1 against L2 (labels of step 9; users without a label are in neither), within a column
+column	users	expected comments	users	expected comments	smallest difference, rho 0.0	smallest difference, rho 0.1	smallest difference, rho 0.3
+gender_female	3,511	58,997	772	9,413	0.010	0.020	0.027
+gender_male	4,931	56,226	1,645	15,590	0.008	0.014	0.019
+age_young	11,645	62,103	5,452	19,755	0.008	0.011	0.013
+age_old	1,006	15,782	137	1,717	0.023	0.044	0.060
+age_Z	8,523	26,871	4,722	11,836	0.010	0.013	0.015
+age_millennial	3,122	35,231	730	7,919	0.011	0.021	0.028
+age_X	867	13,923	130	1,670	0.024	0.046	0.062
+age_boomer	128	1,761	7	48	0.135	0.191	0.251
+political_conservative	573	5,952	46	307	0.054	0.077	0.101
+political_progressive	1,048	14,511	188	2,187	0.021	0.038	0.051
+gender_political_conservative	375	5,269	150	2,705	0.022	0.042	0.060
+gender_political_progressive	1,333	13,340	331	2,687	0.019	0.032	0.042
+baseline	136,936	154,000	49,171	45,039	0.005	0.005	0.006
+baseline, nothing known	30,048	20,283	20,095	12,822	0.010	0.011	0.011
+known, not shown: gender_female	27,421	65,347	5,296	10,792	0.010	0.012	0.014
+known, not shown: gender_male	68,051	107,102	19,134	28,252	0.006	0.007	0.008
+
+Earlier against later years, within a column: 2010-2013 / 2016-2021 (the rise that the hypotheses expect lies between)
+column	users	expected comments	users	expected comments	smallest difference, rho 0.0	smallest difference, rho 0.1	smallest difference, rho 0.3
+gender_female	3,025	14,065	7,971	78,064	0.008	0.013	0.017
+gender_male	4,185	15,218	13,212	88,593	0.008	0.011	0.014
+age_young	5,355	10,397	41,529	122,060	0.009	0.012	0.014
+age_old	556	3,104	2,822	28,002	0.017	0.027	0.035
+age_Z	2,885	3,812	33,252	62,066	0.015	0.017	0.020
+age_millennial	2,470	6,585	8,277	59,994	0.012	0.016	0.019
+age_X	485	2,667	2,437	24,223	0.019	0.029	0.037
+age_boomer	57	325	357	3,409	0.053	0.083	0.106
+political_conservative	308	1,206	1,890	13,553	0.028	0.039	0.049
+political_progressive	629	2,952	3,018	26,459	0.018	0.027	0.034
+gender_political_conservative	330	1,273	1,451	15,134	0.027	0.037	0.047
+gender_political_progressive	437	1,819	3,780	23,320	0.022	0.032	0.040
+baseline	57,144	33,031	374,366	330,976	0.005	0.006	0.006
+baseline, nothing known	15,580	6,772	148,039	87,153	0.012	0.012	0.012
+known, not shown: gender_female	6,728	6,469	58,488	119,498	0.012	0.013	0.014
+known, not shown: gender_male	31,977	26,729	138,032	192,429	0.006	0.007	0.007
+
+One year against the next, within a column: the smallest difference between two years that each have as many comments as this year (rho 0.1)
+column	2010	2011	2012	2013	2014	2015	2016	2017	2018	2019	2020	2021
+gender_female	0.094	0.050	0.027	0.019	0.016	0.015	0.016	0.017	0.016	0.015	0.016	0.019
+gender_male	0.075	0.044	0.025	0.017	0.014	0.013	0.014	0.014	0.014	0.013	0.013	0.015
+age_young	0.110	0.061	0.028	0.018	0.015	0.015	0.015	0.015	0.012	0.009	0.009	0.011
+age_old	0.114	0.083	0.058	0.042	0.036	0.033	0.031	0.029	0.026	0.024	0.024	0.026
+age_Z	0.657	0.179	0.047	0.027	0.022	0.021	0.022	0.022	0.018	0.012	0.011	0.013
+age_millennial	0.111	0.065	0.035	0.025	0.021	0.021	0.020	0.019	0.017	0.015	0.016	0.018
+age_X	0.126	0.089	0.063	0.045	0.038	0.036	0.033	0.031	0.028	0.026	0.026	0.028
+age_boomer	0.318	0.262	0.173	0.134	0.105	0.091	0.083	0.084	0.075	0.068	0.067	0.073
+political_conservative	0.209	0.123	0.077	0.066	0.060	0.053	0.049	0.043	0.036	0.031	0.028	0.035
+political_progressive	0.140	0.081	0.055	0.043	0.036	0.030	0.028	0.027	0.026	0.024	0.024	0.027
+gender_political_conservative	0.385	0.135	0.094	0.057	0.039	0.033	0.033	0.034	0.033	0.033	0.041	0.057
+gender_political_progressive	0.188	0.111	0.069	0.052	0.041	0.033	0.030	0.027	0.026	0.025	0.025	0.028
+baseline	0.035	0.020	0.013	0.010	0.008	0.007	0.007	0.007	0.006	0.005	0.005	0.006
+baseline, nothing known	0.081	0.046	0.029	0.022	0.017	0.014	0.013	0.012	0.012	0.010	0.009	0.010
+known, not shown: gender_female	0.079	0.047	0.033	0.024	0.019	0.016	0.014	0.014	0.012	0.009	0.008	0.010
+known, not shown: gender_male	0.042	0.024	0.015	0.012	0.010	0.009	0.009	0.009	0.008	0.007	0.007	0.008
+
+Three factors at once: group, display level and language (from June 2015; rho 0.1): expected comments of the smallest of the four cells, and the smallest difference between two cells of that size
+group	smallest cell	users	expected comments	smallest difference
+gender_female	level 1, L2	471	607	0.063
+gender_male	level 1, L2	977	975	0.047
+age_young	level 1, L2	3,412	2,420	0.028
+age_old	level 1, L2	111	171	0.131
+age_Z	level 1, L2	2,973	1,965	0.031
+age_millennial	level 1, L2	439	455	0.069
+age_X	level 1, L2	105	168	0.133
+age_boomer	level 1, L2	6	3	0.766
+political_conservative	level 1, L2	32	63	0.197
+political_progressive	level 1, L2	149	267	0.097
+gender_political_conservative	level 1, L2	111	463	0.084
+gender_political_progressive	level 1, L2	263	428	0.073
+
+What a full annotation would cost, in US dollars
+As tested in the pilot: one request per target comment with a third-person pronoun, at the cost per item measured there (without the discount of batch processing, which roughly halves it where a provider offers it).
+Not tested: one request per discussion, answering for all its target comments at once. Assumed for it: 0.241 tokens per character of text, 1,900 tokens of guide per request (cached after the first), 400 answer tokens per target comment; prices as input:output:cached input per million tokens.
+scope	discussions	target comments	per target comment, gpt-6-luna with high reasoning and the revised guide	per target comment, gpt-6-luna with low reasoning	per target comment, gpt-6.1-terra	million tokens of text	million tokens of guide	million answer tokens	per discussion, at 0.10:0.50:0.01	per discussion, at 0.05:0.25:0.005
+every target comment with a pronoun	1,690,282	3,786,462	1,560	1,109	8,361	1,956	3,212	1,515	985	492
+users of a flair group	1,065,798	1,730,000	713	507	3,820	1,259	2,025	692	492	246
+users of a flair group or with a group in the statement layer	1,531,603	3,314,032	1,365	971	7,317	1,804	2,910	1,326	872	436
+baseline users with nothing known	301,825	472,430	195	138	1,043	402	573	189	140	70
+only comments with 'OP'	1,378,488	1,713,233	706	502	3,783	1,624	2,619	685	531	266

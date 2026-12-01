@@ -1,10 +1,14 @@
-"""Tests for step 16's benchmark workbook (0-assets/raw_data/main/16-anaphora-annotation/anaphora_benchmark.py); they need no data."""
+"""Tests for step 16's benchmark workbook (0-assets/main_study/5-annotation/16-anaphora-annotation/anaphora_benchmark.py); they need no data."""
 
 import sys
 import unittest
 from pathlib import Path
 
-STEP = Path(__file__).resolve().parents[1] / "0-assets" / "raw_data" / "main" / "16-anaphora-annotation"
+MAIN = Path(__file__).resolve().parents[1] / "0-assets" / "main_study"
+sys.path.insert(0, str(MAIN / "shared"))
+from steps import step_dir  # noqa: E402
+
+STEP = step_dir("16")
 sys.path.insert(0, str(STEP))
 import anaphora_benchmark  # noqa: E402
 

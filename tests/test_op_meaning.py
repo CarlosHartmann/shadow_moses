@@ -1,4 +1,4 @@
-"""Tests for step 14 (0-assets/raw_data/main/14-op-meaning): the rules and the benchmark workbook; they need no data."""
+"""Tests for step 14 (0-assets/main_study/4-item-selection/14-op-meaning): the rules and the benchmark workbook; they need no data."""
 
 import sys
 import tempfile
@@ -7,7 +7,11 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
-STEP = Path(__file__).resolve().parents[1] / "0-assets" / "raw_data" / "main" / "14-op-meaning"
+MAIN = Path(__file__).resolve().parents[1] / "0-assets" / "main_study"
+sys.path.insert(0, str(MAIN / "shared"))
+from steps import step_dir  # noqa: E402
+
+STEP = step_dir("14")
 sys.path.insert(0, str(STEP))
 import benchmark_sample  # noqa: E402
 import op_sense  # noqa: E402

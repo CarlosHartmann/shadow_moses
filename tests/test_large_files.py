@@ -10,10 +10,11 @@ from pathlib import Path
 import duckdb
 import zstandard
 
-MAIN = Path(__file__).resolve().parents[1] / "0-assets" / "raw_data" / "main"
-for folder in ("shared", "optional", "02-filtering", "03a-grouping", "04-cross-subreddit-data",
-               "06-baseline-reduction", "08-full-contexts/programmatic"):
-    sys.path.insert(0, str(MAIN / folder))
+MAIN = Path(__file__).resolve().parents[1] / "0-assets" / "main_study"
+sys.path.insert(0, str(MAIN / "shared"))
+from steps import step_dir  # noqa: E402
+for folder in (MAIN / "optional", step_dir("02"), step_dir("03a"), step_dir("04"), step_dir("06"), step_dir("08") / "programmatic"):
+    sys.path.insert(0, str(folder))
 
 import baseline_reduction  # noqa: E402
 import compress_large_files as clf  # noqa: E402

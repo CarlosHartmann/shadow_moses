@@ -1,0 +1,32 @@
+Written 2026-12-01. State: only the workbook for the author's benchmark exists. Nothing decides yet what could be known about OP, for any comment of the material.
+
+Purpose
+The main question of the study is which anaphor a commenter chooses for "OP" where the gender of the original poster is unknown. This step is to say, for every comment that step 14 keeps, what the commenter could know about the gender of the post's author when writing, so that the comments can be filtered or grouped by it before the anaphora are annotated (step 16). The discussions of step 8 were built for this: they show the post, the flair of its author and the author's comments in the thread.
+
+Decisions that this step follows (the author, 2026-12-01; ../../decisions_taken.txt, "What the study counts")
+- The knowledge about OP is a filter or grouping of its own, on what was there to be seen: the post, the author's flair, and the author's comments that precede the studied comment in time. The commenter is assumed to have read them.
+- The main goal is the contexts in which the gender is fully unknown. Contexts in which it is known, and contexts with weak signs only, are of interest but come later, if at all.
+- Whatever decides this for the material is developed and measured against the author's own annotation of a random sample.
+
+Choices made in building the step (by Claude, without the author; each can be changed)
+- The labels and their descriptions (guide.txt): male, female, other; unknown (nothing visible); unclear (only weak signs, or what the commenter saw is not in the text), with the kind of sign: partner, username, subreddit, media, deleted, others, other. They are those of question 5 of the pilot of 2026-11-30 (../../5-annotation/16-anaphora-annotation/prompts/guide_v2.txt), where they were a first version. Only "unknown" matters for the main analysis; the others keep apart what may be looked at later. Whether a user name, the subreddit or what other commenters say belong to "what was there to be seen" is the author's to decide; the labels keep them apart so that either reading can be taken.
+- The benchmark is annotated on the comments of step 14's benchmark sample and not on a sample of its own. The author's labels of steps 14, 15 and 16 are then about the same 500 comments: each step can be measured alone, and the three together from the first to the last. The comments in which no "OP" means the original poster (by the author's labels of step 14) are left empty here. If the comments that remain are too few, the draw is extended for all three steps (a larger draw contains this one).
+- What the row shows as "comments of the post's author before the comment": the author's comments in the rendered discussion with an earlier created_utc than the comment. Step 8 lists the author's comments up to the last study comment of a discussion, so for an earlier comment of the same discussion the later ones are left aside. Each is cut at 2,000 characters in the row; the sheet "texts" has the discussion as rendered.
+
+The benchmark (knowledge_benchmark.py; guide.txt; annotation/op_knowledge_benchmark.xlsx)
+- 500 rows, one per comment of ../14-op-meaning/data/benchmark/items.parquet, in the order of the draw and with the same item numbers (B0001 ...).
+- Per row: the subreddit, the month, a link, the post as the rendered discussion shows it (author with flair, time, title, content or link), the earlier comments of the post's author, the comment, and three columns for the author: the gender to be seen (a list of the five), the sign if it is unclear (a list of the seven), a note.
+- Of the 500 comments, 256 have at least one earlier comment of the post's author in the discussion, 160 have none, and for 84 the post's author is deleted, so that their comments cannot be told from those of others.
+- The workbook is blind: it shows no answer of a rule, a model or an earlier annotation. The script keeps an existing workbook unless --force is given.
+- The author's labels have not been entered yet (2026-12-01).
+
+What is known so far (from the pilot of 2026-11-30, measured against a reference that Claude made and the author has not checked)
+- Of 640 comments the reference called the gender stated in 135 (male 73, female 61, other 1), unknown in 249 and unclear in 256: a user name 86, deleted or removed content 73, the gender of a partner 32, an image or link 30, earlier comments of others 18, the subreddit 11, other 6.
+- This was the question on which the two annotators differed most (38 of their 45 differences, 32 of them unknown against unclear) and on which the models agreed least with the reference (gpt-6-luna with high reasoning and the revised guide: the same answer in 85% of the comments).
+- Two of the signs need no annotator: whether the post is a link and whether its content is deleted or removed are in the texts of step 8.
+- Not tried: deciding per post instead of per comment (the earliest time at which the gender is stated, compared with the time of each comment), which would cost one reading per discussion; rules like those of step 12 applied to the post and the author's comments.
+
+Files and scripts (run from the repository root with poetry run python 0-assets/main_study/4-item-selection/15-op-knowledge/SCRIPT)
+1. knowledge_benchmark.py [--force]: annotation/op_knowledge_benchmark.xlsx. Reads ../14-op-meaning/data/benchmark/items.parquet (benchmark_sample.py of step 14 writes it) and the texts and discussions of step 8.
+- guide.txt: the labels, as the author reads them in the workbook.
+- Tests: tests/test_op_knowledge.py (the post of a rendered discussion; the earlier comments of the post's author). No test covers the queries.

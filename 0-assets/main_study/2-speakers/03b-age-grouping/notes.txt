@@ -1,0 +1,67 @@
+This step turns the flair-based age information into birth years and splits the age data into groups.
+The input is ../03a-grouping/grouped_subreddit_data/age.jsonl: every age comment from step 3a, i.e. comments in the age subreddits whose flair is marked as processable on the "age" sheet of ../03a-grouping/grouped_flairs.xlsx (before January 2012, too, only comments with such a flair; the age group has no high-likelihood subreddits, see ../03a-grouping/notes.txt).
+The age data is not split into groups in step 3a. All splitting happens here, in separate scripts, so that other groupings can be added later.
+
+Scripts, to be run in this order:
+1. deduce_birthyear.py
+2. group_by_generation.py
+3. group_by_age.py
+(2 and 3 are independent of each other.) The whole pipeline order is grouping.py (3a), derive_age_decisions.py and apply_decisions.py (../05-overlap-audit), deduce_birthyear.py, group_by_generation.py, group_by_age.py, and then cross_subreddit.py (step 4).
+[Corrected 2026-11-30: this order is incomplete. The order of steps 2 to 7, as it follows from what each script reads: filtering.py (../02-filtering); grouping.py (../03a-grouping); derive_age_decisions.py and apply_decisions.py (../05-overlap-audit); deduce_birthyear.py, group_by_generation.py and group_by_age.py (this folder); overlap_audit.py (../05-overlap-audit; a check that must list no users); cross_subreddit.py (../04-cross-subreddit-data); baseline_reduction.py (../06-baseline-reduction); extract_unique_entities.py (../07-unique-usernames-and-subreddits). If decisions of step 5 other than birth years are edited (gender, political, gender-political, age deletions), grouping.py has to be run again after apply_decisions.py, see ../05-overlap-audit/notes.txt.]
+
+1. deduce_birthyear.py
+Adds the field "deduced_birthyear_range" to every comment of age.jsonl and writes the result to age.jsonl in this folder. The value is a list [first year, last year], or null if no birth year can be deduced.
+The birth year is deduced per comment, not per user: only the comment's own flair counts, together with the year of created_utc (UTC; see "The year Y" below). Users are not combined across their comments, except through the per-user decisions of the overlap audit (age_user_overrides).
+The comment's flair is looked up on the age sheet by subreddit (case-insensitive) and flair text. A flair can occupy several rows on the sheet; the rows are merged (the first value of each column wins, and a warning is printed if two rows disagree).
+Which annotation is used, in this order of priority:
+- given_birthyear: the range is [year, year].
+- given_birthyear_range (e.g. 1954-1965): the range as given. Reversed ranges (1981-1980) are sorted.
+- given_age: for age A in year Y the range is [Y-A-1, Y-A], since we do not know whether the birthday of that year has passed.
+- given_agerange (e.g. 30-39): the widest consistent span, [Y-39-1, Y-30].
+- given_generation: the fixed range of that generation (below), independent of the comment year.
+The year Y: flairs are snapshots from the time a comment was scraped, not from the time it was posted. From January 2015 on, flairs can be assumed to have been up to date at the time of posting, so Y is the year of created_utc. Comments from before 2015 were scraped in 2015 or later; for them the flair is assumed to have been set at the time of the user's first comment in 2015, so Y is 2015. (Only the year enters the calculation, so the exact date of that first comment does not matter.)
+A flair with only given_description (old, young) gets null, and so does a comment whose flair is not annotated. These comments are dropped by the scripts below.
+Generation ranges (xennial is not standardized and is only used here, not as a group in group_by_generation.py):
+silent 1928-1945, boomer 1946-1964, X 1965-1980, millennial 1981-1996, Z 1997-2012, xennial 1975-1985.
+Values that are not numbers or ranges are ignored with a warning.
+
+2. group_by_generation.py
+Reads age.jsonl from this folder and writes age_silent.jsonl, age_boomer.jsonl, age_X.jsonl, age_millennial.jsonl and age_Z.jsonl, using the generation ranges above (xennial is not a group).
+A range that crosses a generation boundary goes to the generation that contains most of its years. If two generations tie, the older one is chosen.
+Comments without a deduced range, or whose range lies completely outside the five generations (for instance the "100 or over" flairs), are dropped. They are not written to any file; the script only prints how many there were.
+Also writes age_generation_quarterly_statistics.xlsx.
+
+3. group_by_age.py
+Reads age.jsonl from this folder and writes age_old.jsonl (born 1980 or earlier, i.e. Generation X and older) and age_young.jsonl (born 1981 or later, i.e. Millennials and younger).
+Ranges crossing the cutoff go to the side that holds most of the years; a tie goes to old. Comments without a deduced range are dropped, as above.
+Also writes age_young_old_quarterly_statistics.xlsx.
+
+The generation groups and the young/old groups cover the same comments; every comment is in at most one generation group and at most one of young/old.
+[Corrected 2026-11-30: the two splits do not cover exactly the same comments. In the run of 2026-10-17 they differ by 23 comments: those with a "100 or over" flair have a birth year range before 1928, so they are in age_old but in no generation. The second half of the sentence holds.]
+
+Quarterly statistics:
+Each group_by script writes an XLSX with one column per group, counting the comments written to that group by quarter (three-month period), starting with 2010, not earlier, and a second sheet with run info (input, counts, runtime). Step 3a leaves the age group out of its own statistics, so these workbooks are where the age counts come from. Step 4 starts from these files' counts.
+
+Ensure you don't load the entire dataset into memory at once: the scripts read and write one line at a time.
+
+Output formats: jsonl as before. All output goes to this folder (03b-age-grouping).
+
+Added 2026-11-30 (documentation review)
+
+Run, from the repo root and in this order:
+poetry run python 0-assets/main_study/2-speakers/03b-age-grouping/deduce_birthyear.py (options --flairs, --input, --output)
+poetry run python 0-assets/main_study/2-speakers/03b-age-grouping/group_by_generation.py (options --input, --output-dir)
+poetry run python 0-assets/main_study/2-speakers/03b-age-grouping/group_by_age.py (options --input, --output-dir)
+On 2026-10-17 the two group_by scripts took 1.4 and 1.3 seconds (Run info sheets of the two statistics workbooks). The scripts overwrite their output files. The .jsonl files are gitignored; the two workbooks are tracked in git.
+
+deduce_birthyear.py reads ../03a-grouping/grouped_subreddit_data/age.jsonl and the sheets "age" and "age_user_overrides" of ../03a-grouping/grouped_flairs.xlsx. It writes each comment again as one JSON line with the added field, so the lines of age.jsonl here are not byte for byte those of the input. The group_by scripts copy the lines of age.jsonl unchanged; this is what "jsonl as before" means.
+
+age_user_overrides is a sheet of ../03a-grouping/grouped_flairs.xlsx with the columns user, birthyear_lo and birthyear_hi (419 users on 2026-11-30). ../05-overlap-audit/apply_decisions.py writes it from the decisions of the overlap audit. For these users the range on the sheet replaces the flair-derived range on all their comments (4,685 comments in the run of 2026-10-17), also on a comment whose own flair gives no range.
+
+Figures of the run of 2026-10-17 (lines counted in the files on 2026-11-30; they agree with the two statistics workbooks): age.jsonl holds 136,232 comments. 49 of them have no birth year range; all 49 carry a flair that is annotated only with given_description (21 rows of the age sheet are annotated that way), and both group_by scripts drop them. Generations: silent 24, boomer 696, X 5,477, millennial 28,280, Z 101,683, together 136,160; 72 dropped (the 49 and the 23 comments with a "100 or over" flair). Young and old: young 129,963, old 6,220, together 136,183; 49 dropped. 31,129 of the 136,232 comments are from before 2015, so an age or age range in their flair is counted from 2015.
+
+xennial: 2 rows of the age sheet are annotated with this generation. Its range 1975-1985 has six years in Generation X (1975-1980) and five in the Millennial range, so a comment whose flair is annotated only as xennial goes to age_X and to age_old by the majority rule.
+
+Run info sheets: the value labelled "run started" is written after the split has finished, so it is the time at which the run ended. The input path shown there is .../3b-age-grouping/age.jsonl, because the run was made before the step folders were given two-digit names (2026-10-29, commit 8dfa937).
+
+Dependencies between the folders: deduce_birthyear.py imports flair_of from ../03a-grouping/grouping.py. ../05-overlap-audit/derive_age_decisions.py imports from deduce_birthyear.py, age_split.py, group_by_age.py and group_by_generation.py.
