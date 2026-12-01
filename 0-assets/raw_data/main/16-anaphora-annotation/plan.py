@@ -1,7 +1,13 @@
-"""Step 14, part 5: how much data a full annotation would yield, what it could show, and what it would cost.
+"""Step 16, pilot, part 5: how much data a full annotation would yield, what it could show, and what it would cost.
+
+Part of the pilot of 2026-11-30, which was made before the decisions of 2026-12-01 (../decisions_taken.txt;
+notes.txt, "State"): it also holds comments without "OP", asks whether OP is spoken to, and counts only
+pronouns as references. It is kept as the record of what was tested.
+Its figures are those of the earlier definition and are not a plan for the study as it is now defined.
 
 Nothing here is a result of the study. The script combines
-- the counts of target comments (data/target_comments.parquet, target_comments.py), and
+- the counts of target comments (data/pilot/target_comments_2026-11-30.parquet: the table of
+  ../14-op-meaning/target_comments.py as it was at commit bb30dd3, with the comments without "OP"), and
 - rates from the pilot's reference annotation (annotation/pilot_reference.jsonl, score.py reference): how often
   a target comment holds a third-person pronoun for the post's author. The rates are taken over the whole
   pilot sample, never per group.
@@ -26,7 +32,7 @@ sends each text once; for that the tokens are estimated from the length of the t
 --guide-tokens and --answer-tokens, all read off pilot_models.txt) and priced with --prices.
 
 Writes plan.txt.
-Run: poetry run python 0-assets/raw_data/main/14-anaphora-annotation/plan.py
+Run: poetry run python 0-assets/raw_data/main/16-anaphora-annotation/plan.py
 """
 
 from __future__ import annotations
@@ -45,7 +51,14 @@ import pyarrow.parquet as pq
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from score import REFERENCE, bag, kind_of, read_lines  # noqa: E402
-from target_comments import PRONOUNS  # noqa: E402
+
+# Forms of the third-person pronouns that can stand for one person. "s/he", "he/she", "(s)he" and "he or she"
+# contain "he" or "she" as words and are found by them.
+PRONOUNS = {
+    "he": r"(?i)\b(he|him|his|himself)\b",
+    "she": r"(?i)\b(she|her|hers|herself)\b",
+    "they": r"(?i)\b(they|them|their|theirs|themself|themselves)\b",
+}
 
 MAIN = HERE.parent
 WORK = MAIN / "08-full-contexts" / "programmatic" / "work"
@@ -153,7 +166,7 @@ def main() -> None:
     con.execute(f"""CREATE TABLE candidates AS
         SELECT author, groups, layer_groups, language, shown, group_subreddit, any_flair, month, with_op, discussion_ids,
                CASE WHEN with_op THEN {rates['op']} ELSE {rates['pronoun']} END AS expected
-        FROM read_parquet('{HERE / 'data' / 'target_comments.parquet'}') WHERE he OR she OR they""")
+        FROM read_parquet('{HERE / 'data' / 'pilot' / 'target_comments_2026-11-30.parquet'}') WHERE he OR she OR they""")
     share = rates["they"]
     head = "\tusers\texpected comments\tusers\texpected comments\t" + "\t".join(f"smallest difference, rho {rho}" for rho in RHOS)
     lines += ["", f"Expected comments with a pronoun for the post's author, and the smallest difference in the share of 'they' that can be found "

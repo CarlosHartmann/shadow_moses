@@ -1,13 +1,12 @@
-"""Tests for step 14 (0-assets/raw_data/main/14-anaphora-annotation): the parts that need no data and no model."""
+"""Tests for the pilot of step 16 (0-assets/raw_data/main/16-anaphora-annotation): the parts that need no data and no model."""
 
 import sys
 import unittest
 from collections import Counter
 from pathlib import Path
 
-STEP = Path(__file__).resolve().parents[1] / "0-assets" / "raw_data" / "main" / "14-anaphora-annotation"
+STEP = Path(__file__).resolve().parents[1] / "0-assets" / "raw_data" / "main" / "16-anaphora-annotation"
 sys.path.insert(0, str(STEP))
-import op_sense  # noqa: E402
 import pilot_items  # noqa: E402
 import plan  # noqa: E402
 import run_models  # noqa: E402
@@ -25,39 +24,6 @@ class MarkTests(unittest.TestCase):
         self.assertIn("The target comment is [1]. Its \"OP\" tokens are numbered (1):", text)
         self.assertTrue(text.rstrip().endswith("hello [OP#1] & friends"))
         self.assertIn("It has no \"OP\" token", pilot_items.item_text("x", 2, "he said so"))
-
-
-class SenseTests(unittest.TestCase):
-    def senses(self, text):
-        return op_sense.senses(text)
-
-    def test_poster(self):
-        for text in ("OP is an idiot.", "Thanks OP!", "I agree with OP's point.", "Not OP, but I had the same problem.",
-                     "I'm not OP.", "Good luck with that OP.", "I feel this too OP! Hang in there.", "So OP, where did you buy it?",
-                     "Really OP? Two hours?", "the non-OP dude was wrong", "You are OP now.", "Why is OP using it?",
-                     "OP 100% did not tell his nephew.", "the villain here, not OP."):
-            self.assertEqual(self.senses(text), ["poster"], text)
-
-    def test_overpowered(self):
-        for text in ("That card is way too OP.", "Miniguns are pretty OP.", "AA is OP as fuck.", "the most OP weapon in the game",
-                     "She's so OP I managed to win.", "Odin is OP, nerf him.", "buffing it would make it OP. Totally OP.", "Way too OP."):
-            self.assertTrue(all(sense == "overpowered" for sense in self.senses(text)), text)
-
-    def test_a_bare_link_needs_a_word_of_games(self):
-        self.assertEqual(self.senses("it would make it OP."), ["poster"])  # read as a person unless the comment speaks of a game
-        self.assertEqual(self.senses("The nerf would make it OP."), ["overpowered"])
-        self.assertEqual(self.senses("I think you are OP, nerf incoming."), ["poster"])  # "you are OP" is said to a person
-
-    def test_post(self):
-        for text in ("As it says in the OP, he left.", "I edited my OP to say so.", "Please reread the OP.", "You said so in your OP."):
-            self.assertEqual(self.senses(text), ["post"], text)
-
-    def test_other(self):
-        for text in ("a new CO-OP mode", "I spy an OP-1", "the second OP and ED are great", "I love this OP song", "pre-OP trans men"):
-            self.assertEqual(self.senses(text), ["other"], text)
-
-    def test_one_sense_per_token(self):
-        self.assertEqual(self.senses("OP, that build is totally OP, as you say in the OP."), ["poster", "overpowered", "post"])
 
 
 class ParseTests(unittest.TestCase):

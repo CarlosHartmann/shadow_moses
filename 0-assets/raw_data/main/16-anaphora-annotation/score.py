@@ -1,4 +1,4 @@
-"""Step 14, part 4: the pilot's answers compared: annotators with each other, models and rules with the reference.
+"""Step 16, pilot, part 3: the pilot's answers compared: annotators with each other, models and rules with the reference.
 
 Answers are objects in the format of prompts/answer_format.txt, keyed by item. Sources:
 - the two reference annotators, annotation/pilot/annotator_A.jsonl and annotator_B.jsonl (what they were told:
@@ -7,7 +7,7 @@ Answers are objects in the format of prompts/answer_format.txt, keyed by item. S
   answer of a third annotator who saw both (annotation/pilot/third_annotator.jsonl; adjudicator_brief.txt).
   Written by `score.py reference`;
 - model runs, data/pilot/runs/RUN/ITEM.json (run_models.py);
-- for question 1 only: the rules of op_sense.py and the part-of-speech filter of the preliminary study (spaCy).
+- for question 1 only: the rules of ../14-op-meaning/op_sense.py and the part-of-speech filter of the preliminary study (spaCy).
 
 What is compared, per question of the guide:
 1. "OP" tokens: share of tokens with the same sense; and how well the tokens that are not "poster" are found
@@ -24,7 +24,7 @@ What is compared, per question of the guide:
    what the study needs first: male, female or other against not stated (unknown and unclear together), with
    the precision and recall of a stated gender (right value included).
 
-Run: poetry run python 0-assets/raw_data/main/14-anaphora-annotation/score.py agreement | reference | models | senses
+Run: poetry run python 0-assets/raw_data/main/16-anaphora-annotation/score.py agreement | reference | models | senses
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ from pathlib import Path
 import pyarrow.parquet as pq
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+sys.path[:0] = [str(HERE), str(HERE.parent / "14-op-meaning")]
 import op_sense  # noqa: E402
 from run_models import parse, pronoun_class  # noqa: E402
 

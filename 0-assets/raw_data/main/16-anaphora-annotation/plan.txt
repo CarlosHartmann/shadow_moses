@@ -9,7 +9,7 @@ What the writer could know of the author's gender, in those comments: unclear 52
 Kind of pronoun by what the writer could know (stated: male, female or other; a description of the 109 pilot comments, too few for a result):
   stated: he 20, she 15, they 1
   unclear (weak signs only): he 32, she 12, they 7, mixed 1
-  unknown: he 11, they 5, she 3, double 1, mixed 1
+  unknown: he 11, they 5, she 3, mixed 1, double 1
 
 Expected comments with a pronoun for the post's author, and the smallest difference in the share of 'they' that can be found (share in the pilot 0.12; two-sided 5%, power 80%)
 

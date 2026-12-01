@@ -1,14 +1,16 @@
-"""Step 14, part 1: the comments in which a reference to OP can be annotated, and how many there are.
+"""Step 14, part 1: the comments whose "OP" has to be read, and how many there are.
 
-A target comment is a comment shown in the rendered discussions of step 8 whose author is in step
+A target comment is a comment with "OP" (as step 8 marks it: ../08-full-contexts/programmatic/work/
+op_ids.parquet) that is shown in the rendered discussions of step 8 and whose author is in step
 10's table (../10-discussion-users/data/user_groups.parquet): a user of a flair group or a baseline
-user. Comments of other people are context. Left out: comments written by the author of the post
-(they are OP speaking, not somebody referring to OP) and template comments (step 8's bot filter,
-../08-full-contexts/programmatic/work/bots/template_comments.parquet; bot accounts are not in step
-10's table).
+user. Left out: comments written by the author of the post (they are OP speaking, not somebody
+referring to OP) and template comments (step 8's bot filter, work/bots/template_comments.parquet;
+bot accounts are not in step 10's table). Comments without "OP" are not part of the study
+(decision of the author of 2026-12-01, ../decisions_taken.txt): an anaphor counts only after an
+"OP" in the same comment.
 
-Nothing about how OP is referred to is decided here. The script only records, per comment, what the
-later parts need to choose and count comments:
+What "OP" means in a comment is not decided here. The script records, per comment, what the later
+parts need to choose and count comments:
 - the user's flair groups and route (step 10), their groups in the statement layer (step 12) and
   their L1/L2 label (step 9);
 - shown: the families (gender, age, political, gender_political) in which the comment carries a
@@ -16,19 +18,17 @@ later parts need to choose and count comments:
   for comments of every year;
 - group_subreddit (the subreddit is on one of step 3a's lists) and any_flair (the comment carries
   some flair text);
-- with_op (the comment contains "OP", as step 8 marks it), study_comment (it is a study comment of a rendered discussion of
-  step 8), and he, she, they: the comment contains a form of that third-person pronoun (PRONOUNS).
-  A comment without any of them cannot contain a pronoun for OP;
+- tokens (the number of "OP" tokens, step 1's pattern \bOP\b) and study_comment (it is a study
+  comment of a rendered discussion of step 8);
 - the discussions that show it.
 
 Writes
 - data/target_comments.parquet (gitignored): one row per target comment;
 - comments_per_group_month.tsv: per month and column of the table (see count_rows), the users,
-  comments, comments with "OP", comments with a third-person pronoun and comments that carry the
-  flair of the family;
+  comments, "OP" tokens and comments that carry the flair of the family;
 - summary.txt: the same per year, and the totals.
 
-Run: poetry run python 0-assets/raw_data/main/14-anaphora-annotation/target_comments.py (about 2 minutes)
+Run: poetry run python 0-assets/raw_data/main/14-op-meaning/target_comments.py (about 2 minutes)
 """
 
 from __future__ import annotations
@@ -53,13 +53,7 @@ TABLE = MAIN / "10-discussion-users" / "data" / "user_groups.parquet"
 LAYER = MAIN / "12-statement-layer" / "data" / "all" / "statement_layer.parquet"
 LABELS = MAIN / "09-native-speakers" / "lists" / "labels.tsv"
 FAMILIES = step13.FAMILIES
-# Forms of the third-person pronouns that can stand for one person. "s/he", "he/she", "(s)he" and "he or she"
-# contain "he" or "she" as words and are found by them.
-PRONOUNS = {
-    "he": r"(?i)\b(he|him|his|himself)\b",
-    "she": r"(?i)\b(she|her|hers|herself)\b",
-    "they": r"(?i)\b(they|them|their|theirs|themself|themselves)\b",
-}
+TOKEN = r"\bOP\b"  # the pattern of step 1's extraction (case-sensitive)
 BASE36 = step13.BASE36
 
 
@@ -75,14 +69,14 @@ def build(con: duckdb.DuckDBPyConnection, texts: str, posts: str, discussions: s
         SELECT {BASE36.format('cid')} AS id, discussion_id
         FROM (SELECT discussion_id, unnest(comment_ids) AS cid FROM read_parquet('{discussions}'))""")
     con.execute("CREATE TABLE shown_in AS SELECT id, list(DISTINCT discussion_id ORDER BY discussion_id) AS discussion_ids FROM shown GROUP BY id")
-    pronouns = ", ".join(f"regexp_matches(r.body, '{pattern}') AS {name}" for name, pattern in PRONOUNS.items())
     con.execute(f"""CREATE TABLE mine AS
         SELECT r.id, r.link_id, r.subreddit, lower(r.author) AS author, r.created_utc, r.flair_text,
                lower(r.subreddit) IN (SELECT subreddit FROM listed) AS group_subreddit,
-               length(r.body) AS chars, {pronouns}
+               length(r.body) AS chars, len(regexp_extract_all(r.body, '{TOKEN}')) AS tokens
         FROM read_parquet('{texts}') r
         JOIN (SELECT id, author FROM read_parquet('{posts}')) p ON p.id = r.link_id
-        WHERE lower(r.author) IN (SELECT author FROM users) AND r.id IN (SELECT id FROM shown_in)
+        WHERE r.id IN (SELECT id FROM read_parquet('{op_ids}')) AND lower(r.author) IN (SELECT author FROM users)
+          AND r.id IN (SELECT id FROM shown_in)
           AND lower(r.author) <> lower(coalesce(p.author, '')) AND r.id NOT IN (SELECT id FROM read_parquet('{templates}'))""")
     # The families in which the comment carries a relevant flair of the user's own group (step 13's level 1).
     pairs = con.execute("""SELECT DISTINCT subreddit, flair_text FROM mine
@@ -105,12 +99,11 @@ def build(con: duckdb.DuckDBPyConnection, texts: str, posts: str, discussions: s
                u.groups, u.route, coalesce(y.groups, []) AS layer_groups, coalesce(b.label, 'ambiguous') AS language,
                coalesce(f.shown, []) AS shown, m.group_subreddit,
                nullif(trim(regexp_replace(m.flair_text, '[​‌‍﻿]', '', 'g')), '') IS NOT NULL AS any_flair,
-               o.id IS NOT NULL AS with_op, e.id IS NOT NULL AS study_comment, m.he, m.she, m.they, m.chars, s.discussion_ids
+               m.tokens, e.id IS NOT NULL AS study_comment, m.chars, s.discussion_ids
         FROM mine m
         JOIN users u USING (author)
         JOIN shown_in s USING (id)
         LEFT JOIN shown_families f USING (id)
-        LEFT JOIN (SELECT DISTINCT id FROM read_parquet('{op_ids}')) o USING (id)
         LEFT JOIN (SELECT DISTINCT {BASE36.format('cid')} AS id
                    FROM (SELECT unnest(study_comments) AS cid FROM read_parquet('{discussions}'))) e USING (id)
         LEFT JOIN read_parquet('{layer}') y ON y.author = m.author
@@ -122,7 +115,7 @@ def build(con: duckdb.DuckDBPyConnection, texts: str, posts: str, discussions: s
 
 
 def count_rows(con: duckdb.DuckDBPyConnection, span: str = "month") -> list[tuple]:
-    """(period, kind, column, users, comments, with OP, with a pronoun, with the flair) for every column of the table.
+    """(period, kind, column, users, comments, "OP" tokens, with the flair) for every column of the table.
 
     span: the SQL expression of the period ("month", "substr(month, 1, 4)" for years, "'all'").
     The columns (decisions of the author of 2026-11-26, ../decisions_taken.txt):
@@ -138,7 +131,7 @@ def count_rows(con: duckdb.DuckDBPyConnection, span: str = "month") -> list[tupl
                               f"WHEN {name} LIKE 'political\\_%' ESCAPE '\\' THEN 'political' "
                               f"WHEN {name} LIKE 'gender\\_%' ESCAPE '\\' THEN 'gender' WHEN {name} LIKE 'age\\_%' ESCAPE '\\' THEN 'age' "
                               f"ELSE '' END")
-    cells = "count(DISTINCT author), count(*), count(*) FILTER (WHERE with_op), count(*) FILTER (WHERE he OR she OR they)"
+    cells = "count(DISTINCT author), count(*), sum(tokens)"
     return con.execute(f"""
         SELECT {span} AS period, 'flair group' AS kind, g AS col, {cells}, count(*) FILTER (WHERE list_contains(shown, {family_of('g')}))
         FROM (SELECT unnest(groups) AS g, * FROM targets) WHERE g <> 'baseline' GROUP BY ALL
@@ -154,30 +147,27 @@ def count_rows(con: duckdb.DuckDBPyConnection, span: str = "month") -> list[tupl
         ORDER BY 1, 2, 3""").fetchall()
 
 
-HEADER = "kind\tcolumn\tusers\tcomments\twith 'OP'\twith a third-person pronoun\twith the flair of the family"
+HEADER = "kind\tcolumn\tusers\tcomments\t'OP' tokens\twith the flair of the family"
 
 
 def summary(con: duckdb.DuckDBPyConnection) -> list[str]:
     one = lambda query: con.execute(query).fetchone()  # noqa: E731
-    total, users, with_op, seeds, pronoun, both = one("""
-        SELECT count(*), count(DISTINCT author), count(*) FILTER (WHERE with_op), count(*) FILTER (WHERE study_comment),
-               count(*) FILTER (WHERE he OR she OR they), count(*) FILTER (WHERE with_op AND (he OR she OR they)) FROM targets""")
+    total, users, tokens, seeds, several = one("""
+        SELECT count(*), count(DISTINCT author), sum(tokens), count(*) FILTER (WHERE study_comment), count(*) FILTER (WHERE tokens > 1)
+        FROM targets""")
     lines = [f"Run of {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC.",
-             f"Target comments (shown in the discussions, by a user of step 10's table, not by the post's author, no template): {total:,}, by {users:,} users.",
-             f"With 'OP': {with_op:,} (study comments of step 8: {seeds:,}). With a third-person pronoun (he, she or they): {pronoun:,}; "
-             f"with 'OP' and such a pronoun: {both:,}.",
-             f"In {one('SELECT count(DISTINCT d) FROM (SELECT unnest(discussion_ids) AS d FROM targets)')[0]:,} discussions; "
-             f"{one('SELECT count(DISTINCT d) FROM (SELECT unnest(discussion_ids) AS d FROM targets WHERE he OR she OR they)')[0]:,} of them "
-             "show a target comment with a third-person pronoun.",
+             f"Target comments (with 'OP', shown in the discussions, by a user of step 10's table, not by the post's author, no template): "
+             f"{total:,}, by {users:,} users.",
+             f"'OP' tokens: {tokens:,}; comments with more than one: {several:,}. Study comments of step 8: {seeds:,}.",
+             f"In {one('SELECT count(DISTINCT d) FROM (SELECT unnest(discussion_ids) AS d FROM targets)')[0]:,} discussions.",
              "", "All years", HEADER]
     for _, kind, column, *cells in count_rows(con, "'all'"):
         lines.append(f"{kind}\t{column}\t" + "\t".join(f"{cell:,}" for cell in cells))
     lines += ["", "Per year", "year\t" + HEADER]
     for year, kind, column, *cells in count_rows(con, "substr(month, 1, 4)"):
         lines.append(f"{year}\t{kind}\t{column}\t" + "\t".join(f"{cell:,}" for cell in cells))
-    lines += ["", "By language label of step 9 (comments, with 'OP', with a third-person pronoun, users)"]
-    for label, *cells in con.execute("""SELECT language, count(*), count(*) FILTER (WHERE with_op), count(*) FILTER (WHERE he OR she OR they),
-                                               count(DISTINCT author) FROM targets GROUP BY 1 ORDER BY 1""").fetchall():
+    lines += ["", "By language label of step 9 (comments, 'OP' tokens, users)"]
+    for label, *cells in con.execute("""SELECT language, count(*), sum(tokens), count(DISTINCT author) FROM targets GROUP BY 1 ORDER BY 1""").fetchall():
         lines.append(f"{label}\t" + "\t".join(f"{cell:,}" for cell in cells))
     return lines
 

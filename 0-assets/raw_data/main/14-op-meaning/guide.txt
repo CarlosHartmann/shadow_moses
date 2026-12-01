@@ -1,0 +1,18 @@
+What does "OP" mean here?
+
+The study is about how commenters refer back to "OP" when "OP" stands for the original poster: the person who wrote the post under which the comment stands. Every other use of "OP" is taken out before anything else is annotated. A comment stays in the study if at least one of its "OP" tokens means the original poster.
+
+Each row of the sheet "tokens" is one "OP" in a comment, written as [[OP]] in the text of the comment. A comment with several "OP" has one row for each; they can mean different things. Choose the meaning in the column "meaning":
+
+- poster: the person who wrote this post. Also when that person is spoken to ("Good luck, OP!"), in "OP's", and in "I'm not OP" or "Not OP, but ..." when the writer says that they are not the author of the post.
+- post: the original post itself, not the person ("as it says in the OP", "read the OP again", "the stickied OP").
+- other_person: a person who is not the author of this post. The writer of another comment (the "OP" of a comment thread, or "Not OP, but ..." under a question that was put to a commenter); the writer of a post that this post links to, quotes, crossposts or shows in a screenshot (for instance the person asking for advice in a bestoflegaladvice thread); a character in a story; the writer of the comment speaking of themselves as "OP".
+- overpowered: the adjective from games ("this card is OP", "way too OP").
+- other: anything else (the opening of an anime, an operation, an operator, a name, a product, code), and "an OP" that means original posters in general.
+- unclear: you cannot tell which of these it is, even with the discussion.
+
+How to work
+- The columns to the left of the comment give the subreddit, the title of the post and what the comment answers (the post, or the comment above it). Often that is enough. Where it is not, the whole discussion is in the sheet "texts" under the same item, and the link opens the comment on Reddit (where it may have been deleted since).
+- The rows are in a random order. You can stop after any row: the rows up to there are a random sample.
+- The column "note" is for anything worth knowing: a doubt, or a case that these descriptions do not settle or settle wrongly. Your reading is the standard. Where you would decide differently from a description, decide as you see fit and say so in the note; the description is then changed.
+- The workbook shows nobody else's answers.

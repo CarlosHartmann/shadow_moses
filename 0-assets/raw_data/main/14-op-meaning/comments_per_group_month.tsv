@@ -1,0 +1,3310 @@
+month	kind	column	users	comments	'OP' tokens	with the flair of the family
+2010-01	baseline	baseline	152	172	204	0
+2010-01	baseline	baseline, nothing known	34	39	48	0
+2010-01	flair group	age_X	15	28	32	0
+2010-01	flair group	age_boomer	4	6	7	0
+2010-01	flair group	age_millennial	19	29	32	0
+2010-01	flair group	age_old	19	34	39	0
+2010-01	flair group	age_young	19	29	32	0
+2010-01	flair group	gender_female	16	32	36	0
+2010-01	flair group	gender_male	39	70	75	0
+2010-01	flair group	gender_political_progressive	4	6	6	0
+2010-01	flair group	political_conservative	5	5	5	0
+2010-01	flair group	political_progressive	7	15	16	1
+2010-01	known, not shown	age_X	35	52	63	0
+2010-01	known, not shown	age_boomer	6	7	8	0
+2010-01	known, not shown	age_millennial	86	118	128	0
+2010-01	known, not shown	age_old	41	59	71	0
+2010-01	known, not shown	age_young	86	118	128	0
+2010-01	known, not shown	gender_female	17	19	23	0
+2010-01	known, not shown	gender_male	107	134	156	0
+2010-02	baseline	baseline	173	185	224	0
+2010-02	baseline	baseline, nothing known	44	46	53	0
+2010-02	flair group	age_X	14	36	38	0
+2010-02	flair group	age_Z	1	1	1	0
+2010-02	flair group	age_boomer	2	3	3	0
+2010-02	flair group	age_millennial	13	19	22	0
+2010-02	flair group	age_old	16	39	41	0
+2010-02	flair group	age_young	14	20	23	0
+2010-02	flair group	gender_female	21	43	45	0
+2010-02	flair group	gender_male	31	50	52	0
+2010-02	flair group	gender_political_progressive	4	5	6	0
+2010-02	flair group	political_conservative	4	5	5	1
+2010-02	flair group	political_progressive	13	29	35	0
+2010-02	known, not shown	age_X	43	51	63	0
+2010-02	known, not shown	age_boomer	7	12	12	0
+2010-02	known, not shown	age_millennial	103	146	171	0
+2010-02	known, not shown	age_old	50	63	75	0
+2010-02	known, not shown	age_young	103	146	171	0
+2010-02	known, not shown	gender_female	18	21	22	0
+2010-02	known, not shown	gender_male	121	160	197	0
+2010-03	baseline	baseline	200	236	278	0
+2010-03	baseline	baseline, nothing known	58	70	80	0
+2010-03	flair group	age_X	15	41	47	0
+2010-03	flair group	age_Z	2	3	3	0
+2010-03	flair group	age_boomer	2	4	5	0
+2010-03	flair group	age_millennial	15	29	31	0
+2010-03	flair group	age_old	17	45	52	0
+2010-03	flair group	age_young	17	32	34	0
+2010-03	flair group	gender_female	17	33	40	0
+2010-03	flair group	gender_male	43	70	76	0
+2010-03	flair group	gender_political_conservative	2	2	2	0
+2010-03	flair group	gender_political_progressive	3	4	4	0
+2010-03	flair group	political_conservative	7	9	9	0
+2010-03	flair group	political_progressive	12	35	40	0
+2010-03	known, not shown	age_X	47	63	68	0
+2010-03	known, not shown	age_Z	1	1	1	0
+2010-03	known, not shown	age_boomer	4	5	5	0
+2010-03	known, not shown	age_millennial	119	164	201	0
+2010-03	known, not shown	age_old	51	68	73	0
+2010-03	known, not shown	age_young	120	165	202	0
+2010-03	known, not shown	gender_female	26	35	40	0
+2010-03	known, not shown	gender_male	122	179	216	0
+2010-04	baseline	baseline	199	222	249	0
+2010-04	baseline	baseline, nothing known	52	57	62	0
+2010-04	flair group	age_X	12	37	38	0
+2010-04	flair group	age_boomer	3	7	8	0
+2010-04	flair group	age_millennial	20	32	34	0
+2010-04	flair group	age_old	15	44	46	0
+2010-04	flair group	age_young	20	32	34	0
+2010-04	flair group	gender_female	22	39	46	0
+2010-04	flair group	gender_male	47	85	88	0
+2010-04	flair group	gender_political_conservative	1	1	1	0
+2010-04	flair group	gender_political_progressive	4	6	7	0
+2010-04	flair group	political_conservative	7	8	8	0
+2010-04	flair group	political_progressive	15	36	42	0
+2010-04	known, not shown	age_X	52	65	81	0
+2010-04	known, not shown	age_boomer	8	9	9	0
+2010-04	known, not shown	age_millennial	125	178	196	0
+2010-04	known, not shown	age_old	60	74	90	0
+2010-04	known, not shown	age_young	125	178	196	0
+2010-04	known, not shown	gender_female	37	43	47	0
+2010-04	known, not shown	gender_male	123	172	194	0
+2010-05	baseline	baseline	235	273	351	0
+2010-05	baseline	baseline, nothing known	56	57	60	0
+2010-05	flair group	age_X	17	45	50	0
+2010-05	flair group	age_boomer	2	3	5	0
+2010-05	flair group	age_millennial	18	35	41	0
+2010-05	flair group	age_old	19	48	55	0
+2010-05	flair group	age_young	18	35	41	0
+2010-05	flair group	gender_female	28	60	69	0
+2010-05	flair group	gender_male	52	97	110	0
+2010-05	flair group	gender_political_conservative	2	2	2	0
+2010-05	flair group	gender_political_progressive	6	10	12	0
+2010-05	flair group	political_conservative	6	9	10	0
+2010-05	flair group	political_progressive	17	26	27	0
+2010-05	known, not shown	age_X	54	71	87	0
+2010-05	known, not shown	age_boomer	4	13	16	0
+2010-05	known, not shown	age_millennial	158	223	292	0
+2010-05	known, not shown	age_old	59	85	104	0
+2010-05	known, not shown	age_young	158	223	292	0
+2010-05	known, not shown	gender_female	36	45	54	0
+2010-05	known, not shown	gender_male	156	211	282	0
+2010-06	baseline	baseline	239	284	342	0
+2010-06	baseline	baseline, nothing known	66	74	84	0
+2010-06	flair group	age_X	18	41	52	0
+2010-06	flair group	age_Z	2	3	4	0
+2010-06	flair group	age_boomer	4	16	22	0
+2010-06	flair group	age_millennial	24	54	62	0
+2010-06	flair group	age_old	23	58	75	0
+2010-06	flair group	age_young	26	57	66	0
+2010-06	flair group	gender_female	25	59	67	0
+2010-06	flair group	gender_male	54	92	105	0
+2010-06	flair group	gender_political_progressive	7	8	8	0
+2010-06	flair group	political_conservative	4	10	13	0
+2010-06	flair group	political_progressive	13	38	46	0
+2010-06	known, not shown	age_X	45	65	78	0
+2010-06	known, not shown	age_boomer	10	19	21	0
+2010-06	known, not shown	age_millennial	138	201	238	0
+2010-06	known, not shown	age_old	55	84	99	0
+2010-06	known, not shown	age_young	138	201	238	0
+2010-06	known, not shown	gender_female	50	65	80	0
+2010-06	known, not shown	gender_male	139	218	263	0
+2010-07	baseline	baseline	299	347	412	0
+2010-07	baseline	baseline, nothing known	73	83	93	0
+2010-07	flair group	age_X	21	40	43	0
+2010-07	flair group	age_boomer	2	14	16	0
+2010-07	flair group	age_millennial	34	60	64	0
+2010-07	flair group	age_old	24	56	61	0
+2010-07	flair group	age_young	34	60	64	0
+2010-07	flair group	gender_female	31	76	84	1
+2010-07	flair group	gender_male	65	119	129	0
+2010-07	flair group	gender_political_conservative	2	2	2	0
+2010-07	flair group	gender_political_progressive	9	15	17	1
+2010-07	flair group	political_conservative	6	9	9	0
+2010-07	flair group	political_progressive	13	26	27	0
+2010-07	known, not shown	age_X	71	104	119	0
+2010-07	known, not shown	age_boomer	10	19	20	0
+2010-07	known, not shown	age_millennial	173	246	282	0
+2010-07	known, not shown	age_old	81	123	139	0
+2010-07	known, not shown	age_young	173	246	282	0
+2010-07	known, not shown	gender_female	42	54	69	0
+2010-07	known, not shown	gender_male	184	243	284	0
+2010-08	baseline	baseline	343	420	494	0
+2010-08	baseline	baseline, nothing known	88	97	114	0
+2010-08	flair group	age_X	17	47	57	0
+2010-08	flair group	age_boomer	3	12	12	0
+2010-08	flair group	age_millennial	33	79	86	0
+2010-08	flair group	age_old	21	60	70	0
+2010-08	flair group	age_young	33	79	86	0
+2010-08	flair group	gender_female	37	101	117	1
+2010-08	flair group	gender_male	64	169	218	0
+2010-08	flair group	gender_political_conservative	2	3	3	0
+2010-08	flair group	gender_political_progressive	7	23	27	0
+2010-08	flair group	political_conservative	11	23	23	0
+2010-08	flair group	political_progressive	20	47	50	0
+2010-08	known, not shown	age_X	68	111	135	0
+2010-08	known, not shown	age_boomer	11	23	26	0
+2010-08	known, not shown	age_millennial	206	339	405	0
+2010-08	known, not shown	age_old	79	134	161	0
+2010-08	known, not shown	age_young	206	339	405	0
+2010-08	known, not shown	gender_female	41	70	81	0
+2010-08	known, not shown	gender_male	234	328	375	0
+2010-09	baseline	baseline	353	424	510	0
+2010-09	baseline	baseline, nothing known	91	102	120	0
+2010-09	flair group	age_X	24	47	53	0
+2010-09	flair group	age_Z	1	1	1	0
+2010-09	flair group	age_boomer	4	4	5	0
+2010-09	flair group	age_millennial	47	106	139	0
+2010-09	flair group	age_old	28	51	58	0
+2010-09	flair group	age_young	48	107	140	0
+2010-09	flair group	gender_female	36	92	108	0
+2010-09	flair group	gender_male	86	191	232	0
+2010-09	flair group	gender_political_conservative	3	4	5	0
+2010-09	flair group	gender_political_progressive	11	27	36	0
+2010-09	flair group	political_conservative	14	25	26	0
+2010-09	flair group	political_progressive	16	29	34	0
+2010-09	known, not shown	age_X	89	131	170	0
+2010-09	known, not shown	age_boomer	9	24	26	0
+2010-09	known, not shown	age_millennial	217	319	364	0
+2010-09	known, not shown	age_old	98	155	196	0
+2010-09	known, not shown	age_young	217	319	364	0
+2010-09	known, not shown	gender_female	51	67	74	0
+2010-09	known, not shown	gender_male	242	314	372	0
+2010-10	baseline	baseline	478	537	635	0
+2010-10	baseline	baseline, nothing known	126	135	154	0
+2010-10	flair group	age_X	29	60	72	0
+2010-10	flair group	age_boomer	4	8	9	0
+2010-10	flair group	age_millennial	46	101	113	0
+2010-10	flair group	age_old	35	74	87	0
+2010-10	flair group	age_young	46	101	113	0
+2010-10	flair group	gender_female	48	133	144	0
+2010-10	flair group	gender_male	92	201	225	0
+2010-10	flair group	gender_political_conservative	4	5	5	0
+2010-10	flair group	gender_political_progressive	12	34	38	0
+2010-10	flair group	political_conservative	13	21	26	0
+2010-10	flair group	political_progressive	28	56	64	0
+2010-10	known, not shown	age_X	100	157	181	0
+2010-10	known, not shown	age_Z	1	2	5	0
+2010-10	known, not shown	age_boomer	17	37	42	0
+2010-10	known, not shown	age_millennial	283	406	471	0
+2010-10	known, not shown	age_old	117	194	223	0
+2010-10	known, not shown	age_young	284	408	476	0
+2010-10	known, not shown	gender_female	56	74	86	0
+2010-10	known, not shown	gender_male	320	413	495	0
+2010-11	baseline	baseline	494	584	683	0
+2010-11	baseline	baseline, nothing known	120	144	171	0
+2010-11	flair group	age_X	37	71	77	0
+2010-11	flair group	age_Z	2	3	3	0
+2010-11	flair group	age_boomer	4	7	8	0
+2010-11	flair group	age_millennial	39	94	106	0
+2010-11	flair group	age_old	43	86	94	0
+2010-11	flair group	age_young	41	97	109	0
+2010-11	flair group	gender_female	47	161	180	0
+2010-11	flair group	gender_male	106	217	254	0
+2010-11	flair group	gender_political_conservative	7	10	10	0
+2010-11	flair group	gender_political_progressive	16	38	41	3
+2010-11	flair group	political_conservative	16	32	34	0
+2010-11	flair group	political_progressive	27	58	69	1
+2010-11	known, not shown	age_X	113	194	221	0
+2010-11	known, not shown	age_boomer	12	33	43	0
+2010-11	known, not shown	age_millennial	297	438	514	0
+2010-11	known, not shown	age_old	129	231	268	0
+2010-11	known, not shown	age_young	297	438	514	0
+2010-11	known, not shown	gender_female	85	126	151	0
+2010-11	known, not shown	gender_male	291	386	433	0
+2010-12	baseline	baseline	566	679	809	0
+2010-12	baseline	baseline, nothing known	137	153	174	0
+2010-12	flair group	age_X	35	82	93	0
+2010-12	flair group	age_Z	3	3	3	0
+2010-12	flair group	age_boomer	7	12	13	0
+2010-12	flair group	age_millennial	45	103	112	0
+2010-12	flair group	age_old	44	109	126	0
+2010-12	flair group	age_young	48	106	115	0
+2010-12	flair group	gender_female	67	140	149	0
+2010-12	flair group	gender_male	116	232	254	0
+2010-12	flair group	gender_political_conservative	8	16	18	0
+2010-12	flair group	gender_political_progressive	15	34	41	1
+2010-12	flair group	political_conservative	14	38	47	1
+2010-12	flair group	political_progressive	33	68	73	1
+2010-12	known, not shown	age_X	126	191	220	0
+2010-12	known, not shown	age_Z	1	4	6	0
+2010-12	known, not shown	age_boomer	13	27	29	0
+2010-12	known, not shown	age_millennial	365	550	643	0
+2010-12	known, not shown	age_old	140	219	250	0
+2010-12	known, not shown	age_young	366	554	649	0
+2010-12	known, not shown	gender_female	95	149	184	0
+2010-12	known, not shown	gender_male	355	511	600	0
+2011-01	baseline	baseline	615	749	912	0
+2011-01	baseline	baseline, nothing known	158	173	205	0
+2011-01	flair group	age_X	33	83	97	0
+2011-01	flair group	age_Z	3	4	4	0
+2011-01	flair group	age_boomer	3	13	14	0
+2011-01	flair group	age_millennial	51	113	128	0
+2011-01	flair group	age_old	39	104	120	0
+2011-01	flair group	age_silent	1	1	1	0
+2011-01	flair group	age_young	54	117	132	0
+2011-01	flair group	gender_female	73	213	270	1
+2011-01	flair group	gender_male	128	284	327	0
+2011-01	flair group	gender_political_conservative	6	22	25	0
+2011-01	flair group	gender_political_progressive	16	43	44	1
+2011-01	flair group	political_conservative	16	46	47	0
+2011-01	flair group	political_progressive	35	84	94	1
+2011-01	known, not shown	age_X	140	259	328	0
+2011-01	known, not shown	age_boomer	13	28	31	0
+2011-01	known, not shown	age_millennial	376	640	756	0
+2011-01	known, not shown	age_old	154	289	361	0
+2011-01	known, not shown	age_young	376	640	756	0
+2011-01	known, not shown	gender_female	100	160	192	0
+2011-01	known, not shown	gender_male	370	558	663	0
+2011-02	baseline	baseline	590	704	866	0
+2011-02	baseline	baseline, nothing known	164	175	192	0
+2011-02	flair group	age_X	32	66	79	0
+2011-02	flair group	age_Z	2	2	2	0
+2011-02	flair group	age_boomer	4	12	17	0
+2011-02	flair group	age_millennial	43	83	96	0
+2011-02	flair group	age_old	38	85	103	0
+2011-02	flair group	age_young	45	85	98	0
+2011-02	flair group	gender_female	60	136	152	2
+2011-02	flair group	gender_male	117	238	270	0
+2011-02	flair group	gender_political_conservative	11	24	24	0
+2011-02	flair group	gender_political_progressive	15	29	33	3
+2011-02	flair group	political_conservative	14	40	43	0
+2011-02	flair group	political_progressive	28	61	70	0
+2011-02	known, not shown	age_X	125	202	243	0
+2011-02	known, not shown	age_Z	2	6	6	0
+2011-02	known, not shown	age_boomer	17	39	45	0
+2011-02	known, not shown	age_millennial	353	520	603	0
+2011-02	known, not shown	age_old	143	242	289	0
+2011-02	known, not shown	age_young	355	526	609	0
+2011-02	known, not shown	gender_female	92	150	193	0
+2011-02	known, not shown	gender_male	351	482	582	0
+2011-03	baseline	baseline	715	838	966	0
+2011-03	baseline	baseline, nothing known	195	213	241	0
+2011-03	flair group	age_X	39	84	92	0
+2011-03	flair group	age_Z	4	8	8	0
+2011-03	flair group	age_boomer	7	16	18	0
+2011-03	flair group	age_millennial	67	120	137	0
+2011-03	flair group	age_old	48	104	115	0
+2011-03	flair group	age_young	71	128	145	0
+2011-03	flair group	gender_female	79	208	243	4
+2011-03	flair group	gender_male	139	284	310	0
+2011-03	flair group	gender_political_conservative	14	34	40	0
+2011-03	flair group	gender_political_progressive	14	35	44	1
+2011-03	flair group	political_conservative	18	41	44	0
+2011-03	flair group	political_progressive	42	87	92	1
+2011-03	known, not shown	age_X	135	222	258	0
+2011-03	known, not shown	age_Z	2	5	6	0
+2011-03	known, not shown	age_boomer	12	18	21	0
+2011-03	known, not shown	age_millennial	456	701	799	0
+2011-03	known, not shown	age_old	149	242	282	0
+2011-03	known, not shown	age_silent	1	1	2	0
+2011-03	known, not shown	age_young	458	706	805	0
+2011-03	known, not shown	gender_female	108	144	174	0
+2011-03	known, not shown	gender_male	456	614	700	0
+2011-04	baseline	baseline	701	809	970	0
+2011-04	baseline	baseline, nothing known	185	197	224	0
+2011-04	flair group	age_X	34	63	68	0
+2011-04	flair group	age_Z	7	8	9	0
+2011-04	flair group	age_boomer	4	6	6	0
+2011-04	flair group	age_millennial	56	91	102	0
+2011-04	flair group	age_old	40	75	80	0
+2011-04	flair group	age_silent	1	1	1	0
+2011-04	flair group	age_young	63	99	111	0
+2011-04	flair group	gender_female	74	173	193	1
+2011-04	flair group	gender_male	130	251	281	0
+2011-04	flair group	gender_political_conservative	11	18	18	0
+2011-04	flair group	gender_political_progressive	17	28	28	0
+2011-04	flair group	political_conservative	18	48	53	3
+2011-04	flair group	political_progressive	43	89	101	1
+2011-04	known, not shown	age_X	121	188	226	0
+2011-04	known, not shown	age_Z	1	1	1	0
+2011-04	known, not shown	age_boomer	13	20	22	0
+2011-04	known, not shown	age_millennial	480	721	834	0
+2011-04	known, not shown	age_old	134	208	248	0
+2011-04	known, not shown	age_young	481	722	835	0
+2011-04	known, not shown	gender_female	88	125	172	0
+2011-04	known, not shown	gender_male	454	588	686	0
+2011-05	baseline	baseline	791	937	1129	0
+2011-05	baseline	baseline, nothing known	196	224	280	0
+2011-05	flair group	age_X	34	78	98	0
+2011-05	flair group	age_Z	3	4	7	0
+2011-05	flair group	age_boomer	4	14	16	0
+2011-05	flair group	age_millennial	63	132	151	0
+2011-05	flair group	age_old	39	94	117	0
+2011-05	flair group	age_young	66	136	158	0
+2011-05	flair group	gender_female	90	245	279	2
+2011-05	flair group	gender_male	158	346	409	0
+2011-05	flair group	gender_political_conservative	16	26	30	0
+2011-05	flair group	gender_political_progressive	17	32	35	0
+2011-05	flair group	political_conservative	18	45	47	0
+2011-05	flair group	political_progressive	49	95	105	1
+2011-05	known, not shown	age_X	145	271	311	0
+2011-05	known, not shown	age_Z	1	3	4	0
+2011-05	known, not shown	age_boomer	11	18	18	0
+2011-05	known, not shown	age_millennial	538	794	916	0
+2011-05	known, not shown	age_old	157	290	331	0
+2011-05	known, not shown	age_young	539	797	920	0
+2011-05	known, not shown	gender_female	119	160	186	0
+2011-05	known, not shown	gender_male	505	680	809	0
+2011-06	baseline	baseline	864	1003	1152	0
+2011-06	baseline	baseline, nothing known	223	243	270	0
+2011-06	flair group	age_X	44	103	116	0
+2011-06	flair group	age_Z	8	8	8	0
+2011-06	flair group	age_boomer	7	17	17	0
+2011-06	flair group	age_millennial	88	191	219	0
+2011-06	flair group	age_old	52	125	138	0
+2011-06	flair group	age_young	96	199	227	0
+2011-06	flair group	gender_female	105	269	296	2
+2011-06	flair group	gender_male	179	416	472	1
+2011-06	flair group	gender_political_conservative	15	59	73	0
+2011-06	flair group	gender_political_progressive	22	58	79	2
+2011-06	flair group	political_conservative	18	56	67	0
+2011-06	flair group	political_progressive	41	88	95	1
+2011-06	known, not shown	age_X	153	246	287	0
+2011-06	known, not shown	age_Z	2	13	23	0
+2011-06	known, not shown	age_boomer	22	31	31	0
+2011-06	known, not shown	age_millennial	574	942	1091	0
+2011-06	known, not shown	age_old	175	277	318	0
+2011-06	known, not shown	age_young	576	955	1114	0
+2011-06	known, not shown	gender_female	142	213	262	0
+2011-06	known, not shown	gender_male	499	686	786	0
+2011-07	baseline	baseline	1022	1181	1346	0
+2011-07	baseline	baseline, nothing known	264	287	314	0
+2011-07	flair group	age_X	46	100	110	0
+2011-07	flair group	age_Z	14	15	17	0
+2011-07	flair group	age_boomer	5	20	23	0
+2011-07	flair group	age_millennial	97	225	246	0
+2011-07	flair group	age_old	52	124	143	0
+2011-07	flair group	age_young	111	240	263	0
+2011-07	flair group	gender_female	107	272	314	3
+2011-07	flair group	gender_male	195	478	520	1
+2011-07	flair group	gender_political_conservative	15	35	37	0
+2011-07	flair group	gender_political_progressive	30	77	94	2
+2011-07	flair group	political_conservative	19	54	57	3
+2011-07	flair group	political_progressive	53	121	126	1
+2011-07	known, not shown	age_X	166	273	319	0
+2011-07	known, not shown	age_Z	1	2	3	0
+2011-07	known, not shown	age_boomer	16	35	39	0
+2011-07	known, not shown	age_millennial	667	1038	1161	0
+2011-07	known, not shown	age_old	183	309	359	0
+2011-07	known, not shown	age_silent	1	1	1	0
+2011-07	known, not shown	age_young	668	1040	1164	0
+2011-07	known, not shown	gender_female	161	210	250	0
+2011-07	known, not shown	gender_male	630	851	955	0
+2011-08	baseline	baseline	1115	1289	1513	0
+2011-08	baseline	baseline, nothing known	329	377	434	0
+2011-08	flair group	age_X	55	131	156	0
+2011-08	flair group	age_Z	22	29	31	0
+2011-08	flair group	age_boomer	4	6	6	0
+2011-08	flair group	age_millennial	123	245	275	1
+2011-08	flair group	age_old	61	144	169	0
+2011-08	flair group	age_young	145	274	306	1
+2011-08	flair group	gender_female	121	270	298	3
+2011-08	flair group	gender_male	256	584	667	0
+2011-08	flair group	gender_political_conservative	15	38	44	0
+2011-08	flair group	gender_political_progressive	30	81	97	3
+2011-08	flair group	political_conservative	21	46	47	0
+2011-08	flair group	political_progressive	54	131	140	0
+2011-08	known, not shown	age_X	165	267	304	0
+2011-08	known, not shown	age_Z	4	6	6	0
+2011-08	known, not shown	age_boomer	26	44	69	0
+2011-08	known, not shown	age_millennial	725	1128	1275	0
+2011-08	known, not shown	age_old	192	312	374	0
+2011-08	known, not shown	age_young	729	1134	1281	0
+2011-08	known, not shown	gender_female	161	211	243	0
+2011-08	known, not shown	gender_male	658	892	1050	0
+2011-09	baseline	baseline	1185	1418	1672	0
+2011-09	baseline	baseline, nothing known	308	347	396	0
+2011-09	flair group	age_X	53	133	165	0
+2011-09	flair group	age_Z	23	35	36	0
+2011-09	flair group	age_boomer	4	11	14	0
+2011-09	flair group	age_millennial	111	236	272	0
+2011-09	flair group	age_old	59	150	185	0
+2011-09	flair group	age_young	134	271	308	0
+2011-09	flair group	gender_female	150	374	454	10
+2011-09	flair group	gender_male	259	576	657	0
+2011-09	flair group	gender_political_conservative	22	47	48	0
+2011-09	flair group	gender_political_progressive	32	68	81	9
+2011-09	flair group	political_conservative	31	66	75	1
+2011-09	flair group	political_progressive	61	150	169	1
+2011-09	known, not shown	age_X	213	339	380	0
+2011-09	known, not shown	age_Z	2	3	3	0
+2011-09	known, not shown	age_boomer	22	40	50	0
+2011-09	known, not shown	age_millennial	830	1316	1558	0
+2011-09	known, not shown	age_old	235	379	430	0
+2011-09	known, not shown	age_young	833	1322	1564	0
+2011-09	known, not shown	gender_female	175	253	301	0
+2011-09	known, not shown	gender_male	739	1010	1197	0
+2011-10	baseline	baseline	1308	1545	1818	0
+2011-10	baseline	baseline, nothing known	356	383	451	0
+2011-10	flair group	age_X	59	132	149	0
+2011-10	flair group	age_Z	34	53	59	0
+2011-10	flair group	age_boomer	4	19	22	0
+2011-10	flair group	age_millennial	145	297	329	0
+2011-10	flair group	age_old	66	160	181	0
+2011-10	flair group	age_silent	1	1	1	0
+2011-10	flair group	age_young	179	350	388	0
+2011-10	flair group	gender_female	174	423	501	10
+2011-10	flair group	gender_male	312	673	766	0
+2011-10	flair group	gender_political_conservative	27	66	82	0
+2011-10	flair group	gender_political_progressive	32	74	83	18
+2011-10	flair group	political_conservative	34	100	110	2
+2011-10	flair group	political_progressive	71	215	240	4
+2011-10	known, not shown	age_X	214	383	434	0
+2011-10	known, not shown	age_Z	4	9	9	0
+2011-10	known, not shown	age_boomer	29	71	78	0
+2011-10	known, not shown	age_millennial	933	1502	1761	0
+2011-10	known, not shown	age_old	244	455	513	0
+2011-10	known, not shown	age_young	939	1513	1772	0
+2011-10	known, not shown	gender_female	171	249	295	0
+2011-10	known, not shown	gender_male	845	1239	1427	0
+2011-11	baseline	baseline	1278	1512	1800	0
+2011-11	baseline	baseline, nothing known	347	384	435	0
+2011-11	flair group	age_X	57	115	129	1
+2011-11	flair group	age_Z	43	57	61	5
+2011-11	flair group	age_boomer	8	23	24	0
+2011-11	flair group	age_millennial	144	296	345	13
+2011-11	flair group	age_old	66	142	160	1
+2011-11	flair group	age_young	187	353	406	18
+2011-11	flair group	gender_female	184	483	578	4
+2011-11	flair group	gender_male	297	636	720	5
+2011-11	flair group	gender_political_conservative	22	65	68	0
+2011-11	flair group	gender_political_progressive	40	109	134	11
+2011-11	flair group	political_conservative	34	81	89	4
+2011-11	flair group	political_progressive	73	229	273	1
+2011-11	known, not shown	age_X	206	323	376	0
+2011-11	known, not shown	age_Z	4	6	11	0
+2011-11	known, not shown	age_boomer	25	85	93	0
+2011-11	known, not shown	age_millennial	920	1550	1822	0
+2011-11	known, not shown	age_old	232	409	470	0
+2011-11	known, not shown	age_silent	1	1	1	0
+2011-11	known, not shown	age_young	924	1556	1833	0
+2011-11	known, not shown	gender_female	181	253	317	0
+2011-11	known, not shown	gender_male	808	1186	1427	0
+2011-12	baseline	baseline	1404	1666	1950	0
+2011-12	baseline	baseline, nothing known	396	454	505	0
+2011-12	flair group	age_X	57	133	154	0
+2011-12	flair group	age_Z	55	87	90	6
+2011-12	flair group	age_boomer	7	12	14	0
+2011-12	flair group	age_millennial	160	317	345	7
+2011-12	flair group	age_old	66	152	175	0
+2011-12	flair group	age_young	215	404	435	13
+2011-12	flair group	gender_female	212	602	710	5
+2011-12	flair group	gender_male	300	617	688	0
+2011-12	flair group	gender_political_conservative	26	62	72	0
+2011-12	flair group	gender_political_progressive	41	94	109	14
+2011-12	flair group	political_conservative	41	102	120	5
+2011-12	flair group	political_progressive	82	194	199	2
+2011-12	known, not shown	age_X	237	379	448	0
+2011-12	known, not shown	age_Z	2	11	16	0
+2011-12	known, not shown	age_boomer	22	61	64	0
+2011-12	known, not shown	age_millennial	1003	1684	1926	0
+2011-12	known, not shown	age_old	260	441	513	0
+2011-12	known, not shown	age_young	1007	1697	1945	0
+2011-12	known, not shown	gender_female	189	259	302	0
+2011-12	known, not shown	gender_male	920	1302	1506	0
+2012-01	baseline	baseline	1412	1627	1928	0
+2012-01	baseline	baseline, nothing known	420	454	515	0
+2012-01	flair group	age_X	61	144	169	0
+2012-01	flair group	age_Z	71	116	120	13
+2012-01	flair group	age_boomer	9	20	20	0
+2012-01	flair group	age_millennial	194	401	450	17
+2012-01	flair group	age_old	72	181	210	0
+2012-01	flair group	age_young	265	517	570	30
+2012-01	flair group	gender_female	227	566	655	11
+2012-01	flair group	gender_male	365	803	910	6
+2012-01	flair group	gender_political_conservative	26	68	74	0
+2012-01	flair group	gender_political_progressive	43	134	153	20
+2012-01	flair group	political_conservative	28	77	90	5
+2012-01	flair group	political_progressive	83	187	215	4
+2012-01	known, not shown	age_X	226	369	445	0
+2012-01	known, not shown	age_Z	4	8	10	0
+2012-01	known, not shown	age_boomer	29	67	78	0
+2012-01	known, not shown	age_millennial	1046	1750	2034	0
+2012-01	known, not shown	age_old	257	438	526	0
+2012-01	known, not shown	age_young	1050	1758	2044	0
+2012-01	known, not shown	gender_female	170	239	283	0
+2012-01	known, not shown	gender_male	925	1329	1565	0
+2012-02	baseline	baseline	1521	1750	2021	0
+2012-02	baseline	baseline, nothing known	450	475	531	0
+2012-02	flair group	age_X	69	158	182	0
+2012-02	flair group	age_Z	97	148	167	17
+2012-02	flair group	age_boomer	10	18	20	0
+2012-02	flair group	age_millennial	202	384	416	19
+2012-02	flair group	age_old	81	182	210	0
+2012-02	flair group	age_young	299	532	583	36
+2012-02	flair group	gender_female	255	676	812	12
+2012-02	flair group	gender_male	394	838	916	14
+2012-02	flair group	gender_political_conservative	35	75	83	0
+2012-02	flair group	gender_political_progressive	44	95	101	14
+2012-02	flair group	political_conservative	35	83	89	1
+2012-02	flair group	political_progressive	91	210	232	5
+2012-02	known, not shown	age_X	218	389	464	0
+2012-02	known, not shown	age_Z	9	11	11	0
+2012-02	known, not shown	age_boomer	24	75	83	0
+2012-02	known, not shown	age_millennial	1148	1920	2233	0
+2012-02	known, not shown	age_old	246	468	551	0
+2012-02	known, not shown	age_silent	2	2	2	0
+2012-02	known, not shown	age_young	1160	1935	2248	0
+2012-02	known, not shown	gender_female	193	272	327	0
+2012-02	known, not shown	gender_male	991	1384	1600	0
+2012-03	baseline	baseline	1700	1961	2298	0
+2012-03	baseline	baseline, nothing known	468	522	612	0
+2012-03	flair group	age_X	69	161	172	0
+2012-03	flair group	age_Z	118	202	211	27
+2012-03	flair group	age_boomer	10	19	20	0
+2012-03	flair group	age_millennial	240	507	563	43
+2012-03	flair group	age_old	83	190	203	0
+2012-03	flair group	age_silent	1	2	2	0
+2012-03	flair group	age_young	358	709	774	70
+2012-03	flair group	gender_female	289	744	860	17
+2012-03	flair group	gender_male	431	970	1084	21
+2012-03	flair group	gender_political_conservative	36	101	120	0
+2012-03	flair group	gender_political_progressive	47	142	173	13
+2012-03	flair group	political_conservative	46	117	127	7
+2012-03	flair group	political_progressive	95	245	275	5
+2012-03	known, not shown	age_X	236	403	474	0
+2012-03	known, not shown	age_Z	7	12	15	0
+2012-03	known, not shown	age_boomer	26	45	50	0
+2012-03	known, not shown	age_millennial	1335	2290	2652	0
+2012-03	known, not shown	age_old	265	452	528	0
+2012-03	known, not shown	age_silent	2	3	3	0
+2012-03	known, not shown	age_young	1347	2312	2678	0
+2012-03	known, not shown	gender_female	208	324	371	0
+2012-03	known, not shown	gender_male	1161	1640	1863	0
+2012-04	baseline	baseline	2006	2334	2807	0
+2012-04	baseline	baseline, nothing known	565	617	725	0
+2012-04	flair group	age_X	80	225	253	0
+2012-04	flair group	age_Z	169	296	307	49
+2012-04	flair group	age_boomer	7	13	13	0
+2012-04	flair group	age_millennial	283	540	613	33
+2012-04	flair group	age_old	91	244	272	0
+2012-04	flair group	age_young	452	836	920	82
+2012-04	flair group	gender_female	323	849	1010	25
+2012-04	flair group	gender_male	494	1126	1236	20
+2012-04	flair group	gender_political_conservative	30	76	87	0
+2012-04	flair group	gender_political_progressive	58	142	173	12
+2012-04	flair group	political_conservative	48	129	140	10
+2012-04	flair group	political_progressive	120	302	344	4
+2012-04	known, not shown	age_X	259	405	507	0
+2012-04	known, not shown	age_Z	13	20	25	0
+2012-04	known, not shown	age_boomer	29	60	68	0
+2012-04	known, not shown	age_millennial	1548	2644	3063	0
+2012-04	known, not shown	age_old	291	471	581	0
+2012-04	known, not shown	age_young	1568	2675	3101	0
+2012-04	known, not shown	gender_female	265	376	421	0
+2012-04	known, not shown	gender_male	1355	1941	2286	0
+2012-05	baseline	baseline	2259	2642	3129	0
+2012-05	baseline	baseline, nothing known	679	758	855	0
+2012-05	flair group	age_X	79	167	188	0
+2012-05	flair group	age_Z	198	361	389	47
+2012-05	flair group	age_boomer	12	28	29	0
+2012-05	flair group	age_millennial	305	649	724	30
+2012-05	flair group	age_old	92	201	224	0
+2012-05	flair group	age_young	503	1010	1113	77
+2012-05	flair group	gender_female	371	1031	1236	54
+2012-05	flair group	gender_male	557	1350	1526	39
+2012-05	flair group	gender_political_conservative	42	145	170	0
+2012-05	flair group	gender_political_progressive	48	144	176	12
+2012-05	flair group	political_conservative	51	145	158	6
+2012-05	flair group	political_progressive	112	347	416	4
+2012-05	known, not shown	age_X	275	543	667	0
+2012-05	known, not shown	age_Z	9	16	16	0
+2012-05	known, not shown	age_boomer	32	96	113	0
+2012-05	known, not shown	age_millennial	1730	3045	3564	0
+2012-05	known, not shown	age_old	308	642	784	0
+2012-05	known, not shown	age_silent	1	3	4	0
+2012-05	known, not shown	age_young	1753	3080	3600	0
+2012-05	known, not shown	gender_female	253	375	444	0
+2012-05	known, not shown	gender_male	1515	2268	2650	0
+2012-06	baseline	baseline	2356	2774	3270	0
+2012-06	baseline	baseline, nothing known	683	751	846	0
+2012-06	flair group	age_X	83	239	267	0
+2012-06	flair group	age_Z	241	445	477	43
+2012-06	flair group	age_boomer	11	17	20	0
+2012-06	flair group	age_millennial	356	725	792	48
+2012-06	flair group	age_old	96	262	295	0
+2012-06	flair group	age_young	597	1170	1269	91
+2012-06	flair group	gender_female	396	1153	1355	68
+2012-06	flair group	gender_male	609	1416	1576	45
+2012-06	flair group	gender_political_conservative	35	89	95	0
+2012-06	flair group	gender_political_progressive	70	190	208	12
+2012-06	flair group	political_conservative	51	122	128	6
+2012-06	flair group	political_progressive	123	360	403	15
+2012-06	known, not shown	age_X	293	558	663	0
+2012-06	known, not shown	age_Z	10	17	20	0
+2012-06	known, not shown	age_boomer	36	82	98	0
+2012-06	known, not shown	age_millennial	1824	3204	3707	0
+2012-06	known, not shown	age_old	331	648	783	0
+2012-06	known, not shown	age_silent	1	7	20	0
+2012-06	known, not shown	age_young	1846	3250	3757	0
+2012-06	known, not shown	gender_female	295	418	511	0
+2012-06	known, not shown	gender_male	1606	2428	2801	0
+2012-07	baseline	baseline	2832	3259	3899	0
+2012-07	baseline	baseline, nothing known	836	908	1061	0
+2012-07	flair group	age_X	106	237	260	0
+2012-07	flair group	age_Z	340	668	706	68
+2012-07	flair group	age_boomer	13	33	34	0
+2012-07	flair group	age_millennial	400	944	1066	76
+2012-07	flair group	age_old	122	276	301	0
+2012-07	flair group	age_young	740	1612	1772	144
+2012-07	flair group	gender_female	461	1391	1607	133
+2012-07	flair group	gender_male	701	1667	1873	83
+2012-07	flair group	gender_political_conservative	44	130	144	0
+2012-07	flair group	gender_political_progressive	81	241	271	16
+2012-07	flair group	political_conservative	66	170	191	6
+2012-07	flair group	political_progressive	136	420	488	7
+2012-07	known, not shown	age_X	320	644	739	0
+2012-07	known, not shown	age_Z	36	49	56	0
+2012-07	known, not shown	age_boomer	39	90	103	0
+2012-07	known, not shown	age_millennial	2125	3762	4383	0
+2012-07	known, not shown	age_old	363	738	846	0
+2012-07	known, not shown	age_silent	3	3	3	0
+2012-07	known, not shown	age_young	2183	3843	4473	0
+2012-07	known, not shown	gender_female	358	557	687	0
+2012-07	known, not shown	gender_male	1910	2922	3348	0
+2012-08	baseline	baseline	3036	3608	4309	0
+2012-08	baseline	baseline, nothing known	924	1023	1155	0
+2012-08	flair group	age_X	97	279	305	0
+2012-08	flair group	age_Z	378	775	830	116
+2012-08	flair group	age_boomer	16	45	47	0
+2012-08	flair group	age_millennial	440	1029	1166	86
+2012-08	flair group	age_old	116	332	360	0
+2012-08	flair group	age_young	818	1804	1996	202
+2012-08	flair group	gender_female	528	1508	1765	128
+2012-08	flair group	gender_male	744	1968	2228	114
+2012-08	flair group	gender_political_conservative	54	159	176	0
+2012-08	flair group	gender_political_progressive	84	220	242	13
+2012-08	flair group	political_conservative	78	202	235	17
+2012-08	flair group	political_progressive	130	415	454	8
+2012-08	known, not shown	age_X	373	718	840	0
+2012-08	known, not shown	age_Z	33	64	68	0
+2012-08	known, not shown	age_boomer	42	84	99	0
+2012-08	known, not shown	age_millennial	2302	4222	4983	0
+2012-08	known, not shown	age_old	416	803	940	0
+2012-08	known, not shown	age_silent	1	1	1	0
+2012-08	known, not shown	age_young	2353	4329	5099	0
+2012-08	known, not shown	gender_female	393	568	690	0
+2012-08	known, not shown	gender_male	2032	3215	3778	0
+2012-09	baseline	baseline	2901	3335	3955	0
+2012-09	baseline	baseline, nothing known	870	958	1131	0
+2012-09	flair group	age_X	98	283	325	0
+2012-09	flair group	age_Z	354	704	736	91
+2012-09	flair group	age_boomer	10	24	27	0
+2012-09	flair group	age_millennial	422	871	961	53
+2012-09	flair group	age_old	111	317	362	0
+2012-09	flair group	age_young	776	1575	1697	144
+2012-09	flair group	gender_female	528	1391	1651	194
+2012-09	flair group	gender_male	743	1870	2079	120
+2012-09	flair group	gender_political_conservative	46	133	153	0
+2012-09	flair group	gender_political_progressive	79	210	244	7
+2012-09	flair group	political_conservative	70	214	255	23
+2012-09	flair group	political_progressive	144	373	427	10
+2012-09	known, not shown	age_X	388	709	837	0
+2012-09	known, not shown	age_Z	31	55	58	0
+2012-09	known, not shown	age_boomer	49	117	144	0
+2012-09	known, not shown	age_millennial	2191	3849	4426	0
+2012-09	known, not shown	age_old	438	827	982	0
+2012-09	known, not shown	age_silent	1	1	1	0
+2012-09	known, not shown	age_young	2238	3943	4525	0
+2012-09	known, not shown	gender_female	384	556	684	0
+2012-09	known, not shown	gender_male	2001	3026	3462	0
+2012-10	baseline	baseline	2987	3443	4020	0
+2012-10	baseline	baseline, nothing known	900	973	1093	0
+2012-10	flair group	age_X	96	247	279	0
+2012-10	flair group	age_Z	378	798	853	119
+2012-10	flair group	age_boomer	14	29	30	0
+2012-10	flair group	age_millennial	448	924	1044	74
+2012-10	flair group	age_old	113	286	319	0
+2012-10	flair group	age_young	826	1722	1897	193
+2012-10	flair group	gender_female	543	1547	1805	184
+2012-10	flair group	gender_male	803	1957	2216	135
+2012-10	flair group	gender_political_conservative	48	160	172	0
+2012-10	flair group	gender_political_progressive	89	244	281	19
+2012-10	flair group	political_conservative	83	231	250	32
+2012-10	flair group	political_progressive	126	348	385	9
+2012-10	known, not shown	age_X	356	741	878	0
+2012-10	known, not shown	age_Z	37	59	66	0
+2012-10	known, not shown	age_boomer	39	107	124	0
+2012-10	known, not shown	age_millennial	2292	4096	4728	0
+2012-10	known, not shown	age_old	398	851	1005	0
+2012-10	known, not shown	age_silent	1	1	1	0
+2012-10	known, not shown	age_young	2344	4173	4812	0
+2012-10	known, not shown	gender_female	361	535	655	0
+2012-10	known, not shown	gender_male	2069	3093	3534	0
+2012-11	baseline	baseline	3023	3441	3948	0
+2012-11	baseline	baseline, nothing known	947	1048	1179	0
+2012-11	flair group	age_X	115	249	305	1
+2012-11	flair group	age_Z	449	885	936	136
+2012-11	flair group	age_boomer	15	44	49	0
+2012-11	flair group	age_millennial	482	1032	1174	71
+2012-11	flair group	age_old	135	315	380	1
+2012-11	flair group	age_silent	1	1	1	0
+2012-11	flair group	age_young	931	1917	2110	207
+2012-11	flair group	gender_female	612	1788	2154	227
+2012-11	flair group	gender_male	849	2019	2297	160
+2012-11	flair group	gender_political_conservative	54	137	154	0
+2012-11	flair group	gender_political_progressive	106	293	336	32
+2012-11	flair group	political_conservative	91	214	236	37
+2012-11	flair group	political_progressive	140	376	431	12
+2012-11	known, not shown	age_X	354	723	829	0
+2012-11	known, not shown	age_Z	47	64	67	0
+2012-11	known, not shown	age_boomer	39	105	126	0
+2012-11	known, not shown	age_millennial	2410	4309	4974	0
+2012-11	known, not shown	age_old	394	829	956	0
+2012-11	known, not shown	age_silent	1	1	1	0
+2012-11	known, not shown	age_young	2482	4415	5088	0
+2012-11	known, not shown	gender_female	361	539	627	0
+2012-11	known, not shown	gender_male	2119	3143	3577	0
+2012-12	baseline	baseline	3458	4021	4707	0
+2012-12	baseline	baseline, nothing known	1081	1191	1328	0
+2012-12	flair group	age_X	117	305	358	0
+2012-12	flair group	age_Z	548	1194	1290	230
+2012-12	flair group	age_boomer	17	40	42	0
+2012-12	flair group	age_millennial	503	1137	1261	146
+2012-12	flair group	age_old	138	364	420	0
+2012-12	flair group	age_young	1051	2331	2551	376
+2012-12	flair group	gender_female	630	1811	2163	201
+2012-12	flair group	gender_male	915	2318	2601	137
+2012-12	flair group	gender_political_conservative	54	126	150	2
+2012-12	flair group	gender_political_progressive	97	256	281	9
+2012-12	flair group	political_conservative	80	227	250	17
+2012-12	flair group	political_progressive	161	418	468	13
+2012-12	known, not shown	age_X	372	721	843	0
+2012-12	known, not shown	age_Z	62	96	104	0
+2012-12	known, not shown	age_boomer	47	109	123	0
+2012-12	known, not shown	age_millennial	2650	4857	5719	0
+2012-12	known, not shown	age_old	420	831	967	0
+2012-12	known, not shown	age_silent	1	1	1	0
+2012-12	known, not shown	age_young	2737	4991	5864	0
+2012-12	known, not shown	gender_female	414	622	738	0
+2012-12	known, not shown	gender_male	2406	3772	4301	0
+2013-01	baseline	baseline	3899	4511	5267	0
+2013-01	baseline	baseline, nothing known	1258	1365	1526	0
+2013-01	flair group	age_X	132	366	424	2
+2013-01	flair group	age_Z	604	1285	1370	182
+2013-01	flair group	age_boomer	17	35	37	0
+2013-01	flair group	age_millennial	572	1325	1495	155
+2013-01	flair group	age_old	152	409	469	2
+2013-01	flair group	age_silent	1	1	1	0
+2013-01	flair group	age_young	1176	2610	2865	337
+2013-01	flair group	gender_female	708	2112	2468	280
+2013-01	flair group	gender_male	1035	2701	3099	227
+2013-01	flair group	gender_political_conservative	63	155	170	6
+2013-01	flair group	gender_political_progressive	116	302	353	23
+2013-01	flair group	political_conservative	86	181	199	6
+2013-01	flair group	political_progressive	164	403	459	35
+2013-01	known, not shown	age_X	472	894	1068	0
+2013-01	known, not shown	age_Z	56	98	110	0
+2013-01	known, not shown	age_boomer	54	88	106	0
+2013-01	known, not shown	age_millennial	2898	5416	6302	0
+2013-01	known, not shown	age_old	529	985	1177	0
+2013-01	known, not shown	age_silent	2	2	2	0
+2013-01	known, not shown	age_young	2977	5543	6441	0
+2013-01	known, not shown	gender_female	492	755	909	0
+2013-01	known, not shown	gender_male	2636	4071	4697	0
+2013-02	baseline	baseline	3411	3925	4596	0
+2013-02	baseline	baseline, nothing known	1131	1230	1352	0
+2013-02	flair group	age_X	128	346	389	1
+2013-02	flair group	age_Z	516	1051	1110	179
+2013-02	flair group	age_boomer	15	40	46	0
+2013-02	flair group	age_millennial	582	1180	1330	120
+2013-02	flair group	age_old	148	394	443	1
+2013-02	flair group	age_silent	2	3	3	0
+2013-02	flair group	age_young	1098	2231	2440	299
+2013-02	flair group	gender_female	722	1953	2248	287
+2013-02	flair group	gender_male	998	2487	2829	204
+2013-02	flair group	gender_political_conservative	61	128	143	7
+2013-02	flair group	gender_political_progressive	117	267	304	14
+2013-02	flair group	political_conservative	77	159	171	6
+2013-02	flair group	political_progressive	154	374	400	14
+2013-02	known, not shown	age_X	395	771	900	0
+2013-02	known, not shown	age_Z	57	82	85	0
+2013-02	known, not shown	age_boomer	37	76	91	0
+2013-02	known, not shown	age_millennial	2685	4853	5629	0
+2013-02	known, not shown	age_old	432	847	991	0
+2013-02	known, not shown	age_young	2763	4958	5737	0
+2013-02	known, not shown	gender_female	464	680	822	0
+2013-02	known, not shown	gender_male	2252	3354	3854	0
+2013-03	baseline	baseline	3976	4585	5395	0
+2013-03	baseline	baseline, nothing known	1253	1400	1633	0
+2013-03	flair group	age_X	130	396	453	2
+2013-03	flair group	age_Z	671	1469	1570	224
+2013-03	flair group	age_boomer	15	51	60	0
+2013-03	flair group	age_millennial	619	1398	1572	128
+2013-03	flair group	age_old	150	456	523	2
+2013-03	flair group	age_silent	1	3	3	0
+2013-03	flair group	age_young	1290	2867	3142	352
+2013-03	flair group	gender_female	766	2197	2559	282
+2013-03	flair group	gender_male	1129	2868	3300	280
+2013-03	flair group	gender_political_conservative	76	211	264	19
+2013-03	flair group	gender_political_progressive	106	248	275	17
+2013-03	flair group	political_conservative	98	226	254	0
+2013-03	flair group	political_progressive	186	493	562	33
+2013-03	known, not shown	age_X	443	853	1004	0
+2013-03	known, not shown	age_Z	65	77	80	0
+2013-03	known, not shown	age_boomer	45	102	118	0
+2013-03	known, not shown	age_millennial	3088	5552	6423	0
+2013-03	known, not shown	age_old	493	961	1128	0
+2013-03	known, not shown	age_silent	2	3	3	0
+2013-03	known, not shown	age_young	3180	5662	6566	0
+2013-03	known, not shown	gender_female	482	744	920	0
+2013-03	known, not shown	gender_male	2783	4344	4924	0
+2013-04	baseline	baseline	4374	5025	5748	0
+2013-04	baseline	baseline, nothing known	1346	1472	1620	0
+2013-04	flair group	age_X	132	401	448	0
+2013-04	flair group	age_Z	753	1484	1590	231
+2013-04	flair group	age_boomer	17	48	51	0
+2013-04	flair group	age_millennial	676	1646	1817	150
+2013-04	flair group	age_old	155	470	524	0
+2013-04	flair group	age_silent	1	4	4	0
+2013-04	flair group	age_young	1429	3130	3407	381
+2013-04	flair group	gender_female	781	2201	2576	297
+2013-04	flair group	gender_male	1298	3332	3743	348
+2013-04	flair group	gender_political_conservative	78	211	239	23
+2013-04	flair group	gender_political_progressive	121	298	355	23
+2013-04	flair group	political_conservative	95	229	250	11
+2013-04	flair group	political_progressive	196	546	623	24
+2013-04	known, not shown	age_X	521	944	1122	0
+2013-04	known, not shown	age_Z	74	114	129	0
+2013-04	known, not shown	age_boomer	63	109	124	0
+2013-04	known, not shown	age_millennial	3359	6209	7106	0
+2013-04	known, not shown	age_old	587	1059	1252	0
+2013-04	known, not shown	age_silent	1	1	1	0
+2013-04	known, not shown	age_young	3449	6343	7260	0
+2013-04	known, not shown	gender_female	553	860	990	0
+2013-04	known, not shown	gender_male	3051	4754	5339	0
+2013-05	baseline	baseline	4504	5286	6203	0
+2013-05	baseline	baseline, nothing known	1386	1557	1775	0
+2013-05	flair group	age_X	164	495	552	1
+2013-05	flair group	age_Z	698	1392	1463	206
+2013-05	flair group	age_boomer	20	33	38	0
+2013-05	flair group	age_millennial	690	1698	1919	159
+2013-05	flair group	age_old	190	548	610	1
+2013-05	flair group	age_silent	1	6	6	0
+2013-05	flair group	age_young	1388	3090	3382	365
+2013-05	flair group	gender_female	864	2397	2839	310
+2013-05	flair group	gender_male	1342	3602	4066	376
+2013-05	flair group	gender_political_conservative	75	258	298	39
+2013-05	flair group	gender_political_progressive	135	359	429	28
+2013-05	flair group	political_conservative	83	227	264	5
+2013-05	flair group	political_progressive	214	607	674	19
+2013-05	known, not shown	age_X	510	1029	1192	0
+2013-05	known, not shown	age_Z	86	102	113	0
+2013-05	known, not shown	age_boomer	69	129	149	0
+2013-05	known, not shown	age_millennial	3532	6518	7600	0
+2013-05	known, not shown	age_old	580	1159	1342	0
+2013-05	known, not shown	age_young	3637	6643	7747	0
+2013-05	known, not shown	gender_female	637	1000	1186	0
+2013-05	known, not shown	gender_male	3031	4741	5424	0
+2013-06	baseline	baseline	4210	4910	5751	0
+2013-06	baseline	baseline, nothing known	1238	1377	1566	0
+2013-06	flair group	age_X	163	552	696	4
+2013-06	flair group	age_Z	784	1630	1726	253
+2013-06	flair group	age_boomer	19	41	43	0
+2013-06	flair group	age_millennial	662	1597	1751	199
+2013-06	flair group	age_old	188	612	759	4
+2013-06	flair group	age_silent	2	10	11	0
+2013-06	flair group	age_young	1446	3227	3477	452
+2013-06	flair group	gender_female	854	2360	2755	298
+2013-06	flair group	gender_male	1384	3737	4230	453
+2013-06	flair group	gender_political_conservative	81	224	262	35
+2013-06	flair group	gender_political_progressive	120	354	409	26
+2013-06	flair group	political_conservative	88	223	242	6
+2013-06	flair group	political_progressive	197	589	663	26
+2013-06	known, not shown	age_X	500	999	1183	0
+2013-06	known, not shown	age_Z	96	148	158	0
+2013-06	known, not shown	age_boomer	62	124	157	0
+2013-06	known, not shown	age_millennial	3426	6397	7320	0
+2013-06	known, not shown	age_old	566	1128	1345	0
+2013-06	known, not shown	age_silent	1	1	1	0
+2013-06	known, not shown	age_young	3539	6574	7512	0
+2013-06	known, not shown	gender_female	542	880	1089	0
+2013-06	known, not shown	gender_male	3002	4785	5381	0
+2013-07	baseline	baseline	4620	5436	6467	0
+2013-07	baseline	baseline, nothing known	1411	1556	1753	0
+2013-07	flair group	age_X	184	596	694	1
+2013-07	flair group	age_Z	986	2427	2576	705
+2013-07	flair group	age_boomer	20	52	59	0
+2013-07	flair group	age_millennial	739	1821	1985	333
+2013-07	flair group	age_old	208	667	775	1
+2013-07	flair group	age_silent	1	4	4	0
+2013-07	flair group	age_young	1725	4248	4561	1038
+2013-07	flair group	gender_female	921	2692	3138	325
+2013-07	flair group	gender_male	1491	4153	4710	527
+2013-07	flair group	gender_political_conservative	97	250	293	59
+2013-07	flair group	gender_political_progressive	129	359	396	54
+2013-07	flair group	political_conservative	92	212	249	16
+2013-07	flair group	political_progressive	216	646	721	26
+2013-07	known, not shown	age_X	548	1110	1336	0
+2013-07	known, not shown	age_Z	120	197	208	0
+2013-07	known, not shown	age_boomer	68	147	182	0
+2013-07	known, not shown	age_millennial	3688	7155	8358	0
+2013-07	known, not shown	age_old	623	1266	1527	0
+2013-07	known, not shown	age_silent	3	4	4	0
+2013-07	known, not shown	age_young	3830	7390	8604	0
+2013-07	known, not shown	gender_female	640	1033	1245	0
+2013-07	known, not shown	gender_male	3365	5797	6640	0
+2013-08	baseline	baseline	4777	5565	6530	0
+2013-08	baseline	baseline, nothing known	1473	1631	1854	0
+2013-08	flair group	age_X	160	559	671	2
+2013-08	flair group	age_Z	1032	2636	2784	903
+2013-08	flair group	age_boomer	25	56	59	0
+2013-08	flair group	age_millennial	797	2014	2220	535
+2013-08	flair group	age_old	192	635	750	2
+2013-08	flair group	age_silent	2	4	4	0
+2013-08	flair group	age_young	1829	4650	5004	1438
+2013-08	flair group	gender_female	968	2911	3392	351
+2013-08	flair group	gender_male	1446	4313	4854	539
+2013-08	flair group	gender_political_conservative	98	284	322	45
+2013-08	flair group	gender_political_progressive	142	392	450	51
+2013-08	flair group	political_conservative	88	218	245	11
+2013-08	flair group	political_progressive	207	574	626	18
+2013-08	known, not shown	age_X	592	1183	1367	0
+2013-08	known, not shown	age_Z	104	163	181	0
+2013-08	known, not shown	age_boomer	56	124	150	0
+2013-08	known, not shown	age_millennial	3697	7325	8421	0
+2013-08	known, not shown	age_old	652	1311	1521	0
+2013-08	known, not shown	age_silent	4	4	4	0
+2013-08	known, not shown	age_young	3825	7526	8643	0
+2013-08	known, not shown	gender_female	645	1015	1277	0
+2013-08	known, not shown	gender_male	3394	5849	6527	0
+2013-09	baseline	baseline	4013	4663	5489	0
+2013-09	baseline	baseline, nothing known	1196	1322	1509	0
+2013-09	flair group	age_X	173	541	626	4
+2013-09	flair group	age_Z	870	1913	2028	643
+2013-09	flair group	age_boomer	21	37	41	0
+2013-09	flair group	age_millennial	714	1722	1910	416
+2013-09	flair group	age_old	198	596	687	4
+2013-09	flair group	age_silent	1	5	5	0
+2013-09	flair group	age_young	1584	3635	3938	1059
+2013-09	flair group	gender_female	939	2541	2942	318
+2013-09	flair group	gender_male	1489	4021	4524	541
+2013-09	flair group	gender_political_conservative	103	260	293	38
+2013-09	flair group	gender_political_progressive	136	359	401	43
+2013-09	flair group	political_conservative	79	174	197	6
+2013-09	flair group	political_progressive	199	542	654	17
+2013-09	known, not shown	age_X	572	1100	1294	0
+2013-09	known, not shown	age_Z	89	131	147	0
+2013-09	known, not shown	age_boomer	70	109	113	0
+2013-09	known, not shown	age_millennial	3376	6397	7405	0
+2013-09	known, not shown	age_old	646	1215	1413	0
+2013-09	known, not shown	age_silent	1	1	1	0
+2013-09	known, not shown	age_young	3488	6559	7584	0
+2013-09	known, not shown	gender_female	587	959	1144	0
+2013-09	known, not shown	gender_male	2937	4673	5346	0
+2013-10	baseline	baseline	4450	5324	6324	0
+2013-10	baseline	baseline, nothing known	1346	1550	1719	0
+2013-10	flair group	age_X	184	603	689	4
+2013-10	flair group	age_Z	942	2198	2316	914
+2013-10	flair group	age_boomer	27	57	61	0
+2013-10	flair group	age_millennial	769	2085	2316	649
+2013-10	flair group	age_old	217	685	780	4
+2013-10	flair group	age_silent	3	12	12	0
+2013-10	flair group	age_young	1711	4283	4632	1563
+2013-10	flair group	gender_female	970	2864	3345	445
+2013-10	flair group	gender_male	1564	4411	5002	574
+2013-10	flair group	gender_political_conservative	119	318	376	50
+2013-10	flair group	gender_political_progressive	149	367	433	44
+2013-10	flair group	political_conservative	96	233	267	12
+2013-10	flair group	political_progressive	221	558	641	16
+2013-10	known, not shown	age_X	589	1162	1397	0
+2013-10	known, not shown	age_Z	92	128	145	0
+2013-10	known, not shown	age_boomer	64	135	156	0
+2013-10	known, not shown	age_millennial	3709	7153	8338	0
+2013-10	known, not shown	age_old	656	1300	1556	0
+2013-10	known, not shown	age_silent	2	2	2	0
+2013-10	known, not shown	age_young	3821	7307	8514	0
+2013-10	known, not shown	gender_female	653	1049	1295	0
+2013-10	known, not shown	gender_male	3197	5377	6127	0
+2013-11	baseline	baseline	4468	5248	6228	0
+2013-11	baseline	baseline, nothing known	1365	1543	1754	0
+2013-11	flair group	age_X	194	574	696	4
+2013-11	flair group	age_Z	1043	2612	2745	1276
+2013-11	flair group	age_boomer	24	59	64	0
+2013-11	flair group	age_millennial	774	1997	2179	619
+2013-11	flair group	age_old	223	646	773	4
+2013-11	flair group	age_silent	2	5	5	0
+2013-11	flair group	age_young	1817	4609	4924	1895
+2013-11	flair group	gender_female	924	2709	3164	358
+2013-11	flair group	gender_male	1653	4288	4888	551
+2013-11	flair group	gender_political_conservative	111	333	394	58
+2013-11	flair group	gender_political_progressive	147	339	386	43
+2013-11	flair group	political_conservative	92	205	220	6
+2013-11	flair group	political_progressive	218	525	596	17
+2013-11	known, not shown	age_X	546	1028	1261	0
+2013-11	known, not shown	age_Z	110	151	165	0
+2013-11	known, not shown	age_boomer	76	152	185	0
+2013-11	known, not shown	age_millennial	3706	6980	8064	0
+2013-11	known, not shown	age_old	630	1191	1460	0
+2013-11	known, not shown	age_silent	4	5	8	0
+2013-11	known, not shown	age_young	3837	7155	8259	0
+2013-11	known, not shown	gender_female	636	1013	1236	0
+2013-11	known, not shown	gender_male	3244	5631	6385	0
+2013-12	baseline	baseline	5070	5966	7182	0
+2013-12	baseline	baseline, nothing known	1661	1862	2173	0
+2013-12	flair group	age_X	197	650	751	6
+2013-12	flair group	age_Z	1196	3270	3434	1507
+2013-12	flair group	age_boomer	25	63	68	0
+2013-12	flair group	age_millennial	886	2500	2745	796
+2013-12	flair group	age_old	228	724	830	6
+2013-12	flair group	age_silent	1	1	1	0
+2013-12	flair group	age_young	2082	5770	6179	2303
+2013-12	flair group	gender_female	1033	2916	3414	368
+2013-12	flair group	gender_male	1773	4961	5673	751
+2013-12	flair group	gender_political_conservative	127	434	504	68
+2013-12	flair group	gender_political_progressive	168	403	469	52
+2013-12	flair group	political_conservative	106	243	274	10
+2013-12	flair group	political_progressive	222	603	683	25
+2013-12	known, not shown	age_X	634	1264	1514	0
+2013-12	known, not shown	age_Z	120	149	163	0
+2013-12	known, not shown	age_boomer	73	146	174	0
+2013-12	known, not shown	age_millennial	3990	7692	8967	0
+2013-12	known, not shown	age_old	714	1417	1695	0
+2013-12	known, not shown	age_silent	2	2	2	0
+2013-12	known, not shown	age_young	4133	7869	9163	0
+2013-12	known, not shown	gender_female	691	1173	1409	0
+2013-12	known, not shown	gender_male	3562	6594	7537	0
+2014-01	baseline	baseline	5524	6547	7763	0
+2014-01	baseline	baseline, nothing known	1746	1986	2290	0
+2014-01	flair group	age_X	213	707	828	17
+2014-01	flair group	age_Z	1256	3296	3467	1439
+2014-01	flair group	age_boomer	25	86	95	0
+2014-01	flair group	age_millennial	936	2913	3188	1003
+2014-01	flair group	age_old	243	804	937	17
+2014-01	flair group	age_silent	2	7	10	0
+2014-01	flair group	age_young	2192	6209	6655	2442
+2014-01	flair group	gender_female	1081	3340	3859	421
+2014-01	flair group	gender_male	1936	5772	6667	783
+2014-01	flair group	gender_political_conservative	143	414	477	85
+2014-01	flair group	gender_political_progressive	175	443	508	68
+2014-01	flair group	political_conservative	106	234	253	8
+2014-01	flair group	political_progressive	247	681	772	22
+2014-01	known, not shown	age_X	679	1367	1681	0
+2014-01	known, not shown	age_Z	133	218	237	0
+2014-01	known, not shown	age_boomer	74	147	174	0
+2014-01	known, not shown	age_millennial	4388	8609	10007	0
+2014-01	known, not shown	age_old	760	1522	1863	0
+2014-01	known, not shown	age_silent	4	5	5	0
+2014-01	known, not shown	age_young	4547	8865	10283	0
+2014-01	known, not shown	gender_female	734	1265	1509	0
+2014-01	known, not shown	gender_male	3926	6938	7862	0
+2014-02	baseline	baseline	5140	6044	7245	0
+2014-02	baseline	baseline, nothing known	1592	1742	1982	0
+2014-02	flair group	age_X	192	595	694	10
+2014-02	flair group	age_Z	1035	2542	2679	1082
+2014-02	flair group	age_boomer	21	77	92	1
+2014-02	flair group	age_millennial	808	2299	2489	629
+2014-02	flair group	age_old	219	682	798	12
+2014-02	flair group	age_silent	2	2	3	0
+2014-02	flair group	age_young	1843	4841	5168	1711
+2014-02	flair group	gender_female	1081	3286	3833	467
+2014-02	flair group	gender_male	1843	5247	5976	730
+2014-02	flair group	gender_political_conservative	144	410	495	106
+2014-02	flair group	gender_political_progressive	164	438	506	63
+2014-02	flair group	political_conservative	94	229	250	3
+2014-02	flair group	political_progressive	236	638	723	31
+2014-02	known, not shown	age_X	650	1269	1560	0
+2014-02	known, not shown	age_Z	129	186	198	0
+2014-02	known, not shown	age_boomer	76	142	158	0
+2014-02	known, not shown	age_millennial	4249	8380	9904	0
+2014-02	known, not shown	age_old	731	1416	1723	0
+2014-02	known, not shown	age_silent	1	1	1	0
+2014-02	known, not shown	age_young	4401	8597	10138	0
+2014-02	known, not shown	gender_female	713	1199	1491	0
+2014-02	known, not shown	gender_male	3555	5952	6819	0
+2014-03	baseline	baseline	5467	6555	7835	0
+2014-03	baseline	baseline, nothing known	1736	1991	2256	0
+2014-03	flair group	age_X	203	626	760	7
+2014-03	flair group	age_Z	1094	2613	2748	915
+2014-03	flair group	age_boomer	28	72	81	0
+2014-03	flair group	age_millennial	869	2379	2696	571
+2014-03	flair group	age_old	236	717	860	7
+2014-03	flair group	age_silent	1	2	2	0
+2014-03	flair group	age_young	1963	4992	5444	1486
+2014-03	flair group	gender_female	1130	3654	4291	474
+2014-03	flair group	gender_male	1934	5653	6436	829
+2014-03	flair group	gender_political_conservative	152	453	509	78
+2014-03	flair group	gender_political_progressive	198	535	666	48
+2014-03	flair group	political_conservative	105	258	299	8
+2014-03	flair group	political_progressive	246	700	814	55
+2014-03	known, not shown	age_X	639	1303	1568	0
+2014-03	known, not shown	age_Z	139	207	222	0
+2014-03	known, not shown	age_boomer	85	169	195	0
+2014-03	known, not shown	age_millennial	4415	9123	10697	0
+2014-03	known, not shown	age_old	735	1485	1779	0
+2014-03	known, not shown	age_silent	6	7	8	0
+2014-03	known, not shown	age_young	4578	9360	10953	0
+2014-03	known, not shown	gender_female	743	1233	1491	0
+2014-03	known, not shown	gender_male	3771	6242	7177	0
+2014-04	baseline	baseline	5513	6533	7753	0
+2014-04	baseline	baseline, nothing known	1768	1986	2245	0
+2014-04	flair group	age_X	205	687	771	8
+2014-04	flair group	age_Z	1158	2805	2948	873
+2014-04	flair group	age_boomer	26	70	80	1
+2014-04	flair group	age_millennial	875	2552	2791	597
+2014-04	flair group	age_old	237	787	882	9
+2014-04	flair group	age_silent	2	12	12	0
+2014-04	flair group	age_young	2033	5357	5739	1470
+2014-04	flair group	gender_female	1128	3692	4352	496
+2014-04	flair group	gender_male	1875	5310	5945	664
+2014-04	flair group	gender_political_conservative	164	519	603	128
+2014-04	flair group	gender_political_progressive	182	480	562	47
+2014-04	flair group	political_conservative	113	232	256	8
+2014-04	flair group	political_progressive	244	788	924	56
+2014-04	known, not shown	age_X	655	1318	1559	0
+2014-04	known, not shown	age_Z	180	240	267	0
+2014-04	known, not shown	age_boomer	90	171	192	0
+2014-04	known, not shown	age_millennial	4371	8970	10453	0
+2014-04	known, not shown	age_old	753	1497	1759	0
+2014-04	known, not shown	age_silent	5	5	5	0
+2014-04	known, not shown	age_young	4581	9248	10758	0
+2014-04	known, not shown	gender_female	762	1318	1579	0
+2014-04	known, not shown	gender_male	3759	6522	7466	0
+2014-05	baseline	baseline	5476	6461	7667	0
+2014-05	baseline	baseline, nothing known	1804	2004	2298	0
+2014-05	flair group	age_X	211	700	824	8
+2014-05	flair group	age_Z	1207	2778	3180	873
+2014-05	flair group	age_boomer	28	65	72	0
+2014-05	flair group	age_millennial	892	2341	2595	420
+2014-05	flair group	age_old	243	782	914	8
+2014-05	flair group	age_silent	1	3	3	0
+2014-05	flair group	age_young	2099	5119	5775	1293
+2014-05	flair group	gender_female	1130	3622	4205	426
+2014-05	flair group	gender_male	1983	5321	5973	692
+2014-05	flair group	gender_political_conservative	161	538	648	154
+2014-05	flair group	gender_political_progressive	189	556	634	51
+2014-05	flair group	political_conservative	111	282	338	9
+2014-05	flair group	political_progressive	268	751	863	33
+2014-05	known, not shown	age_X	629	1380	1664	0
+2014-05	known, not shown	age_Z	166	233	266	0
+2014-05	known, not shown	age_boomer	89	196	252	0
+2014-05	known, not shown	age_millennial	4452	8951	10352	0
+2014-05	known, not shown	age_old	726	1587	1927	0
+2014-05	known, not shown	age_silent	2	2	2	0
+2014-05	known, not shown	age_young	4643	9217	10653	0
+2014-05	known, not shown	gender_female	763	1297	1554	0
+2014-05	known, not shown	gender_male	3747	6387	7612	0
+2014-06	baseline	baseline	5514	6502	7740	0
+2014-06	baseline	baseline, nothing known	1745	1956	2215	0
+2014-06	flair group	age_X	228	771	915	13
+2014-06	flair group	age_Z	1334	3200	3372	1209
+2014-06	flair group	age_boomer	28	91	106	1
+2014-06	flair group	age_millennial	884	2254	2500	487
+2014-06	flair group	age_old	262	879	1038	14
+2014-06	flair group	age_silent	2	6	6	0
+2014-06	flair group	age_young	2218	5454	5872	1696
+2014-06	flair group	gender_female	1150	3545	4117	416
+2014-06	flair group	gender_male	1961	5423	6179	748
+2014-06	flair group	gender_political_conservative	169	490	576	125
+2014-06	flair group	gender_political_progressive	190	532	604	66
+2014-06	flair group	political_conservative	112	290	320	6
+2014-06	flair group	political_progressive	277	854	998	46
+2014-06	known, not shown	age_X	681	1405	1729	0
+2014-06	known, not shown	age_Z	205	292	320	0
+2014-06	known, not shown	age_boomer	84	152	178	0
+2014-06	known, not shown	age_millennial	4388	8795	10201	0
+2014-06	known, not shown	age_old	774	1568	1922	0
+2014-06	known, not shown	age_silent	4	4	4	0
+2014-06	known, not shown	age_young	4630	9135	10572	0
+2014-06	known, not shown	gender_female	798	1412	1724	0
+2014-06	known, not shown	gender_male	3864	6678	7716	0
+2014-07	baseline	baseline	6007	7146	8427	0
+2014-07	baseline	baseline, nothing known	1918	2180	2470	0
+2014-07	flair group	age_X	228	771	940	9
+2014-07	flair group	age_Z	1504	4231	4469	1700
+2014-07	flair group	age_boomer	37	111	127	0
+2014-07	flair group	age_millennial	985	2637	2917	546
+2014-07	flair group	age_old	271	901	1086	10
+2014-07	flair group	age_silent	2	5	5	0
+2014-07	flair group	age_young	2489	6868	7386	2246
+2014-07	flair group	gender_female	1150	3770	4400	430
+2014-07	flair group	gender_male	2010	5936	6686	714
+2014-07	flair group	gender_political_conservative	185	650	790	167
+2014-07	flair group	gender_political_progressive	211	600	698	84
+2014-07	flair group	political_conservative	131	299	335	9
+2014-07	flair group	political_progressive	286	830	961	44
+2014-07	known, not shown	age_X	696	1430	1727	0
+2014-07	known, not shown	age_Z	262	418	446	0
+2014-07	known, not shown	age_boomer	89	184	211	0
+2014-07	known, not shown	age_millennial	4673	9708	11243	0
+2014-07	known, not shown	age_old	788	1628	1959	0
+2014-07	known, not shown	age_silent	2	2	3	0
+2014-07	known, not shown	age_young	4978	10175	11739	0
+2014-07	known, not shown	gender_female	829	1512	1745	0
+2014-07	known, not shown	gender_male	4239	7729	8843	0
+2014-08	baseline	baseline	6114	7249	8694	0
+2014-08	baseline	baseline, nothing known	2000	2245	2585	0
+2014-08	flair group	age_X	240	733	861	18
+2014-08	flair group	age_Z	1422	3494	3671	962
+2014-08	flair group	age_boomer	30	113	132	0
+2014-08	flair group	age_millennial	973	2392	2712	316
+2014-08	flair group	age_old	275	856	1003	18
+2014-08	flair group	age_silent	3	3	3	0
+2014-08	flair group	age_young	2395	5886	6383	1278
+2014-08	flair group	gender_female	1210	4058	4708	479
+2014-08	flair group	gender_male	2096	5946	6711	751
+2014-08	flair group	gender_political_conservative	190	726	880	219
+2014-08	flair group	gender_political_progressive	222	692	775	116
+2014-08	flair group	political_conservative	119	269	295	9
+2014-08	flair group	political_progressive	305	873	1000	32
+2014-08	known, not shown	age_X	732	1472	1852	0
+2014-08	known, not shown	age_Z	208	326	379	0
+2014-08	known, not shown	age_boomer	76	176	204	0
+2014-08	known, not shown	age_millennial	4763	9991	11562	0
+2014-08	known, not shown	age_old	818	1679	2096	0
+2014-08	known, not shown	age_silent	3	3	3	0
+2014-08	known, not shown	age_young	5026	10392	12019	0
+2014-08	known, not shown	gender_female	902	1494	1838	0
+2014-08	known, not shown	gender_male	4161	7099	8155	0
+2014-09	baseline	baseline	6041	7151	8557	0
+2014-09	baseline	baseline, nothing known	1954	2157	2481	0
+2014-09	flair group	age_X	246	728	872	13
+2014-09	flair group	age_Z	1207	2607	2751	640
+2014-09	flair group	age_boomer	38	134	149	1
+2014-09	flair group	age_millennial	876	2098	2421	217
+2014-09	flair group	age_old	288	876	1035	14
+2014-09	flair group	age_silent	1	3	3	0
+2014-09	flair group	age_young	2083	4705	5172	857
+2014-09	flair group	gender_female	1185	3626	4221	437
+2014-09	flair group	gender_male	2014	5551	6349	642
+2014-09	flair group	gender_political_conservative	188	695	844	197
+2014-09	flair group	gender_political_progressive	217	622	740	80
+2014-09	flair group	political_conservative	119	292	326	12
+2014-09	flair group	political_progressive	301	836	979	43
+2014-09	known, not shown	age_X	723	1433	1783	0
+2014-09	known, not shown	age_Z	200	260	312	0
+2014-09	known, not shown	age_boomer	101	200	229	0
+2014-09	known, not shown	age_millennial	4677	9506	11091	0
+2014-09	known, not shown	age_old	832	1644	2024	0
+2014-09	known, not shown	age_silent	3	3	3	0
+2014-09	known, not shown	age_young	4920	9828	11475	0
+2014-09	known, not shown	gender_female	820	1267	1568	0
+2014-09	known, not shown	gender_male	4075	6597	7631	0
+2014-10	baseline	baseline	6343	7453	8763	0
+2014-10	baseline	baseline, nothing known	2084	2314	2623	0
+2014-10	flair group	age_X	245	757	886	12
+2014-10	flair group	age_Z	1208	2684	2851	589
+2014-10	flair group	age_boomer	36	138	166	0
+2014-10	flair group	age_millennial	859	1978	2212	177
+2014-10	flair group	age_old	286	907	1065	12
+2014-10	flair group	age_silent	1	2	2	0
+2014-10	flair group	age_young	2067	4662	5063	766
+2014-10	flair group	gender_female	1248	3753	4357	512
+2014-10	flair group	gender_male	2122	6044	6759	604
+2014-10	flair group	gender_political_conservative	209	660	797	186
+2014-10	flair group	gender_political_progressive	236	596	668	85
+2014-10	flair group	political_conservative	118	257	277	1
+2014-10	flair group	political_progressive	311	808	933	38
+2014-10	known, not shown	age_X	745	1467	1760	0
+2014-10	known, not shown	age_Z	209	285	309	0
+2014-10	known, not shown	age_boomer	94	226	245	0
+2014-10	known, not shown	age_millennial	4984	9915	11411	0
+2014-10	known, not shown	age_old	853	1713	2036	0
+2014-10	known, not shown	age_silent	10	10	10	0
+2014-10	known, not shown	age_young	5232	10247	11771	0
+2014-10	known, not shown	gender_female	880	1376	1705	0
+2014-10	known, not shown	gender_male	4133	6455	7423	0
+2014-11	baseline	baseline	6263	7440	8980	0
+2014-11	baseline	baseline, nothing known	2118	2372	2770	0
+2014-11	flair group	age_X	225	737	896	9
+2014-11	flair group	age_Z	1248	2767	2892	640
+2014-11	flair group	age_boomer	38	215	249	1
+2014-11	flair group	age_millennial	881	2007	2290	219
+2014-11	flair group	age_old	268	967	1162	10
+2014-11	flair group	age_silent	1	1	1	0
+2014-11	flair group	age_young	2129	4774	5182	859
+2014-11	flair group	gender_female	1171	3739	4380	429
+2014-11	flair group	gender_male	2097	5595	6258	595
+2014-11	flair group	gender_political_conservative	207	648	757	171
+2014-11	flair group	gender_political_progressive	239	616	726	98
+2014-11	flair group	political_conservative	105	239	262	2
+2014-11	flair group	political_progressive	323	908	1046	32
+2014-11	known, not shown	age_X	751	1379	1677	0
+2014-11	known, not shown	age_Z	229	335	358	0
+2014-11	known, not shown	age_boomer	100	231	298	0
+2014-11	known, not shown	age_millennial	4783	9584	11113	0
+2014-11	known, not shown	age_old	860	1622	1987	0
+2014-11	known, not shown	age_silent	2	3	3	0
+2014-11	known, not shown	age_young	5055	9980	11540	0
+2014-11	known, not shown	gender_female	803	1267	1603	0
+2014-11	known, not shown	gender_male	4101	6688	7751	0
+2014-12	baseline	baseline	7115	8447	10062	0
+2014-12	baseline	baseline, nothing known	2437	2787	3254	0
+2014-12	flair group	age_X	243	836	984	11
+2014-12	flair group	age_Z	1403	3231	3441	742
+2014-12	flair group	age_boomer	36	195	206	0
+2014-12	flair group	age_millennial	961	2404	2682	262
+2014-12	flair group	age_old	284	1046	1208	11
+2014-12	flair group	age_silent	2	4	4	0
+2014-12	flair group	age_young	2364	5635	6123	1004
+2014-12	flair group	gender_female	1293	4409	5220	442
+2014-12	flair group	gender_male	2158	5948	6738	588
+2014-12	flair group	gender_political_conservative	218	714	883	213
+2014-12	flair group	gender_political_progressive	260	770	870	144
+2014-12	flair group	political_conservative	125	290	322	1
+2014-12	flair group	political_progressive	349	1018	1194	43
+2014-12	known, not shown	age_X	783	1554	1882	0
+2014-12	known, not shown	age_Z	306	489	525	0
+2014-12	known, not shown	age_boomer	122	271	316	0
+2014-12	known, not shown	age_millennial	5130	10231	12007	0
+2014-12	known, not shown	age_old	917	1840	2227	0
+2014-12	known, not shown	age_silent	4	5	5	0
+2014-12	known, not shown	age_young	5484	10796	12618	0
+2014-12	known, not shown	gender_female	966	1556	1910	0
+2014-12	known, not shown	gender_male	4581	7392	8504	0
+2015-01	baseline	baseline	7741	9270	11035	0
+2015-01	baseline	baseline, nothing known	2634	2970	3385	0
+2015-01	flair group	age_X	254	916	1067	3
+2015-01	flair group	age_Z	1457	3502	3741	724
+2015-01	flair group	age_boomer	35	275	312	1
+2015-01	flair group	age_millennial	992	2568	2916	293
+2015-01	flair group	age_old	294	1203	1392	4
+2015-01	flair group	age_silent	1	4	5	0
+2015-01	flair group	age_young	2449	6070	6657	1017
+2015-01	flair group	gender_female	1351	4465	5146	490
+2015-01	flair group	gender_male	2328	6454	7261	555
+2015-01	flair group	gender_political_conservative	243	821	997	232
+2015-01	flair group	gender_political_progressive	285	818	942	166
+2015-01	flair group	political_conservative	138	363	411	1
+2015-01	flair group	political_progressive	330	1026	1186	51
+2015-01	known, not shown	age_X	863	1729	2039	0
+2015-01	known, not shown	age_Z	323	454	506	0
+2015-01	known, not shown	age_boomer	127	312	385	0
+2015-01	known, not shown	age_millennial	5607	11133	12877	0
+2015-01	known, not shown	age_old	1004	2064	2454	0
+2015-01	known, not shown	age_silent	4	5	8	0
+2015-01	known, not shown	age_young	5972	11643	13447	0
+2015-01	known, not shown	gender_female	1014	1707	2127	0
+2015-01	known, not shown	gender_male	4854	8180	9471	0
+2015-02	baseline	baseline	7106	8717	10569	0
+2015-02	baseline	baseline, nothing known	2396	2722	3118	0
+2015-02	flair group	age_X	242	800	951	11
+2015-02	flair group	age_Z	1244	2658	2844	509
+2015-02	flair group	age_boomer	38	229	255	1
+2015-02	flair group	age_millennial	880	2407	2698	225
+2015-02	flair group	age_old	283	1033	1211	12
+2015-02	flair group	age_silent	1	2	2	0
+2015-02	flair group	age_young	2124	5065	5542	734
+2015-02	flair group	gender_female	1306	4434	5226	446
+2015-02	flair group	gender_male	2161	5820	6570	513
+2015-02	flair group	gender_political_conservative	231	809	978	190
+2015-02	flair group	gender_political_progressive	264	730	870	153
+2015-02	flair group	political_conservative	128	297	347	4
+2015-02	flair group	political_progressive	353	1044	1182	42
+2015-02	known, not shown	age_X	871	1684	2012	0
+2015-02	known, not shown	age_Z	240	363	396	0
+2015-02	known, not shown	age_boomer	104	234	265	0
+2015-02	known, not shown	age_millennial	5237	10560	12572	0
+2015-02	known, not shown	age_old	985	1930	2291	0
+2015-02	known, not shown	age_silent	4	4	4	0
+2015-02	known, not shown	age_young	5534	11001	13059	0
+2015-02	known, not shown	gender_female	1042	1830	2330	0
+2015-02	known, not shown	gender_male	4388	7162	8430	0
+2015-03	baseline	baseline	7720	9406	11311	0
+2015-03	baseline	baseline, nothing known	2718	3118	3605	0
+2015-03	flair group	age_X	264	862	994	16
+2015-03	flair group	age_Z	1327	3045	3246	668
+2015-03	flair group	age_boomer	41	208	230	0
+2015-03	flair group	age_millennial	948	2448	2779	249
+2015-03	flair group	age_old	308	1084	1239	16
+2015-03	flair group	age_silent	1	2	2	0
+2015-03	flair group	age_young	2275	5493	6025	917
+2015-03	flair group	gender_female	1337	4538	5361	489
+2015-03	flair group	gender_male	2297	6384	7270	557
+2015-03	flair group	gender_political_conservative	254	804	945	204
+2015-03	flair group	gender_political_progressive	298	812	933	138
+2015-03	flair group	political_conservative	146	355	418	5
+2015-03	flair group	political_progressive	356	1107	1271	35
+2015-03	known, not shown	age_X	892	1873	2276	0
+2015-03	known, not shown	age_Z	279	409	447	0
+2015-03	known, not shown	age_boomer	118	274	341	0
+2015-03	known, not shown	age_millennial	5521	11195	13200	0
+2015-03	known, not shown	age_old	1019	2158	2629	0
+2015-03	known, not shown	age_silent	2	2	2	0
+2015-03	known, not shown	age_young	5852	11675	13725	0
+2015-03	known, not shown	gender_female	1083	1844	2287	0
+2015-03	known, not shown	gender_male	4683	7800	9141	0
+2015-04	baseline	baseline	7483	9062	10895	0
+2015-04	baseline	baseline, nothing known	2474	2813	3298	0
+2015-04	flair group	age_X	243	718	831	10
+2015-04	flair group	age_Z	1261	2979	3171	585
+2015-04	flair group	age_boomer	38	221	250	1
+2015-04	flair group	age_millennial	950	2405	2677	237
+2015-04	flair group	age_old	284	950	1093	11
+2015-04	flair group	age_silent	1	2	2	0
+2015-04	flair group	age_young	2211	5384	5848	822
+2015-04	flair group	gender_female	1347	4357	5222	447
+2015-04	flair group	gender_male	2139	5919	6715	435
+2015-04	flair group	gender_political_conservative	230	741	891	222
+2015-04	flair group	gender_political_progressive	313	846	954	210
+2015-04	flair group	political_conservative	136	315	350	8
+2015-04	flair group	political_progressive	360	1049	1188	45
+2015-04	known, not shown	age_X	856	1702	2088	0
+2015-04	known, not shown	age_Z	301	435	473	0
+2015-04	known, not shown	age_boomer	91	205	245	0
+2015-04	known, not shown	age_millennial	5485	10744	12694	0
+2015-04	known, not shown	age_old	957	1923	2351	0
+2015-04	known, not shown	age_silent	4	4	4	0
+2015-04	known, not shown	age_young	5840	11240	13229	0
+2015-04	known, not shown	gender_female	1126	1784	2190	0
+2015-04	known, not shown	gender_male	4610	7472	8694	0
+2015-05	baseline	baseline	7462	8975	10817	0
+2015-05	baseline	baseline, nothing known	2514	2849	3287	0
+2015-05	flair group	age_X	243	771	902	9
+2015-05	flair group	age_Z	1251	2854	3045	429
+2015-05	flair group	age_boomer	40	188	204	1
+2015-05	flair group	age_millennial	972	2282	2573	170
+2015-05	flair group	age_old	289	984	1147	10
+2015-05	flair group	age_silent	2	3	3	0
+2015-05	flair group	age_young	2223	5136	5618	599
+2015-05	flair group	gender_female	1301	4155	4877	471
+2015-05	flair group	gender_male	2189	5957	6815	562
+2015-05	flair group	gender_political_conservative	248	860	1034	236
+2015-05	flair group	gender_political_progressive	324	818	935	127
+2015-05	flair group	political_conservative	136	288	319	1
+2015-05	flair group	political_progressive	364	1074	1244	47
+2015-05	known, not shown	age_X	859	1692	2036	0
+2015-05	known, not shown	age_Z	346	527	575	0
+2015-05	known, not shown	age_boomer	108	198	229	0
+2015-05	known, not shown	age_millennial	5368	10552	12464	0
+2015-05	known, not shown	age_old	975	1902	2280	0
+2015-05	known, not shown	age_silent	5	6	6	0
+2015-05	known, not shown	age_young	5772	11157	13123	0
+2015-05	known, not shown	gender_female	1069	1713	2226	0
+2015-05	known, not shown	gender_male	4550	7393	8631	0
+2015-06	baseline	baseline	7455	8847	10448	0
+2015-06	baseline	baseline, nothing known	2661	3000	3398	0
+2015-06	flair group	age_X	269	782	939	24
+2015-06	flair group	age_Z	1257	2830	3031	454
+2015-06	flair group	age_boomer	36	189	198	3
+2015-06	flair group	age_millennial	924	2154	2402	173
+2015-06	flair group	age_old	311	993	1159	28
+2015-06	flair group	age_silent	1	1	1	0
+2015-06	flair group	age_young	2181	4984	5433	627
+2015-06	flair group	gender_female	1237	3815	4465	393
+2015-06	flair group	gender_male	2163	5566	6296	422
+2015-06	flair group	gender_political_conservative	223	781	1005	201
+2015-06	flair group	gender_political_progressive	308	760	875	128
+2015-06	flair group	political_conservative	120	298	331	2
+2015-06	flair group	political_progressive	386	1119	1269	63
+2015-06	known, not shown	age_X	830	1600	1945	0
+2015-06	known, not shown	age_Z	356	528	597	0
+2015-06	known, not shown	age_boomer	100	192	225	0
+2015-06	known, not shown	age_millennial	5171	9940	11611	0
+2015-06	known, not shown	age_old	939	1815	2209	0
+2015-06	known, not shown	age_silent	2	3	3	0
+2015-06	known, not shown	age_young	5576	10538	12282	0
+2015-06	known, not shown	gender_female	983	1545	1919	0
+2015-06	known, not shown	gender_male	4499	7254	8417	0
+2015-07	baseline	baseline	8372	10151	12180	0
+2015-07	baseline	baseline, nothing known	2926	3333	3800	0
+2015-07	flair group	age_X	258	912	1155	12
+2015-07	flair group	age_Z	1419	3156	3374	458
+2015-07	flair group	age_boomer	41	180	197	1
+2015-07	flair group	age_millennial	1002	2539	2826	175
+2015-07	flair group	age_old	305	1106	1367	13
+2015-07	flair group	age_silent	1	2	2	0
+2015-07	flair group	age_young	2421	5695	6200	633
+2015-07	flair group	gender_female	1361	4543	5327	444
+2015-07	flair group	gender_male	2291	6284	7184	507
+2015-07	flair group	gender_political_conservative	249	793	958	195
+2015-07	flair group	gender_political_progressive	315	851	975	145
+2015-07	flair group	political_conservative	129	333	376	2
+2015-07	flair group	political_progressive	429	1254	1412	100
+2015-07	known, not shown	age_X	902	1762	2141	0
+2015-07	known, not shown	age_Z	411	664	727	0
+2015-07	known, not shown	age_boomer	110	278	316	0
+2015-07	known, not shown	age_millennial	5804	11554	13598	0
+2015-07	known, not shown	age_old	1019	2055	2473	0
+2015-07	known, not shown	age_silent	3	3	3	0
+2015-07	known, not shown	age_young	6269	12290	14405	0
+2015-07	known, not shown	gender_female	1189	2020	2525	0
+2015-07	known, not shown	gender_male	4949	8078	9453	0
+2015-08	baseline	baseline	8678	10580	12744	0
+2015-08	baseline	baseline, nothing known	3174	3669	4245	0
+2015-08	flair group	age_X	264	862	1007	8
+2015-08	flair group	age_Z	1452	3616	3836	619
+2015-08	flair group	age_boomer	42	195	208	2
+2015-08	flair group	age_millennial	987	2481	2803	167
+2015-08	flair group	age_old	312	1068	1226	10
+2015-08	flair group	age_silent	2	5	5	0
+2015-08	flair group	age_young	2439	6097	6639	786
+2015-08	flair group	gender_female	1328	4594	5450	392
+2015-08	flair group	gender_male	2233	6003	6769	548
+2015-08	flair group	gender_political_conservative	261	891	1046	176
+2015-08	flair group	gender_political_progressive	315	945	1096	138
+2015-08	flair group	political_conservative	136	325	365	5
+2015-08	flair group	political_progressive	429	1453	1608	176
+2015-08	known, not shown	age_X	901	1772	2139	0
+2015-08	known, not shown	age_Z	419	616	668	0
+2015-08	known, not shown	age_boomer	106	321	399	0
+2015-08	known, not shown	age_millennial	5736	11485	13570	0
+2015-08	known, not shown	age_old	1015	2109	2561	0
+2015-08	known, not shown	age_silent	3	3	7	0
+2015-08	known, not shown	age_young	6203	12173	14315	0
+2015-08	known, not shown	gender_female	1192	2077	2613	0
+2015-08	known, not shown	gender_male	4972	8480	9877	0
+2015-09	baseline	baseline	7875	9438	11381	0
+2015-09	baseline	baseline, nothing known	2801	3218	3670	0
+2015-09	flair group	age_X	273	857	1037	13
+2015-09	flair group	age_Z	1203	2761	2948	442
+2015-09	flair group	age_boomer	46	186	196	2
+2015-09	flair group	age_millennial	939	2384	2710	163
+2015-09	flair group	age_old	323	1054	1251	15
+2015-09	flair group	age_silent	1	1	1	0
+2015-09	flair group	age_young	2142	5145	5658	605
+2015-09	flair group	gender_female	1242	4090	4834	404
+2015-09	flair group	gender_male	2156	5649	6451	435
+2015-09	flair group	gender_political_conservative	235	881	1045	189
+2015-09	flair group	gender_political_progressive	310	882	1042	148
+2015-09	flair group	political_conservative	129	308	349	10
+2015-09	flair group	political_progressive	423	1381	1580	216
+2015-09	known, not shown	age_X	869	1778	2157	0
+2015-09	known, not shown	age_Z	343	531	584	0
+2015-09	known, not shown	age_boomer	116	251	308	0
+2015-09	known, not shown	age_millennial	5355	10418	12366	0
+2015-09	known, not shown	age_old	992	2038	2476	0
+2015-09	known, not shown	age_silent	3	3	3	0
+2015-09	known, not shown	age_young	5745	11018	13026	0
+2015-09	known, not shown	gender_female	1084	1787	2291	0
+2015-09	known, not shown	gender_male	4564	7589	8893	0
+2015-10	baseline	baseline	8389	10145	12177	0
+2015-10	baseline	baseline, nothing known	3012	3384	3838	0
+2015-10	flair group	age_X	293	912	1057	14
+2015-10	flair group	age_Z	1260	2777	2980	428
+2015-10	flair group	age_boomer	42	244	273	0
+2015-10	flair group	age_millennial	952	2272	2681	179
+2015-10	flair group	age_old	340	1175	1350	14
+2015-10	flair group	age_silent	1	7	7	0
+2015-10	flair group	age_young	2212	5049	5661	607
+2015-10	flair group	gender_female	1239	4496	5340	359
+2015-10	flair group	gender_male	2250	5649	6431	377
+2015-10	flair group	gender_political_conservative	250	935	1184	220
+2015-10	flair group	gender_political_progressive	365	952	1114	188
+2015-10	flair group	political_conservative	146	381	460	13
+2015-10	flair group	political_progressive	454	1458	1667	172
+2015-10	known, not shown	age_X	872	1741	2152	0
+2015-10	known, not shown	age_Z	374	533	592	0
+2015-10	known, not shown	age_boomer	109	224	254	0
+2015-10	known, not shown	age_millennial	5639	11228	13275	0
+2015-10	known, not shown	age_old	990	1976	2421	0
+2015-10	known, not shown	age_silent	5	5	5	0
+2015-10	known, not shown	age_young	6071	11826	13934	0
+2015-10	known, not shown	gender_female	1164	2048	2618	0
+2015-10	known, not shown	gender_male	4870	8011	9532	0
+2015-11	baseline	baseline	7909	9471	11181	0
+2015-11	baseline	baseline, nothing known	2856	3240	3663	0
+2015-11	flair group	age_X	260	802	937	9
+2015-11	flair group	age_Z	1207	2620	2751	391
+2015-11	flair group	age_boomer	38	232	253	2
+2015-11	flair group	age_millennial	896	2231	2589	155
+2015-11	flair group	age_old	303	1059	1222	13
+2015-11	flair group	age_silent	1	3	3	0
+2015-11	flair group	age_young	2103	4851	5340	546
+2015-11	flair group	gender_female	1221	4095	4867	329
+2015-11	flair group	gender_male	2104	5264	5925	347
+2015-11	flair group	gender_political_conservative	246	894	1101	218
+2015-11	flair group	gender_political_progressive	347	907	1050	138
+2015-11	flair group	political_conservative	148	342	376	5
+2015-11	flair group	political_progressive	410	1251	1399	153
+2015-11	known, not shown	age_X	835	1610	1913	0
+2015-11	known, not shown	age_Z	414	563	614	0
+2015-11	known, not shown	age_boomer	127	247	298	0
+2015-11	known, not shown	age_millennial	5323	10260	12071	0
+2015-11	known, not shown	age_old	972	1873	2230	0
+2015-11	known, not shown	age_silent	4	4	4	0
+2015-11	known, not shown	age_young	5797	10895	12758	0
+2015-11	known, not shown	gender_female	1110	1976	2481	0
+2015-11	known, not shown	gender_male	4488	7133	8247	0
+2015-12	baseline	baseline	8432	10195	12361	0
+2015-12	baseline	baseline, nothing known	2983	3407	3949	0
+2015-12	flair group	age_X	293	944	1116	22
+2015-12	flair group	age_Z	1275	2744	2954	484
+2015-12	flair group	age_boomer	45	256	291	5
+2015-12	flair group	age_millennial	950	2478	2825	164
+2015-12	flair group	age_old	345	1220	1432	28
+2015-12	flair group	age_silent	1	5	5	0
+2015-12	flair group	age_young	2225	5222	5779	648
+2015-12	flair group	gender_female	1293	4429	5316	388
+2015-12	flair group	gender_male	2249	5813	6548	475
+2015-12	flair group	gender_political_conservative	254	830	1032	234
+2015-12	flair group	gender_political_progressive	377	977	1119	187
+2015-12	flair group	political_conservative	149	389	463	14
+2015-12	flair group	political_progressive	457	1305	1482	173
+2015-12	known, not shown	age_X	878	1717	2094	0
+2015-12	known, not shown	age_Z	418	631	715	0
+2015-12	known, not shown	age_boomer	131	236	278	0
+2015-12	known, not shown	age_millennial	5693	11041	13127	0
+2015-12	known, not shown	age_old	1024	1971	2390	0
+2015-12	known, not shown	age_silent	5	5	5	0
+2015-12	known, not shown	age_young	6166	11741	13916	0
+2015-12	known, not shown	gender_female	1251	2183	2838	0
+2015-12	known, not shown	gender_male	4809	7628	9015	0
+2016-01	baseline	baseline	8644	10651	13008	0
+2016-01	baseline	baseline, nothing known	2991	3415	3960	0
+2016-01	flair group	age_X	289	912	1067	29
+2016-01	flair group	age_Z	1331	2692	2867	548
+2016-01	flair group	age_boomer	46	313	356	2
+2016-01	flair group	age_millennial	969	2548	2931	120
+2016-01	flair group	age_old	339	1245	1446	32
+2016-01	flair group	age_silent	1	6	6	0
+2016-01	flair group	age_young	2300	5240	5798	668
+2016-01	flair group	gender_female	1323	4826	5868	470
+2016-01	flair group	gender_male	2253	5895	6663	460
+2016-01	flair group	gender_political_conservative	286	923	1186	254
+2016-01	flair group	gender_political_progressive	351	908	1041	137
+2016-01	flair group	political_conservative	150	397	472	14
+2016-01	flair group	political_progressive	517	1475	1658	304
+2016-01	known, not shown	age_X	967	1956	2376	0
+2016-01	known, not shown	age_Z	444	607	688	0
+2016-01	known, not shown	age_boomer	143	264	320	0
+2016-01	known, not shown	age_millennial	5796	11789	14132	0
+2016-01	known, not shown	age_old	1126	2245	2741	0
+2016-01	known, not shown	age_silent	8	10	21	0
+2016-01	known, not shown	age_young	6287	12461	14899	0
+2016-01	known, not shown	gender_female	1339	2371	3092	0
+2016-01	known, not shown	gender_male	5012	8158	9743	0
+2016-02	baseline	baseline	7867	9521	11507	0
+2016-02	baseline	baseline, nothing known	2833	3223	3728	0
+2016-02	flair group	age_X	292	895	1065	22
+2016-02	flair group	age_Z	1151	2376	2503	390
+2016-02	flair group	age_boomer	43	235	265	4
+2016-02	flair group	age_millennial	887	2333	2686	118
+2016-02	flair group	age_old	342	1152	1355	26
+2016-02	flair group	age_silent	3	6	6	0
+2016-02	flair group	age_young	2038	4709	5189	508
+2016-02	flair group	gender_female	1258	4431	5390	386
+2016-02	flair group	gender_male	2173	5560	6352	462
+2016-02	flair group	gender_political_conservative	249	752	943	174
+2016-02	flair group	gender_political_progressive	353	914	1055	156
+2016-02	flair group	political_conservative	143	387	451	16
+2016-02	flair group	political_progressive	517	1541	1708	468
+2016-02	known, not shown	age_X	876	1721	2094	0
+2016-02	known, not shown	age_Z	368	570	630	0
+2016-02	known, not shown	age_boomer	116	232	278	0
+2016-02	known, not shown	age_millennial	5338	10623	12676	0
+2016-02	known, not shown	age_old	1006	1973	2393	0
+2016-02	known, not shown	age_silent	7	8	8	0
+2016-02	known, not shown	age_young	5760	11274	13401	0
+2016-02	known, not shown	gender_female	1210	2074	2627	0
+2016-02	known, not shown	gender_male	4460	7261	8541	0
+2016-03	baseline	baseline	8052	9921	12267	0
+2016-03	baseline	baseline, nothing known	2800	3240	3856	0
+2016-03	flair group	age_X	314	875	995	24
+2016-03	flair group	age_Z	1167	2422	2588	442
+2016-03	flair group	age_boomer	50	233	252	1
+2016-03	flair group	age_millennial	954	2345	2686	131
+2016-03	flair group	age_old	369	1122	1262	25
+2016-03	flair group	age_silent	1	3	3	0
+2016-03	flair group	age_young	2121	4767	5274	573
+2016-03	flair group	gender_female	1233	4313	5150	332
+2016-03	flair group	gender_male	2230	5625	6302	438
+2016-03	flair group	gender_political_conservative	254	889	1108	183
+2016-03	flair group	gender_political_progressive	365	915	1058	150
+2016-03	flair group	political_conservative	157	409	462	29
+2016-03	flair group	political_progressive	529	1524	1755	352
+2016-03	known, not shown	age_X	912	1787	2174	0
+2016-03	known, not shown	age_Z	413	651	740	0
+2016-03	known, not shown	age_boomer	128	230	261	0
+2016-03	known, not shown	age_millennial	5445	10790	12817	0
+2016-03	known, not shown	age_old	1050	2043	2469	0
+2016-03	known, not shown	age_silent	2	2	2	0
+2016-03	known, not shown	age_young	5911	11515	13657	0
+2016-03	known, not shown	gender_female	1225	2156	2827	0
+2016-03	known, not shown	gender_male	4663	7457	8873	0
+2016-04	baseline	baseline	8096	10000	12369	0
+2016-04	baseline	baseline, nothing known	2823	3216	3707	0
+2016-04	flair group	age_X	291	855	976	19
+2016-04	flair group	age_Z	1111	2254	2383	402
+2016-04	flair group	age_boomer	47	228	265	3
+2016-04	flair group	age_millennial	929	2336	2737	153
+2016-04	flair group	age_old	342	1106	1265	22
+2016-04	flair group	age_silent	2	8	8	0
+2016-04	flair group	age_young	2040	4590	5120	555
+2016-04	flair group	gender_female	1213	4363	5301	409
+2016-04	flair group	gender_male	2126	5477	6170	444
+2016-04	flair group	gender_political_conservative	272	817	983	162
+2016-04	flair group	gender_political_progressive	382	939	1096	177
+2016-04	flair group	political_conservative	155	352	398	7
+2016-04	flair group	political_progressive	479	1338	1547	258
+2016-04	known, not shown	age_X	860	1729	2167	0
+2016-04	known, not shown	age_Z	419	728	848	0
+2016-04	known, not shown	age_boomer	133	252	288	0
+2016-04	known, not shown	age_millennial	5419	10723	12994	0
+2016-04	known, not shown	age_old	1004	2007	2483	0
+2016-04	known, not shown	age_silent	5	8	10	0
+2016-04	known, not shown	age_young	5888	11515	13915	0
+2016-04	known, not shown	gender_female	1328	2431	3237	0
+2016-04	known, not shown	gender_male	4551	7110	8523	0
+2016-05	baseline	baseline	8377	10357	12680	0
+2016-05	baseline	baseline, nothing known	3015	3451	3959	0
+2016-05	flair group	age_X	310	926	1096	22
+2016-05	flair group	age_Z	1136	2444	2645	416
+2016-05	flair group	age_boomer	44	237	266	1
+2016-05	flair group	age_millennial	957	2479	2828	203
+2016-05	flair group	age_old	357	1179	1378	23
+2016-05	flair group	age_silent	1	6	6	0
+2016-05	flair group	age_young	2093	4923	5473	619
+2016-05	flair group	gender_female	1237	4388	5319	371
+2016-05	flair group	gender_male	2209	5884	6608	434
+2016-05	flair group	gender_political_conservative	263	800	952	158
+2016-05	flair group	gender_political_progressive	387	976	1176	213
+2016-05	flair group	political_conservative	163	422	479	16
+2016-05	flair group	political_progressive	447	1286	1537	148
+2016-05	known, not shown	age_X	942	1837	2267	0
+2016-05	known, not shown	age_Z	424	714	869	0
+2016-05	known, not shown	age_boomer	123	230	255	0
+2016-05	known, not shown	age_millennial	5493	10956	13163	0
+2016-05	known, not shown	age_old	1083	2103	2560	0
+2016-05	known, not shown	age_silent	5	5	5	0
+2016-05	known, not shown	age_young	5982	11789	14172	0
+2016-05	known, not shown	gender_female	1316	2422	3167	0
+2016-05	known, not shown	gender_male	4612	7203	8624	0
+2016-06	baseline	baseline	8478	10351	12598	0
+2016-06	baseline	baseline, nothing known	3173	3636	4141	0
+2016-06	flair group	age_X	316	996	1197	33
+2016-06	flair group	age_Z	1241	2645	2803	434
+2016-06	flair group	age_boomer	49	233	255	4
+2016-06	flair group	age_millennial	1004	2575	2938	230
+2016-06	flair group	age_old	369	1260	1487	37
+2016-06	flair group	age_silent	2	18	22	0
+2016-06	flair group	age_young	2245	5220	5741	664
+2016-06	flair group	gender_female	1254	4125	4986	385
+2016-06	flair group	gender_male	2148	5532	6253	389
+2016-06	flair group	gender_political_conservative	229	651	756	156
+2016-06	flair group	gender_political_progressive	388	941	1071	216
+2016-06	flair group	political_conservative	159	350	379	10
+2016-06	flair group	political_progressive	442	1136	1288	148
+2016-06	known, not shown	age_X	868	1710	2123	0
+2016-06	known, not shown	age_Z	479	716	834	0
+2016-06	known, not shown	age_boomer	127	219	268	0
+2016-06	known, not shown	age_millennial	5420	10202	12196	0
+2016-06	known, not shown	age_old	1012	1964	2440	0
+2016-06	known, not shown	age_silent	6	8	10	0
+2016-06	known, not shown	age_young	5962	11014	13139	0
+2016-06	known, not shown	gender_female	1305	2360	3131	0
+2016-06	known, not shown	gender_male	4588	6925	8143	0
+2016-07	baseline	baseline	8256	10042	12030	0
+2016-07	baseline	baseline, nothing known	2950	3392	3852	0
+2016-07	flair group	age_X	301	886	1056	39
+2016-07	flair group	age_Z	1250	2617	2742	500
+2016-07	flair group	age_boomer	43	233	264	10
+2016-07	flair group	age_millennial	983	2463	2855	212
+2016-07	flair group	age_old	349	1146	1350	51
+2016-07	flair group	age_silent	1	15	18	0
+2016-07	flair group	age_young	2233	5080	5597	712
+2016-07	flair group	gender_female	1231	3907	4672	368
+2016-07	flair group	gender_male	2112	5631	6349	489
+2016-07	flair group	gender_political_conservative	219	642	770	133
+2016-07	flair group	gender_political_progressive	385	973	1166	188
+2016-07	flair group	political_conservative	157	367	417	10
+2016-07	flair group	political_progressive	451	1081	1247	82
+2016-07	known, not shown	age_X	891	1646	1995	0
+2016-07	known, not shown	age_Z	431	662	749	0
+2016-07	known, not shown	age_boomer	115	205	246	0
+2016-07	known, not shown	age_millennial	5312	10112	11959	0
+2016-07	known, not shown	age_old	1022	1888	2294	0
+2016-07	known, not shown	age_silent	2	3	3	0
+2016-07	known, not shown	age_young	5823	10895	12839	0
+2016-07	known, not shown	gender_female	1347	2364	3040	0
+2016-07	known, not shown	gender_male	4599	6996	8148	0
+2016-08	baseline	baseline	8836	10798	13205	0
+2016-08	baseline	baseline, nothing known	3204	3668	4273	0
+2016-08	flair group	age_X	307	973	1124	45
+2016-08	flair group	age_Z	1289	2935	3137	719
+2016-08	flair group	age_boomer	49	204	233	7
+2016-08	flair group	age_millennial	990	2491	2979	243
+2016-08	flair group	age_old	361	1200	1380	52
+2016-08	flair group	age_silent	2	12	12	0
+2016-08	flair group	age_young	2279	5426	6116	962
+2016-08	flair group	gender_female	1258	4014	4838	357
+2016-08	flair group	gender_male	2184	5964	6795	450
+2016-08	flair group	gender_political_conservative	255	724	868	179
+2016-08	flair group	gender_political_progressive	390	1044	1266	224
+2016-08	flair group	political_conservative	170	412	467	7
+2016-08	flair group	political_progressive	457	1296	1554	63
+2016-08	known, not shown	age_X	902	1782	2238	0
+2016-08	known, not shown	age_Z	508	769	874	0
+2016-08	known, not shown	age_boomer	138	262	329	0
+2016-08	known, not shown	age_millennial	5604	10837	12930	0
+2016-08	known, not shown	age_old	1052	2064	2588	0
+2016-08	known, not shown	age_silent	2	5	5	0
+2016-08	known, not shown	age_young	6179	11714	13925	0
+2016-08	known, not shown	gender_female	1341	2352	2968	0
+2016-08	known, not shown	gender_male	4882	7732	9342	0
+2016-09	baseline	baseline	8107	9752	11796	0
+2016-09	baseline	baseline, nothing known	2904	3278	3774	0
+2016-09	flair group	age_X	298	1003	1177	44
+2016-09	flair group	age_Z	1192	2480	2632	618
+2016-09	flair group	age_boomer	50	176	202	1
+2016-09	flair group	age_millennial	942	2267	2588	166
+2016-09	flair group	age_old	353	1200	1404	45
+2016-09	flair group	age_silent	2	9	9	0
+2016-09	flair group	age_young	2134	4747	5220	784
+2016-09	flair group	gender_female	1186	3802	4569	328
+2016-09	flair group	gender_male	2061	5379	6125	382
+2016-09	flair group	gender_political_conservative	222	707	851	154
+2016-09	flair group	gender_political_progressive	411	1027	1169	200
+2016-09	flair group	political_conservative	153	345	373	4
+2016-09	flair group	political_progressive	422	1105	1311	59
+2016-09	known, not shown	age_X	894	1724	2199	0
+2016-09	known, not shown	age_Z	410	635	707	0
+2016-09	known, not shown	age_boomer	118	217	257	0
+2016-09	known, not shown	age_millennial	5294	9987	11883	0
+2016-09	known, not shown	age_old	1019	1961	2480	0
+2016-09	known, not shown	age_silent	4	6	7	0
+2016-09	known, not shown	age_young	5760	10722	12712	0
+2016-09	known, not shown	gender_female	1280	2228	2907	0
+2016-09	known, not shown	gender_male	4516	6936	8127	0
+2016-10	baseline	baseline	8474	10157	12242	0
+2016-10	baseline	baseline, nothing known	3170	3588	4119	0
+2016-10	flair group	age_X	311	993	1171	47
+2016-10	flair group	age_Z	1164	2463	2691	448
+2016-10	flair group	age_boomer	51	160	182	4
+2016-10	flair group	age_millennial	972	2328	2648	181
+2016-10	flair group	age_old	368	1170	1373	51
+2016-10	flair group	age_silent	3	4	6	0
+2016-10	flair group	age_young	2136	4791	5339	629
+2016-10	flair group	gender_female	1124	3740	4431	386
+2016-10	flair group	gender_male	2107	5438	6167	408
+2016-10	flair group	gender_political_conservative	245	768	888	184
+2016-10	flair group	gender_political_progressive	403	1031	1194	218
+2016-10	flair group	political_conservative	164	377	405	5
+2016-10	flair group	political_progressive	398	1026	1148	40
+2016-10	known, not shown	age_X	919	1818	2189	0
+2016-10	known, not shown	age_Z	432	639	706	0
+2016-10	known, not shown	age_boomer	119	205	231	0
+2016-10	known, not shown	age_millennial	5198	9810	11671	0
+2016-10	known, not shown	age_old	1054	2045	2446	0
+2016-10	known, not shown	age_silent	8	9	12	0
+2016-10	known, not shown	age_young	5693	10542	12478	0
+2016-10	known, not shown	gender_female	1330	2277	2972	0
+2016-10	known, not shown	gender_male	4488	6919	8015	0
+2016-11	baseline	baseline	7965	9367	11044	0
+2016-11	baseline	baseline, nothing known	2960	3320	3804	0
+2016-11	flair group	age_X	295	946	1110	53
+2016-11	flair group	age_Z	1090	2182	2358	331
+2016-11	flair group	age_boomer	51	170	212	11
+2016-11	flair group	age_millennial	902	2067	2291	153
+2016-11	flair group	age_old	351	1140	1356	65
+2016-11	flair group	age_silent	2	7	7	0
+2016-11	flair group	age_young	1992	4249	4649	484
+2016-11	flair group	gender_female	1100	3616	4360	352
+2016-11	flair group	gender_male	2055	5192	5759	372
+2016-11	flair group	gender_political_conservative	236	739	845	161
+2016-11	flair group	gender_political_progressive	366	901	1016	206
+2016-11	flair group	political_conservative	159	382	423	14
+2016-11	flair group	political_progressive	394	1027	1178	48
+2016-11	known, not shown	age_X	801	1582	1892	0
+2016-11	known, not shown	age_Z	484	695	766	0
+2016-11	known, not shown	age_boomer	117	184	217	0
+2016-11	known, not shown	age_millennial	4975	9333	10896	0
+2016-11	known, not shown	age_old	933	1785	2131	0
+2016-11	known, not shown	age_silent	6	6	8	0
+2016-11	known, not shown	age_young	5531	10140	11793	0
+2016-11	known, not shown	gender_female	1180	1933	2418	0
+2016-11	known, not shown	gender_male	4362	6637	7672	0
+2016-12	baseline	baseline	9153	11027	13317	0
+2016-12	baseline	baseline, nothing known	3539	4092	4776	0
+2016-12	flair group	age_X	338	1018	1184	60
+2016-12	flair group	age_Z	1270	2842	3031	487
+2016-12	flair group	age_boomer	56	230	261	10
+2016-12	flair group	age_millennial	1025	2472	2813	170
+2016-12	flair group	age_old	399	1265	1463	70
+2016-12	flair group	age_silent	3	9	9	0
+2016-12	flair group	age_young	2295	5314	5844	657
+2016-12	flair group	gender_female	1230	4108	4871	357
+2016-12	flair group	gender_male	2212	5846	6472	410
+2016-12	flair group	gender_political_conservative	261	820	1002	166
+2016-12	flair group	gender_political_progressive	419	1077	1246	264
+2016-12	flair group	political_conservative	165	430	486	15
+2016-12	flair group	political_progressive	450	1190	1381	57
+2016-12	known, not shown	age_X	950	1905	2274	0
+2016-12	known, not shown	age_Z	541	819	906	0
+2016-12	known, not shown	age_boomer	117	273	344	0
+2016-12	known, not shown	age_millennial	5446	10415	12240	0
+2016-12	known, not shown	age_old	1082	2200	2649	0
+2016-12	known, not shown	age_silent	9	10	10	0
+2016-12	known, not shown	age_young	6043	11329	13272	0
+2016-12	known, not shown	gender_female	1332	2231	2821	0
+2016-12	known, not shown	gender_male	4863	7579	8905	0
+2017-01	baseline	baseline	9324	11305	13520	0
+2017-01	baseline	baseline, nothing known	3422	3912	4452	0
+2017-01	flair group	age_X	331	1083	1288	39
+2017-01	flair group	age_Z	1236	2795	2993	751
+2017-01	flair group	age_boomer	52	212	239	6
+2017-01	flair group	age_millennial	1052	2668	3019	199
+2017-01	flair group	age_old	389	1312	1544	48
+2017-01	flair group	age_silent	3	7	7	3
+2017-01	flair group	age_young	2288	5463	6012	950
+2017-01	flair group	gender_female	1263	4118	4962	360
+2017-01	flair group	gender_male	2211	5969	6618	401
+2017-01	flair group	gender_political_conservative	267	891	1026	166
+2017-01	flair group	gender_political_progressive	446	1171	1329	275
+2017-01	flair group	political_conservative	194	466	520	24
+2017-01	flair group	political_progressive	478	1390	1577	102
+2017-01	known, not shown	age_X	954	1901	2296	0
+2017-01	known, not shown	age_Z	557	863	1012	0
+2017-01	known, not shown	age_boomer	136	288	364	0
+2017-01	known, not shown	age_millennial	5648	10802	12677	0
+2017-01	known, not shown	age_old	1105	2212	2685	0
+2017-01	known, not shown	age_silent	8	13	15	0
+2017-01	known, not shown	age_young	6299	11804	13853	0
+2017-01	known, not shown	gender_female	1491	2657	3331	0
+2017-01	known, not shown	gender_male	5039	8010	9307	0
+2017-02	baseline	baseline	8184	9796	11977	0
+2017-02	baseline	baseline, nothing known	3062	3493	4096	0
+2017-02	flair group	age_X	317	898	1042	48
+2017-02	flair group	age_Z	1044	2273	2416	410
+2017-02	flair group	age_boomer	50	191	212	5
+2017-02	flair group	age_millennial	958	2245	2586	151
+2017-02	flair group	age_old	372	1109	1276	55
+2017-02	flair group	age_silent	4	9	11	1
+2017-02	flair group	age_young	2002	4518	5002	561
+2017-02	flair group	gender_female	1156	3499	4168	297
+2017-02	flair group	gender_male	1986	4949	5588	326
+2017-02	flair group	gender_political_conservative	235	700	816	123
+2017-02	flair group	gender_political_progressive	412	909	1033	165
+2017-02	flair group	political_conservative	189	429	487	24
+2017-02	flair group	political_progressive	425	1027	1152	56
+2017-02	known, not shown	age_X	827	1523	1831	0
+2017-02	known, not shown	age_Z	470	710	821	0
+2017-02	known, not shown	age_boomer	113	196	226	0
+2017-02	known, not shown	age_millennial	5000	8973	10699	0
+2017-02	known, not shown	age_old	952	1735	2073	0
+2017-02	known, not shown	age_silent	7	8	8	0
+2017-02	known, not shown	age_young	5537	9799	11656	0
+2017-02	known, not shown	gender_female	1228	2041	2548	0
+2017-02	known, not shown	gender_male	4395	6786	8041	0
+2017-03	baseline	baseline	9269	11091	13211	0
+2017-03	baseline	baseline, nothing known	3416	3904	4535	0
+2017-03	flair group	age_X	328	1055	1222	36
+2017-03	flair group	age_Z	1109	2474	2673	370
+2017-03	flair group	age_boomer	50	193	236	4
+2017-03	flair group	age_millennial	973	2581	2944	207
+2017-03	flair group	age_old	382	1260	1471	40
+2017-03	flair group	age_silent	2	4	5	0
+2017-03	flair group	age_young	2082	5055	5617	577
+2017-03	flair group	gender_female	1174	3960	4720	308
+2017-03	flair group	gender_male	2106	5629	6388	340
+2017-03	flair group	gender_political_conservative	248	846	1018	163
+2017-03	flair group	gender_political_progressive	444	1172	1339	277
+2017-03	flair group	political_conservative	189	461	533	14
+2017-03	flair group	political_progressive	465	1233	1381	42
+2017-03	known, not shown	age_X	970	1886	2235	0
+2017-03	known, not shown	age_Z	517	799	911	0
+2017-03	known, not shown	age_boomer	122	272	311	0
+2017-03	known, not shown	age_millennial	5555	10261	12088	0
+2017-03	known, not shown	age_old	1108	2180	2571	0
+2017-03	known, not shown	age_silent	7	9	12	0
+2017-03	known, not shown	age_young	6131	11151	13108	0
+2017-03	known, not shown	gender_female	1467	2388	2992	0
+2017-03	known, not shown	gender_male	4884	7574	8726	0
+2017-04	baseline	baseline	8689	10520	12816	0
+2017-04	baseline	baseline, nothing known	3246	3710	4368	0
+2017-04	flair group	age_X	348	1055	1213	39
+2017-04	flair group	age_Z	1132	2456	2672	415
+2017-04	flair group	age_boomer	49	166	192	4
+2017-04	flair group	age_millennial	955	2383	2745	188
+2017-04	flair group	age_old	401	1229	1413	43
+2017-04	flair group	age_silent	2	5	5	0
+2017-04	flair group	age_young	2087	4839	5417	603
+2017-04	flair group	gender_female	1152	3523	4169	329
+2017-04	flair group	gender_male	1985	5066	5748	287
+2017-04	flair group	gender_political_conservative	246	814	976	120
+2017-04	flair group	gender_political_progressive	465	1138	1305	253
+2017-04	flair group	political_conservative	172	441	484	12
+2017-04	flair group	political_progressive	466	1238	1387	48
+2017-04	known, not shown	age_X	908	1691	2043	0
+2017-04	known, not shown	age_Z	509	795	896	0
+2017-04	known, not shown	age_boomer	126	247	298	0
+2017-04	known, not shown	age_millennial	5171	9450	11169	0
+2017-04	known, not shown	age_old	1043	1949	2354	0
+2017-04	known, not shown	age_silent	2	2	2	0
+2017-04	known, not shown	age_young	5754	10390	12236	0
+2017-04	known, not shown	gender_female	1400	2443	3092	0
+2017-04	known, not shown	gender_male	4576	7169	8435	0
+2017-05	baseline	baseline	9017	10801	12931	0
+2017-05	baseline	baseline, nothing known	3317	3739	4223	0
+2017-05	flair group	age_X	336	979	1144	32
+2017-05	flair group	age_Z	1180	2433	2606	323
+2017-05	flair group	age_boomer	48	164	175	5
+2017-05	flair group	age_millennial	981	2457	2849	186
+2017-05	flair group	age_old	389	1157	1333	38
+2017-05	flair group	age_silent	4	11	11	1
+2017-05	flair group	age_young	2161	4890	5455	509
+2017-05	flair group	gender_female	1118	3679	4361	255
+2017-05	flair group	gender_male	2042	5161	5798	310
+2017-05	flair group	gender_political_conservative	242	888	1021	140
+2017-05	flair group	gender_political_progressive	450	1199	1360	248
+2017-05	flair group	political_conservative	196	439	497	15
+2017-05	flair group	political_progressive	470	1236	1414	66
+2017-05	known, not shown	age_X	923	1825	2206	0
+2017-05	known, not shown	age_Z	549	899	1030	0
+2017-05	known, not shown	age_boomer	136	287	324	0
+2017-05	known, not shown	age_millennial	5299	9715	11524	0
+2017-05	known, not shown	age_old	1072	2147	2573	0
+2017-05	known, not shown	age_silent	7	9	12	0
+2017-05	known, not shown	age_young	5932	10744	12699	0
+2017-05	known, not shown	gender_female	1429	2430	3116	0
+2017-05	known, not shown	gender_male	4827	7403	8667	0
+2017-06	baseline	baseline	8793	10574	12555	0
+2017-06	baseline	baseline, nothing known	3241	3725	4253	0
+2017-06	flair group	age_X	330	977	1134	44
+2017-06	flair group	age_Z	1159	2461	2615	348
+2017-06	flair group	age_boomer	41	141	152	9
+2017-06	flair group	age_millennial	984	2579	2947	168
+2017-06	flair group	age_old	378	1137	1306	54
+2017-06	flair group	age_silent	4	8	8	1
+2017-06	flair group	age_young	2143	5040	5562	516
+2017-06	flair group	gender_female	1105	3511	4195	306
+2017-06	flair group	gender_male	2055	5138	5842	312
+2017-06	flair group	gender_political_conservative	268	790	934	166
+2017-06	flair group	gender_political_progressive	424	1094	1278	251
+2017-06	flair group	political_conservative	190	471	526	10
+2017-06	flair group	political_progressive	442	1212	1391	68
+2017-06	known, not shown	age_X	921	1746	2055	0
+2017-06	known, not shown	age_Z	545	825	938	0
+2017-06	known, not shown	age_boomer	133	252	282	0
+2017-06	known, not shown	age_millennial	5167	9350	10980	0
+2017-06	known, not shown	age_old	1072	2034	2384	0
+2017-06	known, not shown	age_silent	10	13	15	0
+2017-06	known, not shown	age_young	5777	10275	12061	0
+2017-06	known, not shown	gender_female	1388	2332	2885	0
+2017-06	known, not shown	gender_male	4665	7271	8451	0
+2017-07	baseline	baseline	9164	10979	13103	0
+2017-07	baseline	baseline, nothing known	3523	4071	4715	0
+2017-07	flair group	age_X	359	1095	1262	49
+2017-07	flair group	age_Z	1252	2607	2772	271
+2017-07	flair group	age_boomer	48	203	218	2
+2017-07	flair group	age_millennial	1024	2459	2829	180
+2017-07	flair group	age_old	415	1320	1502	51
+2017-07	flair group	age_silent	5	8	8	0
+2017-07	flair group	age_young	2276	5066	5601	451
+2017-07	flair group	gender_female	1191	3594	4177	258
+2017-07	flair group	gender_male	2027	5223	5898	309
+2017-07	flair group	gender_political_conservative	249	814	952	163
+2017-07	flair group	gender_political_progressive	478	1369	1580	288
+2017-07	flair group	political_conservative	188	485	554	10
+2017-07	flair group	political_progressive	457	1398	1618	71
+2017-07	known, not shown	age_X	946	1663	1995	0
+2017-07	known, not shown	age_Z	593	959	1066	0
+2017-07	known, not shown	age_boomer	122	235	264	0
+2017-07	known, not shown	age_millennial	5222	9758	11481	0
+2017-07	known, not shown	age_old	1078	1908	2271	0
+2017-07	known, not shown	age_silent	2	2	3	0
+2017-07	known, not shown	age_young	5891	10844	12704	0
+2017-07	known, not shown	gender_female	1402	2437	3075	0
+2017-07	known, not shown	gender_male	4755	7442	8667	0
+2017-08	baseline	baseline	9355	11229	13506	0
+2017-08	baseline	baseline, nothing known	3444	3957	4630	0
+2017-08	flair group	age_X	361	1110	1278	42
+2017-08	flair group	age_Z	1215	2591	2795	333
+2017-08	flair group	age_boomer	47	187	204	7
+2017-08	flair group	age_millennial	1033	2564	2930	151
+2017-08	flair group	age_old	413	1322	1513	49
+2017-08	flair group	age_silent	3	7	9	0
+2017-08	flair group	age_young	2248	5155	5725	484
+2017-08	flair group	gender_female	1133	3707	4395	293
+2017-08	flair group	gender_male	2094	5284	5958	292
+2017-08	flair group	gender_political_conservative	249	759	883	163
+2017-08	flair group	gender_political_progressive	473	1238	1462	263
+2017-08	flair group	political_conservative	201	467	516	15
+2017-08	flair group	political_progressive	470	1316	1475	63
+2017-08	known, not shown	age_X	961	1765	2140	0
+2017-08	known, not shown	age_Z	611	895	1007	0
+2017-08	known, not shown	age_boomer	148	260	309	0
+2017-08	known, not shown	age_millennial	5406	9813	11560	0
+2017-08	known, not shown	age_old	1123	2041	2468	0
+2017-08	known, not shown	age_silent	5	5	8	0
+2017-08	known, not shown	age_young	6095	10823	12706	0
+2017-08	known, not shown	gender_female	1525	2730	3421	0
+2017-08	known, not shown	gender_male	4939	7502	8730	0
+2017-09	baseline	baseline	8960	10977	13485	0
+2017-09	baseline	baseline, nothing known	3292	3812	4500	0
+2017-09	flair group	age_X	344	1104	1269	45
+2017-09	flair group	age_Z	1141	2365	2546	356
+2017-09	flair group	age_boomer	50	164	186	13
+2017-09	flair group	age_millennial	965	2291	2689	148
+2017-09	flair group	age_old	400	1285	1473	58
+2017-09	flair group	age_silent	3	8	8	0
+2017-09	flair group	age_young	2106	4656	5235	504
+2017-09	flair group	gender_female	1132	3567	4235	241
+2017-09	flair group	gender_male	1987	5276	6038	247
+2017-09	flair group	gender_political_conservative	258	861	1000	167
+2017-09	flair group	gender_political_progressive	442	1124	1315	228
+2017-09	flair group	political_conservative	184	457	530	9
+2017-09	flair group	political_progressive	471	1498	1761	103
+2017-09	known, not shown	age_X	993	1909	2340	0
+2017-09	known, not shown	age_Z	555	835	973	0
+2017-09	known, not shown	age_boomer	126	211	257	0
+2017-09	known, not shown	age_millennial	5170	9581	11443	0
+2017-09	known, not shown	age_old	1132	2141	2621	0
+2017-09	known, not shown	age_silent	4	4	4	0
+2017-09	known, not shown	age_young	5794	10533	12555	0
+2017-09	known, not shown	gender_female	1491	2615	3392	0
+2017-09	known, not shown	gender_male	4756	7347	8763	0
+2017-10	baseline	baseline	9567	11694	14248	0
+2017-10	baseline	baseline, nothing known	3534	4042	4672	0
+2017-10	flair group	age_X	368	1208	1416	54
+2017-10	flair group	age_Z	1264	2549	2688	280
+2017-10	flair group	age_boomer	47	169	182	9
+2017-10	flair group	age_millennial	1013	2528	2892	143
+2017-10	flair group	age_old	422	1399	1622	63
+2017-10	flair group	age_silent	3	7	9	0
+2017-10	flair group	age_young	2277	5077	5580	423
+2017-10	flair group	gender_female	1137	3855	4647	273
+2017-10	flair group	gender_male	2058	5498	6212	274
+2017-10	flair group	gender_political_conservative	258	978	1160	138
+2017-10	flair group	gender_political_progressive	466	1135	1332	237
+2017-10	flair group	political_conservative	233	543	592	14
+2017-10	flair group	political_progressive	482	1517	1705	147
+2017-10	known, not shown	age_X	946	1877	2256	0
+2017-10	known, not shown	age_Z	611	860	984	0
+2017-10	known, not shown	age_boomer	140	232	273	0
+2017-10	known, not shown	age_millennial	5410	10324	12437	0
+2017-10	known, not shown	age_old	1099	2125	2546	0
+2017-10	known, not shown	age_silent	3	3	3	0
+2017-10	known, not shown	age_young	6098	11322	13579	0
+2017-10	known, not shown	gender_female	1541	2913	3823	0
+2017-10	known, not shown	gender_male	5064	7836	9099	0
+2017-11	baseline	baseline	9004	10764	13088	0
+2017-11	baseline	baseline, nothing known	3365	3873	4548	0
+2017-11	flair group	age_X	361	1150	1364	47
+2017-11	flair group	age_Z	1181	2516	2715	362
+2017-11	flair group	age_boomer	55	183	197	13
+2017-11	flair group	age_millennial	1018	2595	2999	135
+2017-11	flair group	age_old	420	1355	1583	61
+2017-11	flair group	age_silent	3	10	10	1
+2017-11	flair group	age_young	2199	5111	5714	497
+2017-11	flair group	gender_female	1146	3547	4272	243
+2017-11	flair group	gender_male	1971	5020	5713	273
+2017-11	flair group	gender_political_conservative	254	767	947	156
+2017-11	flair group	gender_political_progressive	452	1067	1259	216
+2017-11	flair group	political_conservative	216	506	563	7
+2017-11	flair group	political_progressive	472	1315	1511	131
+2017-11	known, not shown	age_X	937	1791	2207	0
+2017-11	known, not shown	age_Z	572	789	915	0
+2017-11	known, not shown	age_boomer	137	201	241	0
+2017-11	known, not shown	age_millennial	5162	9347	11190	0
+2017-11	known, not shown	age_old	1086	2011	2471	0
+2017-11	known, not shown	age_silent	2	2	2	0
+2017-11	known, not shown	age_young	5810	10244	12227	0
+2017-11	known, not shown	gender_female	1502	2614	3264	0
+2017-11	known, not shown	gender_male	4769	7376	8692	0
+2017-12	baseline	baseline	9549	11390	13783	0
+2017-12	baseline	baseline, nothing known	3548	4006	4638	0
+2017-12	flair group	age_X	362	1089	1264	34
+2017-12	flair group	age_Z	1373	2729	2880	373
+2017-12	flair group	age_boomer	56	196	239	17
+2017-12	flair group	age_millennial	1120	2794	3315	179
+2017-12	flair group	age_old	422	1297	1516	51
+2017-12	flair group	age_silent	3	11	12	0
+2017-12	flair group	age_young	2493	5523	6195	552
+2017-12	flair group	gender_female	1149	3513	4279	220
+2017-12	flair group	gender_male	2086	5069	5718	270
+2017-12	flair group	gender_political_conservative	253	719	863	128
+2017-12	flair group	gender_political_progressive	473	1131	1343	262
+2017-12	flair group	political_conservative	227	568	613	14
+2017-12	flair group	political_progressive	480	1430	1683	117
+2017-12	known, not shown	age_X	973	1802	2173	0
+2017-12	known, not shown	age_Z	637	889	1002	0
+2017-12	known, not shown	age_boomer	143	206	243	0
+2017-12	known, not shown	age_millennial	5370	9583	11371	0
+2017-12	known, not shown	age_old	1132	2029	2442	0
+2017-12	known, not shown	age_silent	3	3	4	0
+2017-12	known, not shown	age_young	6083	10596	12529	0
+2017-12	known, not shown	gender_female	1610	2700	3392	0
+2017-12	known, not shown	gender_male	5082	7863	9257	0
+2018-01	baseline	baseline	9840	11775	14241	0
+2018-01	baseline	baseline, nothing known	3687	4156	4870	0
+2018-01	flair group	age_X	370	1254	1425	41
+2018-01	flair group	age_Z	1300	2651	2821	313
+2018-01	flair group	age_boomer	62	171	188	5
+2018-01	flair group	age_millennial	1070	2750	3253	150
+2018-01	flair group	age_old	437	1444	1633	47
+2018-01	flair group	age_silent	3	9	10	1
+2018-01	flair group	age_young	2370	5401	6074	463
+2018-01	flair group	gender_female	1172	3679	4492	205
+2018-01	flair group	gender_male	2035	5136	5798	264
+2018-01	flair group	gender_political_conservative	244	732	826	103
+2018-01	flair group	gender_political_progressive	480	1103	1294	214
+2018-01	flair group	political_conservative	240	564	643	14
+2018-01	flair group	political_progressive	479	1353	1530	112
+2018-01	known, not shown	age_X	1029	1942	2387	0
+2018-01	known, not shown	age_Z	593	854	952	0
+2018-01	known, not shown	age_boomer	160	231	296	0
+2018-01	known, not shown	age_millennial	5479	9773	11631	0
+2018-01	known, not shown	age_old	1209	2207	2722	0
+2018-01	known, not shown	age_silent	5	5	6	0
+2018-01	known, not shown	age_young	6131	10712	12682	0
+2018-01	known, not shown	gender_female	1664	2958	3723	0
+2018-01	known, not shown	gender_male	5076	7744	9031	0
+2018-02	baseline	baseline	9463	11431	13709	0
+2018-02	baseline	baseline, nothing known	3480	3972	4525	0
+2018-02	flair group	age_X	381	1111	1297	34
+2018-02	flair group	age_Z	1339	2848	3025	362
+2018-02	flair group	age_boomer	51	178	205	6
+2018-02	flair group	age_millennial	1065	2796	3241	185
+2018-02	flair group	age_old	436	1301	1514	40
+2018-02	flair group	age_silent	1	2	2	0
+2018-02	flair group	age_young	2404	5644	6266	547
+2018-02	flair group	gender_female	1137	3403	4048	232
+2018-02	flair group	gender_male	2035	5067	5717	250
+2018-02	flair group	gender_political_conservative	263	885	1027	137
+2018-02	flair group	gender_political_progressive	458	1160	1356	253
+2018-02	flair group	political_conservative	243	543	612	29
+2018-02	flair group	political_progressive	506	1375	1552	97
+2018-02	known, not shown	age_X	966	1914	2398	0
+2018-02	known, not shown	age_Z	641	935	1037	0
+2018-02	known, not shown	age_boomer	131	194	238	0
+2018-02	known, not shown	age_millennial	5378	9401	11080	0
+2018-02	known, not shown	age_old	1113	2132	2665	0
+2018-02	known, not shown	age_silent	3	5	6	0
+2018-02	known, not shown	age_young	6099	10455	12270	0
+2018-02	known, not shown	gender_female	1602	2737	3398	0
+2018-02	known, not shown	gender_male	5051	7732	9056	0
+2018-03	baseline	baseline	10117	11949	14228	0
+2018-03	baseline	baseline, nothing known	3859	4378	5016	0
+2018-03	flair group	age_X	397	1253	1482	46
+2018-03	flair group	age_Z	1441	2985	3168	351
+2018-03	flair group	age_boomer	61	190	222	6
+2018-03	flair group	age_millennial	1135	3035	3562	176
+2018-03	flair group	age_old	462	1463	1728	52
+2018-03	flair group	age_silent	2	7	7	0
+2018-03	flair group	age_young	2576	6020	6730	527
+2018-03	flair group	gender_female	1173	3502	4195	235
+2018-03	flair group	gender_male	2064	5384	6063	265
+2018-03	flair group	gender_political_conservative	260	914	1061	174
+2018-03	flair group	gender_political_progressive	481	1096	1265	240
+2018-03	flair group	political_conservative	238	591	659	33
+2018-03	flair group	political_progressive	476	1412	1595	135
+2018-03	known, not shown	age_X	1014	1894	2345	0
+2018-03	known, not shown	age_Z	647	1001	1111	0
+2018-03	known, not shown	age_boomer	139	227	266	0
+2018-03	known, not shown	age_millennial	5538	9618	11242	0
+2018-03	known, not shown	age_old	1176	2150	2647	0
+2018-03	known, not shown	age_silent	8	9	10	0
+2018-03	known, not shown	age_young	6266	10728	12476	0
+2018-03	known, not shown	gender_female	1602	2795	3500	0
+2018-03	known, not shown	gender_male	5288	8185	9508	0
+2018-04	baseline	baseline	10266	12159	14626	0
+2018-04	baseline	baseline, nothing known	3833	4337	4988	0
+2018-04	flair group	age_X	424	1379	1640	57
+2018-04	flair group	age_Z	1452	3043	3265	276
+2018-04	flair group	age_boomer	57	145	160	4
+2018-04	flair group	age_millennial	1171	3049	3524	218
+2018-04	flair group	age_old	485	1537	1813	62
+2018-04	flair group	age_silent	2	3	3	0
+2018-04	flair group	age_young	2623	6092	6789	494
+2018-04	flair group	gender_female	1209	3647	4262	263
+2018-04	flair group	gender_male	2140	5384	6057	361
+2018-04	flair group	gender_political_conservative	277	980	1110	186
+2018-04	flair group	gender_political_progressive	495	1233	1428	285
+2018-04	flair group	political_conservative	246	649	744	24
+2018-04	flair group	political_progressive	509	1435	1625	148
+2018-04	known, not shown	age_X	988	1809	2203	0
+2018-04	known, not shown	age_Z	766	1156	1347	0
+2018-04	known, not shown	age_boomer	147	258	291	0
+2018-04	known, not shown	age_millennial	5662	9858	11673	0
+2018-04	known, not shown	age_old	1155	2092	2523	0
+2018-04	known, not shown	age_silent	3	3	3	0
+2018-04	known, not shown	age_young	6508	11148	13186	0
+2018-04	known, not shown	gender_female	1777	3124	3893	0
+2018-04	known, not shown	gender_male	5366	8275	9660	0
+2018-05	baseline	baseline	10713	12914	15647	0
+2018-05	baseline	baseline, nothing known	4046	4581	5250	0
+2018-05	flair group	age_X	416	1348	1557	66
+2018-05	flair group	age_Z	1562	3192	3461	268
+2018-05	flair group	age_boomer	61	192	212	6
+2018-05	flair group	age_millennial	1196	3293	3841	199
+2018-05	flair group	age_old	484	1562	1792	72
+2018-05	flair group	age_silent	2	6	6	0
+2018-05	flair group	age_young	2758	6485	7302	467
+2018-05	flair group	gender_female	1208	3738	4457	255
+2018-05	flair group	gender_male	2169	5678	6448	299
+2018-05	flair group	gender_political_conservative	280	943	1117	177
+2018-05	flair group	gender_political_progressive	520	1434	1658	264
+2018-05	flair group	political_conservative	253	668	749	19
+2018-05	flair group	political_progressive	541	1526	1755	112
+2018-05	known, not shown	age_X	1072	2099	2517	0
+2018-05	known, not shown	age_Z	738	1095	1236	0
+2018-05	known, not shown	age_boomer	148	248	296	0
+2018-05	known, not shown	age_millennial	5785	10313	12390	0
+2018-05	known, not shown	age_old	1246	2388	2863	0
+2018-05	known, not shown	age_silent	8	8	11	0
+2018-05	known, not shown	age_young	6604	11544	13792	0
+2018-05	known, not shown	gender_female	1841	3340	4144	0
+2018-05	known, not shown	gender_male	5548	8701	10341	0
+2018-06	baseline	baseline	10148	12076	14514	0
+2018-06	baseline	baseline, nothing known	3728	4229	4844	0
+2018-06	flair group	age_X	438	1362	1572	43
+2018-06	flair group	age_Z	1550	3353	3599	232
+2018-06	flair group	age_boomer	61	171	188	8
+2018-06	flair group	age_millennial	1217	3212	3740	219
+2018-06	flair group	age_old	507	1563	1791	52
+2018-06	flair group	age_silent	2	4	4	1
+2018-06	flair group	age_young	2767	6565	7339	451
+2018-06	flair group	gender_female	1214	3677	4264	223
+2018-06	flair group	gender_male	2185	5474	6279	278
+2018-06	flair group	gender_political_conservative	275	856	973	186
+2018-06	flair group	gender_political_progressive	520	1430	1671	272
+2018-06	flair group	political_conservative	259	629	712	37
+2018-06	flair group	political_progressive	491	1308	1519	135
+2018-06	known, not shown	age_X	1005	1914	2277	0
+2018-06	known, not shown	age_Z	742	1060	1234	0
+2018-06	known, not shown	age_boomer	143	210	254	0
+2018-06	known, not shown	age_millennial	5586	9699	11435	0
+2018-06	known, not shown	age_old	1163	2147	2561	0
+2018-06	known, not shown	age_silent	1	1	1	0
+2018-06	known, not shown	age_young	6425	10918	12859	0
+2018-06	known, not shown	gender_female	1833	3190	3930	0
+2018-06	known, not shown	gender_male	5355	8352	9770	0
+2018-07	baseline	baseline	10927	13216	15993	0
+2018-07	baseline	baseline, nothing known	4018	4595	5316	0
+2018-07	flair group	age_X	449	1434	1703	53
+2018-07	flair group	age_Z	1796	3952	4268	318
+2018-07	flair group	age_boomer	60	158	166	8
+2018-07	flair group	age_millennial	1283	3348	4093	167
+2018-07	flair group	age_old	515	1621	1908	61
+2018-07	flair group	age_silent	2	10	20	0
+2018-07	flair group	age_young	3079	7300	8361	485
+2018-07	flair group	gender_female	1225	3611	4309	228
+2018-07	flair group	gender_male	2241	5691	6596	275
+2018-07	flair group	gender_political_conservative	271	937	1078	245
+2018-07	flair group	gender_political_progressive	526	1326	1515	213
+2018-07	flair group	political_conservative	280	723	795	63
+2018-07	flair group	political_progressive	518	1507	1717	124
+2018-07	known, not shown	age_X	1088	1983	2403	0
+2018-07	known, not shown	age_Z	827	1273	1517	0
+2018-07	known, not shown	age_boomer	177	271	329	0
+2018-07	known, not shown	age_millennial	5813	10133	11948	0
+2018-07	known, not shown	age_old	1280	2273	2755	0
+2018-07	known, not shown	age_silent	7	9	12	0
+2018-07	known, not shown	age_young	6731	11539	13617	0
+2018-07	known, not shown	gender_female	1980	3607	4494	0
+2018-07	known, not shown	gender_male	5698	9092	10731	0
+2018-08	baseline	baseline	10797	12894	15503	0
+2018-08	baseline	baseline, nothing known	3990	4504	5167	0
+2018-08	flair group	age_X	462	1498	1759	56
+2018-08	flair group	age_Z	1885	4210	4532	457
+2018-08	flair group	age_boomer	57	167	185	7
+2018-08	flair group	age_millennial	1243	3245	3704	167
+2018-08	flair group	age_old	526	1683	1965	64
+2018-08	flair group	age_silent	1	3	3	0
+2018-08	flair group	age_young	3128	7455	8236	624
+2018-08	flair group	gender_female	1203	3605	4207	242
+2018-08	flair group	gender_male	2212	5829	6602	319
+2018-08	flair group	gender_political_conservative	282	906	1087	182
+2018-08	flair group	gender_political_progressive	515	1288	1460	178
+2018-08	flair group	political_conservative	288	770	853	46
+2018-08	flair group	political_progressive	513	1456	1699	143
+2018-08	known, not shown	age_X	1058	2008	2476	0
+2018-08	known, not shown	age_Z	812	1217	1395	0
+2018-08	known, not shown	age_boomer	147	247	292	0
+2018-08	known, not shown	age_millennial	5834	10195	12021	0
+2018-08	known, not shown	age_old	1223	2290	2812	0
+2018-08	known, not shown	age_silent	8	12	14	0
+2018-08	known, not shown	age_young	6714	11517	13541	0
+2018-08	known, not shown	gender_female	1939	3528	4354	0
+2018-08	known, not shown	gender_male	5742	9235	10894	0
+2018-09	baseline	baseline	10334	12223	14418	0
+2018-09	baseline	baseline, nothing known	3825	4370	4942	0
+2018-09	flair group	age_X	454	1382	1610	66
+2018-09	flair group	age_Z	1923	4025	4286	455
+2018-09	flair group	age_boomer	74	203	233	9
+2018-09	flair group	age_millennial	1287	3489	4054	183
+2018-09	flair group	age_old	534	1602	1861	76
+2018-09	flair group	age_silent	2	5	5	0
+2018-09	flair group	age_young	3210	7514	8340	638
+2018-09	flair group	gender_female	1178	3395	4025	195
+2018-09	flair group	gender_male	2147	5690	6477	243
+2018-09	flair group	gender_political_conservative	271	836	989	191
+2018-09	flair group	gender_political_progressive	526	1305	1509	217
+2018-09	flair group	political_conservative	258	667	769	24
+2018-09	flair group	political_progressive	487	1262	1426	124
+2018-09	known, not shown	age_X	1050	1958	2303	0
+2018-09	known, not shown	age_Z	799	1217	1432	0
+2018-09	known, not shown	age_boomer	172	282	343	0
+2018-09	known, not shown	age_millennial	5474	9120	10728	0
+2018-09	known, not shown	age_old	1242	2272	2687	0
+2018-09	known, not shown	age_silent	9	17	23	0
+2018-09	known, not shown	age_young	6366	10479	12317	0
+2018-09	known, not shown	gender_female	1951	3355	4103	0
+2018-09	known, not shown	gender_male	5512	8625	9953	0
+2018-10	baseline	baseline	11330	13514	16191	0
+2018-10	baseline	baseline, nothing known	4263	4816	5467	0
+2018-10	flair group	age_X	477	1539	1771	96
+2018-10	flair group	age_Z	2100	4641	4922	472
+2018-10	flair group	age_boomer	71	183	202	7
+2018-10	flair group	age_millennial	1314	3588	4124	217
+2018-10	flair group	age_old	555	1753	2008	103
+2018-10	flair group	age_silent	2	7	7	0
+2018-10	flair group	age_young	3414	8229	9046	689
+2018-10	flair group	gender_female	1209	3503	4140	220
+2018-10	flair group	gender_male	2264	5922	6603	283
+2018-10	flair group	gender_political_conservative	256	842	982	138
+2018-10	flair group	gender_political_progressive	521	1381	1569	192
+2018-10	flair group	political_conservative	303	752	821	57
+2018-10	flair group	political_progressive	531	1427	1611	158
+2018-10	known, not shown	age_X	1165	2062	2476	0
+2018-10	known, not shown	age_Z	829	1266	1432	0
+2018-10	known, not shown	age_boomer	183	292	367	0
+2018-10	known, not shown	age_millennial	5946	10131	11994	0
+2018-10	known, not shown	age_old	1362	2374	2871	0
+2018-10	known, not shown	age_silent	2	2	3	0
+2018-10	known, not shown	age_young	6873	11539	13585	0
+2018-10	known, not shown	gender_female	2086	3828	4711	0
+2018-10	known, not shown	gender_male	6018	9698	11366	0
+2018-11	baseline	baseline	11420	13650	16495	0
+2018-11	baseline	baseline, nothing known	4169	4726	5495	0
+2018-11	flair group	age_X	486	1449	1718	92
+2018-11	flair group	age_Z	2267	4754	5133	518
+2018-11	flair group	age_boomer	66	181	203	8
+2018-11	flair group	age_millennial	1318	3816	4540	188
+2018-11	flair group	age_old	557	1644	1935	100
+2018-11	flair group	age_silent	2	6	6	0
+2018-11	flair group	age_young	3585	8570	9673	706
+2018-11	flair group	gender_female	1214	3716	4465	243
+2018-11	flair group	gender_male	2266	6152	7100	262
+2018-11	flair group	gender_political_conservative	257	804	952	159
+2018-11	flair group	gender_political_progressive	489	1324	1538	163
+2018-11	flair group	political_conservative	300	742	823	41
+2018-11	flair group	political_progressive	515	1570	1784	166
+2018-11	known, not shown	age_X	1087	1905	2238	0
+2018-11	known, not shown	age_Z	916	1413	1672	0
+2018-11	known, not shown	age_boomer	175	263	303	0
+2018-11	known, not shown	age_millennial	5966	10575	12634	0
+2018-11	known, not shown	age_old	1281	2197	2572	0
+2018-11	known, not shown	age_silent	5	5	5	0
+2018-11	known, not shown	age_young	6984	12148	14511	0
+2018-11	known, not shown	gender_female	2200	4027	5084	0
+2018-11	known, not shown	gender_male	6092	9593	11263	0
+2018-12	baseline	baseline	12229	14596	17594	0
+2018-12	baseline	baseline, nothing known	4530	5135	5944	0
+2018-12	flair group	age_X	478	1548	1770	85
+2018-12	flair group	age_Z	2752	5993	6427	745
+2018-12	flair group	age_boomer	74	234	261	6
+2018-12	flair group	age_millennial	1347	3882	4485	216
+2018-12	flair group	age_old	557	1801	2050	91
+2018-12	flair group	age_silent	2	10	10	0
+2018-12	flair group	age_young	4099	9875	10912	961
+2018-12	flair group	gender_female	1299	3908	4574	227
+2018-12	flair group	gender_male	2318	6384	7216	332
+2018-12	flair group	gender_political_conservative	266	909	1102	180
+2018-12	flair group	gender_political_progressive	505	1285	1490	154
+2018-12	flair group	political_conservative	297	809	908	22
+2018-12	flair group	political_progressive	534	1594	1848	121
+2018-12	known, not shown	age_X	1177	2104	2506	0
+2018-12	known, not shown	age_Z	996	1558	1850	0
+2018-12	known, not shown	age_boomer	177	274	307	0
+2018-12	known, not shown	age_millennial	6286	10885	12938	0
+2018-12	known, not shown	age_old	1374	2405	2851	0
+2018-12	known, not shown	age_silent	4	5	8	0
+2018-12	known, not shown	age_young	7380	12587	14948	0
+2018-12	known, not shown	gender_female	2305	4240	5205	0
+2018-12	known, not shown	gender_male	6559	10698	12565	0
+2019-01	baseline	baseline	13344	15995	19293	0
+2019-01	baseline	baseline, nothing known	5042	5705	6620	0
+2019-01	flair group	age_X	505	1580	1837	73
+2019-01	flair group	age_Z	3178	7028	7503	1230
+2019-01	flair group	age_boomer	68	165	179	3
+2019-01	flair group	age_millennial	1431	4296	5016	241
+2019-01	flair group	age_old	581	1769	2050	77
+2019-01	flair group	age_silent	2	5	5	0
+2019-01	flair group	age_young	4609	11324	12519	1471
+2019-01	flair group	gender_female	1359	4334	5132	281
+2019-01	flair group	gender_male	2539	7036	7993	343
+2019-01	flair group	gender_political_conservative	292	884	1033	162
+2019-01	flair group	gender_political_progressive	507	1384	1651	143
+2019-01	flair group	political_conservative	303	863	976	36
+2019-01	flair group	political_progressive	562	1724	1962	166
+2019-01	known, not shown	age_X	1273	2255	2708	0
+2019-01	known, not shown	age_Z	1076	1706	2000	0
+2019-01	known, not shown	age_boomer	195	292	369	0
+2019-01	known, not shown	age_millennial	6629	11830	14132	0
+2019-01	known, not shown	age_old	1494	2583	3114	0
+2019-01	known, not shown	age_silent	7	7	8	0
+2019-01	known, not shown	age_young	7817	13722	16355	0
+2019-01	known, not shown	gender_female	2643	4827	5864	0
+2019-01	known, not shown	gender_male	6953	11401	13348	0
+2019-02	baseline	baseline	12798	15485	18672	0
+2019-02	baseline	baseline, nothing known	4878	5549	6358	0
+2019-02	flair group	age_X	463	1435	1689	58
+2019-02	flair group	age_Z	3173	7465	8116	1042
+2019-02	flair group	age_boomer	59	168	188	6
+2019-02	flair group	age_millennial	1395	4005	4683	190
+2019-02	flair group	age_old	527	1628	1914	64
+2019-02	flair group	age_silent	2	13	18	0
+2019-02	flair group	age_young	4568	11470	12799	1232
+2019-02	flair group	gender_female	1307	4151	5012	192
+2019-02	flair group	gender_male	2298	6403	7321	257
+2019-02	flair group	gender_political_conservative	260	890	1043	146
+2019-02	flair group	gender_political_progressive	521	1340	1536	151
+2019-02	flair group	political_conservative	294	821	905	33
+2019-02	flair group	political_progressive	529	1446	1598	148
+2019-02	known, not shown	age_X	1193	2162	2630	0
+2019-02	known, not shown	age_Z	1081	1700	2027	0
+2019-02	known, not shown	age_boomer	181	243	275	0
+2019-02	known, not shown	age_millennial	6273	11189	13446	0
+2019-02	known, not shown	age_old	1394	2444	2948	0
+2019-02	known, not shown	age_silent	6	8	11	0
+2019-02	known, not shown	age_young	7460	13055	15663	0
+2019-02	known, not shown	gender_female	2559	4860	5990	0
+2019-02	known, not shown	gender_male	6667	10997	12809	0
+2019-03	baseline	baseline	14083	17416	21369	0
+2019-03	baseline	baseline, nothing known	5304	6087	7076	0
+2019-03	flair group	age_X	524	1635	1880	80
+2019-03	flair group	age_Z	3570	8481	9167	1258
+2019-03	flair group	age_boomer	70	199	226	7
+2019-03	flair group	age_millennial	1461	4259	4965	186
+2019-03	flair group	age_old	602	1857	2130	88
+2019-03	flair group	age_silent	2	9	10	0
+2019-03	flair group	age_young	5031	12740	14132	1444
+2019-03	flair group	gender_female	1357	4838	5957	245
+2019-03	flair group	gender_male	2488	7095	8193	318
+2019-03	flair group	gender_political_conservative	301	976	1136	174
+2019-03	flair group	gender_political_progressive	552	1364	1586	174
+2019-03	flair group	political_conservative	327	908	1020	23
+2019-03	flair group	political_progressive	557	1577	1767	173
+2019-03	known, not shown	age_X	1243	2341	2847	0
+2019-03	known, not shown	age_Z	1222	2060	2459	0
+2019-03	known, not shown	age_boomer	188	313	396	0
+2019-03	known, not shown	age_millennial	6941	12595	15443	0
+2019-03	known, not shown	age_old	1447	2686	3288	0
+2019-03	known, not shown	age_silent	5	7	13	0
+2019-03	known, not shown	age_young	8275	14836	18152	0
+2019-03	known, not shown	gender_female	3001	5890	7349	0
+2019-03	known, not shown	gender_male	7185	11958	14030	0
+2019-04	baseline	baseline	13683	17267	21719	0
+2019-04	baseline	baseline, nothing known	4933	5780	6972	0
+2019-04	flair group	age_X	529	1564	1828	92
+2019-04	flair group	age_Z	3720	8500	9153	1674
+2019-04	flair group	age_boomer	60	222	262	7
+2019-04	flair group	age_millennial	1476	4304	5077	220
+2019-04	flair group	age_old	595	1802	2109	100
+2019-04	flair group	age_silent	1	1	1	0
+2019-04	flair group	age_young	5196	12804	14230	1894
+2019-04	flair group	gender_female	1316	4710	5734	216
+2019-04	flair group	gender_male	2449	6753	7745	320
+2019-04	flair group	gender_political_conservative	280	894	1070	159
+2019-04	flair group	gender_political_progressive	535	1527	1731	135
+2019-04	flair group	political_conservative	318	890	999	33
+2019-04	flair group	political_progressive	557	1752	1995	205
+2019-04	known, not shown	age_X	1270	2508	3083	0
+2019-04	known, not shown	age_Z	1254	2015	2406	0
+2019-04	known, not shown	age_boomer	206	291	355	0
+2019-04	known, not shown	age_millennial	6714	12407	15375	0
+2019-04	known, not shown	age_old	1499	2837	3488	0
+2019-04	known, not shown	age_silent	7	9	9	0
+2019-04	known, not shown	age_young	8089	14611	18009	0
+2019-04	known, not shown	gender_female	3130	5949	7644	0
+2019-04	known, not shown	gender_male	7198	12311	14619	0
+2019-05	baseline	baseline	14250	18181	23063	0
+2019-05	baseline	baseline, nothing known	5187	6100	7435	0
+2019-05	flair group	age_X	498	1767	2168	68
+2019-05	flair group	age_Z	4028	9007	9779	1812
+2019-05	flair group	age_boomer	70	282	332	11
+2019-05	flair group	age_millennial	1457	4319	5165	203
+2019-05	flair group	age_old	573	2072	2527	80
+2019-05	flair group	age_silent	2	7	7	0
+2019-05	flair group	age_young	5485	13326	14944	2015
+2019-05	flair group	gender_female	1311	4476	5500	226
+2019-05	flair group	gender_male	2437	6911	7951	316
+2019-05	flair group	gender_political_conservative	256	878	1030	151
+2019-05	flair group	gender_political_progressive	546	1542	1843	144
+2019-05	flair group	political_conservative	336	987	1176	31
+2019-05	flair group	political_progressive	561	1714	1984	138
+2019-05	known, not shown	age_X	1269	2473	3022	0
+2019-05	known, not shown	age_Z	1282	2035	2456	0
+2019-05	known, not shown	age_boomer	177	299	352	0
+2019-05	known, not shown	age_millennial	6902	12700	15813	0
+2019-05	known, not shown	age_old	1469	2813	3420	0
+2019-05	known, not shown	age_silent	7	8	9	0
+2019-05	known, not shown	age_young	8308	14936	18518	0
+2019-05	known, not shown	gender_female	3230	6303	8207	0
+2019-05	known, not shown	gender_male	7477	13026	15534	0
+2019-06	baseline	baseline	13730	17842	22981	0
+2019-06	baseline	baseline, nothing known	4820	5737	6994	0
+2019-06	flair group	age_X	487	1651	2000	58
+2019-06	flair group	age_Z	4236	9310	10010	2104
+2019-06	flair group	age_boomer	71	232	268	3
+2019-06	flair group	age_millennial	1376	4351	5252	172
+2019-06	flair group	age_old	565	1900	2285	61
+2019-06	flair group	age_silent	2	4	4	0
+2019-06	flair group	age_young	5612	13661	15262	2276
+2019-06	flair group	gender_female	1273	4353	5257	200
+2019-06	flair group	gender_male	2376	6843	8028	246
+2019-06	flair group	gender_political_conservative	258	796	969	184
+2019-06	flair group	gender_political_progressive	532	1470	1719	142
+2019-06	flair group	political_conservative	338	1040	1197	108
+2019-06	flair group	political_progressive	556	1798	2109	181
+2019-06	known, not shown	age_X	1262	2550	3226	0
+2019-06	known, not shown	age_Z	1224	2062	2546	0
+2019-06	known, not shown	age_boomer	185	286	340	0
+2019-06	known, not shown	age_millennial	6848	12636	15976	0
+2019-06	known, not shown	age_old	1476	2885	3636	0
+2019-06	known, not shown	age_silent	6	8	13	0
+2019-06	known, not shown	age_young	8209	14904	18793	0
+2019-06	known, not shown	gender_female	3271	6285	8146	0
+2019-06	known, not shown	gender_male	7399	13024	15698	0
+2019-07	baseline	baseline	15156	20196	26111	0
+2019-07	baseline	baseline, nothing known	5313	6380	7820	0
+2019-07	flair group	age_X	519	1925	2291	79
+2019-07	flair group	age_Z	4650	10555	11525	2544
+2019-07	flair group	age_boomer	78	250	312	7
+2019-07	flair group	age_millennial	1484	4726	5687	198
+2019-07	flair group	age_old	603	2197	2630	86
+2019-07	flair group	age_silent	2	4	4	0
+2019-07	flair group	age_young	6134	15281	17212	2742
+2019-07	flair group	gender_female	1345	5098	6215	209
+2019-07	flair group	gender_male	2433	7283	8514	256
+2019-07	flair group	gender_political_conservative	273	896	1101	172
+2019-07	flair group	gender_political_progressive	545	1567	1805	180
+2019-07	flair group	political_conservative	343	1190	1371	105
+2019-07	flair group	political_progressive	583	1968	2290	188
+2019-07	known, not shown	age_X	1402	2822	3566	0
+2019-07	known, not shown	age_Z	1282	2292	2727	0
+2019-07	known, not shown	age_boomer	223	360	424	0
+2019-07	known, not shown	age_millennial	7336	14022	17701	0
+2019-07	known, not shown	age_old	1656	3230	4050	0
+2019-07	known, not shown	age_silent	9	15	19	0
+2019-07	known, not shown	age_young	8762	16544	20712	0
+2019-07	known, not shown	gender_female	3548	7190	9416	0
+2019-07	known, not shown	gender_male	8059	14605	17746	0
+2019-08	baseline	baseline	14726	19667	25216	0
+2019-08	baseline	baseline, nothing known	5089	6023	7252	0
+2019-08	flair group	age_X	505	1801	2104	76
+2019-08	flair group	age_Z	4706	10574	11456	2636
+2019-08	flair group	age_boomer	78	188	213	11
+2019-08	flair group	age_millennial	1450	4536	5468	169
+2019-08	flair group	age_old	588	2009	2337	87
+2019-08	flair group	age_silent	2	8	8	0
+2019-08	flair group	age_young	6156	15110	16924	2805
+2019-08	flair group	gender_female	1287	4753	5770	232
+2019-08	flair group	gender_male	2479	7235	8409	332
+2019-08	flair group	gender_political_conservative	240	893	1093	167
+2019-08	flair group	gender_political_progressive	545	1698	1958	170
+2019-08	flair group	political_conservative	362	1176	1400	132
+2019-08	flair group	political_progressive	570	1871	2165	205
+2019-08	known, not shown	age_X	1357	2607	3266	0
+2019-08	known, not shown	age_Z	1325	2256	2683	0
+2019-08	known, not shown	age_boomer	222	375	450	0
+2019-08	known, not shown	age_millennial	7159	13597	17183	0
+2019-08	known, not shown	age_old	1613	3039	3780	0
+2019-08	known, not shown	age_silent	18	27	29	0
+2019-08	known, not shown	age_young	8614	16058	20131	0
+2019-08	known, not shown	gender_female	3618	7242	9398	0
+2019-08	known, not shown	gender_male	7773	13908	16811	0
+2019-09	baseline	baseline	13658	18091	23339	0
+2019-09	baseline	baseline, nothing known	4646	5536	6676	0
+2019-09	flair group	age_X	500	1725	2033	62
+2019-09	flair group	age_Z	3889	8215	8966	1537
+2019-09	flair group	age_boomer	86	287	328	12
+2019-09	flair group	age_millennial	1368	3984	4799	199
+2019-09	flair group	age_old	593	2034	2383	75
+2019-09	flair group	age_silent	3	11	11	1
+2019-09	flair group	age_young	5257	12199	13765	1736
+2019-09	flair group	gender_female	1281	4257	5154	221
+2019-09	flair group	gender_male	2372	6496	7497	354
+2019-09	flair group	gender_political_conservative	250	857	1017	161
+2019-09	flair group	gender_political_progressive	530	1536	1811	173
+2019-09	flair group	political_conservative	352	1041	1206	118
+2019-09	flair group	political_progressive	560	1857	2110	227
+2019-09	known, not shown	age_X	1363	2478	3134	0
+2019-09	known, not shown	age_Z	1218	2151	2672	0
+2019-09	known, not shown	age_boomer	216	351	410	0
+2019-09	known, not shown	age_millennial	6769	12553	15825	0
+2019-09	known, not shown	age_old	1603	2866	3585	0
+2019-09	known, not shown	age_silent	6	10	11	0
+2019-09	known, not shown	age_young	8100	14895	18733	0
+2019-09	known, not shown	gender_female	3375	6601	8868	0
+2019-09	known, not shown	gender_male	7237	12515	15107	0
+2019-10	baseline	baseline	14259	18689	24256	0
+2019-10	baseline	baseline, nothing known	4863	5665	6875	0
+2019-10	flair group	age_X	521	1818	2180	89
+2019-10	flair group	age_Z	4204	9084	9848	1804
+2019-10	flair group	age_boomer	78	226	261	10
+2019-10	flair group	age_millennial	1437	4176	4994	248
+2019-10	flair group	age_old	603	2060	2459	100
+2019-10	flair group	age_silent	1	7	7	1
+2019-10	flair group	age_young	5641	13260	14842	2052
+2019-10	flair group	gender_female	1317	4713	5806	237
+2019-10	flair group	gender_male	2427	6739	7851	408
+2019-10	flair group	gender_political_conservative	271	922	1113	163
+2019-10	flair group	gender_political_progressive	562	1746	2110	230
+2019-10	flair group	political_conservative	372	1133	1324	124
+2019-10	flair group	political_progressive	587	1884	2162	212
+2019-10	known, not shown	age_X	1409	2713	3385	0
+2019-10	known, not shown	age_Z	1289	2209	2788	0
+2019-10	known, not shown	age_boomer	221	358	434	0
+2019-10	known, not shown	age_millennial	7027	13329	17048	0
+2019-10	known, not shown	age_old	1649	3109	3869	0
+2019-10	known, not shown	age_silent	5	7	12	0
+2019-10	known, not shown	age_young	8456	15752	20104	0
+2019-10	known, not shown	gender_female	3592	6988	9340	0
+2019-10	known, not shown	gender_male	7501	13351	16158	0
+2019-11	baseline	baseline	13621	17912	23173	0
+2019-11	baseline	baseline, nothing known	4677	5549	6841	0
+2019-11	flair group	age_X	513	1729	2046	72
+2019-11	flair group	age_Z	4088	8841	9703	1781
+2019-11	flair group	age_boomer	70	229	256	9
+2019-11	flair group	age_millennial	1397	4102	4952	190
+2019-11	flair group	age_old	588	1985	2332	81
+2019-11	flair group	age_silent	2	13	16	0
+2019-11	flair group	age_young	5485	12943	14655	1971
+2019-11	flair group	gender_female	1261	4530	5589	209
+2019-11	flair group	gender_male	2358	6315	7359	354
+2019-11	flair group	gender_political_conservative	253	801	951	123
+2019-11	flair group	gender_political_progressive	551	1620	1931	177
+2019-11	flair group	political_conservative	332	1022	1231	138
+2019-11	flair group	political_progressive	570	1733	2025	195
+2019-11	known, not shown	age_X	1355	2454	3052	0
+2019-11	known, not shown	age_Z	1295	2195	2699	0
+2019-11	known, not shown	age_boomer	204	287	356	0
+2019-11	known, not shown	age_millennial	6651	12593	16026	0
+2019-11	known, not shown	age_old	1581	2787	3475	0
+2019-11	known, not shown	age_silent	8	11	21	0
+2019-11	known, not shown	age_young	8061	14981	18978	0
+2019-11	known, not shown	gender_female	3526	7119	9257	0
+2019-11	known, not shown	gender_male	7092	12428	15166	0
+2019-12	baseline	baseline	14377	18678	23948	0
+2019-12	baseline	baseline, nothing known	5082	6107	7439	0
+2019-12	flair group	age_X	543	1749	2079	114
+2019-12	flair group	age_Z	4410	9680	10602	2039
+2019-12	flair group	age_boomer	73	226	264	15
+2019-12	flair group	age_millennial	1459	4300	5117	271
+2019-12	flair group	age_old	623	2007	2376	129
+2019-12	flair group	age_silent	4	25	26	0
+2019-12	flair group	age_young	5869	13980	15719	2310
+2019-12	flair group	gender_female	1293	4808	5971	235
+2019-12	flair group	gender_male	2434	6475	7443	426
+2019-12	flair group	gender_political_conservative	277	853	1029	164
+2019-12	flair group	gender_political_progressive	566	1779	2121	202
+2019-12	flair group	political_conservative	382	1326	1546	127
+2019-12	flair group	political_progressive	568	1813	2117	255
+2019-12	known, not shown	age_X	1401	2553	3187	0
+2019-12	known, not shown	age_Z	1339	2301	2802	0
+2019-12	known, not shown	age_boomer	234	346	396	0
+2019-12	known, not shown	age_millennial	6881	12802	16274	0
+2019-12	known, not shown	age_old	1659	2937	3628	0
+2019-12	known, not shown	age_silent	8	15	20	0
+2019-12	known, not shown	age_young	8326	15269	19315	0
+2019-12	known, not shown	gender_female	3743	7258	9578	0
+2019-12	known, not shown	gender_male	7401	13049	15559	0
+2020-01	baseline	baseline	14968	19668	25095	0
+2020-01	baseline	baseline, nothing known	5322	6290	7544	0
+2020-01	flair group	age_X	555	1876	2215	85
+2020-01	flair group	age_Z	4239	9041	9788	1791
+2020-01	flair group	age_boomer	90	242	272	12
+2020-01	flair group	age_millennial	1442	4582	5502	257
+2020-01	flair group	age_old	652	2149	2522	97
+2020-01	flair group	age_silent	3	22	26	0
+2020-01	flair group	age_young	5681	13623	15290	2048
+2020-01	flair group	gender_female	1277	4758	5845	223
+2020-01	flair group	gender_male	2479	6751	7776	432
+2020-01	flair group	gender_political_conservative	251	895	1077	178
+2020-01	flair group	gender_political_progressive	564	1633	1916	153
+2020-01	flair group	political_conservative	380	1239	1397	141
+2020-01	flair group	political_progressive	593	1884	2171	284
+2020-01	known, not shown	age_X	1450	2676	3326	0
+2020-01	known, not shown	age_Z	1373	2250	2741	0
+2020-01	known, not shown	age_boomer	215	321	398	0
+2020-01	known, not shown	age_millennial	7048	13291	16958	0
+2020-01	known, not shown	age_old	1687	3025	3752	0
+2020-01	known, not shown	age_silent	5	6	6	0
+2020-01	known, not shown	age_young	8532	15703	19900	0
+2020-01	known, not shown	gender_female	3842	7690	10078	0
+2020-01	known, not shown	gender_male	7590	13074	15692	0
+2020-02	baseline	baseline	13632	17825	22739	0
+2020-02	baseline	baseline, nothing known	4894	5833	7033	0
+2020-02	flair group	age_X	501	1594	1809	71
+2020-02	flair group	age_Z	3931	8312	9024	1442
+2020-02	flair group	age_boomer	78	235	269	10
+2020-02	flair group	age_millennial	1354	4093	4942	223
+2020-02	flair group	age_old	588	1852	2113	83
+2020-02	flair group	age_silent	5	11	16	2
+2020-02	flair group	age_young	5285	12405	13966	1665
+2020-02	flair group	gender_female	1219	4489	5520	218
+2020-02	flair group	gender_male	2232	5851	6566	310
+2020-02	flair group	gender_political_conservative	238	844	1012	179
+2020-02	flair group	gender_political_progressive	549	1637	1901	184
+2020-02	flair group	political_conservative	362	1064	1202	185
+2020-02	flair group	political_progressive	594	1728	1951	280
+2020-02	known, not shown	age_X	1376	2508	3103	0
+2020-02	known, not shown	age_Z	1293	2075	2532	0
+2020-02	known, not shown	age_boomer	204	305	393	0
+2020-02	known, not shown	age_millennial	6388	11916	14967	0
+2020-02	known, not shown	age_old	1605	2851	3540	0
+2020-02	known, not shown	age_silent	5	5	5	0
+2020-02	known, not shown	age_young	7794	14172	17731	0
+2020-02	known, not shown	gender_female	3627	7131	9261	0
+2020-02	known, not shown	gender_male	6752	11582	13976	0
+2020-03	baseline	baseline	13693	17483	22278	0
+2020-03	baseline	baseline, nothing known	4952	5775	7020	0
+2020-03	flair group	age_X	446	1336	1557	71
+2020-03	flair group	age_Z	4086	8603	9368	1594
+2020-03	flair group	age_boomer	73	219	239	10
+2020-03	flair group	age_millennial	1334	3956	4756	222
+2020-03	flair group	age_old	523	1592	1837	81
+2020-03	flair group	age_silent	2	27	31	0
+2020-03	flair group	age_young	5420	12559	14124	1816
+2020-03	flair group	gender_female	1198	4102	5090	166
+2020-03	flair group	gender_male	2240	6005	6912	376
+2020-03	flair group	gender_political_conservative	227	802	972	94
+2020-03	flair group	gender_political_progressive	548	1641	1919	159
+2020-03	flair group	political_conservative	391	1135	1283	245
+2020-03	flair group	political_progressive	551	1641	1914	243
+2020-03	known, not shown	age_X	1338	2433	2970	0
+2020-03	known, not shown	age_Z	1326	2155	2649	0
+2020-03	known, not shown	age_boomer	214	301	370	0
+2020-03	known, not shown	age_millennial	6323	11382	14367	0
+2020-03	known, not shown	age_old	1581	2774	3386	0
+2020-03	known, not shown	age_silent	8	9	10	0
+2020-03	known, not shown	age_young	7753	13727	17293	0
+2020-03	known, not shown	gender_female	3549	6722	8807	0
+2020-03	known, not shown	gender_male	6868	11684	13921	0
+2020-04	baseline	baseline	15349	19690	25009	0
+2020-04	baseline	baseline, nothing known	5846	6954	8360	0
+2020-04	flair group	age_X	464	1494	1775	71
+2020-04	flair group	age_Z	4665	10122	11068	1950
+2020-04	flair group	age_boomer	75	171	190	6
+2020-04	flair group	age_millennial	1401	4125	4940	229
+2020-04	flair group	age_old	547	1682	1983	77
+2020-04	flair group	age_silent	5	13	14	0
+2020-04	flair group	age_young	6066	14247	16008	2179
+2020-04	flair group	gender_female	1255	4046	5007	164
+2020-04	flair group	gender_male	2397	6285	7153	415
+2020-04	flair group	gender_political_conservative	199	680	832	88
+2020-04	flair group	gender_political_progressive	524	1748	2102	171
+2020-04	flair group	political_conservative	411	1186	1354	201
+2020-04	flair group	political_progressive	559	1729	1999	208
+2020-04	known, not shown	age_X	1309	2270	2791	0
+2020-04	known, not shown	age_Z	1590	2629	3267	0
+2020-04	known, not shown	age_boomer	202	278	339	0
+2020-04	known, not shown	age_millennial	6718	12115	15318	0
+2020-04	known, not shown	age_old	1538	2602	3194	0
+2020-04	known, not shown	age_silent	10	17	20	0
+2020-04	known, not shown	age_young	8450	14964	18872	0
+2020-04	known, not shown	gender_female	3918	7540	9994	0
+2020-04	known, not shown	gender_male	7454	12804	15282	0
+2020-05	baseline	baseline	16472	21338	27001	0
+2020-05	baseline	baseline, nothing known	6198	7369	8777	0
+2020-05	flair group	age_X	508	1574	1849	95
+2020-05	flair group	age_Z	5069	12081	13241	2246
+2020-05	flair group	age_boomer	82	221	244	19
+2020-05	flair group	age_millennial	1500	4479	5397	294
+2020-05	flair group	age_old	595	1817	2122	114
+2020-05	flair group	age_silent	4	18	24	0
+2020-05	flair group	age_young	6569	16560	18638	2540
+2020-05	flair group	gender_female	1299	4507	5571	136
+2020-05	flair group	gender_male	2458	6621	7652	433
+2020-05	flair group	gender_political_conservative	151	535	649	53
+2020-05	flair group	gender_political_progressive	564	1895	2267	158
+2020-05	flair group	political_conservative	414	1192	1428	214
+2020-05	flair group	political_progressive	599	1990	2378	242
+2020-05	known, not shown	age_X	1339	2343	3004	0
+2020-05	known, not shown	age_Z	1729	2914	3565	0
+2020-05	known, not shown	age_boomer	237	302	376	0
+2020-05	known, not shown	age_millennial	7162	13242	16676	0
+2020-05	known, not shown	age_old	1603	2702	3455	0
+2020-05	known, not shown	age_silent	9	14	21	0
+2020-05	known, not shown	age_young	9041	16444	20638	0
+2020-05	known, not shown	gender_female	4205	8633	11406	0
+2020-05	known, not shown	gender_male	8026	14212	16965	0
+2020-06	baseline	baseline	15559	19978	25264	0
+2020-06	baseline	baseline, nothing known	5890	6947	8310	0
+2020-06	flair group	age_X	485	1513	1763	96
+2020-06	flair group	age_Z	4589	10824	11773	2041
+2020-06	flair group	age_boomer	82	196	213	12
+2020-06	flair group	age_millennial	1422	4189	4947	280
+2020-06	flair group	age_old	571	1733	2000	108
+2020-06	flair group	age_silent	2	16	16	0
+2020-06	flair group	age_young	6011	15013	16720	2321
+2020-06	flair group	gender_female	1260	4527	5489	155
+2020-06	flair group	gender_male	2348	6248	7061	327
+2020-06	flair group	gender_political_conservative	146	411	482	39
+2020-06	flair group	gender_political_progressive	588	1831	2163	188
+2020-06	flair group	political_conservative	437	1280	1435	326
+2020-06	flair group	political_progressive	578	1843	2143	230
+2020-06	known, not shown	age_X	1333	2408	2975	0
+2020-06	known, not shown	age_Z	1602	2715	3342	0
+2020-06	known, not shown	age_boomer	212	340	420	0
+2020-06	known, not shown	age_millennial	6872	12481	15642	0
+2020-06	known, not shown	age_old	1571	2790	3443	0
+2020-06	known, not shown	age_silent	10	20	23	0
+2020-06	known, not shown	age_young	8610	15401	19238	0
+2020-06	known, not shown	gender_female	4025	7813	10223	0
+2020-06	known, not shown	gender_male	7528	13259	15620	0
+2020-07	baseline	baseline	16692	21693	27806	0
+2020-07	baseline	baseline, nothing known	6321	7585	9342	0
+2020-07	flair group	age_X	513	1655	1935	124
+2020-07	flair group	age_Z	4967	11114	12198	2164
+2020-07	flair group	age_boomer	81	238	265	29
+2020-07	flair group	age_millennial	1497	4497	5319	352
+2020-07	flair group	age_old	600	1913	2221	153
+2020-07	flair group	age_silent	2	15	16	0
+2020-07	flair group	age_young	6464	15611	17517	2516
+2020-07	flair group	gender_female	1278	4765	5970	185
+2020-07	flair group	gender_male	2449	6697	7687	489
+2020-07	flair group	gender_political_conservative	125	404	511	16
+2020-07	flair group	gender_political_progressive	638	1977	2337	235
+2020-07	flair group	political_conservative	417	1188	1337	279
+2020-07	flair group	political_progressive	586	1912	2235	247
+2020-07	known, not shown	age_X	1406	2517	3115	0
+2020-07	known, not shown	age_Z	1689	2861	3562	0
+2020-07	known, not shown	age_boomer	237	366	432	0
+2020-07	known, not shown	age_millennial	7340	13624	17354	0
+2020-07	known, not shown	age_old	1669	2930	3608	0
+2020-07	known, not shown	age_silent	9	15	20	0
+2020-07	known, not shown	age_young	9156	16708	21200	0
+2020-07	known, not shown	gender_female	4364	8599	11263	0
+2020-07	known, not shown	gender_male	7852	13725	16332	0
+2020-08	baseline	baseline	16692	21732	27974	0
+2020-08	baseline	baseline, nothing known	6239	7507	9210	0
+2020-08	flair group	age_X	523	1813	2145	143
+2020-08	flair group	age_Z	4872	11048	12058	2245
+2020-08	flair group	age_boomer	78	227	264	10
+2020-08	flair group	age_millennial	1439	4450	5339	289
+2020-08	flair group	age_old	610	2074	2450	154
+2020-08	flair group	age_silent	5	23	28	1
+2020-08	flair group	age_young	6311	15498	17397	2534
+2020-08	flair group	gender_female	1241	4528	5701	171
+2020-08	flair group	gender_male	2412	6677	7661	399
+2020-08	flair group	gender_political_conservative	134	476	580	36
+2020-08	flair group	gender_political_progressive	578	1804	2102	217
+2020-08	flair group	political_conservative	426	1272	1412	359
+2020-08	flair group	political_progressive	594	1808	2038	251
+2020-08	known, not shown	age_X	1402	2598	3279	0
+2020-08	known, not shown	age_Z	1657	2685	3311	0
+2020-08	known, not shown	age_boomer	266	392	479	0
+2020-08	known, not shown	age_millennial	7254	13274	17002	0
+2020-08	known, not shown	age_old	1701	3043	3819	0
+2020-08	known, not shown	age_silent	6	10	10	0
+2020-08	known, not shown	age_young	9047	16172	20582	0
+2020-08	known, not shown	gender_female	4483	8756	11619	0
+2020-08	known, not shown	gender_male	7809	13904	16515	0
+2020-09	baseline	baseline	15467	20001	25765	0
+2020-09	baseline	baseline, nothing known	5577	6712	8248	0
+2020-09	flair group	age_X	504	1717	2065	130
+2020-09	flair group	age_Z	4297	9200	10028	1653
+2020-09	flair group	age_boomer	74	195	212	9
+2020-09	flair group	age_millennial	1415	4519	5427	302
+2020-09	flair group	age_old	585	1944	2313	141
+2020-09	flair group	age_silent	5	18	21	2
+2020-09	flair group	age_young	5712	13719	15455	1955
+2020-09	flair group	gender_female	1159	4269	5412	135
+2020-09	flair group	gender_male	2258	6118	7135	314
+2020-09	flair group	gender_political_conservative	143	481	617	42
+2020-09	flair group	gender_political_progressive	579	1775	2146	190
+2020-09	flair group	political_conservative	417	1272	1489	318
+2020-09	flair group	political_progressive	597	1770	2089	277
+2020-09	known, not shown	age_X	1408	2461	3182	0
+2020-09	known, not shown	age_Z	1536	2449	3078	0
+2020-09	known, not shown	age_boomer	248	359	438	0
+2020-09	known, not shown	age_millennial	6906	12443	15797	0
+2020-09	known, not shown	age_old	1683	2871	3685	0
+2020-09	known, not shown	age_silent	7	12	14	0
+2020-09	known, not shown	age_young	8549	15056	19068	0
+2020-09	known, not shown	gender_female	4248	8264	11156	0
+2020-09	known, not shown	gender_male	7380	12481	14844	0
+2020-10	baseline	baseline	15140	19501	25064	0
+2020-10	baseline	baseline, nothing known	5673	6743	8102	0
+2020-10	flair group	age_X	489	1672	1980	111
+2020-10	flair group	age_Z	4200	9043	9883	1594
+2020-10	flair group	age_boomer	73	234	264	15
+2020-10	flair group	age_millennial	1429	4186	4946	279
+2020-10	flair group	age_old	571	1958	2310	127
+2020-10	flair group	age_silent	4	25	35	1
+2020-10	flair group	age_young	5629	13229	14829	1873
+2020-10	flair group	gender_female	1147	4100	5242	132
+2020-10	flair group	gender_male	2234	6107	6993	351
+2020-10	flair group	gender_political_conservative	136	428	499	18
+2020-10	flair group	gender_political_progressive	536	1507	1779	163
+2020-10	flair group	political_conservative	431	1333	1601	330
+2020-10	flair group	political_progressive	566	1594	1821	268
+2020-10	known, not shown	age_X	1357	2390	3046	0
+2020-10	known, not shown	age_Z	1468	2329	2917	0
+2020-10	known, not shown	age_boomer	236	312	368	0
+2020-10	known, not shown	age_millennial	6615	11852	15274	0
+2020-10	known, not shown	age_old	1612	2739	3464	0
+2020-10	known, not shown	age_silent	4	10	19	0
+2020-10	known, not shown	age_young	8197	14336	18417	0
+2020-10	known, not shown	gender_female	4043	7654	10338	0
+2020-10	known, not shown	gender_male	7224	12207	14566	0
+2020-11	baseline	baseline	14347	18169	23162	0
+2020-11	baseline	baseline, nothing known	5376	6307	7503	0
+2020-11	flair group	age_X	463	1464	1740	122
+2020-11	flair group	age_Z	3975	8300	9052	1580
+2020-11	flair group	age_boomer	80	202	241	17
+2020-11	flair group	age_millennial	1371	3923	4648	325
+2020-11	flair group	age_old	551	1697	2017	140
+2020-11	flair group	age_silent	3	15	18	1
+2020-11	flair group	age_young	5346	12223	13700	1905
+2020-11	flair group	gender_female	1118	4000	5175	157
+2020-11	flair group	gender_male	2082	5512	6241	329
+2020-11	flair group	gender_political_conservative	141	473	602	13
+2020-11	flair group	gender_political_progressive	522	1488	1815	179
+2020-11	flair group	political_conservative	422	979	1068	296
+2020-11	flair group	political_progressive	543	1510	1753	223
+2020-11	known, not shown	age_X	1251	2212	2854	0
+2020-11	known, not shown	age_Z	1469	2314	2868	0
+2020-11	known, not shown	age_boomer	234	306	373	0
+2020-11	known, not shown	age_millennial	6259	10904	13979	0
+2020-11	known, not shown	age_old	1512	2562	3282	0
+2020-11	known, not shown	age_silent	8	11	11	0
+2020-11	known, not shown	age_young	7834	13393	17068	0
+2020-11	known, not shown	gender_female	3871	7082	9445	0
+2020-11	known, not shown	gender_male	6791	11128	13304	0
+2020-12	baseline	baseline	15698	20008	25273	0
+2020-12	baseline	baseline, nothing known	5893	6927	8270	0
+2020-12	flair group	age_X	487	1664	2001	107
+2020-12	flair group	age_Z	3926	8482	9244	1339
+2020-12	flair group	age_boomer	80	224	251	21
+2020-12	flair group	age_millennial	1423	4169	4911	310
+2020-12	flair group	age_old	574	1919	2289	129
+2020-12	flair group	age_silent	3	12	13	1
+2020-12	flair group	age_young	5349	12651	14155	1649
+2020-12	flair group	gender_female	1149	4221	5267	124
+2020-12	flair group	gender_male	2142	5911	6778	324
+2020-12	flair group	gender_political_conservative	130	436	537	21
+2020-12	flair group	gender_political_progressive	577	1631	1894	205
+2020-12	flair group	political_conservative	385	1064	1220	215
+2020-12	flair group	political_progressive	570	1643	1870	281
+2020-12	known, not shown	age_X	1453	2565	3198	0
+2020-12	known, not shown	age_Z	1576	2396	3024	0
+2020-12	known, not shown	age_boomer	248	388	510	0
+2020-12	known, not shown	age_millennial	6703	11894	14953	0
+2020-12	known, not shown	age_old	1730	3000	3761	0
+2020-12	known, not shown	age_silent	6	7	8	0
+2020-12	known, not shown	age_young	8389	14453	18165	0
+2020-12	known, not shown	gender_female	4250	7830	10396	0
+2020-12	known, not shown	gender_male	7158	11895	13998	0
+2021-01	baseline	baseline	15847	20326	25773	0
+2021-01	baseline	baseline, nothing known	6105	7278	8780	0
+2021-01	flair group	age_X	505	1517	1781	121
+2021-01	flair group	age_Z	3914	8391	9104	1329
+2021-01	flair group	age_boomer	76	206	235	13
+2021-01	flair group	age_millennial	1381	4094	4946	339
+2021-01	flair group	age_old	588	1751	2050	135
+2021-01	flair group	age_silent	4	11	17	1
+2021-01	flair group	age_young	5295	12485	14050	1668
+2021-01	flair group	gender_female	1123	4018	4927	133
+2021-01	flair group	gender_male	2127	5563	6366	283
+2021-01	flair group	gender_political_conservative	119	406	486	20
+2021-01	flair group	gender_political_progressive	546	1594	1872	166
+2021-01	flair group	political_conservative	369	928	1056	162
+2021-01	flair group	political_progressive	569	1812	2099	295
+2021-01	known, not shown	age_X	1377	2410	2976	0
+2021-01	known, not shown	age_Z	1608	2491	3084	0
+2021-01	known, not shown	age_boomer	243	383	477	0
+2021-01	known, not shown	age_millennial	6595	11793	14864	0
+2021-01	known, not shown	age_old	1642	2828	3496	0
+2021-01	known, not shown	age_silent	5	5	5	0
+2021-01	known, not shown	age_young	8324	14446	18157	0
+2021-01	known, not shown	gender_female	4281	7960	10579	0
+2021-01	known, not shown	gender_male	7007	11746	13868	0
+2021-02	baseline	baseline	14337	18350	23490	0
+2021-02	baseline	baseline, nothing known	5403	6303	7538	0
+2021-02	flair group	age_X	484	1542	1782	111
+2021-02	flair group	age_Z	3576	7356	7965	1278
+2021-02	flair group	age_boomer	72	188	211	13
+2021-02	flair group	age_millennial	1304	3943	4736	279
+2021-02	flair group	age_old	566	1751	2014	125
+2021-02	flair group	age_silent	4	9	9	0
+2021-02	flair group	age_young	4880	11299	12701	1557
+2021-02	flair group	gender_female	1049	3725	4605	137
+2021-02	flair group	gender_male	1990	5419	6262	279
+2021-02	flair group	gender_political_conservative	99	321	378	19
+2021-02	flair group	gender_political_progressive	515	1340	1549	198
+2021-02	flair group	political_conservative	321	874	1001	146
+2021-02	flair group	political_progressive	524	1594	1843	270
+2021-02	known, not shown	age_X	1248	2259	2900	0
+2021-02	known, not shown	age_Z	1333	2027	2508	0
+2021-02	known, not shown	age_boomer	236	359	452	0
+2021-02	known, not shown	age_millennial	6172	10957	14022	0
+2021-02	known, not shown	age_old	1506	2652	3392	0
+2021-02	known, not shown	age_silent	6	7	8	0
+2021-02	known, not shown	age_young	7610	13142	16712	0
+2021-02	known, not shown	gender_female	3938	7312	9832	0
+2021-02	known, not shown	gender_male	6481	10884	12953	0
+2021-03	baseline	baseline	16018	20298	25835	0
+2021-03	baseline	baseline, nothing known	6243	7384	8999	0
+2021-03	flair group	age_X	505	1622	1878	144
+2021-03	flair group	age_Z	3735	8014	8713	1501
+2021-03	flair group	age_boomer	80	258	284	20
+2021-03	flair group	age_millennial	1369	4082	4798	285
+2021-03	flair group	age_old	595	1912	2197	164
+2021-03	flair group	age_silent	6	18	18	0
+2021-03	flair group	age_young	5104	12096	13511	1786
+2021-03	flair group	gender_female	1032	3657	4594	146
+2021-03	flair group	gender_male	2131	5827	6693	325
+2021-03	flair group	gender_political_conservative	124	415	510	10
+2021-03	flair group	gender_political_progressive	511	1469	1728	150
+2021-03	flair group	political_conservative	355	921	1038	134
+2021-03	flair group	political_progressive	557	1741	2027	277
+2021-03	known, not shown	age_X	1418	2390	3001	0
+2021-03	known, not shown	age_Z	1523	2374	2985	0
+2021-03	known, not shown	age_boomer	256	438	572	0
+2021-03	known, not shown	age_millennial	6566	11706	14763	0
+2021-03	known, not shown	age_old	1701	2871	3625	0
+2021-03	known, not shown	age_silent	8	12	15	0
+2021-03	known, not shown	age_young	8215	14247	17950	0
+2021-03	known, not shown	gender_female	4000	7316	9618	0
+2021-03	known, not shown	gender_male	7352	12249	14551	0
+2021-04	baseline	baseline	16236	20462	26124	0
+2021-04	baseline	baseline, nothing known	6226	7256	8677	0
+2021-04	flair group	age_X	488	1585	1874	129
+2021-04	flair group	age_Z	3670	7491	8150	1370
+2021-04	flair group	age_boomer	78	213	246	24
+2021-04	flair group	age_millennial	1371	4139	4924	341
+2021-04	flair group	age_old	574	1833	2158	154
+2021-04	flair group	age_silent	5	21	23	1
+2021-04	flair group	age_young	5041	11630	13074	1711
+2021-04	flair group	gender_female	1072	3741	4564	126
+2021-04	flair group	gender_male	2088	5532	6326	312
+2021-04	flair group	gender_political_conservative	124	419	488	27
+2021-04	flair group	gender_political_progressive	563	1564	1803	219
+2021-04	flair group	political_conservative	343	922	1061	173
+2021-04	flair group	political_progressive	570	1785	2036	299
+2021-04	known, not shown	age_X	1468	2536	3164	0
+2021-04	known, not shown	age_Z	1500	2325	2888	0
+2021-04	known, not shown	age_boomer	246	367	490	0
+2021-04	known, not shown	age_millennial	6781	11840	14967	0
+2021-04	known, not shown	age_old	1727	2919	3671	0
+2021-04	known, not shown	age_silent	3	3	3	0
+2021-04	known, not shown	age_young	8384	14319	18036	0
+2021-04	known, not shown	gender_female	4180	7741	10480	0
+2021-04	known, not shown	gender_male	7186	11797	13942	0
+2021-05	baseline	baseline	17051	21775	27948	0
+2021-05	baseline	baseline, nothing known	6679	7938	9619	0
+2021-05	flair group	age_X	528	1536	1789	136
+2021-05	flair group	age_Z	3924	8440	9138	1752
+2021-05	flair group	age_boomer	83	245	267	20
+2021-05	flair group	age_millennial	1356	4359	5236	347
+2021-05	flair group	age_old	620	1811	2092	156
+2021-05	flair group	age_silent	4	16	19	0
+2021-05	flair group	age_young	5280	12799	14374	2099
+2021-05	flair group	gender_female	1062	3894	4864	138
+2021-05	flair group	gender_male	2103	5789	6589	311
+2021-05	flair group	gender_political_conservative	129	433	523	27
+2021-05	flair group	gender_political_progressive	568	1765	2116	192
+2021-05	flair group	political_conservative	349	993	1172	148
+2021-05	flair group	political_progressive	547	1679	1933	235
+2021-05	known, not shown	age_X	1488	2648	3404	0
+2021-05	known, not shown	age_Z	1652	2579	3267	0
+2021-05	known, not shown	age_boomer	285	429	554	0
+2021-05	known, not shown	age_millennial	6829	12055	15216	0
+2021-05	known, not shown	age_old	1809	3125	4014	0
+2021-05	known, not shown	age_silent	8	8	10	0
+2021-05	known, not shown	age_young	8602	14875	18791	0
+2021-05	known, not shown	gender_female	4202	7928	10745	0
+2021-05	known, not shown	gender_male	7480	12676	15106	0
+2021-06	baseline	baseline	17338	21951	27846	0
+2021-06	baseline	baseline, nothing known	6819	7999	9677	0
+2021-06	flair group	age_X	542	1795	2163	172
+2021-06	flair group	age_Z	3811	7844	8498	1788
+2021-06	flair group	age_boomer	87	212	243	27
+2021-06	flair group	age_millennial	1387	4277	5131	413
+2021-06	flair group	age_old	639	2051	2454	200
+2021-06	flair group	age_silent	4	21	22	1
+2021-06	flair group	age_young	5198	12121	13629	2201
+2021-06	flair group	gender_female	1066	3757	4653	153
+2021-06	flair group	gender_male	2084	5793	6742	372
+2021-06	flair group	gender_political_conservative	127	419	520	42
+2021-06	flair group	gender_political_progressive	583	1740	2050	283
+2021-06	flair group	political_conservative	308	889	1046	140
+2021-06	flair group	political_progressive	567	1730	2045	225
+2021-06	known, not shown	age_X	1465	2672	3407	0
+2021-06	known, not shown	age_Z	1627	2539	3120	0
+2021-06	known, not shown	age_boomer	313	449	557	0
+2021-06	known, not shown	age_millennial	7043	12384	15642	0
+2021-06	known, not shown	age_old	1812	3170	4030	0
+2021-06	known, not shown	age_silent	11	13	13	0
+2021-06	known, not shown	age_young	8804	15138	19030	0
+2021-06	known, not shown	gender_female	4142	7524	10141	0
+2021-06	known, not shown	gender_male	7656	12830	15307	0
+2021-07	baseline	baseline	18321	23811	30692	0
+2021-07	baseline	baseline, nothing known	7030	8474	10405	0
+2021-07	flair group	age_X	533	1720	2069	167
+2021-07	flair group	age_Z	3873	8276	8998	2132
+2021-07	flair group	age_boomer	91	255	286	21
+2021-07	flair group	age_millennial	1318	4058	4939	278
+2021-07	flair group	age_old	631	2012	2399	191
+2021-07	flair group	age_silent	2	16	17	1
+2021-07	flair group	age_young	5191	12334	13937	2410
+2021-07	flair group	gender_female	1034	3804	4783	144
+2021-07	flair group	gender_male	2077	5869	6880	387
+2021-07	flair group	gender_political_conservative	114	351	388	27
+2021-07	flair group	gender_political_progressive	574	1733	2036	255
+2021-07	flair group	political_conservative	304	849	984	142
+2021-07	flair group	political_progressive	560	1923	2267	247
+2021-07	known, not shown	age_X	1616	2882	3725	0
+2021-07	known, not shown	age_Z	1640	2653	3415	0
+2021-07	known, not shown	age_boomer	326	437	545	0
+2021-07	known, not shown	age_millennial	7350	13117	16662	0
+2021-07	known, not shown	age_old	1969	3362	4321	0
+2021-07	known, not shown	age_silent	6	8	8	0
+2021-07	known, not shown	age_young	9115	16003	20395	0
+2021-07	known, not shown	gender_female	4540	8173	11252	0
+2021-07	known, not shown	gender_male	7927	13353	15919	0
+2021-08	baseline	baseline	19514	24653	31010	0
+2021-08	baseline	baseline, nothing known	7603	8933	10716	0
+2021-08	flair group	age_X	522	1689	2023	152
+2021-08	flair group	age_Z	3950	8103	8794	1991
+2021-08	flair group	age_boomer	83	230	266	26
+2021-08	flair group	age_millennial	1368	4061	4815	287
+2021-08	flair group	age_old	614	1938	2308	178
+2021-08	flair group	age_silent	3	3	3	0
+2021-08	flair group	age_young	5318	12164	13609	2278
+2021-08	flair group	gender_female	1055	3700	4493	140
+2021-08	flair group	gender_male	2110	5777	6706	307
+2021-08	flair group	gender_political_conservative	118	320	398	25
+2021-08	flair group	gender_political_progressive	585	1694	1957	263
+2021-08	flair group	political_conservative	323	901	1045	122
+2021-08	flair group	political_progressive	558	1741	1983	224
+2021-08	known, not shown	age_X	1754	3008	3745	0
+2021-08	known, not shown	age_Z	1749	2763	3335	0
+2021-08	known, not shown	age_boomer	318	451	534	0
+2021-08	known, not shown	age_millennial	7776	13135	16383	0
+2021-08	known, not shown	age_old	2115	3523	4365	0
+2021-08	known, not shown	age_silent	10	11	20	0
+2021-08	known, not shown	age_young	9652	16115	19990	0
+2021-08	known, not shown	gender_female	4644	7984	10593	0
+2021-08	known, not shown	gender_male	8292	13647	16340	0
+2021-09	baseline	baseline	18926	23928	29645	0
+2021-09	baseline	baseline, nothing known	7477	8790	10452	0
+2021-09	flair group	age_X	538	1660	1967	142
+2021-09	flair group	age_Z	3699	7633	8250	1975
+2021-09	flair group	age_boomer	73	193	218	17
+2021-09	flair group	age_millennial	1264	3793	4478	247
+2021-09	flair group	age_old	618	1869	2202	160
+2021-09	flair group	age_silent	3	4	4	1
+2021-09	flair group	age_young	4963	11426	12728	2222
+2021-09	flair group	gender_female	1035	3414	4091	125
+2021-09	flair group	gender_male	2070	5526	6388	294
+2021-09	flair group	gender_political_conservative	105	362	475	30
+2021-09	flair group	gender_political_progressive	557	1913	2244	261
+2021-09	flair group	political_conservative	294	869	1008	148
+2021-09	flair group	political_progressive	555	1728	1987	265
+2021-09	known, not shown	age_X	1703	2937	3653	0
+2021-09	known, not shown	age_Z	1668	2564	3068	0
+2021-09	known, not shown	age_boomer	314	440	547	0
+2021-09	known, not shown	age_millennial	7465	12845	15842	0
+2021-09	known, not shown	age_old	2048	3429	4261	0
+2021-09	known, not shown	age_silent	5	7	7	0
+2021-09	known, not shown	age_young	9275	15632	19197	0
+2021-09	known, not shown	gender_female	4503	7830	10198	0
+2021-09	known, not shown	gender_male	7949	13312	15750	0

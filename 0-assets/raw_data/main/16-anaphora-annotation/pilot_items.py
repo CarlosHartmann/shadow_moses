@@ -1,6 +1,12 @@
-"""Step 14, part 2: the pilot sample, as items that a person or a model can annotate.
+"""Step 16, pilot, part 1: the pilot sample, as items that a person or a model can annotate.
 
-An item is one target comment (target_comments.py) in one discussion (step 8). Its text is the
+Part of the pilot of 2026-11-30, which was made before the decisions of 2026-12-01 (../decisions_taken.txt;
+notes.txt, "State"): it also holds comments without "OP", asks whether OP is spoken to, and counts only
+pronouns as references. It is kept as the record of what was tested.
+
+An item is one target comment in one discussion (step 8). The target comments are read from
+data/pilot/target_comments_2026-11-30.parquet: the table of ../14-op-meaning/target_comments.py as it was when the
+pilot was drawn (commit bb30dd3), which also held the comments without "OP"; the present table does not. Its text is the
 rendered discussion, followed by the target comment once more with its "OP" tokens numbered, so
 that the first question of the guide (prompts/guide.txt) can be answered per token.
 
@@ -19,7 +25,7 @@ Writes (data/ is gitignored)
   reads);
 - data/pilot/batches/batch_NN.txt: the items in batches, for annotators who read files.
 
-Run: poetry run python 0-assets/raw_data/main/14-anaphora-annotation/pilot_items.py [--op 480 --pronoun 160]
+Run: poetry run python 0-assets/raw_data/main/16-anaphora-annotation/pilot_items.py [--op 480 --pronoun 160]
 """
 
 from __future__ import annotations
@@ -35,6 +41,7 @@ import pyarrow.parquet as pq
 
 HERE = Path(__file__).resolve().parent
 MAIN = HERE.parent
+TARGETS = HERE / "data" / "pilot" / "target_comments_2026-11-30.parquet"  # see the description above
 WORK = MAIN / "08-full-contexts" / "programmatic" / "work"
 SEED = "pilot-2026-11-30:"
 OP = re.compile(r"\bOP\b")  # the pattern of step 1's extraction (../01-extraction_stage; case-sensitive)
@@ -112,7 +119,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=HERE / "data" / "pilot")
     args = parser.parse_args()
     con = duckdb.connect()
-    items = draw(con, str(HERE / "data" / "target_comments.parquet"), str(WORK / "texts" / "RC" / "*.parquet"),
+    items = draw(con, str(TARGETS), str(WORK / "texts" / "RC" / "*.parquet"),
                  str(WORK / "discussions" / "part-*.parquet"), {"op": args.op, "pronoun": args.pronoun})
     args.out.mkdir(parents=True, exist_ok=True)
     pq.write_table(pa.Table.from_pylist(items), args.out / "items.parquet", compression="zstd")
