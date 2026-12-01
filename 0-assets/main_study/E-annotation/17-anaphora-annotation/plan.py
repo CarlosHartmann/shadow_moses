@@ -1,4 +1,4 @@
-"""Step 16, pilot, part 5: how much data a full annotation would yield, what it could show, and what it would cost.
+"""Step 17, pilot, part 5: how much data a full annotation would yield, what it could show, and what it would cost.
 
 Part of the pilot of 2026-11-30, which was made before the decisions of 2026-12-01 (../../decisions_taken.txt;
 notes.txt, "State"): it also holds comments without "OP", asks whether OP is spoken to, and counts only
@@ -7,7 +7,7 @@ Its figures are those of the earlier definition and are not a plan for the study
 
 Nothing here is a result of the study. The script combines
 - the counts of target comments (data/pilot/target_comments_2026-11-30.parquet: the table of
-  ../../D-item-selection/14-op-meaning/target_comments.py as it was at commit bb30dd3, with the comments without "OP"), and
+  ../../D-item-selection/15-op-meaning/target_comments.py as it was at commit bb30dd3, with the comments without "OP"), and
 - rates from the pilot's reference annotation (annotation/pilot_reference.jsonl, score.py reference): how often
   a target comment holds a third-person pronoun for the post's author. The rates are taken over the whole
   pilot sample, never per group.
@@ -32,7 +32,7 @@ sends each text once; for that the tokens are estimated from the length of the t
 --guide-tokens and --answer-tokens, all read off pilot_models.txt) and priced with --prices.
 
 Writes plan.txt.
-Run: poetry run python 0-assets/main_study/E-annotation/16-anaphora-annotation/plan.py
+Run: poetry run python 0-assets/main_study/E-annotation/17-anaphora-annotation/plan.py
 """
 
 from __future__ import annotations

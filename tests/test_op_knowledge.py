@@ -1,4 +1,4 @@
-"""Tests for step 15 (0-assets/main_study/D-item-selection/15-op-knowledge): the parts of the benchmark workbook that need no data."""
+"""Tests for step 16 (0-assets/main_study/D-item-selection/16-op-knowledge): the parts of the benchmark workbook that need no data."""
 
 import sys
 import unittest
@@ -8,7 +8,7 @@ MAIN = Path(__file__).resolve().parents[1] / "0-assets" / "main_study"
 sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
 
-STEP = step_dir("15")
+STEP = step_dir("16")
 sys.path.insert(0, str(STEP))
 import knowledge_benchmark  # noqa: E402
 

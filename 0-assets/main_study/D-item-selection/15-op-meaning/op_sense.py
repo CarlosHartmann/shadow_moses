@@ -1,4 +1,4 @@
-"""Step 14, part 3: what an "OP" token means, decided by rules from the comment alone.
+"""Step 15, part 3: what an "OP" token means, decided by rules from the comment alone.
 
 "OP" (step 1's pattern: the word in capitals) mostly stands for the original poster, but also for
 "overpowered" (games), for the original post as a text, for the opening of an anime, and for parts
@@ -14,9 +14,9 @@ sense(text, start, end) returns one of:
 - "other": names and compounds with a hyphen, anime openings, "OP 5t" and the like.
 
 The rules were written from the words around 9,747 tokens of a random sample of target comments
-that shares no comment with the pilot items of step 16 or with the benchmark sample of this step
+that shares no comment with the pilot items of step 17 or with the benchmark sample of this step
 (see notes.txt). They were scored once against the pilot's reference annotation
-(../../E-annotation/16-anaphora-annotation/score.py senses).
+(../../E-annotation/17-anaphora-annotation/score.py senses).
 """
 
 from __future__ import annotations

@@ -1,8 +1,8 @@
 What could the writer of the comment know about the gender of the original poster?
 
-The main question of the study is which anaphor a commenter chooses for "OP" when the gender of the original poster is unknown. So for every comment it has to be said what was there to be seen about the gender of the post's author before the comment was written. What the commenter assumes does not matter here (that is the anaphor, step 16); what matters is what was visible.
+The main question of the study is which anaphor a commenter chooses for "OP" when the gender of the original poster is unknown. So for every comment it has to be said what was there to be seen about the gender of the post's author before the comment was written. What the commenter assumes does not matter here (that is the anaphor, step 17); what matters is what was visible.
 
-Each row of the sheet "comments" is one comment. Rows in which no "OP" means the original poster (your labels of step 14) are left empty.
+Each row of the sheet "comments" is one comment. Rows in which no "OP" means the original poster (your labels of step 15) are left empty, and so are rows of comments that are not in English (marked in step 15; if you notice one only here, write "not English" in the column "note").
 
 Use only what was visible before the comment was written:
 - the post: its title, its content, the flair and the user name of its author (column "the post");
@@ -24,7 +24,7 @@ Column "gender to be seen":
 - Do not guess from the topic or from stereotypes.
 
 How to work
-- The rows are the same comments, in the same order, as in the workbook of step 14 (the item numbers are the same). The rows are in a random order, so you can stop after any row.
+- The rows are the same comments, in the same order, as in the workbook of step 15 (the item numbers are the same). The rows are in a random order, so you can stop after any row.
 - The column "note" is for anything worth knowing: where the gender is stated, a doubt, a case that these descriptions do not settle or settle wrongly. Your reading is the standard. Where you would decide differently from a description, decide as you see fit and say so in the note; the description is then changed.
 - The descriptions of "unclear" and its signs are a first version, made by Claude for the pilot of 2026-11-30. For the main analysis only "unknown" matters; the rest keeps apart what may be looked at later.
 - The workbook shows nobody else's answers.

@@ -1,8 +1,8 @@
-"""Step 15, part 1: the workbook in which the author says what a commenter could know about OP's gender.
+"""Step 16, part 1: the workbook in which the author says what a commenter could know about OP's gender.
 
-The comments are those of step 14's benchmark sample (../14-op-meaning/benchmark_sample.py,
+The comments are those of step 15's benchmark sample (../15-op-meaning/benchmark_sample.py,
 data/benchmark/items.parquet: a random sample of the target comments), so that the author's labels
-of steps 14, 15 and 16 are about the same comments and the three steps can be measured one after
+of steps 15, 16 and 17 are about the same comments and the three steps can be measured one after
 the other and together. The workbook shows no answer of anybody else.
 
 What was there to be seen is taken from the discussion as step 13 rendered it, which is also what a
@@ -18,7 +18,7 @@ seen (GENDERS), the kind of sign if there are only weak ones (SIGNS), and a note
 the rendered discussion. Sheet "guide": guide.txt.
 
 An existing workbook is kept unless --force is given, and is never written while Excel has it open.
-Run: poetry run python 0-assets/main_study/D-item-selection/15-op-knowledge/knowledge_benchmark.py
+Run: poetry run python 0-assets/main_study/D-item-selection/16-op-knowledge/knowledge_benchmark.py
 """
 
 from __future__ import annotations
@@ -37,8 +37,8 @@ MAIN = HERE.parents[1]
 sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
 
-STEP14 = step_dir("14")
-sys.path.insert(0, str(STEP14))
+STEP15 = step_dir("15")
+sys.path.insert(0, str(STEP15))
 from benchmark_sample import MAX_CELL, WORK, clean, number, save, writable  # noqa: E402
 
 GENDERS = ("male", "female", "other", "unknown", "unclear")
@@ -97,7 +97,7 @@ def main() -> None:
     path = HERE / "annotation" / "op_knowledge_benchmark.xlsx"
     if not writable(path, args.force):
         return
-    items = pq.read_table(STEP14 / "data" / "benchmark" / "items.parquet").to_pylist()
+    items = pq.read_table(STEP15 / "data" / "benchmark" / "items.parquet").to_pylist()
     table = rows(duckdb.connect(), items, str(WORK / "texts" / "RC" / "*.parquet"), str(WORK / "texts" / "RS" / "*.parquet"),
                  str(WORK / "discussions" / "part-*.parquet"))
     count = save(path, "comments", HEADERS, table, 3, [[item["item"], clean(item["text"]), item["number"]] for item in items],

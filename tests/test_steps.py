@@ -29,10 +29,10 @@ class StepsTests(unittest.TestCase):
     def test_numbers(self):
         self.assertEqual(steps.step_dir("03a"), MAIN / "B-speakers" / "03a-grouping")
         self.assertEqual(steps.step_dir("13"), MAIN / "C-discussion-threads" / "13-trees-rebuild")
-        self.assertEqual(steps.step_dir("16", Path("/x")), Path("/x/E-annotation/16-anaphora-annotation"))
+        self.assertEqual(steps.step_dir("17", Path("/x")), Path("/x/E-annotation/17-anaphora-annotation"))
         self.assertEqual(len(steps.FOLDERS), sum(len(names) for names in steps.PHASES.values()))  # no number twice
         with self.assertRaises(KeyError):
-            steps.step_dir("17")
+            steps.step_dir("99")
 
     def test_without_phase(self):
         self.assertEqual(steps.without_phase(MAIN / "B-speakers" / "03a-grouping" / "grouped_flairs.xlsx"), "03a-grouping/grouped_flairs.xlsx")

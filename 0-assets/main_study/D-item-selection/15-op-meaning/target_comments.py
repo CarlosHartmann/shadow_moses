@@ -1,4 +1,4 @@
-"""Step 14, part 1: the comments whose "OP" has to be read, and how many there are.
+"""Step 15, part 1: the comments whose "OP" has to be read, and how many there are.
 
 A target comment is a comment with "OP" (as step 13 marks it: ../../C-discussion-threads/13-trees-rebuild/work/
 op_ids.parquet) that is shown in the rendered discussions of step 13 and whose author is in step
@@ -28,7 +28,7 @@ Writes
   comments, "OP" tokens and comments that carry the flair of the family;
 - summary.txt: the same per year, and the totals.
 
-Run: poetry run python 0-assets/main_study/D-item-selection/14-op-meaning/target_comments.py (about 2 minutes)
+Run: poetry run python 0-assets/main_study/D-item-selection/15-op-meaning/target_comments.py (about 2 minutes)
 """
 
 from __future__ import annotations

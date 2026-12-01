@@ -2,7 +2,7 @@ Which words in the comment are anaphora for the original poster?
 
 The study counts the third-person anaphora for "OP" where "OP" means the original poster, the author of the post under which the comment stands. An anaphor counts only if it follows the first "OP" of the comment that means the original poster.
 
-Each row of the sheet "comments" is one comment. Rows in which no "OP" means the original poster (your labels of step 14) are left empty.
+Each row of the sheet "comments" is one comment. Rows in which no "OP" means the original poster (your labels of step 15) are left empty, and so are rows of comments that are not in English (marked in step 15; if you notice one only here, write "not English" in the column "note").
 
 What is shown
 - The first "OP" of the comment is written as [[OP]]. Nothing before it counts.
@@ -18,7 +18,7 @@ What does not count:
 - the second person: "you", "someone like you", and "OP" where the original poster is spoken to ("Good luck, [3:OP]!");
 - people in the original poster's story (the husband, the boss), other commenters, people in general;
 - "they", "them" or "their" for the original poster together with somebody else (OP and their partner, OP's family);
-- an "OP" that means something else (your labels of step 14) and the anaphora for another person who is called "OP";
+- an "OP" that means something else (your labels of step 15) and the anaphora for another person who is called "OP";
 - words in text that the writer of the comment only quotes: lines that begin with ">", or other people's words in quotation marks. (This is a convention of Claude's; decide differently if you see fit, and say so in the note.)
 If the first "OP" of the comment does not mean the original poster and a later one does, the later one is the first: do not give its number, and give only numbers after it.
 
@@ -26,7 +26,7 @@ Column "other expressions for the original poster"
 Type the other third-person expressions for the original poster that follow the first "OP", as they are written, in their order, separated by commas: this guy, the girl, dude, the poster, a first name, it. Leave the cell empty if there is none.
 
 How to work
-- The rows are the same comments, in the same order, as in the workbooks of steps 14 and 15 (the item numbers are the same). The rows are in a random order, so you can stop after any row.
+- The rows are the same comments, in the same order, as in the workbooks of steps 15 and 16 (the item numbers are the same). The rows are in a random order, so you can stop after any row.
 - A row counts as annotated when the column of the numbers is filled (with numbers or 0).
 - The column "note" is for anything worth knowing: a doubt, or a case that these descriptions do not settle or settle wrongly. Your reading is the standard.
 - The whole discussion is in the sheet "texts" under the same item.

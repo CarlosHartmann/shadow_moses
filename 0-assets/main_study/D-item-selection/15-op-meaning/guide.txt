@@ -10,6 +10,8 @@ Each row of the sheet "tokens" is one "OP" in a comment, written as [[OP]] in th
 - overpowered: the adjective from games ("this card is OP", "way too OP").
 - other: anything else (the opening of an anime, an operation, an operator, a name, a product, code), and "an OP" that means original posters in general.
 - unclear: you cannot tell which of these it is, even with the discussion.
+- not_english: the comment is not written in English. Such comments are disregarded in the whole study, whatever their "OP" means; give this to every row of the comment. A comment counts as not English when the writer's own text is wholly or mainly in another language. A comment in English with single foreign words, names or a quoted passage in another language is English, and so is an English comment under a post in another language.
+  In the workbook as it was first written, the list of the column does not offer this value: write "not English" in the column "note" instead and leave the meaning empty. Both are read the same way.
 
 How to work
 - The columns to the left of the comment give the subreddit, the title of the post and what the comment answers (the post, or the comment above it). Often that is enough. Where it is not, the whole discussion is in the sheet "texts" under the same item, and the link opens the comment on Reddit (where it may have been deleted since).

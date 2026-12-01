@@ -1,0 +1,14 @@
+Written 2026-12-01. State: the step is decided and has its place; nothing of it is built yet.
+
+Purpose
+Comments that are not in English are not part of the study. This step takes them out before the steps that read the comments (15, the meaning of "OP"; 16, what could be known about OP; 17, the anaphora).
+
+Decisions that this step follows (the author, 2026-12-01; ../../decisions_taken.txt, "What the study counts")
+- Comments that are not in English are disregarded: they count towards no benchmark, and whatever step comes across one drops it.
+- How they are found: a standard language detector names the comments that may not be English, and a language model looks through those, so that English comments which the detector got wrong are kept. A detector alone removes nothing; detectors have let the author down before.
+- The step is measured against the author's own annotation, like the other steps.
+- Comments that slip through are still marked by the annotation rules of the later steps.
+- What counts as not English (the wording is Claude's): the writer's own text is wholly or mainly in another language. A comment in English with single foreign words, names or a quoted passage in another language is English, and so is an English comment under a post in another language.
+
+How the step came to its number
+The step was put in on 2026-12-01 as step 14, before the three steps that had the numbers 14 to 16 until then and are 15 to 17 now.

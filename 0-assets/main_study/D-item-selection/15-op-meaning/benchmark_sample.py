@@ -1,4 +1,4 @@
-"""Step 14, part 2: a random sample of target comments in which the author says what each "OP" means.
+"""Step 15, part 2: a random sample of target comments in which the author says what each "OP" means.
 
 Whatever decides the meaning of "OP" for the whole material (rules, a language model) has to be
 measured against the author's own reading. This script draws the sample for that and writes the
@@ -21,9 +21,9 @@ Writes
 
 An existing workbook is kept (the author's labels would be lost) unless --force is given, and is
 never written while Excel has it open; the items are written in either case. The workbooks of steps
-15 and 16 are made from the same items (../15-op-knowledge/knowledge_benchmark.py,
-../../E-annotation/16-anaphora-annotation/anaphora_benchmark.py).
-Run: poetry run python 0-assets/main_study/D-item-selection/14-op-meaning/benchmark_sample.py [--comments 500]
+16 and 17 are made from the same items (../16-op-knowledge/knowledge_benchmark.py,
+../../E-annotation/17-anaphora-annotation/anaphora_benchmark.py).
+Run: poetry run python 0-assets/main_study/D-item-selection/15-op-meaning/benchmark_sample.py [--comments 500]
 """
 
 from __future__ import annotations
@@ -50,7 +50,7 @@ from op_sense import OP  # noqa: E402
 
 WORK = step_dir("13") / "work"
 SEED = "op-meaning-2026-12-01:"
-MEANINGS = ("poster", "post", "other_person", "overpowered", "other", "unclear")
+MEANINGS = ("poster", "post", "other_person", "overpowered", "other", "unclear", "not_english")
 MAX_CELL = 32_000
 PARENT_CUT = 1_500
 HEADERS = ["row", "item", "token", "subreddit", "month", "link", "title of the post", "the comment answers",

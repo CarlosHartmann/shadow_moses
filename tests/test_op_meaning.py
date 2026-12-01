@@ -1,4 +1,4 @@
-"""Tests for step 14 (0-assets/main_study/D-item-selection/14-op-meaning): the rules and the benchmark workbook; they need no data."""
+"""Tests for step 15 (0-assets/main_study/D-item-selection/15-op-meaning): the rules and the benchmark workbook; they need no data."""
 
 import sys
 import tempfile
@@ -11,7 +11,7 @@ MAIN = Path(__file__).resolve().parents[1] / "0-assets" / "main_study"
 sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
 
-STEP = step_dir("14")
+STEP = step_dir("15")
 sys.path.insert(0, str(STEP))
 import benchmark_sample  # noqa: E402
 import op_sense  # noqa: E402
@@ -74,6 +74,7 @@ class BenchmarkTests(unittest.TestCase):
             self.assertEqual([cell.value for cell in sheet[1]], benchmark_sample.HEADERS)
             self.assertEqual((sheet["A3"].value, sheet["G2"].value, sheet["G2"].data_type), (2, "=A title", "s"))
             self.assertEqual(str(sheet.data_validations.dataValidation[0].sqref), "J2:J3")
+            self.assertIn("unclear,not_english", sheet.data_validations.dataValidation[0].formula1)
             self.assertEqual(book["texts"]["C2"].value, 2)
             self.assertIn("poster", book["guide"]["A7"].value)
 
