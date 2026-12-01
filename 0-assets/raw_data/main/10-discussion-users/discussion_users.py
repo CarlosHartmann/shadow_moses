@@ -57,6 +57,12 @@ Outputs:
   (groups_added). This is the table of the groups for the later steps.
 - data/admitted_comments.parquet (gitignored): the comments whose flair admits a user, and whether
   an annotation of this step (new_flairs.xlsx or late_flairs.xlsx) was needed for it.
+
+Author names are lower-cased in all outputs. A comment "with OP" is one whose id is in
+work/op_ids.parquet of step 8 (the filtered comments of step 2); the texts are not searched here.
+
+Run (from the repository root; close new_flairs.xlsx in Excel first):
+  poetry run python 0-assets/raw_data/main/10-discussion-users/discussion_users.py
 """
 
 from __future__ import annotations

@@ -20,7 +20,8 @@ sys.path.insert(0, str(HERE.parent / "shared"))
 import large_files  # noqa: E402  (reads a large input as it is or from its .zst archive)
 GROUPED_DIR = HERE.parent / "03a-grouping" / "grouped_subreddit_data"
 AGE_DIR = HERE.parent / "03b-age-grouping"
-# Files written by the 3b group_by scripts; both splits cover the same comments.
+# Files written by the 3b group_by scripts. The two splits (generations; young/old) cover the same
+# comments except those with a birth year range before 1928, which are in age_old but in no generation.
 AGE_GROUPS = (
     "age_silent",
     "age_boomer",

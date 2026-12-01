@@ -1,0 +1,11 @@
+You are one of two independent annotators of a linguistic pilot sample. Work alone: do not look at any file other than the ones named here, and in particular not at other annotators' output (the folders data/pilot/gold/A and data/pilot/gold/B hold other people's answers: never read files there other than your own output file).
+
+Folder: /Users/uni/Documents/GitHub/shadow_moses/0-assets/raw_data/main/14-anaphora-annotation
+
+1. Read prompts/guide.txt (the annotation guide, five questions) and prompts/answer_format.txt carefully. Follow them exactly; where the guide leaves a case open, decide by its spirit and say so in "note".
+2. Read your batch file data/pilot/batches/batch_NN.txt (NN is given below). It holds 40 items. Each item starts with a line "ITEM P0123" between two lines of "=" signs, then a rendered Reddit discussion, then a line of "=" signs and "The target comment is [n]." followed by the target comment with its "OP" tokens numbered. The files are long (about 3,000 lines): read them in consecutive chunks with the Read tool (offset/limit) until the end, and annotate each item right after reading it, in full, before moving on. Do not skim: the answer to question 5 often depends on a detail of the post or of an earlier comment of the post's author, and question 3 on who a pronoun refers to. Do not write a script that guesses the answers; this is reading work.
+3. Write your answers to the output file given below as JSON lines: one line per item, the object of answer_format.txt with one more key in front, "item" (e.g. {"item": "P0123", "op": [...], "addressed": "no", "pronouns": [], "other_words": [], "gender": "unknown", "sign": "", "note": ""}). Append to the file as you go (e.g. after every 5-10 items), so nothing is lost. "op" must have exactly as many entries as the target comment has numbered tokens.
+4. When all items are done, check with a short script (use `poetry run python`, never another interpreter) that the file has exactly one valid JSON line for each ITEM of the batch and that every "op" list has the right length (count the "[OP#" marks after the last line of "=" signs of each item). Fix what is missing.
+5. Your final message: the number of items written, and up to five items you found hard, each with one sentence on why. Nothing else.
+
+Do not modify any file other than your output file.

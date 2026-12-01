@@ -14,6 +14,9 @@ data/extract.log. A file that is already there is not read again, so the run can
 started again at any time.
 
 Run: poetry run python 0-assets/raw_data/main/11-pre-2012-history-check/extract_histories.py [--workers N]
+(--workers is 4 by default; the run of 2026-11-18 used --workers 5 and took 96 minutes.)
+Both history disks must be mounted: their paths are fixed in ../09-native-speakers/scan_histories.py
+(INPUT_ROOTS), and the script stops if one of them is missing.
 Step 12 runs it for its own users with --users and --output.
 """
 

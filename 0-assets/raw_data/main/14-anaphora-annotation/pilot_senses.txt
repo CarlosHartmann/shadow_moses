@@ -1,0 +1,9 @@
+Question 1 without a model, measured against the reference (items with 'OP')
+source	items	tokens	sense same	not poster: precision	not poster: recall
+rules (op_sense.py)	480	557	0.864	1.000	0.240
+rules, 'other_person' counted as poster	480	557	0.953	1.000	0.480
+spaCy part of speech (preliminary study)	480	557	0.828	0.614	0.270
+spaCy, 'other_person' counted as poster	480	557	0.907	0.477	0.420
+
+Reference sense / rule sense: poster/poster 457, other_person/poster 50, overpowered/overpowered 17, overpowered/poster 14, post/poster 8, post/post 6, unclear/poster 2, other/poster 2, other/other 1
+Reference sense / spaCy: poster/poster 440, other_person/poster 44, overpowered/overpowered 21, poster/overpowered 17, post/poster 14, overpowered/poster 10, other_person/overpowered 6, other/poster 3, unclear/poster 2

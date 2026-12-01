@@ -22,7 +22,9 @@ A history disk that is not mounted is waited for (--wait, the default); with --n
 stops after the files it can reach.
 
 Run: poetry run python 0-assets/raw_data/main/12-statement-layer/scan_all.py [--workers N]
-(about 11 hours with 7 workers; log in DATA/scan.log)
+(--workers is 7 by default. The run of 2026-11-25 and 26 used --workers 8 and read for 7 hours
+24 minutes: 4 h 52 min for the first disk, 2 h 32 min for the second; "about 11 hours with 7
+workers" was the estimate before it. Log in DATA/scan.log.)
 """
 
 from __future__ import annotations

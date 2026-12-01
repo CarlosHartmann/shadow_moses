@@ -1,18 +1,20 @@
 # Forest recon: the Reddit comment-forest index
 
+**Note added 2026-11-30 (documentation review).** This is a historical handover from the otacon session and shows the state of 2026-10-27. Its description of the index itself (sections 2.1 to 2.3, 3 to 6.3 and the answers in section 10) was not examined again in this review, apart from the number and size of the `by_id` files and the point about the subreddit list noted in section 1. Section 8 describes the disks and the jobs as they were on 2026-10-27; the sayer-histories extraction named in 8.4 has finished. The following parts are outdated and are marked "[Outdated: ...]" where they stand: the opening paragraph, the last bullet of section 1, section 2.4, section 6.4, the end of section 6.5, section 7 and section 9. In short: the discussions were built from this index on 2026-10-27 and 28 (`notes.txt` in this folder), the coverage check of section 7 was done (no study comment is missing), and the folder `../manual/` was removed on 2026-11-16. Sizes given here in "GB" are binary (GiB): `by_id` is 200 files with 108,676,848,943 bytes, which is 101 GiB or 108.7 GB; `notes.txt` uses 10^9 bytes.
+
 This document hands the "forest recon" work over to shadow_moses. It explains what was built, where the data are, and how to use them to rebuild the comment contexts that belong in this folder (`08-full-contexts/programmatic`; see `../explanation.txt` for the purpose of the step).
 
-State as of 2026-10-27. The index was built in the otacon repository (`/Users/uni/Documents/GitHub/otacon`, code in `otacon/thread_index.py`). Nothing has been built in shadow_moses yet.
+State as of 2026-10-27. The index was built in the otacon repository (`/Users/uni/Documents/GitHub/otacon`, code in `otacon/thread_index.py`). Nothing has been built in shadow_moses yet. [Outdated: the forest was built on 2026-10-27 and 28, see `notes.txt`.]
 
 ## 1. In short
 
-- The index is a set of Parquet files covering **10,380,132,054 Reddit comments** from **2010-01 to 2021-09**, limited to the **39,867 subreddits** in `../../07-unique-usernames-and-subreddits/indexed_subreddits.txt`.
+- The index is a set of Parquet files covering **10,380,132,054 Reddit comments** from **2010-01 to 2021-09**, limited to the **39,867 subreddits** in `../../07-unique-usernames-and-subreddits/indexed_subreddits.txt`. [Checked 2026-11-30: the index on disk also holds the nine study comments from six subreddits that are not in that file (ClassicMoviePosters, NichirenBuddhism, SeattleHistory, fightingillini, letters, seattlehobos): all nine were found by the scan (`work/forest/seed_map`, status "ok"). So the file is not the complete list of what the index contains. Which list the final merge used is not recorded here or in the merge logs; the same applies to the statements in sections 2.4, 4 and 5.]
 - It holds **only the tree structure**: comment id, parent, thread, time and subreddit. It holds **no text, no author and no score**. The text has to be fetched from the Pushshift dumps (section 6.5).
 - It comes in two sorted copies:
   - `by_id` lets you walk **up** from a comment to its ancestors.
   - `by_parent` lets you walk **down** from a comment or a submission to its replies.
 - It is **finished and verified**. Do not rebuild it. It is backed up on the NAS.
-- **The context rebuilding itself has not started.** The user has not yet decided which comments to use, what a context should include, or which output format to use. Ask the user before you build anything (section 9).
+- **The context rebuilding itself has not started.** The user has not yet decided which comments to use, what a context should include, or which output format to use. Ask the user before you build anything (section 9). [Outdated: decided and built; the definitions are in `notes.txt`.]
 
 ## 2. Where the data are
 
@@ -55,7 +57,7 @@ In `../../07-unique-usernames-and-subreddits/` (see `notes.txt` there):
 
 - `indexed_subreddits.txt`: the 39,867-name list the index was filtered by. It is a copy of `unique_subreddits.txt` as of 2026-10-16.
 - `unique_subreddits.txt`: the current list, 34,475 names. All of them are in the index except the 6 listed below.
-- `subreddits_not_yet_indexed.txt`: those 6 subreddits (ClassicMoviePosters, NichirenBuddhism, SeattleHistory, fightingillini, letters, seattlehobos). Their 9 comments were handled by hand in `../manual/`.
+- `subreddits_not_yet_indexed.txt`: those 6 subreddits (ClassicMoviePosters, NichirenBuddhism, SeattleHistory, fightingillini, letters, seattlehobos). Their 9 comments were handled by hand in `../manual/`. [Outdated: the nine comments are in the index and were built like all others; `../manual/` was removed on 2026-11-16. See the note in section 1.]
 - `unique_comment_ids.txt`: 3,150,973 comment ids, **with the `t1_` prefix** (e.g. `t1_dzdgbxx`). You must strip the prefix before using them with the index (section 6.1).
 
 ## 3. What a row contains
@@ -214,6 +216,8 @@ con.execute(f"""SELECT * FROM read_parquet('{IDX}/by_parent/part-0-*.parquet')
 
 There are 3.15 million ids in `unique_comment_ids.txt`. Calling `thread()` once per id would take about a month at ~40 s per call. `thread()` builds one `IN (?, ?, …)` list per level, so it also should not be given millions of ids at once.
 
+[Outdated: what was built is the one-pass alternative of Q2 in section 10, a single scan of `by_id` for the threads of the study comments (`scan_threads.py`, 1 h 21 min for 191 files), with all walking done afterwards on that extract (`build_forest.py`).]
+
 Approaches that should scale (none of them built or tested yet):
 
 - **Batch the ids**, e.g. a few thousand per call. Keep each batch close together in id order: ids grow over time, so a sorted batch touches only a few `by_id` chunks.
@@ -230,7 +234,7 @@ The index tells you **which** comments and submissions make up a context. The te
 - Each dump has to be streamed from start to end; they have no index. Collect all wanted ids per month first, then read each month once and keep only the matching lines.
 - The JSON fields have their usual Pushshift names: `id`, `name`, `parent_id` (with the `t1_`/`t3_` prefix), `link_id`, `author`, `body`, `subreddit`, `created_utc`; and for submissions `title`, `selftext`, `url`.
 
-The `../manual/t1_*.txt` files show the format chosen for the hand-made contexts: the post's subreddit, author, title and content, followed by the comment thread.
+The `../manual/t1_*.txt` files show the format chosen for the hand-made contexts: the post's subreddit, author, title and content, followed by the comment thread. [Outdated: `../manual/` was removed on 2026-11-16. The texts were extracted by otacon and rendered by `render_discussions.py`; see `notes.txt`.]
 
 ## 7. Example: checking the coverage of the study comments
 
@@ -239,7 +243,7 @@ A quick check that does not need text: for each id in `unique_comment_ids.txt` (
 - Ids that are missing should be exactly the comments from the 6 un-indexed subreddits, plus comments outside 2010-01 to 2021-09 (if the datasets contain any).
 - If others are missing, something is off. Report it to the user.
 
-This check has not been run.
+This check has not been run. [Outdated: the scan and the build of 2026-10-27 and 28 did it. All 3,150,973 study comments are in the index, the nine from the six subreddits included (`notes.txt`, "Results of the full build").]
 
 ## 8. Practical constraints
 
@@ -281,6 +285,8 @@ The **sayer-histories extraction** is separate work in the otacon repo (`past_co
 - Do not commit the user's uncommitted work in the otacon repo (`otacon/history_runner.py`, `otacon/main.py`, `past_commands/`). If you change `otacon/thread_index.py`, stage only that file and the relevant test hunks.
 
 ## 9. What is open
+
+[Outdated: point 1 was decided and carried out (`notes.txt`: all 3,150,973 ids, the chain above the initial mention plus everything below it, one Parquet table of rendered texts in `work/discussions/`). Point 2 is done: section 2.2 gives the `parts/` backup as verified on 2026-10-27. Point 3 stays a suggestion.]
 
 1. **Defining the context rebuilding:** which comments, what a "context" includes, and the output format. **The user has not decided this yet. Ask before starting.** The questions that need answers:
    - Which comment ids? All of `unique_comment_ids.txt`, or a subset?

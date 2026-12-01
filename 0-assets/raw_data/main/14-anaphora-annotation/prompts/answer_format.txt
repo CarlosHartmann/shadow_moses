@@ -1,0 +1,9 @@
+Answer with one JSON object and nothing else:
+{"op": ["poster"], "addressed": "no", "pronouns": ["he", "his"], "other_words": ["this guy"], "gender": "unknown", "sign": "", "note": ""}
+- "op": one entry per numbered token, in order: "poster", "post", "other_person", "overpowered", "other" or "unclear".
+- "addressed": "yes" or "no".
+- "pronouns": the list for question 3.
+- "other_words": the list for question 4.
+- "gender": "male", "female", "other", "unknown" or "unclear".
+- "sign": only if "gender" is "unclear": "partner", "username", "subreddit", "media", "deleted", "others" or "other"; otherwise "".
+- "note": at most one short sentence, only if something needs explaining; otherwise "".

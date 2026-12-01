@@ -8,6 +8,9 @@ Run as a script, it labels every user in the evidence database and writes (gitig
   lists/labels.tsv   author, label, basis for all users
   lists/L1.txt       user names labelled L1, one per line
   lists/L2.txt       user names labelled L2
+
+Run (from the repository root; no options; about 25 minutes with all cores on 2026-11-16):
+  poetry run python 0-assets/raw_data/main/09-native-speakers/classify_users.py
 """
 import re
 import sqlite3

@@ -13,8 +13,12 @@ Reads data/histories/ (extract_histories.py) and writes, in data/evidence/ (giti
 - flairs.parquet: author, subreddit, flair, n: every flair of a user and the number of comments
   with it (shown to the annotators of the samples; the decisions only use the relevant ones).
 
+Also reads the flair annotations as step 10 does (../03a-grouping/grouped_flairs.xlsx and
+subreddit_lists/, ../10-discussion-users/new_flairs.xlsx and late_flairs.xlsx).
+
 Run: poetry run python 0-assets/raw_data/main/11-pre-2012-history-check/find_evidence.py [--workers N]
-(a few minutes).
+(a few minutes). The script prints its progress and writes no log; data/find_evidence.log and, in
+step 12, data/evidence.log are redirected output of earlier runs.
 """
 
 from __future__ import annotations

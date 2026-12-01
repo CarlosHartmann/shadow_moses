@@ -1,8 +1,8 @@
 """Step 2 of the forest recon: one scan of the index, keeping every comment of the seeds' threads.
 
-Reads the by_id copy of the index (../../../../ index on rdisk2, see forest_recon_index.md) file by
-file and keeps the rows whose link_id is the thread of at least one seed (seeds.parquet from
-prepare_ids.py). Only the structure columns are read (id, parent_id, parent_is_submission,
+Reads the by_id copy of the index (/Volumes/rdisk2/redditdata/index by default, --index for another
+place; see forest_recon_index.md) file by file and keeps the rows whose link_id is the thread of
+at least one seed (seeds.parquet from prepare_ids.py). Only the structure columns are read (id, parent_id, parent_is_submission,
 link_id, created_utc); the subreddit column is skipped.
 
 One output file per index file (thread_rows/part-NNN.parquet in the work directory). Finished

@@ -1,0 +1,78 @@
+Reference: 640 items.
+Stratum 'op': 480 items.
+  'OP' tokens: poster 457, other_person 50, overpowered 31, post 14, other 3, unclear 2; items with at least one token for the poster: 394
+  pronouns for the post's author, per item: none 391, he 52, she 23, they 11, mixed 2, double 1
+  gender of the post's author that the writer could know, all items: unknown 196, unclear 191, male 52, female 40, other 1
+  the same for the items with a pronoun: unclear 39, male 19, unknown 19, female 12
+  signs where it is unclear: username 66, deleted 50, partner 25, media 25, others 14, subreddit 6, other 5
+  addressed: 134
+Stratum 'pronoun': 160 items.
+  pronouns for the post's author, per item: none 140, he 11, she 7, they 2
+  gender of the post's author that the writer could know, all items: unclear 65, unknown 53, male 21, female 21
+  the same for the items with a pronoun: unclear 13, female 3, male 2, unknown 2
+  signs where it is unclear: deleted 23, username 20, partner 7, media 5, subreddit 5, others 4, other 1
+  addressed: 31
+
+Measured against the reference
+source	items	tokens	sense same	not poster: precision	not poster: recall	addressed same	pronoun bag same	pronouns: precision	pronouns: recall	has pronoun: precision	has pronoun: recall	kind same (both have)	gender same	known/unknown/unclear same	stated gender same	stated: precision	stated: recall
+annotator A	640	557	0.996	1.000	0.980	1.000	0.997	1.000	0.992	1.000	1.000	1.000 of 109	0.969	0.969	0.994	1.000	0.970
+annotator B	640	557	0.998	1.000	1.000	1.000	0.997	0.996	0.996	1.000	0.991	1.000 of 108	0.972	0.972	0.997	0.985	1.000
+anthropic_claude-haiku-5.5	640	557	0.939	0.937	0.740	0.964	0.927	0.919	0.775	0.917	0.908	0.980 of 99	0.717	0.717	0.942	0.954	0.763
+anthropic_claude-haiku-5.5__reasoning-low	640	557	0.914	0.818	0.720	0.933	0.877	0.847	0.611	0.884	0.697	0.974 of 76	0.631	0.633	0.889	0.737	0.726
+anthropic_claude-haiku-5.5__reasoning-none	640	557	0.882	0.732	0.710	0.923	0.858	0.754	0.408	0.843	0.541	0.915 of 59	0.600	0.602	0.870	0.695	0.674
+deepseek_deepseek-v4.1-flash	606	510	0.976	0.988	0.910	0.995	0.988	0.982	0.982	0.979	0.969	1.000 of 95	0.886	0.886	0.974	0.947	0.933
+deepseek_deepseek-v4.1-flash__reasoning-none	640	557	0.941	0.962	0.750	0.966	0.905	0.811	0.756	0.862	0.862	0.989 of 94	0.556	0.556	0.917	0.873	0.711
+meta_muse-ember	600	523	0.969	0.988	0.859	0.983	0.972	0.960	0.955	0.941	0.969	1.000 of 95	0.877	0.877	0.978	0.952	0.944
+minimax_minimax-m3.1-flash	640	557	0.939	0.892	0.830	0.953	0.939	0.903	0.855	0.911	0.936	1.000 of 102	0.792	0.794	0.911	0.736	0.889
+openai_gpt-6-luna	640	557	0.953	0.943	0.820	0.970	0.952	0.928	0.885	0.963	0.954	1.000 of 104	0.791	0.791	0.959	0.974	0.830
+openai_gpt-6-luna__reasoning-high	640	557	0.959	0.976	0.830	0.969	0.959	0.960	0.916	0.964	0.972	1.000 of 106	0.797	0.797	0.955	0.973	0.807
+openai_gpt-6-luna__reasoning-high__guide_v2	640	557	0.964	0.947	0.890	0.973	0.966	0.953	0.935	0.964	0.982	0.991 of 107	0.852	0.852	0.964	0.983	0.844
+openai_gpt-6-luna__reasoning-low	640	557	0.953	0.914	0.850	0.970	0.927	0.906	0.809	0.928	0.945	0.961 of 103	0.758	0.758	0.945	0.924	0.807
+openai_gpt-6-luna__reasoning-none	639	557	0.925	0.790	0.830	0.944	0.833	0.533	0.687	0.655	0.872	0.853 of 95	0.601	0.601	0.890	0.710	0.815
+openai_gpt-6.1-terra__reasoning-none	640	557	0.978	0.959	0.940	0.992	0.991	0.978	1.000	0.973	1.000	1.000 of 109	0.845	0.845	0.973	0.961	0.911
+qwen_qwen3.8-flash	617	528	0.972	0.987	0.867	0.989	0.971	0.955	0.951	0.953	0.981	1.000 of 102	0.857	0.857	0.966	0.959	0.881
+qwen_qwen3.8-flash__reasoning-none	637	549	0.936	0.932	0.716	0.967	0.903	0.856	0.615	0.901	0.670	0.973 of 73	0.564	0.567	0.878	0.654	0.867
+tencent_hy4-flash	578	482	0.963	0.963	0.865	0.986	0.995	0.982	0.994	0.977	0.989	1.000 of 86	0.862	0.862	0.976	0.982	0.902
+tencent_hy4-flash__reasoning-none	637	554	0.946	0.901	0.820	0.943	0.922	0.858	0.763	0.946	0.807	0.955 of 88	0.683	0.686	0.920	0.910	0.674
+z-ai_glm-5.3-flash	608	525	0.958	0.959	0.814	0.992	0.984	0.941	0.987	0.942	0.990	1.000 of 98	0.862	0.862	0.974	0.939	0.939
+
+Cost and size
+run	items answered	unreadable answers	answers corrected by the model itself	prompt tokens per item	of them cached	answer tokens per item	of them reasoning	US dollars per 1,000 items	seconds per item	prompt tokens: fixed part (the guide)	prompt tokens per character of an item
+anthropic_claude-haiku-5.5	640	0	6	4147	0	401	319	0.615	2.4	2061	0.342
+anthropic_claude-haiku-5.5__reasoning-low	640	0	34	4147	0	224	124	0.527	1.7	2061	0.342
+anthropic_claude-haiku-5.5__reasoning-none	640	0	14	4146	0	103	0	0.466	1.0	2060	0.342
+deepseek_deepseek-v4.1-flash	606	34	0	3124	1163	2075	2037	1.786	9.1	1621	0.247
+deepseek_deepseek-v4.1-flash__reasoning-none	640	0	0	3099	1198	43	0	0.382	0.8	1596	0.247
+meta_muse-ember	600	40	0	3057	1099	3683	3588	2.042	7.0	1585	0.242
+minimax_minimax-m3.1-flash	640	0	0	3194	1554	708	652	0.457	2.7	1741	0.238
+openai_gpt-6-luna	640	0	0	3034	1470	272	231	0.346	2.4	1568	0.241
+openai_gpt-6-luna__reasoning-high	640	0	0	3034	1470	361	320	0.391	3.2	1568	0.241
+openai_gpt-6-luna__reasoning-high__guide_v2	640	0	0	3373	1808	398	358	0.412	3.3	1907	0.241
+openai_gpt-6-luna__reasoning-low	640	0	0	3034	1470	165	125	0.293	1.9	1568	0.241
+openai_gpt-6-luna__reasoning-none	639	1	0	3034	1470	38	0	0.229	0.9	1568	0.241
+openai_gpt-6.1-terra__reasoning-none	640	0	0	3034	1470	36	0	2.208	1.4	1568	0.241
+qwen_qwen3.8-flash	617	23	0	3272	1157	1627	1576	1.101	19.0	1692	0.259
+qwen_qwen3.8-flash__reasoning-none	637	3	0	3236	1029	59	0	0.375	2.0	1656	0.259
+tencent_hy4-flash	578	62	0	3117	791	2541	2503	0.619	32.3	1604	0.249
+tencent_hy4-flash__reasoning-none	637	3	0	3120	817	43	0	0.122	2.1	1607	0.249
+z-ai_glm-5.3-flash	608	32	1	3070	377	1238	1182	0.720	6.2	1574	0.246
+
+Two stages: every item goes to the first run; the items for which it lists a pronoun go to the second run, whose answer counts; all other items count as without a pronoun (only question 3 is measured)
+first run	second run	share of items sent on	has pronoun: precision	has pronoun: recall	kind same (both have)	US dollars per 1,000 items
+openai_gpt-6-luna__reasoning-low	openai_gpt-6-luna	0.173	0.980	0.917	1.000 of 100	0.353
+openai_gpt-6-luna__reasoning-low	openai_gpt-6-luna__reasoning-high	0.173	0.990	0.945	1.000 of 103	0.360
+openai_gpt-6-luna__reasoning-low	openai_gpt-6-luna__reasoning-high__guide_v2	0.173	0.990	0.936	1.000 of 102	0.364
+openai_gpt-6-luna	openai_gpt-6-luna__reasoning-high	0.169	0.981	0.945	1.000 of 103	0.412
+openai_gpt-6-luna	openai_gpt-6-luna__reasoning-high__guide_v2	0.169	0.981	0.954	0.990 of 104	0.416
+deepseek_deepseek-v4.1-flash__reasoning-none	openai_gpt-6-luna__reasoning-high	0.170	0.989	0.862	1.000 of 94	0.449
+deepseek_deepseek-v4.1-flash__reasoning-none	openai_gpt-6-luna__reasoning-high__guide_v2	0.170	0.979	0.862	1.000 of 94	0.453
+openai_gpt-6-luna__reasoning-high	openai_gpt-6-luna__reasoning-high__guide_v2	0.172	0.972	0.963	1.000 of 105	0.462
+openai_gpt-6-luna__reasoning-low	openai_gpt-6.1-terra__reasoning-none	0.173	1.000	0.945	1.000 of 103	0.676
+anthropic_claude-haiku-5.5__reasoning-none	openai_gpt-6.1-terra__reasoning-none	0.109	1.000	0.541	1.000 of 59	0.708
+openai_gpt-6-luna	openai_gpt-6.1-terra__reasoning-none	0.169	0.981	0.954	1.000 of 104	0.719
+deepseek_deepseek-v4.1-flash__reasoning-none	openai_gpt-6.1-terra__reasoning-none	0.170	0.989	0.862	1.000 of 94	0.758
+openai_gpt-6-luna__reasoning-high	openai_gpt-6.1-terra__reasoning-none	0.172	0.981	0.972	1.000 of 106	0.770
+openai_gpt-6-luna__reasoning-high__guide_v2	openai_gpt-6.1-terra__reasoning-none	0.173	0.982	0.982	1.000 of 107	0.795
+anthropic_claude-haiku-5.5__reasoning-low	openai_gpt-6.1-terra__reasoning-none	0.134	0.974	0.697	1.000 of 76	0.824
+minimax_minimax-m3.1-flash	openai_gpt-6.1-terra__reasoning-none	0.175	0.971	0.936	1.000 of 102	0.843
+anthropic_claude-haiku-5.5	openai_gpt-6.1-terra__reasoning-none	0.169	0.990	0.908	1.000 of 99	0.988

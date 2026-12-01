@@ -1,4 +1,5 @@
-"""Step 6 of the forest recon: the discussions as readable text.
+"""Step 8 of the forest recon (numbering of notes.txt; run after detect_bots.py): the discussions as
+readable text.
 
 Each discussion becomes one text:
 - the post: subreddit, author with flair, time, title, content (or link);
@@ -22,8 +23,10 @@ Caps (decision of 2026-11-16, see notes.txt; stricter than the first ones of 202
   than half are shorter than 25 characters.
 - Discussions whose text is still longer than 40,000 characters are dropped.
 
-Discussions whose submission is not in the dumps (2,554 threads) are discarded too. Both kinds are
-listed with the reason.
+Discussions whose submission is not in the dumps (2,554 threads) are discarded too. All discarded
+discussions are listed with the reason. A discussion gets the first reason that applies, in this
+order: submission not in the dumps; joke-like long discussion; only bot or template study comments;
+text too long. The list gives each discussion's study comments as they were before the bot filter.
 
 Bots and templates (detect_bots.py; decision of 2026-10-29): study comments by bot accounts and
 template comments are not study comments any more; they stay in the texts as context, and bot
@@ -33,7 +36,10 @@ study comments are listed in excluded_study_comments.tsv.
 Inputs: work/forest/ (build_forest.py), work/texts/ (texts_to_parquet.py), work/bots/ (detect_bots.py).
 Outputs in work/discussions/: part-NNNN.parquet (one per forest bucket, one row per discussion
 with its text); discarded/ and excluded/ per bucket, and at the end all of them in discarded.tsv
-and excluded_study_comments.tsv. Finished buckets are skipped on a rerun.
+and excluded_study_comments.tsv. Finished buckets are skipped on a rerun, so a run with other caps
+or other bot lists changes nothing unless the earlier output (part-*.parquet, discarded/, excluded/)
+has been removed first. The script also writes work/texts_by_bucket/ (work/texts split by forest
+bucket); if that folder is missing, it is built again at the start.
 Show one discussion: render_discussions.py --show t1_xxxxxxx
 """
 

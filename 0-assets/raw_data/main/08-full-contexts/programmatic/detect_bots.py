@@ -1,4 +1,6 @@
-"""Step 8 bot filter: bot accounts and template comments among all comments of the discussions.
+"""Step 7 of the forest recon (numbering of notes.txt), the bot filter of step 8: bot accounts and
+template comments among all comments of the discussions. Run it before render_discussions.py, which
+reads its output.
 
 Step 2 removed authors whose names end in "Bot", "Mod" or "Moderator" (case-sensitive). That
 misses bots such as wikipedia_text_bot or remindditbot, and a name rule alone also hits people
@@ -9,14 +11,18 @@ Bot accounts (all their comments are excluded as study comments, and marked as b
 - A, discloses being a bot: at least half of its comments (and at least 3) say so in the first
   person or carry a bot footer (DISCLOSURE below);
 - B, bot name and repetitive: the name ends in "bot"/"b0t" in any case (digits or underscores may
-  follow), it has at least 5 comments, and at least 30% of them repeat one of its texts or start
-  with one of its six-word openings (see below) at least 5 times;
+  follow), it has at least 5 comments, and at least 30% of them repeat one of its texts used at
+  least 5 times, or at least 30% start with one of its six-word openings used at least 5 times
+  (the larger of the two shares counts; they are not added);
 - C, repeated openings: at least 50 comments, at least 80% starting with one of its six-word
   openings that it uses at least 5 times, but under 50% full repeats (mirror and repost bots;
   moderators with removal templates have full repeats and fall under the template rule instead).
 Template comments (only these comments are excluded as study comments): a text, at least 20
 characters after normalising, that the same author (not a bot account) posted at least 5 times.
 Normalising: lower case, links, u/ and r/ names and numbers replaced, other characters dropped.
+Only the first 300 characters of the normalised text are compared. A six-word opening is the first
+six words of the normalised text; it counts only if it is at least 20 characters long. Comments by
+[deleted] authors and comments whose body is [deleted] or [removed] are ignored.
 
 Checked by reading samples (notes.txt): 28 of 30 bot accounts are bots (the other two are humans
 posting scripted messages); 25 of 25 template study comments are templates (mostly moderators'

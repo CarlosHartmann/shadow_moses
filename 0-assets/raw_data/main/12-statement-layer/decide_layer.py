@@ -23,7 +23,9 @@ Writes
 The layer is a table of its own: it is not merged into the groups.
 
 Run: poetry run python 0-assets/raw_data/main/12-statement-layer/decide_layer.py
-For all users (after scan_all.py): ... decide_layer.py --data .../12-statement-layer/data/all --summary summary_all.txt
+For all users (after scan_all.py), from the repo root:
+poetry run python 0-assets/raw_data/main/12-statement-layer/decide_layer.py --data 0-assets/raw_data/main/12-statement-layer/data/all --summary summary_all.txt
+(a path given with --data is relative to the folder the command is run in)
 The evidence is read one user at a time (it is sorted by user), so the table for all users does not have to fit in memory.
 """
 

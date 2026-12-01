@@ -1,0 +1,9 @@
+Reference annotators A and B: 640 and 640 items, 640 by both.
+Items on which they agree in questions 1, 2, 3 and 5: 595; differing: 45 (question 1: 3, question 2: 0, question 3: 4, question 5: 38).
+
+B measured against A
+source	items	tokens	sense same	not poster: precision	not poster: recall	addressed same	pronoun bag same	pronouns: precision	pronouns: recall	has pronoun: precision	has pronoun: recall	kind same (both have)	gender same	known/unknown/unclear same	stated gender same	stated: precision	stated: recall
+B	640	557	0.995	0.980	1.000	1.000	0.994	0.989	0.996	1.000	0.991	1.000 of 108	0.941	0.941	0.991	0.956	1.000
+
+Question 5, the differing pairs (A, B): unknown/unclear 17, unclear/unknown 15, unclear/female 4, unclear/male 2
+Question 1, the differing tokens (A, B): poster/unclear 2, other_person/other 1

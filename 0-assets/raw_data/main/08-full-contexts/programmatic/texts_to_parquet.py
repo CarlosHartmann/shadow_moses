@@ -1,7 +1,9 @@
-"""Step 5 of the forest recon: the extracted dump lines as Parquet, with the fields the rendering needs.
+"""Step 6 of the forest recon (numbering of notes.txt; step 5 is the otacon extraction): the extracted
+dump lines as Parquet, with the fields the rendering needs.
 
-The otacon extraction (otacon_output/, see ../../../../otacon past_commands/forest_text_extraction/
-REPORT.md) holds the original JSON lines of all discussion comments, the submissions and the
+The otacon extraction (otacon_output/; see past_commands/forest_text_extraction/REPORT.md in the
+otacon repository, /Users/uni/Documents/GitHub/otacon, and notes.txt here) holds the original JSON
+lines of all discussion comments, the submissions and the
 submitters' comments, one NDJSON file per dump file. otacon writes them uncompressed (.ndjson);
 ../../optional/compress_large_files.py can turn them into .ndjson.zst to save space. Either form is
 read, also mixed within one folder. Their fields differ between years (e.g.

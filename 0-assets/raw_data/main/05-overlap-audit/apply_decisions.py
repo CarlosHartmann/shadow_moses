@@ -1,8 +1,8 @@
 """Write the decisions in overlap_audit.xlsx into grouped_flairs.xlsx as per-user override sheets.
 
 - age_user_overrides: "birth year(s)" rows of the Decisions sheet; read by 03b-age-grouping/deduce_birthyear.py.
-- user_group_overrides: political and age-"delete" rows of the Decisions sheet and the Gender report sheet;
-  read by 03a-grouping/grouping.py. Both sheets are rebuilt on every run.
+- user_group_overrides: political, gender-political and age-"delete" rows of the Decisions sheet and the
+  Gender report sheet; read by 03a-grouping/grouping.py. Both sheets are rebuilt on every run.
 """
 
 from __future__ import annotations

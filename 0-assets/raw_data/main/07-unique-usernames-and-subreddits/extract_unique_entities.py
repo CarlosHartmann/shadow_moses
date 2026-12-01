@@ -40,8 +40,9 @@ def collect_unique_values(files: list[Path], output_directory: Path) -> None:
     output_directory.mkdir(parents=True, exist_ok=True)
     database_path = output_directory / ".progress.sqlite3"
 
-    # Resume only if the saved run used exactly these inputs, unchanged; otherwise values
-    # from files that are no longer inputs would survive in the database.
+    # Resume only if every file of the saved run is still an input and unchanged; otherwise values
+    # from files that are no longer inputs would survive in the database. An input that the saved
+    # run did not have does not discard the progress; it is processed in addition.
     signatures = {
         path.relative_to(MAIN_DIRECTORY).as_posix(): (path.stat().st_size, path.stat().st_mtime_ns)
         for path in files

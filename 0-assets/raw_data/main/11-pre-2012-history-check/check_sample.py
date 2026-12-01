@@ -11,7 +11,14 @@
       their key files).
   check_sample.py score NAME
       Compares the annotation (annotation/NAME_sample.xlsx, or annotation/NAME_sample.tsv if it
-      exists) with the current decisions and prints the agreement per kind of decision.
+      exists) with the current decisions and prints the agreement per kind of decision. It only
+      reads. A row of the workbook without any entry counts as not annotated.
+"make" refuses to run only if annotation/NAME_sample.xlsx exists. The samples dev and dev2 have no
+workbook in annotation/ (their annotations are dev_sample.tsv and dev2_sample.tsv), so "make dev"
+or "make dev2" would overwrite their key files and sheets. The three samples dev, dev2 and test
+were drawn by the decisions of 2026-11-18 and cannot be drawn again (notes.txt, "Checking"): do
+not run "make" under these names. The defaults of --low, --high and --per-cell are not the values
+with which they were drawn.
 
 Run with: poetry run python 0-assets/raw_data/main/11-pre-2012-history-check/check_sample.py ...
 """

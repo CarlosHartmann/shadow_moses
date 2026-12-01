@@ -1,10 +1,17 @@
 """Scan the full comment and submission histories with the rules in patterns.py.
 
-  python3 scan_histories.py run [--workers N] [--output DIR]   start or resume the scan
-  python3 scan_histories.py status [--output DIR]              progress of the saved run
-  python3 scan_histories.py show USER [--output DIR]           all evidence for one user
+From the repository root, with S = 0-assets/raw_data/main/09-native-speakers/scan_histories.py:
 
-See notes.txt for the output format.
+  poetry run python S run [--workers N] [--output DIR]   start or resume the scan
+  poetry run python S status [--output DIR]              progress of the saved run
+  poetry run python S show USER [--output DIR]           all evidence for one user
+
+See notes.txt for the output format. The zstd command-line program must be installed (it reads
+the .zst files).
+
+Do not give "run" with the existing evidence/evidence.sqlite3: the scan is complete, and the Limbo
+files were renamed to .jsonl.zst after it. The database knows the files by name, so they would be
+scanned and counted a second time (notes.txt, "Running it"). Use another --output for a new scan.
 """
 import argparse
 import hashlib
@@ -29,7 +36,7 @@ DEFAULT_OUTPUT_DIRECTORY = STEP_DIRECTORY / "evidence"
 DATABASE_NAME = "evidence.sqlite3"
 LOG_NAME = "scan.log"
 INPUT_ROOTS = (
-    Path("/Volumes/Limbo/reddit-OPsayerhistories"),         # 2005-06..2021-05, uncompressed
+    Path("/Volumes/Limbo/reddit-OPsayerhistories"),         # 2005-06..2021-05; .jsonl when scanned, .jsonl.zst since
     Path("/Volumes/dissertationhorse/OP_sayer_histories"),  # 2021-06..2022-12, .zst
 )
 STREAMS = ("comments", "submissions")

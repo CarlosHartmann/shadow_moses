@@ -18,6 +18,12 @@
       Compares the annotation with the current decisions (dev) or counts the author's verdicts
       (test), per family.
 The users of the pre-2012 rule (step 11's rules were developed on them) are in no sample.
+"test" refuses to run if annotation/NAME_review.xlsx exists. "dev" has no such check: it overwrites
+data/NAME_sheet.txt and annotation/NAME_key.tsv, also under an existing annotation. The samples
+"dev" and "test" in annotation/ were drawn from evidence that has been replaced since and cannot
+be drawn again (notes.txt): do not run "dev dev" or "test test". "score" only reads and prints.
+"dev" and "test" need data/evidence/flairs.parquet, which only find_evidence.py of step 11 writes
+(not scan_all.py), so samples can be drawn from the slice only.
 
 Run with: poetry run python 0-assets/raw_data/main/12-statement-layer/check_layer.py ...
 """

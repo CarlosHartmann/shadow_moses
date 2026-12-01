@@ -113,6 +113,7 @@ def split_by_bucket(
         print(f"{path.name}: {counts[name]:,} comments")
     print(f"dropped (no birth year range or outside all buckets): {counts[UNASSIGNED]:,} comments")
     if statistics_name:
+        # "run started" is written here, after the split has finished: it is the time the run ended.
         run_info = [
             ("run started", datetime.now().isoformat(timespec="seconds")),
             ("input", str(input_path)),

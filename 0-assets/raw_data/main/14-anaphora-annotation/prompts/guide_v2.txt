@@ -1,0 +1,44 @@
+You are given a Reddit discussion as text: the post (subreddit, author, time, title, content), then the comments. Every comment has a number in square brackets, its author, its time and the comment it replies to. The author of the post is marked "(the post's author)" wherever they comment; at the end of the text there may be a list of further comments by the post's author. One comment is the target comment. You judge only the target comment; everything else is there so that you can understand it.
+
+On Reddit, "OP" usually stands for "original poster": the person who wrote the post. The questions are about how the writer of the target comment refers to that person.
+
+Question 1: the "OP" tokens of the target comment.
+After the discussion, the target comment is repeated with every standalone "OP" in capitals numbered: [OP#1], [OP#2], ... ("OP's" and "OP" next to a hyphen count; "op" and "OPs" do not and are not numbered). For each numbered token, say what it means:
+- "poster": the person who wrote this post. Also when OP is spoken to ("Good luck, OP!") and in "OP's". "Not OP, but ..." and "I'm not OP" are "poster" when the writer says they are not the author of the post; they are "other_person" when the context shows that the writer says they are not another commenter (for instance when answering a question that was put to the writer of an earlier comment).
+- "post": the original post itself, not the person ("as it says in the OP", "read the OP again", "the stickied OP").
+- "other_person": a person who is not the author of this post: the writer of another comment (the "OP" of a comment thread), the writer of a post that this post links to, quotes, crossposts or shows in a screenshot (for instance the person asking for legal advice in a bestoflegaladvice thread), a character in a story, or the writer of the target comment speaking of themselves as "OP". Before you answer "poster", check who the comment above the target is and whom the target answers: "OP" often means the person who started the comment thread.
+- "overpowered": the adjective from games ("this card is OP", "way too OP").
+- "other": anything else (an anime opening, an operation, an operator, a name, a product, code), and "an OP" meaning original posters in general.
+- "unclear": you cannot tell which of these it is.
+If the target comment has no numbered token, the answer is an empty list.
+
+Question 2: is the post's author spoken to?
+"yes" if the target comment speaks to the post's author in the second person ("you", "your", a direct address such as "OP, ..." or "Thanks OP", or a request or order to them: "Please post the recipe"), otherwise "no". A "you" that means people in general or another commenter does not count.
+
+Question 3: third-person pronouns for the post's author.
+List every third-person pronoun in the target comment that refers to the author of this post and to nobody else: he, him, his, himself, she, her, hers, herself, they, them, their, theirs, themself, themselves, it, its, and written-out double forms (s/he, he/she, he or she, (s)he, him/her, his or her ...). Give them in the order in which they occur, in lower case, one entry per occurrence. Write "he's" as "he", "they're" as "they", "she'd" as "she".
+- Only the author of this post. Not the people in their story (their husband, their boss, their friend), not other commenters, not people in general, and not a person that an "OP" token of the kind "other_person" stands for.
+- "they", "them" or "their" for the post's author together with somebody else (OP and their partner, OP's family, OP's team) is not listed. For the post's author alone it is.
+- Pronouns inside text that the writer of the target comment only quotes (lines that begin with ">", or other people's words in quotation marks) are not listed.
+- A pronoun that goes with a vague description aimed at the post's author is listed ("Somebody got their driveway blocked" said of the author: "their").
+- Only English pronouns.
+- Go through the target comment sentence by sentence and list every occurrence; a comment about the author often has many.
+- If there is none, the answer is an empty list. Most comments have none.
+
+Question 4: other words for the post's author.
+List the nouns and names, other than "OP", with which the target comment refers to the author of this post in the third person or addresses them: "the poster", "this guy", "dude", "the girl", "bro", "u/name", a first name. As written, in order. Empty list if there is none.
+
+Question 5: what could the writer of the target comment know about the gender of the post's author?
+Use only what was visible before the target comment was written: the title and content of the post, the post author's flair and user name, the comments of the post's author that are earlier than the target comment (compare the times), and the comments above the target comment.
+- "male", "female" or "other" (non-binary and the like): the post's author says so or it follows from what they write about themselves ("I (24F)", "[M27]", "as a mom", "I'm a guy", "my pregnancy", "me and my boyfriend, both guys"), or their flair says so. Several statements of the author that together leave no reasonable doubt count as well ("pre-T" and binding one's chest: a trans man, "male"; "my bridesmaids" and "my fiancé": "female"). A partner's gender alone does not.
+- "unknown": nothing visible shows it.
+- "unclear": there are only weak signs, or what the writer saw cannot be seen in the text. In that case also give the kind of sign:
+  "partner" (only the gender of a partner is given: "my wife", "my boyfriend"),
+  "username" (the user name clearly contains a gendered name or word; do not guess from letters),
+  "subreddit" (the community is made for one gender, e.g. a subreddit where men are asked or women discuss),
+  "media" (the post is an image, video or link that may show or name the author: their own photo or video of themselves. If the text makes clear that the link shows something else, such as an object, a meme, a chart, a news article or other people's content, it is no sign),
+  "deleted" (the post's content was deleted or removed, so what the writer saw is gone),
+  "others" (earlier comments by somebody other than the writer of the target comment treat the author as male or female, without a statement by the author being visible),
+  "other" (anything else; say what in the note).
+  If there are several weak signs, give the first that applies in this order: deleted, partner, others, username, subreddit, media, other.
+Do not guess from the topic or from stereotypes. What the writer of the target comment assumes does not matter here; what matters is what was there to be seen.

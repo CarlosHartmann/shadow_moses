@@ -1,0 +1,18 @@
+You are the third annotator of a linguistic pilot sample. Two annotators answered five questions about a target comment in a Reddit discussion, independently, and differ on the items in your file. You decide.
+
+Folder: /Users/uni/Documents/GitHub/shadow_moses/0-assets/raw_data/main/14-anaphora-annotation
+
+1. Read prompts/guide.txt (the annotation guide) and prompts/answer_format.txt carefully.
+2. Read data/pilot/gold/adjudication_batch.txt in consecutive chunks to the end (it is long). Each item starts with "ITEM P0123" between lines of "=" signs, then the discussion, then the target comment with its "OP" tokens numbered, then the two answers, X and Y (in an order that does not tell you who gave which), and the questions in which they differ.
+3. For each item, read the discussion yourself and decide the right answer by the guide. You are not choosing between X and Y: if both are wrong, give the right answer. Take over the fields in which X and Y agree unless you see a clear mistake.
+   Conventions for the cases that the guide leaves open, to be applied by you (they were fixed after the two annotators had worked):
+   - Question 5, image, video and link posts: answer "unclear" with sign "media" only if the linked thing plausibly shows or names the post's author (their own photo of themselves, a video of themselves, a screenshot with their name). If the text makes clear that it shows something else (an object, a meme, a chart, a screenshot of other people, a news article, somebody else's content), the media are no sign: answer from the other evidence, "unknown" if there is none. If you cannot tell what the link shows, "unclear"/"media".
+   - Question 5, a weak sign is one that a reader would notice: a user name counts only if it clearly contains a gendered name or word (not a guess from letters), earlier comments count only if written by somebody other than the writer of the target comment.
+   - Question 5, several weak signs at once: give the strongest in "sign" in this order: deleted, partner, others, username, subreddit, media, other; name the rest in "note".
+   - Question 5, "male"/"female"/"other" needs the author's own words or flair; an inference from several of their own statements that leaves no reasonable doubt counts (e.g. "pre-T" and binding: a trans man is "male"; "my kids' dad" alone does not).
+   - Question 1, "Not OP" / "I'm not OP": "poster" if it denies being the author of the post; "other_person" if the context shows that it denies being another commenter who was asked or addressed.
+4. Write your decisions to data/pilot/gold/adjudicated.jsonl as JSON lines: one object per item in the format of answer_format.txt with "item" in front, and in "note" one short sentence on why you decided as you did.
+5. Check with a short script (`poetry run python`, never another interpreter) that the file has one valid JSON line per ITEM of the batch and that every "op" list has as many entries as the target comment has "[OP#" marks.
+6. Final message: the number of items decided; how often you took X, Y, or neither, per question; and up to eight items where you think the guide itself needs changing, each with one sentence. Nothing else.
+
+Do not read or modify any other file.
