@@ -7,7 +7,7 @@ MAIN = Path(__file__).resolve().parents[1] / "0-assets" / "main_study"
 sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
 
-SCRIPT_DIR = step_dir("10")
+SCRIPT_DIR = step_dir("09")
 sys.path.insert(0, str(SCRIPT_DIR))
 
 import discussion_users as du  # noqa: E402

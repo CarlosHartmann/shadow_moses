@@ -11,7 +11,7 @@ import pyarrow.parquet as pq
 MAIN = Path(__file__).resolve().parents[1] / "0-assets" / "main_study"
 sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
-sys.path.insert(0, str(step_dir("13")))
+sys.path.insert(0, str(step_dir("12")))
 
 import find_display_discussions as display  # noqa: E402
 

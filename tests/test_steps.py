@@ -20,22 +20,22 @@ class StepsTests(unittest.TestCase):
 
     def test_every_step_folder_is_listed(self):
         """A step that is added or moved without changing steps.py is found here."""
-        found = {(phase.name, step.name) for phase in MAIN.iterdir() if phase.is_dir() and re.match(r"\d-", phase.name)
+        found = {(phase.name, step.name) for phase in MAIN.iterdir() if phase.is_dir() and re.match(r"[A-Z]-", phase.name)
                  for step in phase.iterdir() if step.is_dir() and re.match(r"\d\d[ab]?-", step.name)}
         listed = {(phase, name) for phase, names in steps.PHASES.items() for name in names}
         self.assertEqual(found, listed)
         self.assertFalse([folder.name for folder in MAIN.iterdir() if re.match(r"\d\d[ab]?-", folder.name)])  # none left outside a phase
 
     def test_numbers(self):
-        self.assertEqual(steps.step_dir("03a"), MAIN / "2-speakers" / "03a-grouping")
-        self.assertEqual(steps.step_dir("08"), MAIN / "3-discussion-threads" / "08-full-contexts")
-        self.assertEqual(steps.step_dir("16", Path("/x")), Path("/x/5-annotation/16-anaphora-annotation"))
+        self.assertEqual(steps.step_dir("03a"), MAIN / "B-speakers" / "03a-grouping")
+        self.assertEqual(steps.step_dir("13"), MAIN / "C-discussion-threads" / "13-trees-rebuild")
+        self.assertEqual(steps.step_dir("16", Path("/x")), Path("/x/E-annotation/16-anaphora-annotation"))
         self.assertEqual(len(steps.FOLDERS), sum(len(names) for names in steps.PHASES.values()))  # no number twice
         with self.assertRaises(KeyError):
             steps.step_dir("17")
 
     def test_without_phase(self):
-        self.assertEqual(steps.without_phase(MAIN / "2-speakers" / "03a-grouping" / "grouped_flairs.xlsx"), "03a-grouping/grouped_flairs.xlsx")
+        self.assertEqual(steps.without_phase(MAIN / "B-speakers" / "03a-grouping" / "grouped_flairs.xlsx"), "03a-grouping/grouped_flairs.xlsx")
 
 
 if __name__ == "__main__":

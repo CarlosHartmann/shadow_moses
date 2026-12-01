@@ -1,0 +1,29 @@
+Run of 2026-11-25 19:56 UTC.
+Users listed by step 9: 6,032; with a history (those who also wrote a comment with 'OP'): 3,611, with 27,673,256 comments and submissions.
+Users whose history gives a group that they do not have in step 9's table: 3,037; whose history contradicts a group they have: 0. Conflicts: 43 (conflicts.tsv).
+These groups are not added to the table of the groups (notes.txt).
+
+Groups found that the users do not have in step 9's table, by what they rest on
+group	flair in the history	two or more statements	one statement	all	of them: the group the subreddit rule had suggested
+age_X	24	399	26	449	0
+age_Z	1	0	0	1	0
+age_boomer	5	35	4	44	0
+age_millennial	51	1,706	115	1,872	0
+age_old	29	434	30	493	0
+age_young	52	1,706	115	1,873	0
+gender_female	87	1,277	0	1,364	1,248
+gender_male	51	1,245	0	1,296	483
+gender_political_conservative	6	61	0	67	0
+gender_political_progressive	15	133	0	148	110
+political_conservative	7	30	0	37	6
+political_progressive	19	364	0	383	18
+
+What became of the group that the subreddit rule had suggested
+group	users checked	confirmed here	the other group of the family instead	neither
+gender_female	2,306	1,248	594	464
+gender_male	795	483	63	249
+gender_political_progressive	656	110	12	534
+political_conservative	30	6	8	16
+political_progressive	41	18	1	22
+
+Not used: 390 checked users call themselves feminists and have no political group.

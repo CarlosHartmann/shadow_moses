@@ -1,4 +1,4 @@
-"""Tests for step 16's benchmark workbook (0-assets/main_study/5-annotation/16-anaphora-annotation/anaphora_benchmark.py); they need no data."""
+"""Tests for step 16's benchmark workbook (0-assets/main_study/E-annotation/16-anaphora-annotation/anaphora_benchmark.py); they need no data."""
 
 import sys
 import unittest

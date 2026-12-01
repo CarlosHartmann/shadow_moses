@@ -6,7 +6,7 @@ MAIN = Path(__file__).resolve().parents[1] / "0-assets" / "main_study"
 sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
 
-SCRIPT_DIR = step_dir("11")
+SCRIPT_DIR = step_dir("10")
 sys.path.insert(0, str(SCRIPT_DIR))
 
 import check_sample  # noqa: E402
@@ -288,7 +288,7 @@ class ToolTests(unittest.TestCase):
 
 
 class LayerDevelopmentTests(unittest.TestCase):
-    """What the development sample of step 12 showed (2026-11-18)."""
+    """What the development sample of step 11 showed (2026-11-18)."""
 
     def test_transgender_male_does_not_say_which_way(self):
         for text in ("Actually, I'm a 25 year old transgender male", "I'm a transgender male", "As a trans female, I get this a lot.",
@@ -306,7 +306,7 @@ class LayerDevelopmentTests(unittest.TestCase):
 
 
 class LayerTestSampleTests(unittest.TestCase):
-    """What the author's test sample of step 12 showed (2026-11-25)."""
+    """What the author's test sample of step 11 showed (2026-11-25)."""
 
     def test_escaped_quotation_line(self):
         self.assertEqual(found("\\>Now I'm 26, own and operate my own little 40 room on the beach\n\nThat sounds amazing."), set())

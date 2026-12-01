@@ -1,4 +1,4 @@
-"""Tests for step 15 (0-assets/main_study/4-item-selection/15-op-knowledge): the parts of the benchmark workbook that need no data."""
+"""Tests for step 15 (0-assets/main_study/D-item-selection/15-op-knowledge): the parts of the benchmark workbook that need no data."""
 
 import sys
 import unittest

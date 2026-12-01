@@ -7,11 +7,11 @@ So this script can be run at any point (before, between or after the steps), any
 or never.
 
 Files (relative to 0-assets/main_study/), each turned into NAME.zst:
-- 1-raw/01-extraction_stage/second-attempt.jsonl                                read by step 2
-- 2-speakers/02-filtering/filtered_comments.jsonl                               read by steps 3a, 4 and 8
-- 2-speakers/03a-grouping/grouped_subreddit_data/baseline.jsonl                 read by step 4
-- 2-speakers/04-cross-subreddit-data/cross_subreddit_data/baseline.jsonl        read by step 6
-- 3-discussion-threads/08-full-contexts/programmatic/otacon_output/RC|RS/*.ndjsonread by step 8 (texts_to_parquet.py)
+- A-raw/01-extraction_stage/second-attempt.jsonl                                read by step 2
+- B-speakers/02-filtering/filtered_comments.jsonl                               read by steps 3a, 4 and 13
+- B-speakers/03a-grouping/grouped_subreddit_data/baseline.jsonl                 read by step 4
+- B-speakers/04-cross-subreddit-data/cross_subreddit_data/baseline.jsonl        read by step 6
+- C-discussion-threads/13-trees-rebuild/otacon_output/RC|RS/*.ndjsonread by step 13 (texts_to_parquet.py)
 
 Files that are not there (a step not run yet, or already compressed) are skipped. If a file and
 its archive both exist, a step has written the file anew: it is compressed again and replaces the
@@ -41,12 +41,12 @@ sys.path.insert(0, str(MAIN / "shared"))
 import large_files  # noqa: E402
 
 TARGETS = (
-    "1-raw/01-extraction_stage/second-attempt.jsonl",
-    "2-speakers/02-filtering/filtered_comments.jsonl",
-    "2-speakers/03a-grouping/grouped_subreddit_data/baseline.jsonl",
-    "2-speakers/04-cross-subreddit-data/cross_subreddit_data/baseline.jsonl",
-    "3-discussion-threads/08-full-contexts/programmatic/otacon_output/RC/*.ndjson",
-    "3-discussion-threads/08-full-contexts/programmatic/otacon_output/RS/*.ndjson",
+    "A-raw/01-extraction_stage/second-attempt.jsonl",
+    "B-speakers/02-filtering/filtered_comments.jsonl",
+    "B-speakers/03a-grouping/grouped_subreddit_data/baseline.jsonl",
+    "B-speakers/04-cross-subreddit-data/cross_subreddit_data/baseline.jsonl",
+    "C-discussion-threads/13-trees-rebuild/otacon_output/RC/*.ndjson",
+    "C-discussion-threads/13-trees-rebuild/otacon_output/RS/*.ndjson",
 )
 LEVEL = 12  # run of 2026-11-17: 14% of the size at about 100 MB/s, check included; level 19 gains little more
 CHUNK = 16 * 1024 * 1024

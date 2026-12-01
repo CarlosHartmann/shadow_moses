@@ -1,4 +1,4 @@
-"""Tests for step 14 (0-assets/main_study/4-item-selection/14-op-meaning): the rules and the benchmark workbook; they need no data."""
+"""Tests for step 14 (0-assets/main_study/D-item-selection/14-op-meaning): the rules and the benchmark workbook; they need no data."""
 
 import sys
 import tempfile

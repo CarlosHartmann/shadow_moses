@@ -12,7 +12,7 @@ sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
 
 SCRIPT_DIR = (
-    step_dir("08") / "programmatic"
+    step_dir("13")
 )
 sys.path.insert(0, str(SCRIPT_DIR))
 

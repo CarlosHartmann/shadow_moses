@@ -1,7 +1,7 @@
 """Reading the large files of the pipeline, compressed or not.
 
 A few inputs and outputs of the pipeline are tens of GB each (e.g.
-2-speakers/02-filtering/filtered_comments.jsonl). ../optional/compress_large_files.py can turn each of them
+B-speakers/02-filtering/filtered_comments.jsonl). ../optional/compress_large_files.py can turn each of them
 into NAME.zst to save disk space. The scripts that read these files open them through this module,
 so they work with either form and nothing has to be decompressed first. The scripts that write
 them always write the uncompressed file.

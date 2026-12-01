@@ -5,8 +5,8 @@ from pathlib import Path
 MAIN = Path(__file__).resolve().parents[1] / "0-assets" / "main_study"
 sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
-sys.path.insert(0, str(step_dir("12")))
 sys.path.insert(0, str(step_dir("11")))
+sys.path.insert(0, str(step_dir("10")))
 
 import check_layer  # noqa: E402
 import check_sample  # noqa: E402

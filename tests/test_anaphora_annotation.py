@@ -1,4 +1,4 @@
-"""Tests for the pilot of step 16 (0-assets/main_study/5-annotation/16-anaphora-annotation): the parts that need no data and no model."""
+"""Tests for the pilot of step 16 (0-assets/main_study/E-annotation/16-anaphora-annotation): the parts that need no data and no model."""
 
 import sys
 import unittest
