@@ -1,6 +1,6 @@
 """Where the steps of the pipeline are.
 
-The folders of the steps are grouped by the kind of work they do (PHASES, lettered A to F). The
+The folders of the steps are grouped by the kind of work they do (PHASES, lettered A to G). The
 numbers of the steps follow the phases; they are not the order in which the steps run (README.md
 has the run order, and the numbers that some steps had until 2026-12-01). Every script that reads the files or imports
 the code of another step asks this module for that step's folder, so that moving a step means
@@ -29,6 +29,7 @@ PHASES = {
     "D-item-selection": ("14-language-filter", "15-op-meaning", "16-op-knowledge"),
     "E-annotation": ("17-anaphora-annotation",),
     "F-analysis": (),
+    "G-Visualization": (),
 }
 FOLDERS = {name.split("-")[0]: Path(phase) / name for phase, names in PHASES.items() for name in names}
 

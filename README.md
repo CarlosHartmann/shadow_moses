@@ -13,7 +13,7 @@ The repository holds the data pipeline of a study on how Reddit commenters refer
 - Python 3.11 to 3.14 and Poetry: `poetry install` in the repository root (`poetry.lock` is tracked).
 - Run every script from the repository root as `poetry run python 0-assets/main_study/<phase>/<step>/<script>.py`. The scripts find their own files relative to their location and the folders of other steps through `0-assets/main_study/shared/steps.py`, the one place that says where each step is.
 - Tests: `poetry run python -m unittest discover -s tests` (about a second; they need none of the large data).
-- Of the dependencies, `pandas` and `matplotlib` are used only by the preliminary study in `0-assets/preliminary_study/`; `spacy` and its model `en-core-web-trf` by the preliminary study and by one comparison of step 17's pilot (`score.py senses`); `openai` is the client with which that pilot reaches OpenRouter (key in the environment variable `OPENROUTER_SHADOWMOSES_KEY`).
+- Of the dependencies, `pandas` and `matplotlib` are used only by the preliminary study in `0-assets/preliminary_study/`; `spacy` and its model `en-core-web-trf` by the preliminary study and by one comparison of step 17's pilot (`score.py senses`); `openai` is the client with which that pilot and step 14 reach OpenRouter (key in the environment variable `OPENROUTER_SHADOWMOSES_KEY`); `fast-langdetect` and `lingua-language-detector` are the two language detectors of step 14.
 
 ## Data that the repository does not produce
 - The Reddit comment and submission dumps, and the tool otacon that extracts from them (a separate repository). Step 1 is such an extraction; step 13 has a second one for the texts of the discussions.
@@ -35,6 +35,7 @@ The pipeline is in `0-assets/main_study/`. The folders of the steps are grouped 
   D-item-selection/        14 to 16                which comments count, by what they say (from here on the content, not the context)
   E-annotation/            17                      the anaphora
   F-analysis/                                      empty so far
+  G-Visualization/                                 a dashboard for the author to watch the results as data get annotated, and the figures of the article; empty so far
   shared/, optional/                               code that several steps use; compressing the largest files
 ```
 
@@ -59,12 +60,12 @@ Until 2026-12-01 the repository was laid out and numbered differently, and whate
 12. `10-pre-2012-history-check`: a check of the users whom only a rule for the years before flairs existed had put in a group. Its result is not added to the groups.
 13. `11-statement-layer`: age and gender from what users say about themselves, as a layer beside the flair groups (`data/all/statement_layer.parquet`).
 14. `12-display-test` (`find_display_discussions.py`): the comments and discussions for the test of whether a user refers to OP differently where their flair shows who they are.
-15. `14-language-filter`: comments that are not in English are taken out: a language detector names candidates and a language model looks through them, measured against the author's annotation. Not built yet.
-16. `15-op-meaning`: the comments with "OP" by the users of the groups and their numbers per group and month; the sample in which the author says what each "OP" means, as the benchmark for the filter that takes out the "OP" that are not the original poster. The filter has not been built.
+15. `14-language-filter` (`comments_with_op.py`, `detect_language.py`, `review_language.py`, `target_comments.py`): the comments with "OP" by the users of the groups; those that are not in English are taken out (two language detectors name candidates, a language model decides, measured against the author's annotation in `language_benchmark.py`); what remains are the target comments, with their numbers per group and month. The run of the language model over the material has not been done, so no comment has been taken out yet.
+16. `15-op-meaning`: the sample in which the author says what each "OP" means, as the benchmark for the filter that takes out the "OP" that are not the original poster, and rules that decide the clear cases. The filter has not been built.
 17. `16-op-knowledge`: what a commenter could know about the gender of OP when writing. So far only the workbook for the author's benchmark (`knowledge_benchmark.py`).
 18. `17-anaphora-annotation`: the anaphora for OP. So far the workbook for the author's benchmark (`anaphora_benchmark.py`), and a pilot of 2026-11-30, made before the study's definition of anaphora was fixed (a reference sample annotated by Claude, language models and rules measured against it, a plan of yield and cost). The annotation of the material has not been run.
 
-Beside the steps: `optional/` (compressing the largest files in place; no step depends on it), `shared/` (`large_files.py`, reading those files in either form; `steps.py`, where each step is), `0-assets/preliminary_study/` (the preliminary study: three years of sampled comments annotated with a language model), `1-article_src/` (the article).
+Beside the steps: `optional/` (compressing the largest files in place; no step depends on it), `shared/` (`large_files.py`, reading those files in either form; `steps.py`, where each step is; `workbooks.py`, the workbooks for the author's annotation; `openrouter.py`, asking a language model), `0-assets/preliminary_study/` (the preliminary study: three years of sampled comments annotated with a language model), `1-article_src/` (the article).
 
 ## What cannot be reproduced from the repository alone
 The extractions that need the dumps, the index and the history disks; the annotation by hand (kept in the tracked workbooks and `annotation/` folders); the samples for checking, which were drawn from the data as they were at the time (the key files are the record); and the figures that the notes mark as checked by hand.

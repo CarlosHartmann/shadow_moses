@@ -1,14 +1,83 @@
-Written 2026-12-01. State: the step is decided and has its place; nothing of it is built yet.
+Written 2026-12-01. State: the comments with "OP" are tabled, two language detectors have gone over all of them, and the sample for the author's benchmark is drawn. No comment has been taken out: the language model has only been tried on the benchmark sample, and its run over the material waits for the author's word. Until then every comment with "OP" counts as a target comment.
 
 Purpose
-Comments that are not in English are not part of the study. This step takes them out before the steps that read the comments (15, the meaning of "OP"; 16, what could be known about OP; 17, the anaphora).
+Comments that are not in English are not part of the study. This step takes them out before the steps that read the comments (15, the meaning of "OP"; 16, what could be known about OP; 17, the anaphora), and so it is also the step that says which comments those steps work on: the target comments.
+1. The comments with "OP" that the study can use, whatever their language (comments_with_op.py).
+2. Two language detectors name the comments that may not be English (detect_language.py).
+3. A benchmark: a sample in which the author says whether a comment is in English (language_benchmark.py, annotation/language_benchmark.xlsx).
+4. A language model looks through the named comments and decides (review_language.py). Tried on the benchmark sample; not run over the material.
+5. The target comments: what is left, with the numbers per group and month (target_comments.py).
+
+Terms
+- Comment with "OP": a comment with "OP" (as step 13 marks it) that is shown in the rendered discussions of step 13, whose author is in step 9's table of the groups (a user of a flair group or a baseline user), that is not written by the author of the post and is not a template comment.
+- Target comment: a comment with "OP" that is in English. The later steps read only these.
+- Not English (guide.txt, prompts/language.txt; the wording is Claude's): the writer's own text is wholly or mainly in another language. A comment in English with single foreign words, names or a quoted passage in another language is English, and so is an English comment under a post in another language, a very short or slangy one, and one in which nothing is language at all.
+- Nominated: named by the detectors as possibly not English. Nothing follows from that alone.
 
 Decisions that this step follows (the author, 2026-12-01; ../../decisions_taken.txt, "What the study counts")
 - Comments that are not in English are disregarded: they count towards no benchmark, and whatever step comes across one drops it.
 - How they are found: a standard language detector names the comments that may not be English, and a language model looks through those, so that English comments which the detector got wrong are kept. A detector alone removes nothing; detectors have let the author down before.
 - The step is measured against the author's own annotation, like the other steps.
 - Comments that slip through are still marked by the annotation rules of the later steps.
-- What counts as not English (the wording is Claude's): the writer's own text is wholly or mainly in another language. A comment in English with single foreign words, names or a quoted passage in another language is English, and so is an English comment under a post in another language.
+- The step was put in as step 14, before the three steps that had the numbers 14 to 16 until then and are 15 to 17 now.
+- Earlier (2026-11-26, ../../B-speakers/12-display-test/notes.txt): in the table of comments per group and month, a group's comments are all comments of its users anywhere in the discussions, with the number that carries the flair beside it; the statement layer of step 11 ("known, not shown") has columns of its own.
+- Dropped comments are dropped, not flagged (the author's standing preference): the table of the target comments does not hold them, and data/not_english.parquet is the list of what was dropped.
 
-How the step came to its number
-The step was put in on 2026-12-01 as step 14, before the three steps that had the numbers 14 to 16 until then and are 15 to 17 now.
+Choices made in building the step (by Claude, without the author; each can be changed)
+- Comments by the author of the post are left out (they are OP speaking; step 13's notes had left this open), and template comments by step 13's bot filter. Comments under posts whose author is deleted stay in.
+- Two detectors instead of one, and a comment is nominated if either of them gives another language than English: fastText's lid.176 in its small form (package fast-langdetect) and lingua (lingua-language-detector, all its languages; version 2.1, the last that runs on Python 3.11). Both run on this machine. So the two have to agree on English for a comment to pass unseen. The price is a longer list for the language model, which costs little.
+- What a detector reads: the comment without quoted lines, code, the addresses of links, the names of users and subreddits, the word "OP", digits and symbols (detect_language.clean). A comment of which no letter is left (4,390) is not nominated: there is nothing to judge.
+- The language model sees only the comment, not its discussion, and at most its first 6,000 characters.
+- A comment is dropped only on the verdict not_english. If the model says unclear, or its answer cannot be read, the comment stays.
+- The benchmark sample is not a random sample of the material but is drawn from four parts of it (below), because a random sample of a few hundred would hold almost no comment that is not in English.
+- That the table-building script moved here from step 15 (it was target_comments.py there), since this step has to run before step 15. It is now two scripts: comments_with_op.py makes the table before the language filter, target_comments.py the table after it and the counts.
+
+The comments with "OP" (comments_with_op.py; run of 2026-12-01)
+- 3,346,271 comments by 718,492 users, in 2,779,724 discussions, with 3,947,453 "OP" tokens. 392,841 comments have more than one token. 2,913,540 are study comments of step 13; the others are further "OP" comments of the same users in the discussions.
+- Until 2026-12-01 the table also held the 4,722,891 comments of these users without "OP" (8,069,162 in all); they were dropped with the decision that an anaphor counts only after an "OP" in the same comment. The table of that day is kept beside the pilot that was drawn from it (../../E-annotation/17-anaphora-annotation/data/pilot/target_comments_2026-11-30.parquet).
+- data/comments_with_op.parquet and data/target_comments.parquet have one row per comment: id, link_id, subreddit, author (lower case, as in step 9's table), created_utc, month, groups and route (step 9), layer_groups (step 11), language (step 8: L1, L2 or ambiguous), shown (the families in which the comment carries a relevant flair of the user's own group, decided as in step 12, here for every year), group_subreddit (the subreddit is on one of step 3a's lists), any_flair, tokens, study_comment, chars, discussion_ids.
+
+What the detectors say (detect_language.py; summary_language.txt; run of 2026-12-01, 25 minutes)
+- Of the 3,346,271 comments, 89,059 are nominated (2.7%): 28,440 by both detectors, 11,124 by fastText alone, 49,495 by lingua alone.
+- Most nominations are short comments, where a detector has little to go on: of the 189,437 comments with fewer than 20 letters 54,510 are nominated (29%), of the 2,078,695 with 100 letters or more 14,212 (0.7%), and 12,403 of those by both detectors.
+- Where both give the same language other than English: Portuguese 4,387, German 4,087, Spanish 2,402, French 1,756, Dutch 1,064, Italian 1,039, Swedish 1,033, Danish 788, Romanian 723, Tagalog 450.
+- data/language.parquet has, per comment: id, letters (in the cleaned text), fasttext and fasttext_score, lingua and lingua_score (the first language of each and its confidence), nominated.
+
+The benchmark (language_benchmark.py; guide.txt; annotation/language_benchmark.xlsx; benchmark_strata.tsv)
+- 300 comments from four parts of the material: 100 of the 28,440 on which both detectors give another language than English ("both"); 100 of the 60,619 on which exactly one does ("one"); 50 of the 2,005 that both call English in one of the 74 subreddits where the detectors agree on another language for at least a fifth of at least 25 comments ("near", the places where a missed comment is most likely); 50 of the other 3,250,817 with letters ("rest").
+- Within a part the comments are the first in the order of md5("language-2026-12-01:" + comment id); the rows of the workbook are in the order of a second hash, so that the place of a row does not tell its part. With the sizes of the parts (benchmark_strata.tsv), figures from the sample can be weighted back to the material.
+- Per row: the subreddit, the month, a link, the comment, and two columns for the author: the language (english, not_english, unclear) and a note. The workbook is blind: it shows neither the part nor what a detector or a model said. language_benchmark.py keeps an existing workbook unless --force is given.
+- What the sample can and cannot show. It shows how many of the nominated comments are really not English, and whether the language model tells them apart as the author does. It cannot show how many comments the detectors miss: 50 of 3.25 million is too few. For that the language model was run over 5,000 comments that the detectors let pass (below); whatever it names there is for the author to look at.
+- The author's labels have not been entered yet (2026-12-01). Nothing is scored against the workbook yet.
+
+The language model, as tried so far (review_language.py; prompts/language.txt; data/review/)
+- These figures compare models with each other and say what they cost. They are not a measure of how right a model is; that needs the author's labels.
+- On the 300 comments of the benchmark sample, three settings gave the same verdict for 294: gpt-6-luna without reasoning (73 not_english: 70 of the part "both", 3 of "one", none of "near" and "rest"), gpt-6-luna with low reasoning (74: 71, 2, 1, 0) and hy4-flash without reasoning (69: 67, 2, 0, 0). The six comments on which they differ are mostly ones where a quoted line and the writer's own line are in the same foreign language, or a few foreign words stand beside English ones.
+- So, by the models, about 70% of the comments on which both detectors agree are not English, and 2 to 3% of those that only one detector names; the detector alone would have been wrong about three in ten of its surest cases and nearly all of the others.
+- Cost per 1,000 comments: gpt-6-luna without reasoning 0.040 US dollars (323 tokens in, 15 out, about a second), with low reasoning 0.047, hy4-flash 0.017. The run over the 89,059 nominated comments would cost between 1.50 and 4.20 dollars.
+- What the detectors let pass: gpt-6-luna without reasoning read the first 5,000 comments that were not nominated, in the order of md5("language-passed-2026-12-01:" + comment id), and called all 5,000 English. If the model is right, fewer than 0.06% of the passed comments are not English (the upper end of a 95% interval for none in 5,000), which is fewer than 2,000 of the 3.25 million; the true number may well be far lower. Whether the model is right about them is not checked by anybody.
+- claude-haiku-5.5 without reasoning, tried as a fourth setting: 74 not_english, but 12 comments unclear and 4 answers that could not be read, at 0.055 dollars per 1,000. On the 284 comments for which it says english or not_english it differs from gpt-6-luna without reasoning in 4.
+- Spent on these trials: 0.26 US dollars of the key for preliminary testing (four settings on the 300 comments, and the 5,000 passed comments).
+
+The target comments (target_comments.py; summary.txt, comments_per_group_month.tsv; run of 2026-12-01)
+- As long as data/not_english.parquet does not exist, every comment with "OP" is a target comment; summary.txt says so in its second line. The figures below are therefore those of all comments with "OP".
+- comments_per_group_month.tsv: per month and column, the users, comments, "OP" tokens and comments that carry the flair of the family. The columns: every flair group (kind "flair group"); the groups of the statement layer for users who have no flair group of that family (kind "known, not shown"); the baseline users, and those of them for whom the layer gives nothing (kind "baseline"). A comment counts once in every column its author belongs to, so the columns do not add up to the total. summary.txt has the same per year and for all years.
+- All years, comments of the flair groups: gender_female 423,583, gender_male 614,618, age_young 830,578, age_old 146,207, age_Z 502,779, age_millennial 327,799, age_X 124,410, age_boomer 19,409, age_silent 862, political_conservative 65,762, political_progressive 142,656, gender_political_conservative 72,417, gender_political_progressive 119,184. Baseline 1,363,958 comments by 644,934 users, of them 458,584 by 305,478 users with nothing known. Known, not shown: gender_female 396,629 comments by 77,385 users, gender_male 975,791 by 200,370.
+- By language label: L1 1,275,983 comments by 199,906 users, L2 376,906 by 80,404, ambiguous 1,693,382 by 438,182.
+- These are the counts before the "OP" that do not mean the original poster are taken out (step 15).
+
+What comes next
+- The author labels the workbook. Then the detectors and the models are measured against the labels, part by part, and weighted to the material: how many comments that are not English there are, how many of them the step takes out, and how many English comments it would take out wrongly.
+- The run of the language model over the nominated comments (review_language.py ask --nominated, then list RUN, then target_comments.py) needs the author's word. It can be stopped and taken up again, and --budget stops it.
+- If the annotation is done with the author's Claude subscription instead of through OpenRouter (../../G-Visualization/notes.txt), this step is the cheapest place to try how that works: the comments are short and the question is simple.
+
+Files and scripts (run from the repository root with poetry run python 0-assets/main_study/D-item-selection/14-language-filter/SCRIPT)
+1. comments_with_op.py (about 2 minutes): data/comments_with_op.parquet. Reads step 13 (work/texts/RC and RS, discussions, op_ids.parquet, bots/template_comments.parquet), step 9 (data/user_groups.parquet and the flair workbooks, through step 12's script), step 11 (data/all/statement_layer.parquet), step 8 (lists/labels.tsv), step 3a (subreddit lists). No external disk.
+2. detect_language.py (about 25 minutes): data/language.parquet, summary_language.txt. Reads data/comments_with_op.parquet and the texts of step 13.
+3. language_benchmark.py [--force]: annotation/language_benchmark.xlsx, data/benchmark/items.parquet, benchmark_strata.tsv.
+4. review_language.py ask --benchmark | --passed N | --nominated --model MODEL [--reasoning none|low|...] [--budget DOLLARS] [--workers N]: data/review/RUN/ID.json. Needs OPENROUTER_SHADOWMOSES_KEY; costs money. review_language.py list RUN: data/not_english.parquet.
+5. target_comments.py: data/target_comments.parquet, comments_per_group_month.tsv, summary.txt. Run it again whenever data/not_english.parquet has changed.
+- guide.txt: what the author reads in the workbook. prompts/language.txt: what the language model is told.
+- ../../shared/workbooks.py writes the workbook; ../../shared/openrouter.py asks the model and keeps the answers.
+- Tests: tests/test_language_filter.py (what a detector reads, the nomination, the dropping of listed comments, the reading of answers, the parts and the draw of the benchmark, the workbook). No test runs a detector or a model, or the queries of comments_with_op.py.
+- data/ is gitignored. Tracked: the scripts, guide.txt, prompts/, annotation/, and the outputs comments_per_group_month.tsv, summary.txt, summary_language.txt, benchmark_strata.tsv.

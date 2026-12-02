@@ -182,7 +182,7 @@ All paths are under `0-assets/main_study/`. Line numbers are those of the files 
 
 11. **Commit the L1/L2 labels and the annotation keys?**
     - Where: `B-speakers/08-native-speakers/lists/labels.tsv` (21 MB, gitignored) and `B-speakers/08-native-speakers/evidence/test_key.tsv`, `test2_key.tsv` (gitignored).
-    - Why: step 15 (`D-item-selection/15-op-meaning/target_comments.py`) reads labels.tsv. To make it again one needs evidence.sqlite3 (6.5 GB, gitignored), which needs the 4.5 TB of histories on two external disks and about 14 h of scanning. The two keys (uid to author, predicted label and basis) are needed to evaluate the committed workbooks test_sample.xlsx and test2_sample.xlsx; without them the reported precision cannot be recomputed from a clone.
+    - Why: step 14 (`D-item-selection/14-language-filter/comments_with_op.py`) reads labels.tsv. To make it again one needs evidence.sqlite3 (6.5 GB, gitignored), which needs the 4.5 TB of histories on two external disks and about 14 h of scanning. The two keys (uid to author, predicted label and basis) are needed to evaluate the committed workbooks test_sample.xlsx and test2_sample.xlsx; without them the reported precision cannot be recomputed from a clone.
     - Options: (a) commit labels.tsv and move the two keys to `annotation/` and commit them; (b) leave as is and rely on the backup of the machine.
 
 12. **Make the history scan safe against renamed input files?**

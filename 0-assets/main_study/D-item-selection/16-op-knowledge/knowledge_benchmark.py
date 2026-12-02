@@ -39,7 +39,8 @@ from steps import step_dir  # noqa: E402
 
 STEP15 = step_dir("15")
 sys.path.insert(0, str(STEP15))
-from benchmark_sample import MAX_CELL, WORK, clean, number, save, writable  # noqa: E402
+from benchmark_sample import WORK  # noqa: E402
+from workbooks import MAX_CELL, clean, number, save, writable  # noqa: E402
 
 GENDERS = ("male", "female", "other", "unknown", "unclear")
 SIGNS = ("partner", "username", "subreddit", "media", "deleted", "others", "other")

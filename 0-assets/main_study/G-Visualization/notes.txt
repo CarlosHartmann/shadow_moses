@@ -1,0 +1,13 @@
+Written 2026-12-01. State: empty. Nothing is built here yet.
+
+Purpose (the author, 2026-12-01)
+- A dashboard: an HTML page, not hosted anywhere, that gives the author an overview of the results while the data get annotated.
+- The visualizations that the article will use in the end.
+
+Why a dashboard
+It is not decided how, and how much of, the data will be processed. One possibility is to annotate all of it with the tokens of the author's Claude subscription, keeping within the weekly allowance; the dataset would then be annotated over weeks or months. The dashboard lets the author see what the results are shaping up to be as processed data are added.
+
+What follows for the steps before (noted by Claude; nothing of it is decided)
+- If the annotation arrives in portions, what has arrived by a given day has to be a fair picture of the whole: the comments should then be processed in a random order (the order of a hash of the comment id, as in the benchmark samples), not subreddit by subreddit or year by year. Any part that is done is then a random sample of the material, and the dashboard can show estimates with their uncertainty instead of the totals of whatever happened to be processed first.
+- The small cells (L2 users, comments that carry the flair, the early years, the small groups) fill slowly in a plain random order. Processing them first, or at a higher rate, is possible if the dashboard weights the parts back.
+- The dashboard reads the outputs of the steps; it should not be a place where data are changed.

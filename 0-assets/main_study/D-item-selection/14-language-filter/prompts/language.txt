@@ -1,0 +1,14 @@
+You are given one comment from Reddit. Say whether it is written in English.
+
+A comment is not English when the writer's own text is wholly or mainly in another language. Whatever the writer only quotes does not count: lines that begin with ">", and passages or titles in quotation marks.
+
+A comment is English when the writer's own text is wholly or mainly English, also if
+- it has single words, names, titles or a quoted passage in another language;
+- it is very short, slangy, misspelled, in capitals, or made of abbreviations, interjections, names, emoticons or numbers;
+- it is English written by somebody who is learning it.
+
+A comment that mixes English with another language sentence by sentence is English if most of what the writer says is in English, and not English otherwise. If nothing in the comment is language at all (only a link, a number, symbols), it is English: there is nothing to take out.
+
+Answer with one JSON object and nothing else:
+{"verdict": "english" | "not_english" | "unclear", "language": "the main language of the writer's own text, in English, e.g. Portuguese"}
+Use "unclear" only if you cannot tell at all.

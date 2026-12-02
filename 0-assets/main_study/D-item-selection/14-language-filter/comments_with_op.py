@@ -1,16 +1,16 @@
-"""Step 15, part 1: the comments whose "OP" has to be read, and how many there are.
+"""Step 14, part 1: the comments with "OP" that the study can use, before their language is looked at.
 
-A target comment is a comment with "OP" (as step 13 marks it: ../../C-discussion-threads/13-trees-rebuild/work/
-op_ids.parquet) that is shown in the rendered discussions of step 13 and whose author is in step
-9's table (../../B-speakers/09-discussion-users/data/user_groups.parquet): a user of a flair group or a baseline
+A comment is taken if it contains "OP" (as step 13 marks it: ../../C-discussion-threads/13-trees-rebuild/work/
+op_ids.parquet), is shown in the rendered discussions of step 13, and its author is in step 9's
+table (../../B-speakers/09-discussion-users/data/user_groups.parquet): a user of a flair group or a baseline
 user. Left out: comments written by the author of the post (they are OP speaking, not somebody
 referring to OP) and template comments (step 13's bot filter, work/bots/template_comments.parquet;
 bot accounts are not in step 9's table). Comments without "OP" are not part of the study
 (decision of the author of 2026-12-01, ../../decisions_taken.txt): an anaphor counts only after an
 "OP" in the same comment.
 
-What "OP" means in a comment is not decided here. The script records, per comment, what the later
-parts need to choose and count comments:
+Neither the language of a comment nor what its "OP" means is decided here. The script records, per
+comment, what the later parts need to choose and count comments:
 - the user's flair groups and route (step 9), their groups in the statement layer (step 11) and
   their L1/L2 label (step 8);
 - shown: the families (gender, age, political, gender_political) in which the comment carries a
@@ -22,20 +22,16 @@ parts need to choose and count comments:
   comment of a rendered discussion of step 13);
 - the discussions that show it.
 
-Writes
-- data/target_comments.parquet (gitignored): one row per target comment;
-- comments_per_group_month.tsv: per month and column of the table (see count_rows), the users,
-  comments, "OP" tokens and comments that carry the flair of the family;
-- summary.txt: the same per year, and the totals.
+Writes data/comments_with_op.parquet (gitignored): one row per comment. target_comments.py makes
+the table of the target comments from it, once the comments that are not in English are known.
 
-Run: poetry run python 0-assets/main_study/D-item-selection/15-op-meaning/target_comments.py (about 2 minutes)
+Run: poetry run python 0-assets/main_study/D-item-selection/14-language-filter/comments_with_op.py (about 2 minutes)
 """
 
 from __future__ import annotations
 
 import argparse
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 
 import duckdb
@@ -61,7 +57,7 @@ BASE36 = step12.BASE36
 
 def build(con: duckdb.DuckDBPyConnection, texts: str, posts: str, discussions: str, op_ids: str, templates: str,
           users: list[dict], layer: str, labels: str, relevant: dict, subreddits: dict[str, set[str]], out: Path) -> None:
-    """data/target_comments.parquet, and the table `targets` in con."""
+    """data/comments_with_op.parquet, and the table `targets` in con."""
     con.register("users_in", pa.Table.from_pylist(users, schema=pa.schema(
         [("author", pa.string()), ("groups", pa.list_(pa.string())), ("route", pa.string())])))
     con.execute("CREATE TABLE users AS SELECT * FROM users_in")
@@ -113,65 +109,7 @@ def build(con: duckdb.DuckDBPyConnection, texts: str, posts: str, discussions: s
                ON b.author = m.author
         ORDER BY m.created_utc, m.id""")
     out.mkdir(parents=True, exist_ok=True)
-    con.execute(f"COPY targets TO '{out / 'target_comments.parquet'}' (FORMAT parquet, COMPRESSION zstd)")
-
-
-def count_rows(con: duckdb.DuckDBPyConnection, span: str = "month") -> list[tuple]:
-    """(period, kind, column, users, comments, "OP" tokens, with the flair) for every column of the table.
-
-    span: the SQL expression of the period ("month", "substr(month, 1, 4)" for years, "'all'").
-    The columns (decisions of the author of 2026-11-26, ../../decisions_taken.txt):
-    - kind "flair group": every flair group of step 9. All comments of the group's users, wherever they are;
-      "with the flair" are those that carry the user's relevant flair of the group's family.
-    - kind "known, not shown": the groups of the statement layer (gender and age), for users who have no flair
-      group of that family (a flair user of another family, or a baseline user).
-    - kind "baseline": the baseline users, and "baseline, nothing known" for those of them without any group in
-      the statement layer.
-    A comment counts once in every column that its author belongs to.
-    """
-    family_of = lambda name: (f"CASE WHEN {name} LIKE 'gender\\_political\\_%' ESCAPE '\\' THEN 'gender_political' "  # noqa: E731
-                              f"WHEN {name} LIKE 'political\\_%' ESCAPE '\\' THEN 'political' "
-                              f"WHEN {name} LIKE 'gender\\_%' ESCAPE '\\' THEN 'gender' WHEN {name} LIKE 'age\\_%' ESCAPE '\\' THEN 'age' "
-                              f"ELSE '' END")
-    cells = "count(DISTINCT author), count(*), sum(tokens)"
-    return con.execute(f"""
-        SELECT {span} AS period, 'flair group' AS kind, g AS col, {cells}, count(*) FILTER (WHERE list_contains(shown, {family_of('g')}))
-        FROM (SELECT unnest(groups) AS g, * FROM targets) WHERE g <> 'baseline' GROUP BY ALL
-        UNION ALL
-        SELECT {span}, 'known, not shown', g, {cells}, 0
-        FROM (SELECT unnest(layer_groups) AS g, * FROM targets)
-        WHERE NOT list_contains(list_transform(groups, x -> {family_of('x')}), {family_of('g')}) GROUP BY ALL
-        UNION ALL
-        SELECT {span}, 'baseline', 'baseline', {cells}, 0 FROM targets WHERE list_contains(groups, 'baseline') GROUP BY ALL
-        UNION ALL
-        SELECT {span}, 'baseline', 'baseline, nothing known', {cells}, 0 FROM targets
-        WHERE list_contains(groups, 'baseline') AND len(layer_groups) = 0 GROUP BY ALL
-        ORDER BY 1, 2, 3""").fetchall()
-
-
-HEADER = "kind\tcolumn\tusers\tcomments\t'OP' tokens\twith the flair of the family"
-
-
-def summary(con: duckdb.DuckDBPyConnection) -> list[str]:
-    one = lambda query: con.execute(query).fetchone()  # noqa: E731
-    total, users, tokens, seeds, several = one("""
-        SELECT count(*), count(DISTINCT author), sum(tokens), count(*) FILTER (WHERE study_comment), count(*) FILTER (WHERE tokens > 1)
-        FROM targets""")
-    lines = [f"Run of {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC.",
-             f"Target comments (with 'OP', shown in the discussions, by a user of step 9's table, not by the post's author, no template): "
-             f"{total:,}, by {users:,} users.",
-             f"'OP' tokens: {tokens:,}; comments with more than one: {several:,}. Study comments of step 13: {seeds:,}.",
-             f"In {one('SELECT count(DISTINCT d) FROM (SELECT unnest(discussion_ids) AS d FROM targets)')[0]:,} discussions.",
-             "", "All years", HEADER]
-    for _, kind, column, *cells in count_rows(con, "'all'"):
-        lines.append(f"{kind}\t{column}\t" + "\t".join(f"{cell:,}" for cell in cells))
-    lines += ["", "Per year", "year\t" + HEADER]
-    for year, kind, column, *cells in count_rows(con, "substr(month, 1, 4)"):
-        lines.append(f"{year}\t{kind}\t{column}\t" + "\t".join(f"{cell:,}" for cell in cells))
-    lines += ["", "By language label of step 8 (comments, 'OP' tokens, users)"]
-    for label, *cells in con.execute("""SELECT language, count(*), sum(tokens), count(DISTINCT author) FROM targets GROUP BY 1 ORDER BY 1""").fetchall():
-        lines.append(f"{label}\t" + "\t".join(f"{cell:,}" for cell in cells))
-    return lines
+    con.execute(f"COPY targets TO '{out / 'comments_with_op.parquet'}' (FORMAT parquet, COMPRESSION zstd)")
 
 
 def main() -> None:
@@ -187,13 +125,8 @@ def main() -> None:
     build(con, str(work / "texts" / "RC" / "*.parquet"), str(work / "texts" / "RS" / "*.parquet"), str(work / "discussions" / "part-*.parquet"),
           str(work / "op_ids.parquet"), str(work / "bots" / "template_comments.parquet"), users, str(LAYER), str(LABELS), notes["relevant"],
           grouping.GROUP_SUBREDDITS, args.out / "data")
-    rows = count_rows(con)
-    (args.out / "comments_per_group_month.tsv").write_text(
-        "month\t" + HEADER + "\n" + "".join("\t".join(str(cell) for cell in row) + "\n" for row in rows))
-    lines = summary(con)
-    (args.out / "summary.txt").write_text("\n".join(lines) + "\n")
-    print("\n".join(lines))
-
+    total, users = con.execute("SELECT count(*), count(DISTINCT author) FROM targets").fetchone()
+    print(f"{args.out / 'data' / 'comments_with_op.parquet'}: {total:,} comments by {users:,} users")
 
 if __name__ == "__main__":
     main()

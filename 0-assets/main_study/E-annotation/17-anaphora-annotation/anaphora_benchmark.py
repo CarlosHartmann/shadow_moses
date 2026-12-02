@@ -46,7 +46,8 @@ from steps import step_dir  # noqa: E402
 
 STEP15 = step_dir("15")
 sys.path.insert(0, str(STEP15))
-from benchmark_sample import WORK, clean, number, save, writable  # noqa: E402
+from benchmark_sample import WORK  # noqa: E402
+from workbooks import clean, number, save, writable  # noqa: E402
 from op_sense import OP  # noqa: E402
 
 DELETED = (None, "", "[deleted]")

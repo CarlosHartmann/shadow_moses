@@ -7,7 +7,7 @@ Its figures are those of the earlier definition and are not a plan for the study
 
 Nothing here is a result of the study. The script combines
 - the counts of target comments (data/pilot/target_comments_2026-11-30.parquet: the table of
-  ../../D-item-selection/15-op-meaning/target_comments.py as it was at commit bb30dd3, with the comments without "OP"), and
+  ../../D-item-selection/14-language-filter/comments_with_op.py as it was at commit bb30dd3, when it was called target_comments.py, with the comments without "OP"), and
 - rates from the pilot's reference annotation (annotation/pilot_reference.jsonl, score.py reference): how often
   a target comment holds a third-person pronoun for the post's author. The rates are taken over the whole
   pilot sample, never per group.

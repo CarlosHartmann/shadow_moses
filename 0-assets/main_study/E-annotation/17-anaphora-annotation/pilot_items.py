@@ -5,7 +5,7 @@ notes.txt, "State"): it also holds comments without "OP", asks whether OP is spo
 pronouns as references. It is kept as the record of what was tested.
 
 An item is one target comment in one discussion (step 13). The target comments are read from
-data/pilot/target_comments_2026-11-30.parquet: the table of ../../D-item-selection/15-op-meaning/target_comments.py as it was when the
+data/pilot/target_comments_2026-11-30.parquet: the table of ../../D-item-selection/14-language-filter/comments_with_op.py (then target_comments.py) as it was when the
 pilot was drawn (commit bb30dd3), which also held the comments without "OP"; the present table does not. Its text is the
 rendered discussion, followed by the target comment once more with its "OP" tokens numbered, so
 that the first question of the guide (prompts/guide.txt) can be answered per token.
