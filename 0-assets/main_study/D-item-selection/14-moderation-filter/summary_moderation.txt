@@ -1,0 +1,18 @@
+candidates: 71,549
+asked and answered: 5,683
+not yet answered: 65,866
+dropped (sexual/minors named): 1,261
+
+categories named, in discussions
+violence	1,560
+sexual	1,423
+sexual/minors	1,261
+harassment	448
+self-harm	221
+hate	117
+self-harm/intent	104
+violence/graphic	11
+illicit	5
+illicit/violent	5
+harassment/threatening	1
+self-harm/instructions	1

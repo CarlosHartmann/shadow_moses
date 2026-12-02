@@ -1,4 +1,4 @@
-"""Step 15, part 1: the comments with "OP" that the study can use, before their language is looked at.
+"""Step 14, part 1: the comments with "OP" that the study can use, before anything is taken out of them.
 
 A comment is taken if it contains "OP" (as step 13 marks it: ../../C-discussion-threads/13-trees-rebuild/work/
 op_ids.parquet), is shown in the rendered discussions of step 13, and its author is in step 9's
@@ -9,7 +9,7 @@ bot accounts are not in step 9's table). Comments without "OP" are not part of t
 (decision of the author of 2026-12-01, ../../decisions_taken.txt): an anaphor counts only after an
 "OP" in the same comment.
 
-Neither the language of a comment nor what its "OP" means is decided here. The script records, per
+Neither what a comment holds, nor its language, nor what its "OP" means is decided here. The script records, per
 comment, what the later parts need to choose and count comments:
 - the user's flair groups and route (step 9), their groups in the statement layer (step 11) and
   their L1/L2 label (step 8);
@@ -22,10 +22,11 @@ comment, what the later parts need to choose and count comments:
   comment of a rendered discussion of step 13);
 - the discussions that show it.
 
-Writes data/comments_with_op.parquet (gitignored): one row per comment. target_comments.py makes
-the table of the target comments from it, once the comments that are not in English are known.
+Writes data/comments_with_op.parquet (gitignored): one row per comment. The screen of this step
+(local_screen.py, moderation.py, screened_comments.py) and then the language filter of step 15 take
+comments out of it; what is left are the target comments (../15-language-filter/target_comments.py).
 
-Run: poetry run python 0-assets/main_study/D-item-selection/15-language-filter/comments_with_op.py (about 2 minutes)
+Run: poetry run python 0-assets/main_study/D-item-selection/14-moderation-filter/comments_with_op.py (about 2 minutes)
 """
 
 from __future__ import annotations

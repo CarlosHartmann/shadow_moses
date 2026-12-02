@@ -41,6 +41,7 @@ sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
 
 WORK = step_dir("13") / "work"
+COMMENTS = step_dir("14") / "data" / "comments_with_op.parquet"  # every comment with "OP"; nothing is sent anywhere here
 BATCH = 50_000
 SCHEMA = pa.schema([("id", pa.string()), ("letters", pa.int32()), ("fasttext", pa.string()), ("fasttext_score", pa.float32()),
                     ("lingua", pa.string()), ("lingua_score", pa.float32()), ("nominated", pa.bool_())])
@@ -99,7 +100,7 @@ def main() -> None:
     args = parser.parse_args()
     detectors = Detectors()
     con = duckdb.connect()
-    con.execute(f"""CREATE TABLE wanted AS SELECT id, {NUMBER} AS number FROM read_parquet('{args.out / 'data' / 'comments_with_op.parquet'}')""")
+    con.execute(f"""CREATE TABLE wanted AS SELECT id, {NUMBER} AS number FROM read_parquet('{COMMENTS}')""")
     cursor = con.execute(f"""SELECT w.id, r.body FROM wanted w JOIN read_parquet('{WORK / 'texts' / 'RC' / '*.parquet'}') r ON r.id = w.number
                              ORDER BY w.id""")
     path = args.out / "data" / "language.parquet"

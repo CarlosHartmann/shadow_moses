@@ -1,0 +1,45 @@
+Run of 2026-12-02 16:04 UTC.
+Comments with 'OP': 3,346,271 by 718,492 users. Passing the screen: 3,222,068 by 709,622 users. Taken out: 124,203 (3.71%).
+
+Taken out, by stage and rule
+stage	rule	comments	discussions
+local	close	20,155	14,071
+local	teen subreddit, adult-marked post	3,467	3,190
+local	adult-marked post, age under 18	3,198	2,512
+moderation	sexual/minors	1,641	1,288
+not yet asked		95,742	65,807
+
+Per group of the users (a comment counts in every group of its author)
+group	comments	taken out	share
+age_X	124,410	4,948	3.98%
+age_Z	502,779	21,416	4.26%
+age_boomer	19,409	599	3.09%
+age_millennial	327,799	12,687	3.87%
+age_old	146,207	5,611	3.84%
+age_silent	862	14	1.62%
+age_young	830,578	34,103	4.11%
+baseline	1,363,958	43,939	3.22%
+gender_female	423,583	22,045	5.20%
+gender_male	614,618	19,695	3.20%
+gender_political_conservative	72,417	6,007	8.30%
+gender_political_progressive	119,184	4,461	3.74%
+political_conservative	65,762	1,637	2.49%
+political_progressive	142,656	4,391	3.08%
+
+The subreddits that lose most comments
+subreddit	comments	taken out	share
+teenagers	111,902	14,291	12.8%
+AmItheAsshole	221,080	11,352	5.1%
+relationships	166,680	11,259	6.8%
+relationship_advice	65,333	7,356	11.3%
+AskReddit	113,530	5,766	5.1%
+sex	20,305	3,597	17.7%
+AskMen	53,569	2,672	5.0%
+changemyview	25,712	2,526	9.8%
+TwoXChromosomes	19,514	2,395	12.3%
+DeadBedrooms	8,544	2,265	26.5%
+tifu	19,572	1,910	9.8%
+PurplePillDebate	10,909	1,638	15.0%
+unpopularopinion	22,856	1,627	7.1%
+confession	9,566	1,491	15.6%
+TheRedPill	9,811	1,365	13.9%

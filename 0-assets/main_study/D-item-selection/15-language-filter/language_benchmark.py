@@ -2,7 +2,8 @@
 
 Comments that are not in English are rare, so a sample in which every comment has the same chance
 would hold too few of them to measure anything. The sample is therefore drawn from four parts of
-data/language.parquet (detect_language.py), STRATA:
+data/language.parquet (detect_language.py), STRATA, and only from comments that passed the screen of
+step 14 (../14-moderation-filter/data/comments.parquet): the others are shown to nobody.
 - both: both detectors give another language than English;
 - one: exactly one of them does;
 - near: both say English, and the comment is in a subreddit where the detectors agree on another
@@ -47,6 +48,7 @@ from steps import step_dir  # noqa: E402
 from workbooks import clean, number, save, writable  # noqa: E402
 
 WORK = step_dir("13") / "work"
+PASSED = step_dir("14") / "data" / "comments.parquet"  # the comments that passed the screen of step 14
 SEED = "language-2026-12-01:"
 STRATA = {"both": 100, "one": 100, "near": 50, "rest": 50}
 NEAR_SHARE, NEAR_COMMENTS = 0.2, 25
@@ -90,7 +92,7 @@ def main() -> None:
     path = HERE / "annotation" / "language_benchmark.xlsx"
     may_write = writable(path, args.force)
     con = duckdb.connect()
-    strata(con, str(HERE / "data" / "language.parquet"), str(HERE / "data" / "comments_with_op.parquet"))
+    strata(con, str(HERE / "data" / "language.parquet"), str(PASSED))
     items = draw(con, str(WORK / "texts" / "RC" / "*.parquet"))
     (HERE / "data" / "benchmark").mkdir(parents=True, exist_ok=True)
     pq.write_table(pa.Table.from_pylist(items), HERE / "data" / "benchmark" / "items.parquet", compression="zstd")

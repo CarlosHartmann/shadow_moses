@@ -1,16 +1,17 @@
 """Step 15, part 4: the target comments (the comments with "OP" that are in English), and how many there are.
 
-A target comment is a comment of data/comments_with_op.parquet (comments_with_op.py) that is not on
+A target comment is a comment with "OP" that passed the screen of step 14
+(../14-moderation-filter/data/comments.parquet) and is not on
 the list of comments that are not in English, data/not_english.parquet (review_language.py; column
 id). The comments on the list are dropped, not flagged: the later steps read only
 data/target_comments.parquet.
 
 As long as the list does not exist (the language filter has not been run over the material), every
-comment of comments_with_op.parquet is taken, and summary.txt says so in its first lines.
+comment that passed the screen is taken, and summary.txt says so in its first lines.
 
 Writes
-- data/target_comments.parquet (gitignored): one row per target comment, the columns of
-  comments_with_op.parquet;
+- data/target_comments.parquet (gitignored): one row per target comment, the columns of step 14's
+  table;
 - comments_per_group_month.tsv: per month and column of the table (see count_rows), the users,
   comments, "OP" tokens and comments that carry the flair of the family;
 - summary.txt: the same per year, and the totals.
@@ -21,12 +22,18 @@ Run: poetry run python 0-assets/main_study/D-item-selection/15-language-filter/t
 from __future__ import annotations
 
 import argparse
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 import duckdb
 
 HERE = Path(__file__).resolve().parent
+MAIN = HERE.parents[1]
+sys.path.insert(0, str(MAIN / "shared"))
+from steps import step_dir  # noqa: E402
+
+PASSED = step_dir("14") / "data" / "comments.parquet"
 
 
 def load(con: duckdb.DuckDBPyConnection, comments: Path, not_english: Path) -> tuple[int, int | None]:
@@ -103,13 +110,14 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=HERE)
     args = parser.parse_args()
     con = duckdb.connect()
-    total, dropped = load(con, args.out / "data" / "comments_with_op.parquet", args.out / "data" / "not_english.parquet")
+    total, dropped = load(con, PASSED, args.out / "data" / "not_english.parquet")
     con.execute(f"COPY targets TO '{args.out / 'data' / 'target_comments.parquet'}' (FORMAT parquet, COMPRESSION zstd)")
     rows = count_rows(con)
     (args.out / "comments_per_group_month.tsv").write_text(
         "month\t" + HEADER + "\n" + "".join("\t".join(str(cell) for cell in row) + "\n" for row in rows))
-    language = ("The language filter has not been run over the material: there is no list of comments that are not in English, and every comment is taken."
-                if dropped is None else f"Comments with 'OP' before the language filter: {total:,}; not in English and dropped: {dropped:,}.")
+    language = (f"Comments with 'OP' that passed the screen of step 14: {total:,}. The language filter has not been run over the material: "
+                "there is no list of comments that are not in English, and every one of these comments is taken."
+                if dropped is None else f"Comments with 'OP' that passed the screen of step 14: {total:,}; not in English and dropped: {dropped:,}.")
     lines = summary(con)
     lines[1:1] = [language]
     (args.out / "summary.txt").write_text("\n".join(lines) + "\n")

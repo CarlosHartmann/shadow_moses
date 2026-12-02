@@ -41,6 +41,7 @@ import openrouter  # noqa: E402
 from steps import step_dir  # noqa: E402
 
 WORK = step_dir("13") / "work"
+PASSED = step_dir("14") / "data" / "comments.parquet"
 VERDICTS = ("english", "not_english", "unclear")
 PASSED_SEED = "language-passed-2026-12-01:"
 CUT = 6_000  # characters of a comment that are sent; the language of a comment shows long before
@@ -65,8 +66,9 @@ def not_english(records: dict[str, dict]) -> list[str]:
 
 def material_items(con: duckdb.DuckDBPyConnection, language: Path, texts: str, passed: int = 0) -> list[dict]:
     """The nominated comments, or (passed > 0) the first `passed` comments with letters that were not nominated."""
-    which = (f"SELECT id FROM read_parquet('{language}') WHERE NOT nominated AND letters > 0 ORDER BY md5('{PASSED_SEED}' || id) LIMIT {passed}"
-             if passed else f"SELECT id FROM read_parquet('{language}') WHERE nominated")
+    screened = f"id IN (SELECT id FROM read_parquet('{PASSED}'))"  # only comments that passed the screen of step 14 are sent to a model
+    which = (f"SELECT id FROM read_parquet('{language}') WHERE NOT nominated AND letters > 0 AND {screened} ORDER BY md5('{PASSED_SEED}' || id) LIMIT {passed}"
+             if passed else f"SELECT id FROM read_parquet('{language}') WHERE nominated AND {screened}")
     rows = con.execute(f"""SELECT l.id, r.body FROM ({which}) l
         JOIN read_parquet('{texts}') r ON r.id = {NUMBER.format('l.id')} ORDER BY l.id""").fetchall()
     return [{"item": comment, "text": request_text(body)} for comment, body in rows]

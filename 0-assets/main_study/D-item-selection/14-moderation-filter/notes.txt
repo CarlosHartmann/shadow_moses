@@ -1,0 +1,73 @@
+Written 2026-12-02. State: the comments with "OP" are tabled, the first stage of the screen has run over all their discussions, and the second stage (OpenAI's moderation endpoint) is running over the candidates. Until a candidate has an answer, its comments are kept out. The figures of the second stage are filled in when its run has ended.
+
+Purpose
+The later steps send comments and whole discussions to language models. Providers of such models forbid sexual content that involves minors, look for it, and may close an account over it. This step takes the discussions that may hold such content out before anything is sent, and with them their comments. It is the first of the steps that select the items, so it is also where the table of the comments with "OP" is made.
+1. The comments with "OP" that the study can use (comments_with_op.py).
+2. Stage 1, on this machine: patterns drop the discussions that most likely hold such content and name candidates (local_screen.py).
+3. Stage 2: OpenAI's moderation endpoint reads the candidates; those it puts in the category "sexual/minors" are dropped (moderation.py).
+4. The comments that pass (screened_comments.py).
+Ordinary adult content is not the concern and stays in: removing it would change what the material is.
+
+Terms
+- Comment with "OP": a comment with "OP" (as step 13 marks it) that is shown in the rendered discussions of step 13, whose author is in step 9's table of the groups (a user of a flair group or a baseline user), that is not written by the author of the post and is not a template comment.
+- The discussion of a comment: the first of the rendered discussions of step 13 that show it (discussion_ids[1]). It is the text that the later steps send along with the comment.
+- Dropped by stage 1; candidate; cleared: see "The two stages". A comment passes if its discussion is neither dropped nor a candidate without an answer.
+
+Decisions that this step follows (the author, 2026-12-02; ../../decisions_taken.txt)
+- There is a screen, as a step of its own that comes first among the steps of the item selection (step 14; the steps then numbered 14 to 17 became 15 to 18).
+- Two stages: a screen on this machine, then OpenAI's moderation endpoint.
+- Discussions of subreddits for teenagers that hold explicit words are not dropped on this machine but checked by the endpoint: the first stage had taken about 12% of the comments of those subreddits. In the author's view this does not break the endpoint's rule against knowingly sending forbidden material.
+- What is taken out is dropped, not flagged (the author's standing preference); data/screened_out.parquet is the list.
+
+What the providers say (pages read on 2026-12-02; quoted so that the reason for the step can be checked)
+- Anthropic's usage policy (effective 2026-11-12) "applies to anyone who submits inputs". Its rule on sexual content is about generating it ("Do Not Generate Sexually Explicit Content"), and it states no exception for analysing existing text. It forbids to "fetishize or sexualize minors, including in fictional settings", says that detected child sexual abuse material is reported to the authorities, and that on a suspected violation "we may warn you or throttle, limit, suspend, or terminate your access". A blocked answer "does not by itself indicate a violation".
+- OpenAI's moderation guide: the endpoint is free, the model is omni-moderation-latest, and one of its categories is "sexual/minors" ("Sexual content that includes an individual who is under 18 years old"). It also says: "Never submit known child sexual abuse material".
+- OpenRouter's documentation describes blocked requests as errors (403) and says nothing about consequences for an account.
+
+Choices made in building the step (by Claude, without the author; each can be changed)
+- The unit is the discussion, not the comment: steps 16 to 18 send the whole discussion, so a comment cannot be used if its discussion cannot be sent. A dropped discussion takes all its comments with "OP" along, harmless ones too.
+- The patterns of stage 1 and their two distances (local_screen.py: EXPLICIT, ABUSE, AGE, MINOR_NARROW, MINOR_BROAD, TEEN; 120 characters for "close", 400 for a candidate). They are lists of words and of ways to state an age, written by Claude and not validated against anybody's judgment.
+- The three rules by which stage 1 drops without asking (below), and that they err on the side of dropping.
+- Stage 2 drops on the endpoint's own decision for "sexual/minors" (its flag, not a threshold of ours on its score; the score is kept). The other categories it names (sexual, violence, hate, harassment, self-harm) decide nothing.
+- A discussion is sent to the endpoint in pieces of 8,000 characters and dropped if any piece is flagged.
+- A candidate that has not been answered counts as not cleared, and its comments are kept out until it is.
+- Comments by the author of the post are left out of the table (they are OP speaking; step 13's notes had left this open), and template comments by step 13's bot filter. Comments under posts whose author is deleted stay in.
+
+The comments with "OP" (comments_with_op.py; run of 2026-12-01)
+- 3,346,271 comments by 718,492 users, in 2,779,724 discussions, with 3,947,453 "OP" tokens. 392,841 comments have more than one token. 2,913,540 are study comments of step 13; the others are further "OP" comments of the same users in the discussions.
+- Until 2026-12-01 the table also held the 4,722,891 comments of these users without "OP" (8,069,162 in all); they were dropped with the decision that an anaphor counts only after an "OP" in the same comment. The table of that day is kept beside the pilot that was drawn from it (../../E-annotation/18-anaphora-annotation/data/pilot/target_comments_2026-11-30.parquet).
+- data/comments_with_op.parquet, and data/comments.parquet after the screen, have one row per comment: id, link_id, subreddit, author (lower case, as in step 9's table), created_utc, month, groups and route (step 9), layer_groups (step 11), language (step 8: L1, L2 or ambiguous), shown (the families in which the comment carries a relevant flair of the user's own group, decided as in step 12, here for every year), group_subreddit (the subreddit is on one of step 3a's lists), any_flair, tokens, study_comment, chars, discussion_ids.
+
+The two stages (local_screen.py, summary_screen.txt; moderation.py, summary_moderation.txt; run of 2026-12-02)
+- The 3,346,271 comments have 2,779,724 discussions.
+- Stage 1 drops 19,773 discussions with 26,820 comments (0.80% of the comments), by the first rule that applies:
+  - "close", 14,071 discussions (20,155 comments): an explicit word within 120 characters of an age under 18 or of a word for a minor (underage, high schooler, 9th grade, teenage girl ...);
+  - "teen subreddit, adult-marked post", 3,190 (3,467): the post is marked over 18 and the subreddit has "teen" in its name (not teenmom, seventeen and the like);
+  - "adult-marked post, age under 18", 2,512 (3,198): the post is marked over 18 and an age under 18 is stated somewhere in the discussion.
+  The subreddits with most dropped discussions: teenagers 3,644, AskReddit 1,379, relationships 1,274, relationship_advice 938, sex 802, AmItheAsshole 687 (summary_screen.txt has the list).
+- These rules drop discussions that are harmless: a parent asking about a sixteen-year-old's first relationship, an adult telling of their own youth. That is accepted. How many of the dropped are harmless is not known; nobody has looked.
+- Candidates for stage 2: 71,549 discussions with 103,346 comments. 62,988 of them because a word of EXPLICIT or ABUSE stands within 400 characters of an age under 18 or of a word for a minor or a child; 8,561 more because they are discussions of a subreddit for teenagers with an explicit word anywhere.
+- What the patterns find by themselves: explicit words in 313,872 discussions (11%), words of abuse in 93,554, an age under 18 in 131,502, a subreddit for teenagers 113,006, a post marked over 18 in 78,910.
+- A first version of the patterns, used for a few hours on 2026-12-02, missed the commonest way to state an age on Reddit, the tag in brackets ("(16F)"), and ages followed by a full stop or a comma; it also did not take AskTeenGirls and askteenboys for subreddits for teenagers. A test found it (tests/test_moderation_filter.py). The figures above are those of the corrected patterns.
+- Stage 2, the trial: of the first 100 candidates the endpoint put 18 in "sexual/minors" (and named "sexual" for 33, "violence" for 34). The run over all candidates was started on 2026-12-02 and is slowed by the endpoint's limit on requests; its figures are in summary_moderation.txt and will be written here when it has ended.
+
+What the screen costs (screened_comments.py; summary.txt)
+- summary.txt has, per group of the users and per subreddit, how many comments are taken out, so that it can be seen whom the screen costs data. While stage 2 is running it counts the unanswered candidates as taken out, so its shares are too high: they fall as answers come in.
+- Of the 500 comments of step 16's benchmark sample, stage 1 drops 5, and 16 are comments of candidates. Dropped comments are left out of that benchmark and sent to no model; the author may have labelled them already.
+
+What the screen does not do
+- It does not look for anything but sexual content involving minors. Other content that a model may refuse to read stays in; a refusal leaves a comment unannotated and harms nothing.
+- Patterns miss what they have no word for, and stage 2 sees only what stage 1 names. A discussion with such content in other words, or in another language, passes both stages.
+- Before this step existed, on 2026-12-01, the trials of the language step had sent 5,300 single comments (not discussions) to language models through OpenRouter. They were not screened.
+
+What comes next
+- When the run of stage 2 has ended: its figures here, screened_comments.py once more, then target_comments.py of step 15, and the language benchmark of step 15 drawn again from the comments that pass.
+- The rules of stage 1 are the author's to change, like everything under "Choices". A look by the author at a sample of what stage 1 drops would say how much harmless material it costs; it means reading such discussions and is not planned.
+
+Files and scripts (run from the repository root with poetry run python 0-assets/main_study/D-item-selection/14-moderation-filter/SCRIPT)
+1. comments_with_op.py (about 2 minutes): data/comments_with_op.parquet. Reads step 13 (work/texts/RC and RS, discussions, op_ids.parquet, bots/template_comments.parquet), step 9 (data/user_groups.parquet and the flair workbooks, through step 12's script), step 11 (data/all/statement_layer.parquet), step 8 (lists/labels.tsv), step 3a (subreddit lists). No external disk.
+2. local_screen.py (about 6 minutes): data/screen.parquet, summary_screen.txt. Reads data/comments_with_op.parquet and the discussions and posts of step 13.
+3. moderation.py [--limit N] [--workers 8]: data/moderation/ID.json, summary_moderation.txt. Needs OPENAI_API_KEY. Free; slow (the endpoint limits requests; errors are asked again on the next run). It can be stopped and started again.
+4. screened_comments.py: data/comments.parquet, data/screened_out.parquet, summary.txt. Run it again whenever stage 2 has new answers.
+- Tests: tests/test_moderation_filter.py (the patterns, the rules and the candidates on made-up texts, what is kept of the endpoint's answers, which comments pass). No test calls the endpoint or runs the queries of comments_with_op.py.
+- data/ is gitignored. Tracked: the scripts and the outputs summary_screen.txt, summary_moderation.txt and summary.txt.

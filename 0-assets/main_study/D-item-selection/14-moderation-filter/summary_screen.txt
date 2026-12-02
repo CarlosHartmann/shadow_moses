@@ -1,0 +1,37 @@
+	discussions	comments with 'OP'
+all	2,779,724	3,346,271
+
+Stage 1: dropped on this machine (the first rule that applies)
+dropped	19,773	26,820
+  close	14,071	20,155
+  teen subreddit, adult-marked post	3,190	3,467
+  adult-marked post, age under 18	2,512	3,198
+
+Candidates for stage 2 (not dropped by stage 1)
+candidates	71,549	103,346
+  sexual or abuse words near a sign of a minor	62,988	93,843
+  teen subreddit with explicit words, not among the former	8,561	9,503
+
+What the patterns find, each by itself
+explicit words	313,872	420,419
+words of abuse	93,554	134,026
+an age under 18	131,502	194,725
+a subreddit for teenagers	113,006	120,858
+a post marked over 18	78,910	89,712
+
+Stage 1, the subreddits with the most dropped discussions
+teenagers	3,644
+AskReddit	1,379
+relationships	1,274
+relationship_advice	938
+sex	802
+AmItheAsshole	687
+tifu	608
+AskMen	456
+TwoXChromosomes	404
+confession	301
+unpopularopinion	258
+IAmA	245
+changemyview	214
+askgaybros	197
+AskWomen	192

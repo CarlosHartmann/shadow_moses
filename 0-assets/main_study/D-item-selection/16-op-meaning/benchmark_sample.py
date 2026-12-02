@@ -5,11 +5,12 @@ measured against the author's own reading. This script draws the sample for that
 workbook in which the author labels every "OP" token. The workbook shows no answer of anybody else:
 no rule, no model, no earlier annotation.
 
-The sample: the first --comments comments of step 15's table of comments with "OP"
-(../15-language-filter/data/comments_with_op.parquet) in the order of md5(SEED + comment id). That is the
-table before the comments that are not in English are taken out: the sample was drawn on
-2026-12-01, before step 15 existed, and has to stay the same. The author marks the comments of the
-sample that are not in English, and they are left out of every figure. Every target comment has the same chance, whatever its group, year or
+The sample: the first --comments comments of step 14's table of all comments with "OP"
+(../14-moderation-filter/data/comments_with_op.parquet) in the order of md5(SEED + comment id). That is the
+table before anything is taken out of it (the screen of step 14, the language filter of step 15):
+the sample was drawn on 2026-12-01, before those steps existed, and has to stay the same. A comment
+of the sample that the screen takes out is sent to no model and left out of every figure, and so
+is one that the author marks as not in English. Every target comment has the same chance, whatever its group, year or
 subreddit; a larger draw contains the smaller one, and the rows of the workbook are in the order of
 the draw, so the rows up to any point are a random sample too.
 
@@ -49,7 +50,7 @@ sys.path.insert(0, str(HERE))
 from op_sense import OP  # noqa: E402
 
 WORK = step_dir("13") / "work"
-COMMENTS = step_dir("15") / "data" / "comments_with_op.parquet"  # before the language filter, see the description
+COMMENTS = step_dir("14") / "data" / "comments_with_op.parquet"  # before the screen and the language filter, see the description
 SEED = "op-meaning-2026-12-01:"
 MEANINGS = ("poster", "post", "other_person", "overpowered", "other", "unclear", "not_english")
 PARENT_CUT = 1_500

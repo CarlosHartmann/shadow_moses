@@ -6,7 +6,7 @@ This folder holds a pilot. It was made on 2026-11-30 as what was then step 14 (t
 - Anaphora are not only pronouns (question 3): a repeated "OP", the user name of the post's author, the double forms and other expressions such as "this guy" (question 4, which the pilot collected and did not score) count as well, and only those that follow the first "OP" of the comment. The pilot's guide listed pronouns anywhere in the comment.
 - The pilot's figures on yield, power and cost (plan.txt) therefore describe another design: pronouns only, with the comments without "OP", before any filter by what could be known. They are not a plan for the study as it is defined now.
 - The reference is Claude's and has not been checked. annotation/pilot_review.xlsx (80 items for the author to check) was made for the earlier definition; whether it is still to be used is open.
-- The target comments of the pilot are those of the table as it was on 2026-11-30 (8,069,162 comments, with and without "OP"), kept in data/pilot/target_comments_2026-11-30.parquet. The present table of step 15 holds only the 3,346,271 with "OP".
+- The target comments of the pilot are those of the table as it was on 2026-11-30 (8,069,162 comments, with and without "OP"), kept in data/pilot/target_comments_2026-11-30.parquet. The present table of step 14 holds only the 3,346,271 with "OP".
 
 The benchmark for the step as it is defined now (2026-12-01; anaphora_benchmark.py, guide.txt, annotation/anaphora_benchmark.xlsx)
 - The author asked for a workbook for each of steps 16, 17 and 18, so that whatever does the annotation is developed against the author's own labels before it is run. This one is for the anaphora.
@@ -143,7 +143,7 @@ Open points (the author's to decide)
 - User names: annotation/pilot/*.jsonl and pilot_review.xlsx contain user names of Reddit where an annotator quoted one, like the key files of steps 8, 10 and 11.
 
 Files and scripts (run from the repository root with poetry run python 0-assets/main_study/E-annotation/18-anaphora-annotation/SCRIPT)
-1. The table of target comments: data/pilot/target_comments_2026-11-30.parquet, written by target_comments.py as it was at commit bb30dd3 (now ../../D-item-selection/15-language-filter/comments_with_op.py, which writes only the comments with "OP"). To make it again, run the script of that commit. pilot_items.py and plan.py read it; comments_per_group_month.tsv and summary.txt of that day are in the same commit.
+1. The table of target comments: data/pilot/target_comments_2026-11-30.parquet, written by target_comments.py as it was at commit bb30dd3 (now ../../D-item-selection/14-moderation-filter/comments_with_op.py, which writes only the comments with "OP"). To make it again, run the script of that commit. pilot_items.py and plan.py read it; comments_per_group_month.tsv and summary.txt of that day are in the same commit.
 2. pilot_items.py [--op 480 --pronoun 160]: data/pilot/items.parquet and data/pilot/batches/batch_NN.txt.
 3. (not a script) The reference annotation: annotation/pilot/annotator_A.jsonl and annotator_B.jsonl were written by the annotators from the batches, third_annotator.jsonl by the third annotator from data/pilot/adjudication_batch.txt (the 45 items with both answers; made by hand from data/pilot/disagreements.jsonl, which score.py agreement writes). These files are the record and cannot be made again by a script.
 4. score.py agreement, then score.py reference: pilot_agreement.txt and annotation/pilot_reference.jsonl.
