@@ -19,7 +19,8 @@ What does not count:
 - people in the original poster's story (the husband, the boss), other commenters, people in general;
 - "they", "them" or "their" for the original poster together with somebody else (OP and their partner, OP's family);
 - an "OP" that means something else (your labels of step 16) and the anaphora for another person who is called "OP";
-- words in text that the writer of the comment only quotes: lines that begin with ">", or other people's words in quotation marks. (This is a convention of Claude's; decide differently if you see fit, and say so in the note.)
+- words in text that the writer of the comment only quotes: lines that begin with ">", or other people's words in quotation marks. They are another writer's anaphora and would be counted twice; this holds for a repeated "OP" in a quoted line as well.
+The first "OP" itself can stand in a quoted line: it still counts as the first "OP", and what follows it in the writer's own text counts.
 If the first "OP" of the comment does not mean the original poster and a later one does, the later one is the first: do not give its number, and give only numbers after it.
 
 Column "other expressions for the original poster"

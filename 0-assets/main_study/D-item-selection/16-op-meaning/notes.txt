@@ -1,4 +1,4 @@
-Written 2026-12-01. State: the sample for the author's benchmark is drawn and the author has begun to label it. The meaning of "OP" has not been decided for any comment of the material: no filter has been run.
+Written 2026-12-01. State: the author has labelled the first 266 comments of the benchmark sample (317 "OP" tokens), and the labels have been checked and agreed (2026-12-02, below). The meaning of "OP" has not been decided for any comment of the material: no filter has been run, and nothing is scored against the benchmark yet.
 
 Purpose
 The study is about the anaphora that commenters use for "OP" when "OP" stands for the original poster, the author of the post under which the comment stands. Step 1 took every comment with the word "OP" in capitals, whatever it means. This step is to take out the uses that do not mean the original poster ("overpowered", the original post as a text, the opening of an anime, another person who is called "OP"), so that the later steps (15, what the commenter could know about OP; 16, the anaphora) work only on comments in which there is an original-poster "OP" to refer back to.
@@ -17,6 +17,8 @@ Decisions that this step follows (the author, 2026-12-01; ../../decisions_taken.
 - An "OP" that stands for another person is not the original poster. It and its anaphora are left out.
 - Comments without "OP" are not part of the study: an anaphor counts only after the first "OP" of its comment.
 - The filter comes before the annotation of anaphora, as a step of its own, and is measured against the author's own judgment on a random sample.
+- An "OP" that means original posters in general is "other" (the author, 2026-12-02; it had been Claude's rule in the guide).
+- An "OP" in a quoted line gets its meaning like any other and counts as the antecedent for step 18; the anaphora inside quoted text are not counted there (the author, 2026-12-02).
 - Comments that are not in English are disregarded in the whole study and count towards no benchmark (2026-12-01). They are taken out in step 15, where a language detector names them and a language model decides. One that still turns up here is marked by the annotator, has to be recognised by whatever reads "OP", and is left out of every figure.
 - Earlier (2026-11-26, ../../B-speakers/12-display-test/notes.txt): in the table of comments per group and month, a group's comments are all comments of its users anywhere in the discussions, with the number that carries the flair beside it; the statement layer of step 11 ("known, not shown") has columns of its own.
 - Earlier (2026-11-30): the part-of-speech filter of the preliminary study (spaCy) was much too strict; a small language model through OpenRouter may be used.
@@ -34,7 +36,22 @@ The benchmark (benchmark_sample.py; guide.txt; annotation/op_meaning_benchmark.x
 - The workbook is blind: it shows no answer of a rule, a model or an earlier annotation. benchmark_sample.py keeps an existing workbook unless --force is given, and never writes it while Excel has it open; data/benchmark/items.parquet is written in either case.
 - The same 500 comments, with the same item numbers, are the rows of the benchmark workbooks of steps 17 and 18 (../17-op-knowledge/knowledge_benchmark.py, ../../E-annotation/18-anaphora-annotation/anaphora_benchmark.py), so that the author's labels of the three steps are about the same comments.
 - A comment that is not in English is marked with the meaning not_english on its rows. The workbook that the author is filling was written before that value existed, and its list does not offer it: there "not English" in the column "note" says the same. A comment with either mark is left out of the benchmark of this step and of steps 17 and 18.
-- The author began to enter labels on 2026-12-01. Nothing is scored against the workbook yet.
+- The labels of the author: see the next section. Nothing is scored against the workbook yet.
+
+How the labels of the benchmark were arrived at (2026-12-01 and 2026-12-02)
+- The aim was the ground truth, or as near to it as can be got. It was reached in three steps: the author annotated first; Claude checked every label independently; the two then went through the cases of disagreement and agreed on each.
+- First pass: the author labelled the first 266 comments of the sample (items B0001 to B0266; 317 tokens), blind, from the workbook.
+- The check: seven sub-agents of Claude, each with a part of the comments, labelled them from the guide and the rendered discussions without seeing the author's labels. Left out were the 3 comments that the author had marked as not English and 9 that the screen of step 14 held back at the time (3 dropped by its first stage, 6 waiting for an answer of the second), so 254 comments with 300 tokens were checked. The two readings gave the same label for 276 tokens (92%) and differed in 24, each in another comment. Claude then read every one of the 24 with its discussion and gave a view and a reason; the author decided.
+- The outcome: 21 labels were changed and 3 kept.
+  - 13 to other_person, all from poster (one by way of unclear): the starter of a comment thread or a commenter who is answered (B0037, B0054, B0059, B0083, B0198, B0213, B0214, B0228), the author of an earlier or another post (B0106, B0145, B0217), the author of a post shown in a screenshot (B0112) and of a thread from which a comment was pasted (B0149). The first pass had no other_person at all; telling whose "OP" a person is needs the discussion, and it was the main thing the check found.
+  - 3 to other, from poster, by the rule that an "OP" for original posters in general is not the poster (B0020, B0120, B0128 second token). The author had not applied the rule in the first pass.
+  - 2 to post (B0121 "the article in the OP", B0194 "that goes beyond the OP") and 1 to overpowered (B0095), from poster.
+  - 2 to poster: B0086, from unclear, and the first token of B0019, which had been left empty (it stands in a quoted line).
+  - Kept as poster against the second reading: B0077 and B0179 ("the argument of the OP", "you just don't understand the OP?": the person or the post, both readings hold) and the first token of B0093, where a commenter takes the writer of a linked essay for the poster and the comment goes along. The author stands by poster there.
+- The labels after this: poster 267, overpowered 15, other_person 13, other 11 (4 of them the tokens of the 3 comments that are not in English), post 11. Of the 263 comments in English, 221 (84%) have at least one token that means the original poster; the other 42 would be taken out by a filter that is right.
+- What is not checked: the 9 comments that the screen held back carry the author's first-pass labels only; those that the screen drops are left out of the benchmark anyway.
+- The files of the check (the second readings and the table of the 24 cases) were removed at the author's wish once everything was agreed; this section is their record. The workbook holds the agreed labels, not the first pass.
+- Two notes of the author in the workbook that bear on a filter: "OP-ED" (B0001) and "CO-OP" (B0237) could be taken out by a rule on "OP" next to a hyphen; B0060 is "OP/ED" in r/anime, the opening and ending of a show.
 
 What is known about ways to decide the meaning (from the pilot of step 18, 2026-11-30; ../../E-annotation/18-anaphora-annotation/notes.txt, pilot_senses.txt, pilot_models.txt)
 - All of this is measured against a reference that Claude made and the author has not checked, on 480 comments with 557 tokens. It says where to look, not how good a method is; that is what the benchmark is for.
