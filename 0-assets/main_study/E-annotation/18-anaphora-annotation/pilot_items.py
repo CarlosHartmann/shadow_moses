@@ -1,11 +1,11 @@
-"""Step 17, pilot, part 1: the pilot sample, as items that a person or a model can annotate.
+"""Step 18, pilot, part 1: the pilot sample, as items that a person or a model can annotate.
 
 Part of the pilot of 2026-11-30, which was made before the decisions of 2026-12-01 (../../decisions_taken.txt;
 notes.txt, "State"): it also holds comments without "OP", asks whether OP is spoken to, and counts only
 pronouns as references. It is kept as the record of what was tested.
 
 An item is one target comment in one discussion (step 13). The target comments are read from
-data/pilot/target_comments_2026-11-30.parquet: the table of ../../D-item-selection/14-language-filter/comments_with_op.py (then target_comments.py) as it was when the
+data/pilot/target_comments_2026-11-30.parquet: the table of ../../D-item-selection/15-language-filter/comments_with_op.py (then target_comments.py) as it was when the
 pilot was drawn (commit bb30dd3), which also held the comments without "OP"; the present table does not. Its text is the
 rendered discussion, followed by the target comment once more with its "OP" tokens numbered, so
 that the first question of the guide (prompts/guide.txt) can be answered per token.
@@ -25,7 +25,7 @@ Writes (data/ is gitignored)
   reads);
 - data/pilot/batches/batch_NN.txt: the items in batches, for annotators who read files.
 
-Run: poetry run python 0-assets/main_study/E-annotation/17-anaphora-annotation/pilot_items.py [--op 480 --pronoun 160]
+Run: poetry run python 0-assets/main_study/E-annotation/18-anaphora-annotation/pilot_items.py [--op 480 --pronoun 160]
 """
 
 from __future__ import annotations

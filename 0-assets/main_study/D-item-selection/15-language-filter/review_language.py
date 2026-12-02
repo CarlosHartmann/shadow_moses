@@ -1,4 +1,4 @@
-"""Step 14, part 3b: a language model looks through comments and says whether they are in English.
+"""Step 15, part 3b: a language model looks through comments and says whether they are in English.
 
 The detectors (detect_language.py) only name comments; this is what decides. The model gets one
 comment per request, with prompts/language.txt as the system message, and answers with a verdict:
@@ -20,7 +20,7 @@ is unclear, or whose answer could not be read, stays.
 
 The answers are kept in data/review/RUN/ID.json (gitignored), one file per comment.
 Needs the environment variable OPENROUTER_SHADOWMOSES_KEY.
-Run: poetry run python 0-assets/main_study/D-item-selection/14-language-filter/review_language.py ask --benchmark --model MODEL
+Run: poetry run python 0-assets/main_study/D-item-selection/15-language-filter/review_language.py ask --benchmark --model MODEL
 """
 
 from __future__ import annotations

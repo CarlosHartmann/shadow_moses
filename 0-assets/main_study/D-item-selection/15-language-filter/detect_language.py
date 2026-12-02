@@ -1,4 +1,4 @@
-"""Step 14, part 2: which comments may not be in English, by two language detectors.
+"""Step 15, part 2: which comments may not be in English, by two language detectors.
 
 Nothing is removed here. The detectors only name the comments that a language model then looks
 through (review_language.py): language detectors go wrong on short and slangy comments, and the
@@ -20,7 +20,7 @@ Writes data/language.parquet (gitignored): id, letters (in the cleaned text), fa
 fasttext_score, lingua and lingua_score (the first language of each and its confidence), nominated.
 The last lines of the output give the counts; summary_language.txt keeps them.
 
-Run: poetry run python 0-assets/main_study/D-item-selection/14-language-filter/detect_language.py (about 25 minutes)
+Run: poetry run python 0-assets/main_study/D-item-selection/15-language-filter/detect_language.py (about 25 minutes)
 """
 
 from __future__ import annotations

@@ -3,7 +3,7 @@
 Definitions (see notes.txt):
 - A mention is a comment that contains "OP" (op_ids.parquet). Comments by the post's author are
   not known yet at this stage (no authors in the index), so they count as mentions like any other.
-  No script of step 13 sorts them out; step 15 leaves out every comment written by the post's author.
+  No script of step 13 sorts them out; step 16 leaves out every comment written by the post's author.
 - For each seed (study comment), the initial mention is the topmost mention on its path from the
   post down to the seed (the seed itself if there is none above). It names the discussion:
   t1_<initial mention id>. Mentions in other branches start their own discussions.

@@ -1,4 +1,4 @@
-"""Step 14, part 4: the target comments (the comments with "OP" that are in English), and how many there are.
+"""Step 15, part 4: the target comments (the comments with "OP" that are in English), and how many there are.
 
 A target comment is a comment of data/comments_with_op.parquet (comments_with_op.py) that is not on
 the list of comments that are not in English, data/not_english.parquet (review_language.py; column
@@ -15,7 +15,7 @@ Writes
   comments, "OP" tokens and comments that carry the flair of the family;
 - summary.txt: the same per year, and the totals.
 
-Run: poetry run python 0-assets/main_study/D-item-selection/14-language-filter/target_comments.py
+Run: poetry run python 0-assets/main_study/D-item-selection/15-language-filter/target_comments.py
 """
 
 from __future__ import annotations

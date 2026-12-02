@@ -1,4 +1,4 @@
-"""Tests for step 14 (0-assets/main_study/D-item-selection/14-language-filter) and the shared helpers it uses.
+"""Tests for step 15 (0-assets/main_study/D-item-selection/15-language-filter) and the shared helpers it uses.
 
 They need no data, no detector and no model."""
 
@@ -16,7 +16,7 @@ MAIN = Path(__file__).resolve().parents[1] / "0-assets" / "main_study"
 sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
 
-sys.path.insert(0, str(step_dir("14")))
+sys.path.insert(0, str(step_dir("15")))
 import detect_language  # noqa: E402
 import language_benchmark  # noqa: E402
 import openrouter  # noqa: E402

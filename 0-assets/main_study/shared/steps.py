@@ -26,8 +26,8 @@ PHASES = {
                    "06-baseline-reduction", "07-unique-usernames-and-subreddits", "08-native-speakers", "09-discussion-users",
                    "10-pre-2012-history-check", "11-statement-layer", "12-display-test"),
     "C-discussion-threads": ("13-trees-rebuild",),
-    "D-item-selection": ("14-language-filter", "15-op-meaning", "16-op-knowledge"),
-    "E-annotation": ("17-anaphora-annotation",),
+    "D-item-selection": ("15-language-filter", "16-op-meaning", "17-op-knowledge"),
+    "E-annotation": ("18-anaphora-annotation",),
     "F-analysis": (),
     "G-Visualization": (),
 }

@@ -1,4 +1,4 @@
-"""Tests for step 15 (0-assets/main_study/D-item-selection/15-op-meaning): the rules and the benchmark workbook; they need no data."""
+"""Tests for step 16 (0-assets/main_study/D-item-selection/16-op-meaning): the rules and the benchmark workbook; they need no data."""
 
 import sys
 import tempfile
@@ -11,7 +11,7 @@ MAIN = Path(__file__).resolve().parents[1] / "0-assets" / "main_study"
 sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
 
-STEP = step_dir("15")
+STEP = step_dir("16")
 sys.path.insert(0, str(STEP))
 import benchmark_sample  # noqa: E402
 import op_sense  # noqa: E402

@@ -1,4 +1,4 @@
-"""Step 17, pilot, part 4: a workbook in which the author checks the pilot's reference annotation.
+"""Step 18, pilot, part 4: a workbook in which the author checks the pilot's reference annotation.
 
 The reference (annotation/pilot_reference.jsonl) was made by Claude: two annotators and, where they
 differed, a third. Two runs of one model agree far more than two people would, so their agreement
@@ -16,7 +16,7 @@ discussion of each item as the annotators read it. Sheet "guide": the questions.
 
 Writes annotation/pilot_review.xlsx. It does not overwrite an existing workbook (the author's
 marks would be lost) unless --force is given, and never while Excel has the workbook open.
-Run: poetry run python 0-assets/main_study/E-annotation/17-anaphora-annotation/review_sample.py
+Run: poetry run python 0-assets/main_study/E-annotation/18-anaphora-annotation/review_sample.py
 """
 
 from __future__ import annotations

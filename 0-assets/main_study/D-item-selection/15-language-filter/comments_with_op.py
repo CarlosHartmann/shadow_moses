@@ -1,4 +1,4 @@
-"""Step 14, part 1: the comments with "OP" that the study can use, before their language is looked at.
+"""Step 15, part 1: the comments with "OP" that the study can use, before their language is looked at.
 
 A comment is taken if it contains "OP" (as step 13 marks it: ../../C-discussion-threads/13-trees-rebuild/work/
 op_ids.parquet), is shown in the rendered discussions of step 13, and its author is in step 9's
@@ -25,7 +25,7 @@ comment, what the later parts need to choose and count comments:
 Writes data/comments_with_op.parquet (gitignored): one row per comment. target_comments.py makes
 the table of the target comments from it, once the comments that are not in English are known.
 
-Run: poetry run python 0-assets/main_study/D-item-selection/14-language-filter/comments_with_op.py (about 2 minutes)
+Run: poetry run python 0-assets/main_study/D-item-selection/15-language-filter/comments_with_op.py (about 2 minutes)
 """
 
 from __future__ import annotations

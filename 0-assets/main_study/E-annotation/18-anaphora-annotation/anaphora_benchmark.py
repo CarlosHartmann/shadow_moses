@@ -1,8 +1,8 @@
-"""Step 17, part 1: the workbook in which the author marks the anaphora for OP in a random sample of comments.
+"""Step 18, part 1: the workbook in which the author marks the anaphora for OP in a random sample of comments.
 
-The comments are those of step 15's benchmark sample (../../D-item-selection/15-op-meaning/benchmark_sample.py,
+The comments are those of step 16's benchmark sample (../../D-item-selection/16-op-meaning/benchmark_sample.py,
 data/benchmark/items.parquet: a random sample of the target comments), so that the author's labels
-of steps 15, 16 and 17 are about the same comments. The workbook shows no answer of anybody else.
+of steps 16, 17 and 18 are about the same comments. The workbook shows no answer of anybody else.
 
 What counts is decided by the author (../../decisions_taken.txt, "What the study counts"): the
 third-person anaphora for the original poster that follow the first "OP" of the comment that means
@@ -25,7 +25,7 @@ numbers of the anaphora, other expressions, a note. Sheet "texts": the rendered 
 "guide": guide.txt.
 
 An existing workbook is kept unless --force is given, and is never written while Excel has it open.
-Run: poetry run python 0-assets/main_study/E-annotation/17-anaphora-annotation/anaphora_benchmark.py
+Run: poetry run python 0-assets/main_study/E-annotation/18-anaphora-annotation/anaphora_benchmark.py
 """
 
 from __future__ import annotations
@@ -44,8 +44,8 @@ MAIN = HERE.parents[1]
 sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
 
-STEP15 = step_dir("15")
-sys.path.insert(0, str(STEP15))
+STEP16 = step_dir("16")
+sys.path.insert(0, str(STEP16))
 from benchmark_sample import WORK  # noqa: E402
 from workbooks import clean, number, save, writable  # noqa: E402
 from op_sense import OP  # noqa: E402
@@ -98,7 +98,7 @@ def main() -> None:
     path = HERE / "annotation" / "anaphora_benchmark.xlsx"
     if not writable(path, args.force):
         return
-    items = pq.read_table(STEP15 / "data" / "benchmark" / "items.parquet").to_pylist()
+    items = pq.read_table(STEP16 / "data" / "benchmark" / "items.parquet").to_pylist()
     links = ", ".join(str(number(item["link_id"])) for item in items)
     authors = dict(duckdb.connect().execute(
         f"SELECT id, author FROM read_parquet('{WORK / 'texts' / 'RS' / '*.parquet'}') WHERE id IN ({links})").fetchall())

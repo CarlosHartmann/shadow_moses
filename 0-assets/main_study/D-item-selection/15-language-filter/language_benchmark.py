@@ -1,4 +1,4 @@
-"""Step 14, part 3: the sample in which the author says whether a comment is in English.
+"""Step 15, part 3: the sample in which the author says whether a comment is in English.
 
 Comments that are not in English are rare, so a sample in which every comment has the same chance
 would hold too few of them to measure anything. The sample is therefore drawn from four parts of
@@ -26,7 +26,7 @@ Writes
 - benchmark_strata.tsv: per part, the comments in the material and in the sample.
 
 An existing workbook is kept unless --force is given, and is never written while Excel has it open.
-Run: poetry run python 0-assets/main_study/D-item-selection/14-language-filter/language_benchmark.py
+Run: poetry run python 0-assets/main_study/D-item-selection/15-language-filter/language_benchmark.py
 """
 
 from __future__ import annotations

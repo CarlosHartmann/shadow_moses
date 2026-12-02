@@ -19,7 +19,7 @@ Decisions that this step follows (the author, 2026-12-01; ../../decisions_taken.
 - How they are found: a standard language detector names the comments that may not be English, and a language model looks through those, so that English comments which the detector got wrong are kept. A detector alone removes nothing; detectors have let the author down before.
 - The step is measured against the author's own annotation, like the other steps.
 - Comments that slip through are still marked by the annotation rules of the later steps.
-- The step was put in as step 14, before the three steps that had the numbers 14 to 16 until then and are 15 to 17 now.
+- The step was put in on 2026-12-01 as step 14, before the three steps that had the numbers 14 to 16 until then. On 2026-12-02 the screen for content was put in before it as step 14, so this step is 15 and those three are 16 to 18.
 - Earlier (2026-11-26, ../../B-speakers/12-display-test/notes.txt): in the table of comments per group and month, a group's comments are all comments of its users anywhere in the discussions, with the number that carries the flair beside it; the statement layer of step 11 ("known, not shown") has columns of its own.
 - Dropped comments are dropped, not flagged (the author's standing preference): the table of the target comments does not hold them, and data/not_english.parquet is the list of what was dropped.
 
@@ -30,11 +30,11 @@ Choices made in building the step (by Claude, without the author; each can be ch
 - The language model sees only the comment, not its discussion, and at most its first 6,000 characters.
 - A comment is dropped only on the verdict not_english. If the model says unclear, or its answer cannot be read, the comment stays.
 - The benchmark sample is not a random sample of the material but is drawn from four parts of it (below), because a random sample of a few hundred would hold almost no comment that is not in English.
-- That the table-building script moved here from step 15 (it was target_comments.py there), since this step has to run before step 15. It is now two scripts: comments_with_op.py makes the table before the language filter, target_comments.py the table after it and the counts.
+- That the table-building script moved here from step 16 (it was target_comments.py there), since this step has to run before step 16. It is now two scripts: comments_with_op.py makes the table before the language filter, target_comments.py the table after it and the counts.
 
 The comments with "OP" (comments_with_op.py; run of 2026-12-01)
 - 3,346,271 comments by 718,492 users, in 2,779,724 discussions, with 3,947,453 "OP" tokens. 392,841 comments have more than one token. 2,913,540 are study comments of step 13; the others are further "OP" comments of the same users in the discussions.
-- Until 2026-12-01 the table also held the 4,722,891 comments of these users without "OP" (8,069,162 in all); they were dropped with the decision that an anaphor counts only after an "OP" in the same comment. The table of that day is kept beside the pilot that was drawn from it (../../E-annotation/17-anaphora-annotation/data/pilot/target_comments_2026-11-30.parquet).
+- Until 2026-12-01 the table also held the 4,722,891 comments of these users without "OP" (8,069,162 in all); they were dropped with the decision that an anaphor counts only after an "OP" in the same comment. The table of that day is kept beside the pilot that was drawn from it (../../E-annotation/18-anaphora-annotation/data/pilot/target_comments_2026-11-30.parquet).
 - data/comments_with_op.parquet and data/target_comments.parquet have one row per comment: id, link_id, subreddit, author (lower case, as in step 9's table), created_utc, month, groups and route (step 9), layer_groups (step 11), language (step 8: L1, L2 or ambiguous), shown (the families in which the comment carries a relevant flair of the user's own group, decided as in step 12, here for every year), group_subreddit (the subreddit is on one of step 3a's lists), any_flair, tokens, study_comment, chars, discussion_ids.
 
 What the detectors say (detect_language.py; summary_language.txt; run of 2026-12-01, 25 minutes)
@@ -64,14 +64,14 @@ The target comments (target_comments.py; summary.txt, comments_per_group_month.t
 - comments_per_group_month.tsv: per month and column, the users, comments, "OP" tokens and comments that carry the flair of the family. The columns: every flair group (kind "flair group"); the groups of the statement layer for users who have no flair group of that family (kind "known, not shown"); the baseline users, and those of them for whom the layer gives nothing (kind "baseline"). A comment counts once in every column its author belongs to, so the columns do not add up to the total. summary.txt has the same per year and for all years.
 - All years, comments of the flair groups: gender_female 423,583, gender_male 614,618, age_young 830,578, age_old 146,207, age_Z 502,779, age_millennial 327,799, age_X 124,410, age_boomer 19,409, age_silent 862, political_conservative 65,762, political_progressive 142,656, gender_political_conservative 72,417, gender_political_progressive 119,184. Baseline 1,363,958 comments by 644,934 users, of them 458,584 by 305,478 users with nothing known. Known, not shown: gender_female 396,629 comments by 77,385 users, gender_male 975,791 by 200,370.
 - By language label: L1 1,275,983 comments by 199,906 users, L2 376,906 by 80,404, ambiguous 1,693,382 by 438,182.
-- These are the counts before the "OP" that do not mean the original poster are taken out (step 15).
+- These are the counts before the "OP" that do not mean the original poster are taken out (step 16).
 
 What comes next
 - The author labels the workbook. Then the detectors and the models are measured against the labels, part by part, and weighted to the material: how many comments that are not English there are, how many of them the step takes out, and how many English comments it would take out wrongly.
 - The run of the language model over the nominated comments (review_language.py ask --nominated, then list RUN, then target_comments.py) needs the author's word. It can be stopped and taken up again, and --budget stops it.
 - If the annotation is done with the author's Claude subscription instead of through OpenRouter (../../G-Visualization/notes.txt), this step is the cheapest place to try how that works: the comments are short and the question is simple.
 
-Files and scripts (run from the repository root with poetry run python 0-assets/main_study/D-item-selection/14-language-filter/SCRIPT)
+Files and scripts (run from the repository root with poetry run python 0-assets/main_study/D-item-selection/15-language-filter/SCRIPT)
 1. comments_with_op.py (about 2 minutes): data/comments_with_op.parquet. Reads step 13 (work/texts/RC and RS, discussions, op_ids.parquet, bots/template_comments.parquet), step 9 (data/user_groups.parquet and the flair workbooks, through step 12's script), step 11 (data/all/statement_layer.parquet), step 8 (lists/labels.tsv), step 3a (subreddit lists). No external disk.
 2. detect_language.py (about 25 minutes): data/language.parquet, summary_language.txt. Reads data/comments_with_op.parquet and the texts of step 13.
 3. language_benchmark.py [--force]: annotation/language_benchmark.xlsx, data/benchmark/items.parquet, benchmark_strata.tsv.
