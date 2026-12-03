@@ -1,44 +1,44 @@
-Run of 2026-12-02 21:11 UTC.
-Comments with 'OP': 3,346,271 by 718,492 users. Passing the screen: 3,298,814 by 714,785 users. Taken out: 47,457 (1.42%).
+Run of 2026-12-03 18:46 UTC.
+Comments with 'OP': 3,314,825 by 717,324 users. Passing the screen: 3,267,694 by 713,614 users. Taken out: 47,131 (1.42%).
 
 Taken out, by stage and rule
 stage	rule	comments	discussions
-local	close	20,155	14,071
-local	teen subreddit, adult-marked post	3,467	3,190
-local	adult-marked post, age under 18	3,198	2,512
-moderation	sexual/minors	20,637	15,126
+local	close	20,022	13,960
+local	teen subreddit, adult-marked post	3,443	3,166
+local	adult-marked post, age under 18	3,180	2,497
+moderation	sexual/minors	20,486	15,010
 
 Per group of the users (a comment counts in every group of its author)
 group	comments	taken out	share
-age_X	124,410	1,677	1.35%
-age_Z	502,779	11,876	2.36%
-age_boomer	19,409	220	1.13%
-age_millennial	327,799	4,750	1.45%
-age_old	146,207	1,915	1.31%
-age_silent	862	4	0.46%
-age_young	830,578	16,626	2.00%
-baseline	1,363,958	15,310	1.12%
-gender_female	423,583	7,882	1.86%
-gender_male	614,618	7,449	1.21%
-gender_political_conservative	72,417	1,410	1.95%
-gender_political_progressive	119,184	1,607	1.35%
-political_conservative	65,762	492	0.75%
-political_progressive	142,656	1,332	0.93%
+age_X	122,898	1,666	1.36%
+age_Z	499,928	11,826	2.37%
+age_boomer	19,211	219	1.14%
+age_millennial	325,580	4,722	1.45%
+age_old	144,495	1,903	1.32%
+age_silent	861	4	0.46%
+age_young	825,508	16,548	2.00%
+baseline	1,354,172	15,211	1.12%
+gender_female	415,742	7,794	1.87%
+gender_male	609,959	7,386	1.21%
+gender_political_conservative	71,064	1,401	1.97%
+gender_political_progressive	117,513	1,590	1.35%
+political_conservative	65,008	486	0.75%
+political_progressive	139,090	1,306	0.94%
 
 The subreddits that lose most comments
 subreddit	comments	taken out	share
-teenagers	111,902	8,398	7.5%
-relationships	166,680	3,690	2.2%
-AmItheAsshole	221,080	3,231	1.5%
-relationship_advice	65,333	3,057	4.7%
-AskReddit	113,530	2,905	2.6%
-sex	20,305	1,605	7.9%
-TwoXChromosomes	19,514	1,042	5.3%
-tifu	19,572	1,030	5.3%
-confession	9,566	868	9.1%
-AskMen	53,569	801	1.5%
-unpopularopinion	22,856	586	2.6%
-Advice	7,745	568	7.3%
-legaladvice	21,707	539	2.5%
-IAmA	8,972	518	5.8%
-changemyview	25,712	453	1.8%
+teenagers	111,720	8,386	7.5%
+relationships	166,648	3,688	2.2%
+AmItheAsshole	220,704	3,227	1.5%
+relationship_advice	65,236	3,054	4.7%
+AskReddit	113,515	2,905	2.6%
+sex	20,242	1,601	7.9%
+TwoXChromosomes	19,460	1,040	5.3%
+tifu	19,544	1,029	5.3%
+confession	9,049	866	9.6%
+AskMen	53,407	798	1.5%
+unpopularopinion	22,832	586	2.6%
+Advice	7,718	565	7.3%
+legaladvice	21,539	537	2.5%
+IAmA	8,939	517	5.8%
+askgaybros	14,027	434	3.1%

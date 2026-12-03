@@ -1,6 +1,6 @@
-comments: 3,346,271
-without a letter: 4,390
-nominated: 89,059
-by both: 28,440
-by fastText only: 11,124
-by lingua only: 49,495
+comments: 3,314,825
+without a letter: 4,378
+nominated: 88,480
+by both: 28,275
+by fastText only: 11,081
+by lingua only: 49,124

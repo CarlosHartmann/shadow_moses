@@ -141,6 +141,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=HERE)
     args = parser.parse_args()
     con = duckdb.connect()
+    con.execute(f"SET temp_directory = '{args.out / 'data' / 'duckdb_tmp'}'")  # what does not fit in memory goes beside the data, not where the script was called
     scan(con, str(args.out / "data" / "comments_with_op.parquet"), str(WORK / "discussions" / "part-*.parquet"), str(WORK / "texts" / "RS" / "*.parquet"))
     con.execute(f"COPY screen TO '{args.out / 'data' / 'screen.parquet'}' (FORMAT parquet, COMPRESSION zstd)")
     lines = summary(con)

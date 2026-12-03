@@ -1,18 +1,18 @@
-candidates: 71,549
-asked and answered: 71,549
+candidates: 70,987
+asked and answered: 70,987
 not yet answered: 0
-dropped (sexual/minors named): 15,117
+dropped (sexual/minors named): 15,001
 
 categories named, in discussions
-violence	21,868
-sexual	17,485
-sexual/minors	15,117
-harassment	6,255
-self-harm	3,097
-hate	1,621
-self-harm/intent	1,369
-violence/graphic	136
-illicit/violent	74
+violence	21,694
+sexual	17,358
+sexual/minors	15,001
+harassment	6,212
+self-harm	3,080
+hate	1,605
+self-harm/intent	1,363
+violence/graphic	135
+illicit/violent	73
 harassment/threatening	61
 illicit	37
 self-harm/instructions	16

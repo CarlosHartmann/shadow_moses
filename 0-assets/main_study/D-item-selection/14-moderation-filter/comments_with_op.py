@@ -5,7 +5,9 @@ op_ids.parquet), is shown in the rendered discussions of step 13, and its author
 table (../../B-speakers/09-discussion-users/data/user_groups.parquet): a user of a flair group or a baseline
 user. Left out: comments written by the author of the post (they are OP speaking, not somebody
 referring to OP) and template comments (step 13's bot filter, work/bots/template_comments.parquet;
-bot accounts are not in step 9's table). Comments without "OP" are not part of the study
+bot accounts are not in step 9's table), and comments that a user wrote as a moderator or an
+admin (the field "distinguished" of the comment: mostly notices of removal and reminders of the
+rules, many of them the same text; decision of the author of 2026-12-03). Comments without "OP" are not part of the study
 (decision of the author of 2026-12-01, ../../decisions_taken.txt): an anaphor counts only after an
 "OP" in the same comment.
 
@@ -76,7 +78,8 @@ def build(con: duckdb.DuckDBPyConnection, texts: str, posts: str, discussions: s
         JOIN (SELECT id, author FROM read_parquet('{posts}')) p ON p.id = r.link_id
         WHERE r.id IN (SELECT id FROM read_parquet('{op_ids}')) AND lower(r.author) IN (SELECT author FROM users)
           AND r.id IN (SELECT id FROM shown_in)
-          AND lower(r.author) <> lower(coalesce(p.author, '')) AND r.id NOT IN (SELECT id FROM read_parquet('{templates}'))""")
+          AND lower(r.author) <> lower(coalesce(p.author, '')) AND r.id NOT IN (SELECT id FROM read_parquet('{templates}'))
+          AND r.distinguished IS NULL""")
     # The families in which the comment carries a relevant flair of the user's own group (step 12's level 1).
     pairs = con.execute("""SELECT DISTINCT subreddit, flair_text FROM mine
                            WHERE group_subreddit AND flair_text IS NOT NULL AND trim(flair_text) <> ''""").fetchall()
