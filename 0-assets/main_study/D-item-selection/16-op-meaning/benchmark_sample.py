@@ -5,7 +5,13 @@ measured against the author's own reading. This script draws the sample for that
 workbook in which the author labels every "OP" token. The workbook shows no answer of anybody else:
 no rule, no model, no earlier annotation.
 
-The sample: the first --comments comments of step 14's table of all comments with "OP"
+The sample is on record in annotation/op_meaning_sample.tsv (item, comment id, post, discussion,
+subreddit, month): the labels refer to the item numbers, so the comments behind the numbers must
+not change when the tables before this step are made anew. The script takes the comments of that
+file as they are. Only if --comments asks for more than the file has does it draw further ones,
+and it adds them to the file.
+
+How it was drawn: the first --comments comments of step 14's table of all comments with "OP"
 (../14-moderation-filter/data/comments_with_op.parquet) in the order of md5(SEED + comment id). That is the
 table before anything is taken out of it (the screen of step 14, the language filter of step 15):
 the sample was drawn on 2026-12-01, before those steps existed, and has to stay the same. A comment
@@ -33,6 +39,7 @@ Run: poetry run python 0-assets/main_study/D-item-selection/16-op-meaning/benchm
 from __future__ import annotations
 
 import argparse
+import csv
 import html
 import sys
 from pathlib import Path
@@ -52,6 +59,8 @@ from op_sense import OP  # noqa: E402
 WORK = step_dir("13") / "work"
 COMMENTS = step_dir("14") / "data" / "comments_with_op.parquet"  # before the screen and the language filter, see the description
 SEED = "op-meaning-2026-12-01:"
+KEY = HERE / "annotation" / "op_meaning_sample.tsv"
+KEY_COLUMNS = ("item", "id", "link_id", "discussion_id", "subreddit", "month")
 MEANINGS = ("poster", "post", "other_person", "overpowered", "other", "unclear", "not_english")
 PARENT_CUT = 1_500
 HEADERS = ["row", "item", "token", "subreddit", "month", "link", "title of the post", "the comment answers",
@@ -65,9 +74,29 @@ def highlight(body: str, token: int) -> str:
     return body[:match.start()] + "[[OP]]" + body[match.end():]
 
 
-def draw(con: duckdb.DuckDBPyConnection, targets: str, texts: str, posts: str, discussions: str, size: int) -> list[dict]:
-    picked = con.execute(f"""SELECT id, link_id, discussion_ids[1], subreddit, month FROM read_parquet('{targets}')
-                             ORDER BY md5('{SEED}' || id) LIMIT {size}""").fetchall()
+def read_key(path: Path) -> list[tuple]:
+    """The comments of the sample as the key file names them: (id, link_id, discussion_id, subreddit, month), in the order of the items."""
+    if not path.exists():
+        return []
+    with path.open(newline="", encoding="utf-8") as handle:
+        return [(row["id"], row["link_id"], row["discussion_id"], row["subreddit"], row["month"]) for row in csv.DictReader(handle, delimiter="\t")]
+
+
+def write_key(path: Path, items: list[dict]) -> None:
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
+        writer.writerow(KEY_COLUMNS)
+        writer.writerows([item[name] for name in KEY_COLUMNS] for item in items)
+
+
+def draw(con: duckdb.DuckDBPyConnection, targets: str, texts: str, posts: str, discussions: str, size: int, key: list[tuple] = ()) -> list[dict]:
+    """The items of the sample: the comments of the key first, as they are; then, if `size` asks for more, further
+    comments of the table in the order of md5(SEED + comment id)."""
+    picked = list(key)
+    if size > len(picked):
+        known = ", ".join(f"'{row[0]}'" for row in picked) or "''"
+        picked += con.execute(f"""SELECT id, link_id, discussion_ids[1], subreddit, month FROM read_parquet('{targets}')
+                                  WHERE id NOT IN ({known}) ORDER BY md5('{SEED}' || id) LIMIT {size - len(picked)}""").fetchall()
     ids = ", ".join(str(number(row[0])) for row in picked)
     bodies = {row[0]: row[1:] for row in con.execute(f"SELECT id, body, parent_id FROM read_parquet('{texts}') WHERE id IN ({ids})").fetchall()}
     above = ", ".join(str(number(parent)) for _, parent in bodies.values() if parent.startswith("t1_")) or "NULL"
@@ -117,7 +146,8 @@ def main() -> None:
     path = HERE / "annotation" / "op_meaning_benchmark.xlsx"
     may_write = writable(path, args.force)
     items = draw(duckdb.connect(), str(COMMENTS), str(WORK / "texts" / "RC" / "*.parquet"),
-                 str(WORK / "texts" / "RS" / "*.parquet"), str(WORK / "discussions" / "part-*.parquet"), args.comments)
+                 str(WORK / "texts" / "RS" / "*.parquet"), str(WORK / "discussions" / "part-*.parquet"), args.comments, read_key(KEY))
+    write_key(KEY, items)
     (HERE / "data" / "benchmark").mkdir(parents=True, exist_ok=True)
     pq.write_table(pa.Table.from_pylist(items), HERE / "data" / "benchmark" / "items.parquet", compression="zstd")
     print(f"{len(items)} comments, {sum(item['tokens'] for item in items)} 'OP' tokens; {sum(item['tokens'] > 1 for item in items)} comments "

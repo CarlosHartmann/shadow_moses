@@ -79,6 +79,14 @@ class BenchmarkTests(unittest.TestCase):
             self.assertEqual(book["texts"]["C2"].value, 2)
             self.assertIn("poster", book["guide"]["A7"].value)
 
+    def test_the_sample_is_kept_on_record(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "sample.tsv"
+            self.assertEqual(benchmark_sample.read_key(path), [])  # no record yet: the sample is drawn
+            benchmark_sample.write_key(path, [self.ITEM])
+            self.assertEqual(benchmark_sample.read_key(path), [("t1_abc", "t3_xyz", "t1_abc", "test", "2015-06")])
+            self.assertEqual(path.read_text().splitlines()[0], "item\tid\tlink_id\tdiscussion_id\tsubreddit\tmonth")
+
     def test_clean(self):
         self.assertEqual(benchmark_sample.clean("a &gt; b\x0b"), "a > b")
 
