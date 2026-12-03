@@ -18,7 +18,11 @@ Two uses:
 the comments with the verdict not_english. target_comments.py drops them. A comment whose verdict
 is unclear, or whose answer could not be read, stays.
 
-The answers are kept in data/review/RUN/ID.json (gitignored), one file per comment.
+The answers are kept in data/review/RUN/ID.json (gitignored), one file per comment. The name of a
+run says the model, its reasoning, what was looked through, and which wording of the prompt was
+used (prompt_mark): a run stores its answers and takes them up again, so answers to one wording
+must not be mixed with answers to another. Runs made before 2026-12-03 have no such mark; they
+used the prompt as it was before the rule for comments in two languages.
 Needs the environment variable OPENROUTER_SHADOWMOSES_KEY.
 Run: poetry run python 0-assets/main_study/D-item-selection/15-language-filter/review_language.py ask --benchmark --model MODEL
 """
@@ -26,6 +30,7 @@ Run: poetry run python 0-assets/main_study/D-item-selection/15-language-filter/r
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import sys
 from pathlib import Path
@@ -53,6 +58,11 @@ def parse(answer: str) -> tuple[dict | None, str]:
     if not found or found.get("verdict") not in VERDICTS:
         return None, "no object with a verdict" if not found else f"verdict {found.get('verdict')!r}"
     return {"verdict": found["verdict"], "language": str(found.get("language") or "")}, ""
+
+
+def prompt_mark(system: str) -> str:
+    """A short mark of the wording of the prompt, for the name of a run."""
+    return "prompt-" + hashlib.md5(system.encode()).hexdigest()[:8]
 
 
 def request_text(body: str | None) -> str:
@@ -105,8 +115,8 @@ def main() -> None:
     else:
         items = material_items(duckdb.connect(), HERE / "data" / "language.parquet", str(WORK / "texts" / "RC" / "*.parquet"), args.passed)
         suffix = f"passed-{args.passed}" if args.passed else "nominated"
-    folder = review / openrouter.run_name(args.model, args.reasoning, suffix)
     system = (HERE / "prompts" / "language.txt").read_text().strip()
+    folder = review / openrouter.run_name(args.model, args.reasoning, f"{suffix}__{prompt_mark(system)}")
     result = openrouter.ask(items, system, parse, folder, args.model, args.reasoning, args.budget, args.workers, args.max_tokens)
     records = openrouter.stored(folder)
     verdicts: dict[str, int] = {}

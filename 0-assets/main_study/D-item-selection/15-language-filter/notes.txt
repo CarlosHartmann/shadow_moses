@@ -65,6 +65,14 @@ The language model, as tried so far (review_language.py; prompts/language.txt; d
 - claude-haiku-5.5 without reasoning, tried as a fourth setting: 75 not_english, but 13 comments unclear and 3 answers that could not be read, at 0.056 dollars per 1,000. On the 284 comments for which it says english or not_english it differs from gpt-6-luna without reasoning in 4.
 - Spent on these trials: 0.26 US dollars of the key for preliminary testing (four settings on the 300 comments, and the 5,000 passed comments).
 
+The filter measured against the labels (score_language.py; benchmark_scores.txt; 2026-12-03)
+- The filter is: a comment is taken out if the detectors nominate it and the model then calls it not English. Measured: gpt-6-luna with low reasoning and the prompt as it is since the rule for comments in two languages (run openai_gpt-6-luna__reasoning-low__benchmark__prompt-44bcac90, 0.016 dollars). 297 of the 300 comments are scored; the three written as a moderator are no longer in the material.
+- The model gives the author's label for all 297. In the nominated parts it takes out all 74 comments that are not English (72 of "both", 2 of "one") and none of the 126 that are English. In "near" (50) and "rest" (47) the author found no comment that is not English, and neither did the model.
+- Weighted to the 3,263,382 comments with letters that passed step 14 (the parts counted on the day: both 28,167, one 59,431, near 1,987, rest 3,173,797): about 21,500 comments are not English, 0.66%, and the filter takes out all of them by this measure.
+- What the measure cannot exclude. With no comment handled wrongly among 100, up to 3% of a nominated part could be (831 comments of "both", 1,754 of "one"). With none among the 47 of "rest", the author's labels by themselves allow up to 6% of that part, which says nothing: this is why the model also read the first 5,000 passed comments (above). 4,952 of them are still in the material; it called none not English, which allows up to 0.06%, about 1,900 comments. That margin rests on the model without reasoning and the earlier prompt, not on the author.
+- The agreement of 297 in 297 is not a test on fresh comments. The labels were agreed after a check in which this model's answers were read (above), the rule for two languages came out of this sample and went into the prompt, and the setting was chosen among four on this sample. What it shows is that the prompt says what the author means. A test on fresh comments is still due: after the run, a sample of what was taken out and of what was nominated and kept, labelled by the author without the model's verdict.
+- A comment that is not English and gets through is not lost from view: the guide of step 16 has the meaning "not_english" for it.
+
 The target comments (target_comments.py; summary.txt, comments_per_group_month.tsv; run of 2026-12-03)
 - As long as data/not_english.parquet does not exist, every comment that passed the screen of step 14 is a target comment; summary.txt says so in its second line. The figures below are those of the run of 2026-12-03, after the screen and without the comments written as a moderator: 3,267,694 target comments by 713,614 users, in 2,716,891 discussions, with 3,851,296 "OP" tokens (381,046 comments have more than one; 2,845,079 are study comments of step 13).
 - comments_per_group_month.tsv: per month and column, the users, comments, "OP" tokens and comments that carry the flair of the family. The columns: every flair group (kind "flair group"); the groups of the statement layer for users who have no flair group of that family (kind "known, not shown"); the baseline users, and those of them for whom the layer gives nothing (kind "baseline"). A comment counts once in every column its author belongs to, so the columns do not add up to the total. summary.txt has the same per year and for all years.
@@ -73,8 +81,9 @@ The target comments (target_comments.py; summary.txt, comments_per_group_month.t
 - These are the counts before the "OP" that do not mean the original poster are taken out (step 16).
 
 What comes next
-- The author's labels are there (2026-12-03). Next the detectors and the models are measured against them, part by part, and weighted to the material: how many comments that are not English there are, how many of them the step takes out, and how many English comments it would take out wrongly.
-- The run of the language model over the nominated comments (review_language.py ask --nominated, then list RUN, then target_comments.py) needs the author's word. It can be stopped and taken up again, and --budget stops it.
+- The run of the language model over the 87,598 nominated comments that passed step 14 (review_language.py ask --nominated, then list RUN, then target_comments.py) needs the author's word; at the cost of the benchmark run it comes to about 4.70 dollars. It can be stopped and taken up again, and --budget stops it.
+- With it, or before it: the model's reading of passed comments again with the present setting, and over more of them, to narrow the margin for what the detectors miss (30,000 comments: about 1.60 dollars, a margin of 0.01%).
+- After the run: the test on fresh comments named above.
 - If the annotation is done with the author's Claude subscription instead of through OpenRouter (../../G-Visualization/notes.txt), this step is the cheapest place to try how that works: the comments are short and the question is simple.
 
 Files and scripts (run from the repository root with poetry run python 0-assets/main_study/D-item-selection/15-language-filter/SCRIPT)
@@ -82,8 +91,9 @@ Files and scripts (run from the repository root with poetry run python 0-assets/
 2. annotate_language.py [--port N] [--no-browser]: the page for the author; writes annotation/language_labels.tsv.
 2b. language_benchmark.py (only comments that passed the screen of step 14): data/benchmark/items.parquet, benchmark_strata.tsv.
 3. review_language.py ask --benchmark | --passed N | --nominated --model MODEL [--reasoning none|low|...] [--budget DOLLARS] [--workers N]: data/review/RUN/ID.json. Needs OPENROUTER_SHADOWMOSES_KEY; costs money. review_language.py list RUN: data/not_english.parquet.
+3b. score_language.py RUN [--passed RUN]: benchmark_scores.txt, the filter against the author's labels, weighted to the material.
 4. target_comments.py (reads ../14-moderation-filter/data/comments.parquet): data/target_comments.parquet, comments_per_group_month.tsv, summary.txt. Run it again whenever data/not_english.parquet has changed.
 - guide.txt: what the author reads on the page. prompts/language.txt: what the language model is told.
 - ../../shared/annotate.py is the page; ../../shared/openrouter.py asks the model and keeps the answers.
-- Tests: tests/test_language_filter.py (what a detector reads, the nomination, the dropping of listed comments, the reading of answers, the parts and the draw of the benchmark, the workbook). No test runs a detector or a model, or the queries of comments_with_op.py.
-- data/ is gitignored. Tracked: the scripts, guide.txt, prompts/, annotation/, and the outputs comments_per_group_month.tsv, summary.txt, summary_language.txt, benchmark_strata.tsv.
+- Tests: tests/test_language_filter.py (what a detector reads, the nomination, the dropping of listed comments, the reading of answers, the parts and the draw of the benchmark, the page, the scoring). No test runs a detector or a model, or the queries of comments_with_op.py.
+- data/ is gitignored. Tracked: the scripts, guide.txt, prompts/, annotation/, and the outputs comments_per_group_month.tsv, summary.txt, summary_language.txt, benchmark_strata.tsv, benchmark_scores.txt.

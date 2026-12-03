@@ -1,0 +1,25 @@
+Written 2026-12-03 19:20 UTC by score_language.py.
+Run over the benchmark: openai_gpt-6-luna__reasoning-low__benchmark__prompt-44bcac90.
+Sample: 300 comments; scored 297. No longer in the material: L0106, L0257, L0268. Without a label of english or not_english: none. Without a verdict of the model (counted as left in): none.
+
+part	in the material	comments	not English (author)	taken out rightly	taken out wrongly	left in wrongly	not English (model)
+both	28,167	100	72	72	0	0	72
+one	59,431	100	2	2	0	0	2
+near	1,987	50	0	0	0	0	0
+rest	3,173,797	47	0	0	0	0	0
+
+Weighted to the material
+comments with letters that passed step 14	3,263,382
+not English by the author's judgment	21,469	0.66%
+taken out rightly	21,469	100.0% of the comments that are not English
+taken out wrongly (English)	0	0.0% of the nominated comments that are English
+left in wrongly	0
+none handled wrongly among the 100 of 'both': the sample allows up to 3.0% of the part, 831 comments
+none handled wrongly among the 100 of 'one': the sample allows up to 3.0% of the part, 1,754 comments
+none left in wrongly among the 50 of 'near': the sample allows up to 5.8% of the part, 116 comments
+none left in wrongly among the 47 of 'rest': the sample allows up to 6.2% of the part, 195,982 comments
+
+Comments on which the model and the author differ: 0
+
+Comments that the detectors let pass, read by the model (openai_gpt-6-luna__reasoning-none__passed-5000): 4,952 that are in the material; 0 called not English, 0 unclear or unread.
+With none among 4,952, up to 0.060% of the 3,175,784 comments that the detectors let pass can be of that kind: 1,921 comments.

@@ -22,6 +22,7 @@ import detect_language  # noqa: E402
 import language_benchmark  # noqa: E402
 import openrouter  # noqa: E402
 import review_language  # noqa: E402
+import score_language  # noqa: E402
 import target_comments  # noqa: E402
 import workbooks  # noqa: E402
 
@@ -82,6 +83,12 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(openrouter.run_name("openai/gpt-6-luna", "high", "benchmark"), "openai_gpt-6-luna__reasoning-high__benchmark")
         self.assertEqual(openrouter.run_name("a/b"), "a_b")
 
+    def test_a_run_is_named_after_the_wording_of_its_prompt(self):
+        mark = review_language.prompt_mark("Say whether it is English.")
+        self.assertRegex(mark, r"^prompt-[0-9a-f]{8}$")
+        self.assertEqual(mark, review_language.prompt_mark("Say whether it is English."))
+        self.assertNotEqual(mark, review_language.prompt_mark("Say whether it is English. The sentence with OP decides."))
+
 
 class BenchmarkTests(unittest.TestCase):
     def tables(self, folder: Path) -> tuple[str, str, str]:
@@ -129,6 +136,46 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(task["items"], [{"id": "L0001", "meta": "r/de · 2019-01", "link": "https://www.reddit.com/r/de/comments/xyz/_/abc/",
                                           "panes": [{"title": "The comment", "text": "Ja & nein", "role": "target"}]}])
         self.assertNotIn("both", json.dumps(task))  # the part of the sample is not shown
+
+
+class ScoreTests(unittest.TestCase):
+    SAMPLE = [{"item": "L1", "stratum": "both", "id": "t1_a"}, {"item": "L2", "stratum": "both", "id": "t1_b"},
+              {"item": "L3", "stratum": "both", "id": "t1_c"}, {"item": "L4", "stratum": "both", "id": "t1_d"},
+              {"item": "L5", "stratum": "one", "id": "t1_e"}, {"item": "L6", "stratum": "rest", "id": "t1_f"},
+              {"item": "L7", "stratum": "rest", "id": "t1_g"}]
+    LABELS = {"L1": "not_english", "L2": "not_english", "L3": "english", "L4": "english", "L5": "english", "L6": "not_english", "L7": "english"}
+    SAID = {"t1_a": "not_english", "t1_b": "english", "t1_c": "not_english", "t1_d": "english", "t1_e": "unclear", "t1_f": "not_english", "t1_g": "english"}
+
+    def test_counts_per_part(self):
+        counts = score_language.count(self.SAMPLE, self.LABELS, self.SAID)
+        self.assertEqual(counts["both"], {"comments": 4, "not English (author)": 2, "taken out rightly": 1, "taken out wrongly": 1,
+                                          "left in wrongly": 1, "not English (model)": 2})
+        self.assertEqual(counts["one"]["taken out wrongly"], 0)  # unclear takes nothing out
+        # nobody reads a comment that the detectors let pass: what the model would say does not help it
+        self.assertEqual(counts["rest"], {"comments": 2, "not English (author)": 1, "taken out rightly": 0, "taken out wrongly": 0,
+                                          "left in wrongly": 1, "not English (model)": 1})
+        self.assertEqual(counts["near"]["comments"], 0)
+
+    def test_weighting_by_the_size_of_the_parts(self):
+        counts = score_language.count(self.SAMPLE, self.LABELS, self.SAID)
+        sizes = {"both": 400, "one": 100, "near": 50, "rest": 1000}
+        self.assertEqual(score_language.weighted(counts, sizes, "not English (author)"), 400 * 2 / 4 + 1000 * 1 / 2)
+        self.assertEqual(score_language.weighted(counts, sizes, "left in wrongly"), 400 * 1 / 4 + 1000 * 1 / 2)
+        self.assertEqual(len(score_language.report(counts, sizes)[0].split("\t")), 2 + len(score_language.COUNTS))
+
+    def test_margin_when_nothing_is_found(self):
+        self.assertAlmostEqual(score_language.margin(0, 50), 1 - 0.05 ** (1 / 50))
+        self.assertLess(score_language.margin(0, 5000), 0.001)
+        self.assertIsNone(score_language.margin(1, 50))
+        self.assertIsNone(score_language.margin(0, 0))
+
+    def test_labels_and_verdicts(self):
+        with tempfile.TemporaryDirectory() as name:
+            path = Path(name) / "labels.tsv"
+            path.write_text("item\tlanguage\tnote\nL1\tenglish\t\nL2\t\tonly a note\nL3\tnot_english\tPortuguese\n")
+            self.assertEqual(score_language.read_labels(path), {"L1": "english", "L3": "not_english"})
+        self.assertEqual(score_language.verdicts({"t1_a": {"parsed": {"verdict": "english"}}, "t1_b": {"parsed": None}, "t1_c": {}}),
+                         {"t1_a": "english", "t1_b": "unread", "t1_c": "unread"})
 
 
 if __name__ == "__main__":
