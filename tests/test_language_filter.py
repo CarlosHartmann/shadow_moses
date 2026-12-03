@@ -2,6 +2,7 @@
 
 They need no data, no detector and no model."""
 
+import json
 import sys
 import tempfile
 import unittest
@@ -10,13 +11,13 @@ from pathlib import Path
 import duckdb
 import pyarrow as pa
 import pyarrow.parquet as pq
-from openpyxl import load_workbook
 
 MAIN = Path(__file__).resolve().parents[1] / "0-assets" / "main_study"
 sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
 
 sys.path.insert(0, str(step_dir("15")))
+import annotate_language  # noqa: E402
 import detect_language  # noqa: E402
 import language_benchmark  # noqa: E402
 import openrouter  # noqa: E402
@@ -113,21 +114,12 @@ class BenchmarkTests(unittest.TestCase):
             again = language_benchmark.draw(con, texts, {"both": 5, "one": 10, "near": 2, "rest": 4})  # a larger draw holds the smaller one
             self.assertTrue({item["id"] for item in items} <= {item["id"] for item in again})
 
-    def test_rows_show_no_answer(self):
-        item = {"item": "L0001", "id": "t1_abc", "link_id": "t3_xyz", "subreddit": "de", "month": "2019-01", "body": "Ja &amp; nein", "stratum": "both",
-                "fasttext": "de", "lingua": "de"}
-        self.assertEqual(language_benchmark.rows([item]), [["L0001", "de", "2019-01", "https://www.reddit.com/r/de/comments/xyz/_/abc/", "Ja & nein", None, None]])
-
-    def test_a_workbook_without_discussions(self):
-        with tempfile.TemporaryDirectory() as name:
-            path, guide = Path(name) / "book.xlsx", Path(name) / "guide.txt"
-            guide.write_text("first line\nsecond line\n")
-            count = workbooks.save(path, "comments", language_benchmark.HEADERS, [["L0001", "de", "2019-01", "link", "text", None, None]], 2, None, guide,
-                                   {"G": language_benchmark.LANGUAGES}, {"A": 6}, "F")
-            book = load_workbook(path)
-            self.assertEqual((count, book.sheetnames), (1, ["comments", "guide"]))
-            self.assertEqual(str(book["comments"].data_validations.dataValidation[0].sqref), "G2")
-            self.assertEqual(book["guide"]["A2"].value, "second line")
+    def test_the_page_shows_only_the_comment(self):
+        task = annotate_language.task([{"item": "L0001", "id": "t1_abc", "link_id": "t3_xyz", "subreddit": "de", "month": "2019-01", "body": "Ja &amp; nein",
+                                        "stratum": "both", "fasttext": "de", "lingua": "de"}])
+        self.assertEqual(task["items"], [{"id": "L0001", "meta": "r/de · 2019-01", "link": "https://www.reddit.com/r/de/comments/xyz/_/abc/",
+                                          "panes": [{"title": "The comment", "text": "Ja & nein", "role": "target"}]}])
+        self.assertNotIn("both", json.dumps(task))  # the part of the sample is not shown
 
 
 if __name__ == "__main__":

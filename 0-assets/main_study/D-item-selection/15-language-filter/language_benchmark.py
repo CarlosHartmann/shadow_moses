@@ -15,24 +15,21 @@ extended; the rows of the workbook are in the order of a second hash, md5("rows:
 so that a part cannot be told from the place of a row. How many comments each part has in the material is written to
 benchmark_strata.tsv; with it, figures from the sample can be weighted back to the material.
 
-The workbook is blind: it shows neither the part a comment was drawn from nor what a detector or a
-language model said.
+The author labels the sample on a page (annotate_language.py), which shows neither the part a
+comment was drawn from nor what a detector or a language model said. Until 2026-12-03 this script
+also wrote a workbook for that (annotation/language_benchmark.xlsx); the author's labels were
+carried over to the page's file and the workbook was removed.
 
 Writes
-- annotation/language_benchmark.xlsx. Sheet "comments": one row per comment, with the subreddit,
-  the month, a link, the comment, and two columns for the author: the language (LANGUAGES; the cell
-  offers them as a list) and a note. Sheet "guide": guide.txt.
 - data/benchmark/items.parquet (gitignored): item (L0001 ...), stratum, id, link_id, subreddit,
-  month, the detectors' answers, body.
+  month, the detectors' answers, body;
 - benchmark_strata.tsv: per part, the comments in the material and in the sample.
 
-An existing workbook is kept unless --force is given, and is never written while Excel has it open.
 Run: poetry run python 0-assets/main_study/D-item-selection/15-language-filter/language_benchmark.py
 """
 
 from __future__ import annotations
 
-import argparse
 import hashlib
 import sys
 from pathlib import Path
@@ -45,7 +42,7 @@ HERE = Path(__file__).resolve().parent
 MAIN = HERE.parents[1]
 sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
-from workbooks import clean, number, save, writable  # noqa: E402
+from workbooks import number  # noqa: E402
 
 WORK = step_dir("13") / "work"
 PASSED = step_dir("14") / "data" / "comments.parquet"  # the comments that passed the screen of step 14
@@ -53,7 +50,6 @@ SEED = "language-2026-12-01:"
 STRATA = {"both": 100, "one": 100, "near": 50, "rest": 50}
 NEAR_SHARE, NEAR_COMMENTS = 0.2, 25
 LANGUAGES = ("english", "not_english", "unclear")
-HEADERS = ["row", "item", "subreddit", "month", "link", "comment", "language", "note"]
 STRATUM = """CASE WHEN fasttext <> 'en' AND lingua <> 'en' THEN 'both' WHEN fasttext <> 'en' OR lingua <> 'en' THEN 'one'
                   WHEN subreddit IN (SELECT subreddit FROM near) THEN 'near' ELSE 'rest' END"""
 
@@ -79,18 +75,7 @@ def draw(con: duckdb.DuckDBPyConnection, texts: str, sizes: dict[str, int] = STR
     return [{"item": f"L{place:04d}", **dict(zip(names, row)), "body": bodies[number(row[1])]} for place, row in enumerate(picked, start=1)]
 
 
-def rows(items: list[dict]) -> list[list]:
-    return [[item["item"], item["subreddit"], item["month"],
-             f"https://www.reddit.com/r/{item['subreddit']}/comments/{item['link_id'][3:]}/_/{item['id'][3:]}/", clean(item["body"]), None, None]
-            for item in items]
-
-
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--force", action="store_true", help="overwrite an existing workbook")
-    args = parser.parse_args()
-    path = HERE / "annotation" / "language_benchmark.xlsx"
-    may_write = writable(path, args.force)
     con = duckdb.connect()
     strata(con, str(HERE / "data" / "language.parquet"), str(PASSED))
     items = draw(con, str(WORK / "texts" / "RC" / "*.parquet"))
@@ -102,11 +87,6 @@ def main() -> None:
     lines.append(f"subreddits of the part 'near'\t{con.execute('SELECT count(*) FROM near').fetchone()[0]}\t")
     (HERE / "benchmark_strata.tsv").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
-    if may_write:
-        count = save(path, "comments", HEADERS, rows(items), 2, None, HERE / "guide.txt", {"G": LANGUAGES},
-                     {"A": 6, "B": 8, "C": 20, "D": 9, "E": 12, "F": 110, "G": 14, "H": 40}, "FH")
-        print(f"{path}: {count} rows")
-
 
 if __name__ == "__main__":
     main()

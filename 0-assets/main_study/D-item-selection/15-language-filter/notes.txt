@@ -4,7 +4,7 @@ Purpose
 Comments that are not in English are not part of the study. This step takes them out before the steps that read the comments (16, the meaning of "OP"; 17, what could be known about OP; 18, the anaphora). It is the last step that takes whole comments out, and so the one that says which comments those steps work on: the target comments.
 1. It starts from the comments with "OP" that passed the screen of step 14 (../14-moderation-filter/data/comments.parquet).
 2. Two language detectors name the comments that may not be English (detect_language.py).
-3. A benchmark: a sample in which the author says whether a comment is in English (language_benchmark.py, annotation/language_benchmark.xlsx).
+3. A benchmark: a sample in which the author says whether a comment is in English (language_benchmark.py draws it, annotate_language.py shows it; annotation/language_labels.tsv).
 4. A language model looks through the named comments and decides (review_language.py). Tried on the benchmark sample; not run over the material.
 5. The target comments: what is left, with the numbers per group and month (target_comments.py).
 
@@ -38,12 +38,13 @@ What the detectors say (detect_language.py; summary_language.txt; run of 2026-12
 - Where both give the same language other than English: Portuguese 4,387, German 4,087, Spanish 2,402, French 1,756, Dutch 1,064, Italian 1,039, Swedish 1,033, Danish 788, Romanian 723, Tagalog 450.
 - data/language.parquet has, per comment: id, letters (in the cleaned text), fasttext and fasttext_score, lingua and lingua_score (the first language of each and its confidence), nominated.
 
-The benchmark (language_benchmark.py; guide.txt; annotation/language_benchmark.xlsx; benchmark_strata.tsv)
+The benchmark (language_benchmark.py; annotate_language.py; guide.txt; annotation/language_labels.tsv; benchmark_strata.tsv)
 - 300 comments from four parts of the material, all of them comments that passed the screen of step 14 (the sample was drawn again on 2026-12-02, when the screen had ended; 2 of the 300 comments changed): 100 of the 28,332 on which both detectors give another language than English ("both"); 100 of the 59,829 on which exactly one does ("one"); 50 of the 2,003 that both call English in one of the 74 subreddits where the detectors agree on another language for at least a fifth of at least 25 comments ("near", the places where a missed comment is most likely); 50 of the other 3,204,326 with letters ("rest").
-- Within a part the comments are the first in the order of md5("language-2026-12-01:" + comment id); the rows of the workbook are in the order of a second hash, so that the place of a row does not tell its part. With the sizes of the parts (benchmark_strata.tsv), figures from the sample can be weighted back to the material.
-- Per row: the subreddit, the month, a link, the comment, and two columns for the author: the language (english, not_english, unclear) and a note. The workbook is blind: it shows neither the part nor what a detector or a model said. language_benchmark.py keeps an existing workbook unless --force is given.
+- Within a part the comments are the first in the order of md5("language-2026-12-01:" + comment id); the items are in the order of a second hash, so that the place of a comment in the sample does not tell its part. With the sizes of the parts (benchmark_strata.tsv), figures from the sample can be weighted back to the material.
+- Per comment the author sees the subreddit, the month, a link and the comment, and gives the language (english, not_english, unclear) and, if there is something to say, a note. Neither the part nor what a detector or a model said is shown.
 - What the sample can and cannot show. It shows how many of the nominated comments are really not English, and whether the language model tells them apart as the author does. It cannot show how many comments the detectors miss: 50 of 3.25 million is too few. For that the language model was run over 5,000 comments that the detectors let pass (below); whatever it names there is for the author to look at.
-- The author's labels have not been entered yet (2026-12-02). Nothing is scored against the workbook yet.
+- Since 2026-12-03 the author labels on a page in the browser (annotate_language.py; ../../shared/annotate.py), one comment per screen, every click saved in annotation/language_labels.tsv (language, note). The page shows neither the part nor any answer. language_benchmark.py draws the sample.
+- The author labelled all 300 comments on 2026-12-03, still in the workbook that existed before the page (english 224, not_english 75, unclear 1). The labels were carried over to annotation/language_labels.tsv, read back and compared, and the workbook and the code that wrote it were then removed. Nothing is scored against the labels yet.
 
 The language model, as tried so far (review_language.py; prompts/language.txt; data/review/)
 - These figures compare models with each other and say what they cost. They are not a measure of how right a model is; that needs the author's labels.
@@ -62,16 +63,17 @@ The target comments (target_comments.py; summary.txt, comments_per_group_month.t
 - These are the counts before the "OP" that do not mean the original poster are taken out (step 16).
 
 What comes next
-- The author labels the workbook. Then the detectors and the models are measured against the labels, part by part, and weighted to the material: how many comments that are not English there are, how many of them the step takes out, and how many English comments it would take out wrongly.
+- The author's labels are there (2026-12-03). Next the detectors and the models are measured against them, part by part, and weighted to the material: how many comments that are not English there are, how many of them the step takes out, and how many English comments it would take out wrongly.
 - The run of the language model over the nominated comments (review_language.py ask --nominated, then list RUN, then target_comments.py) needs the author's word. It can be stopped and taken up again, and --budget stops it.
 - If the annotation is done with the author's Claude subscription instead of through OpenRouter (../../G-Visualization/notes.txt), this step is the cheapest place to try how that works: the comments are short and the question is simple.
 
 Files and scripts (run from the repository root with poetry run python 0-assets/main_study/D-item-selection/15-language-filter/SCRIPT)
 1. detect_language.py (about 25 minutes): data/language.parquet, summary_language.txt. Reads ../14-moderation-filter/data/comments_with_op.parquet and the texts of step 13.
-2. language_benchmark.py [--force] (only comments that passed the screen of step 14): annotation/language_benchmark.xlsx, data/benchmark/items.parquet, benchmark_strata.tsv.
+2. annotate_language.py [--port N] [--no-browser]: the page for the author; writes annotation/language_labels.tsv.
+2b. language_benchmark.py (only comments that passed the screen of step 14): data/benchmark/items.parquet, benchmark_strata.tsv.
 3. review_language.py ask --benchmark | --passed N | --nominated --model MODEL [--reasoning none|low|...] [--budget DOLLARS] [--workers N]: data/review/RUN/ID.json. Needs OPENROUTER_SHADOWMOSES_KEY; costs money. review_language.py list RUN: data/not_english.parquet.
 4. target_comments.py (reads ../14-moderation-filter/data/comments.parquet): data/target_comments.parquet, comments_per_group_month.tsv, summary.txt. Run it again whenever data/not_english.parquet has changed.
-- guide.txt: what the author reads in the workbook. prompts/language.txt: what the language model is told.
-- ../../shared/workbooks.py writes the workbook; ../../shared/openrouter.py asks the model and keeps the answers.
+- guide.txt: what the author reads on the page. prompts/language.txt: what the language model is told.
+- ../../shared/annotate.py is the page; ../../shared/openrouter.py asks the model and keeps the answers.
 - Tests: tests/test_language_filter.py (what a detector reads, the nomination, the dropping of listed comments, the reading of answers, the parts and the draw of the benchmark, the workbook). No test runs a detector or a model, or the queries of comments_with_op.py.
 - data/ is gitignored. Tracked: the scripts, guide.txt, prompts/, annotation/, and the outputs comments_per_group_month.tsv, summary.txt, summary_language.txt, benchmark_strata.tsv.

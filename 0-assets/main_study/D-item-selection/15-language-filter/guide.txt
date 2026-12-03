@@ -1,14 +1,15 @@
 Is the comment written in English?
 
-Comments that are not in English are not part of the study. A program names the comments that may not be English, and a language model looks through them. This workbook is to see how well that works, measured against your judgment.
+Comments that are not in English are not part of the study. A program names the comments that may not be English, and a language model looks through them. This sample is to see how well that works, measured against your judgment.
 
-Each row of the sheet "comments" is one comment. Choose in the column "language":
+Each screen is one comment. Choose its language:
 - english: the writer's own text is wholly or mainly English. Also if it has single words, names, titles or a quoted passage in another language; if it is very short, slangy or misspelled; and if nothing in it is language at all (only a link, a number, symbols).
 - not_english: the writer's own text is wholly or mainly in another language. What the writer only quotes does not count.
 - unclear: you cannot tell.
 A comment that mixes English with another language is english if most of what the writer says is in English.
 
 How to work
-- The rows are in a random order, and the sample is drawn so that comments which may not be English are far more frequent in it than in the material. So the share of not_english rows here says nothing about the material; that is worked out afterwards from how the rows were drawn.
-- The column "note" is for anything worth knowing, for instance a case that these descriptions do not settle or settle wrongly. Your reading is the standard. The descriptions are a first wording by Claude; where you would decide differently, do so and say it in the note.
-- The workbook shows nobody else's answers: neither what the program said nor what the language model said.
+- Click a button or press the key shown on it; the arrow keys go to the next and the previous comment, n to the first without a label. Every click is saved at once (annotation/language_labels.tsv); there is nothing to save or to close.
+- The comments are in a random order, and the sample is drawn so that comments which may not be English are far more frequent in it than in the material. So the share of not_english here says nothing about the material; that is worked out afterwards from how the sample was drawn.
+- The note is for anything worth knowing, for instance a case that these descriptions do not settle or settle wrongly. Your reading is the standard. The descriptions are a first wording by Claude; where you would decide differently, do so and say it in the note.
+- The page shows nobody else's answers: neither what the program said nor what the language model said.
