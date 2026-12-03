@@ -114,6 +114,15 @@ class BenchmarkTests(unittest.TestCase):
             again = language_benchmark.draw(con, texts, {"both": 5, "one": 10, "near": 2, "rest": 4})  # a larger draw holds the smaller one
             self.assertTrue({item["id"] for item in items} <= {item["id"] for item in again})
 
+    def test_the_sample_is_kept_on_record(self):
+        item = {"item": "L0001", "stratum": "both", "id": "t1_abc", "link_id": "t3_xyz", "subreddit": "de", "month": "2019-01", "letters": 12,
+                "fasttext": "de", "fasttext_score": 0.5, "lingua": "de", "lingua_score": 0.25, "body": "not kept in the key"}
+        with tempfile.TemporaryDirectory() as name:
+            path = Path(name) / "sample.tsv"
+            language_benchmark.write_key(path, [item])
+            self.assertEqual(path.read_text().splitlines()[0].split("\t"), list(language_benchmark.KEY_COLUMNS))
+            self.assertEqual(language_benchmark.read_key(path), [{k: v for k, v in item.items() if k != "body"}])
+
     def test_the_page_shows_only_the_comment(self):
         task = annotate_language.task([{"item": "L0001", "id": "t1_abc", "link_id": "t3_xyz", "subreddit": "de", "month": "2019-01", "body": "Ja &amp; nein",
                                         "stratum": "both", "fasttext": "de", "lingua": "de"}])

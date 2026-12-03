@@ -6,7 +6,7 @@ Each screen is one comment. Choose its language:
 - english: the writer's own text is wholly or mainly English. Also if it has single words, names, titles or a quoted passage in another language; if it is very short, slangy or misspelled; and if nothing in it is language at all (only a link, a number, symbols).
 - not_english: the writer's own text is wholly or mainly in another language. What the writer only quotes does not count.
 - unclear: you cannot tell.
-A comment that mixes English with another language is english if most of what the writer says is in English.
+A comment that mixes English with another language is english if most of what the writer says is in English. If English and the other language have about the same share, the sentence with "OP" decides: the comment is English if that sentence is English. (If several sentences in different languages have an "OP", only the English one is of use to the study, and the comment is English.)
 
 How to work
 - Click a button or press the key shown on it; the arrow keys go to the next and the previous comment, n to the first without a label. Every click is saved at once (annotation/language_labels.tsv); there is nothing to save or to close.
