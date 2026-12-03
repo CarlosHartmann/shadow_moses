@@ -7,6 +7,7 @@ Decisions that this step follows (the author, 2026-12-01; ../../decisions_taken.
 - The knowledge about OP is a filter or grouping of its own, on what was there to be seen: the post, the author's flair, and the author's comments that precede the studied comment in time. The commenter is assumed to have read them.
 - The main goal is the contexts in which the gender is fully unknown. Contexts in which it is known, and contexts with weak signs only, are of interest but come later, if at all.
 - Whatever decides this for the material is developed and measured against the author's own annotation of a random sample.
+- Gendered signals in user names are catalogued and go into the analysis (2026-12-03): a paper on singular "they" claims without evidence that they do not count for young speakers, and this dataset can test that. See "User names" below.
 - Comments that are not in English are disregarded (2026-12-01): they are marked in step 16's workbook, or here by "not English" in the note, and count towards no figure.
 
 Choices made in building the step (by Claude, without the author; each can be changed)
@@ -19,7 +20,17 @@ The benchmark (knowledge_benchmark.py; guide.txt; annotation/op_knowledge_benchm
 - Per row: the subreddit, the month, a link, the post as the rendered discussion shows it (author with flair, time, title, content or link), the earlier comments of the post's author, the comment, and three columns for the author: the gender to be seen (a list of the five), the sign if it is unclear (a list of the seven), a note.
 - Of the 213 comments, 100 have at least one earlier comment of the post's author in the discussion, 77 have none, and for 36 the post's author is deleted, so that their comments cannot be told from those of others.
 - The workbook is blind: it shows no answer of a rule, a model or an earlier annotation. The script keeps an existing workbook unless --force is given.
-- The author's labels have not been entered yet (2026-12-02). When the sample of step 16 is labelled further, or a comment is cleared by the screen, the workbook does not grow by itself: the script keeps an existing workbook, so further rows have to be added to it by hand or in a second workbook.
+- Since 2026-12-03 the author labels on a page in the browser and not in the workbook (annotate_knowledge.py; ../../shared/annotate.py): the workbook was hard to read, since a row holds a post, the comments before and the comment in three narrow cells. The page shows one comment per screen with the same texts, buttons for the labels and keys for them, and saves every click in annotation/op_knowledge_labels.tsv (gender, sign, username, note; one line per labelled comment).
+- The page shows 217 comments: the 213 of the workbook and the 4 that the screen cleared later. More appear by themselves when step 16 is labelled further.
+- The 8 labels that the author had entered in the workbook were carried over on 2026-12-03 (B0002 to B0010). In one of them (B0005) the workbook had the sign "username" without a gender; Claude set the user name to male there (u/HiMyNameJeff11).
+- The workbook (annotation/op_knowledge_benchmark.xlsx) and the code that wrote it were removed on 2026-12-03, with the author's word, after its labels were in the page's file. The texts of the page come from knowledge_benchmark.py (rows, post_part, earlier).
+
+User names (2026-12-03; nothing of this is built)
+- What the hypothesis needs, as Claude sees it; the author has only decided that the signals are catalogued and analysed:
+  - which gender a user name suggests, not only that it suggests one. The sign therefore has two values since 2026-12-03, "username: male" and "username: female", in place of "username"; the workbook, which the author had begun, was changed in place (the list of the column and the sheet "guide"; no label was touched);
+  - the user name of every post author, whatever else is known. In the labels of this step a user name is given as the sign only if no sign before it in the order applies (deleted, partner, others) and no gender is stated. For the analysis the user name has to be on record also then: to compare contexts in which it is the only cue with contexts in which it agrees or disagrees with what is stated. In the workbook the author notes a gendered user name in every row where there is one.
+  - A user name belongs to the post's author and does not change with the comment, so the catalogue can be made once per post author and not per comment: a list of names and gendered words to find candidates, a language model or the author to decide, measured against the author's notes in this workbook and, if they are too few, against a sample of user names labelled by the author.
+- The subreddit as a sign was worded too widely at first ("men are asked, women discuss"). In a subreddit where one gender is asked (AskMen, AskWomen) anybody posts, often somebody of the other gender; it is no sign. The sign is for communities of and for one gender. The author's point on B0002 (r/TheRedPill): even there a poster of the other gender occurs, so it is a weak sign and never more.
 
 What is known so far (from the pilot of 2026-11-30, measured against a reference that Claude made and the author has not checked)
 - Of 640 comments the reference called the gender stated in 135 (male 73, female 61, other 1), unknown in 249 and unclear in 256: a user name 86, deleted or removed content 73, the gender of a partner 32, an image or link 30, earlier comments of others 18, the subreddit 11, other 6.
@@ -28,6 +39,7 @@ What is known so far (from the pilot of 2026-11-30, measured against a reference
 - Not tried: deciding per post instead of per comment (the earliest time at which the gender is stated, compared with the time of each comment), which would cost one reading per discussion; rules like those of step 11 applied to the post and the author's comments.
 
 Files and scripts (run from the repository root with poetry run python 0-assets/main_study/D-item-selection/17-op-knowledge/SCRIPT)
-1. knowledge_benchmark.py [--force]: annotation/op_knowledge_benchmark.xlsx. Reads ../16-op-meaning/data/benchmark/items.parquet (benchmark_sample.py of step 16 writes it) and the texts and discussions of step 13.
+1. annotate_knowledge.py [--port N] [--no-browser]: the page for the author; writes annotation/op_knowledge_labels.tsv. It runs until it is stopped (Ctrl+C); every label is saved when it is given.
+- knowledge_benchmark.py is a module: the texts that the page shows per comment. Reads ../16-op-meaning/data/benchmark/items.parquet (benchmark_sample.py of step 16 writes it) and the texts and discussions of step 13.
 - guide.txt: the labels, as the author reads them in the workbook.
-- Tests: tests/test_op_knowledge.py (the post of a rendered discussion; the earlier comments of the post's author). No test covers the queries.
+- Tests: tests/test_annotate.py (the page: the file of the labels, saving through the page, the items of this step); tests/test_op_knowledge.py (the post of a rendered discussion; the earlier comments of the post's author). No test covers the queries.

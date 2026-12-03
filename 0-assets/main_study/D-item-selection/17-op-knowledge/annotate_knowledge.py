@@ -1,0 +1,100 @@
+"""Step 17, part 2: the page on which the author says what a commenter could know about OP's gender.
+
+One comment per screen (../../shared/annotate.py): the post as step 13 rendered it, the comments of
+the post's author that are earlier than the comment, the comment itself, and the whole discussion
+on demand. The author clicks the gender that was there to be seen, the sign if it is unclear, and
+whether the user name of the post's author has a gendered name or word; every click is saved at
+once. The page shows no answer of anybody else.
+
+The comments: those that the author labelled in step 16 and in which by those labels an "OP" means
+the original poster (../16-op-meaning/benchmark_labels.py), that are in English and that passed
+the screen of step 14, in the order of step 16's sample. When step 16 is labelled further, more
+comments appear here by themselves.
+
+What is stored, in annotation/op_knowledge_labels.tsv (one line per comment that has a label):
+- gender: male, female, other, unknown, unclear (GENDERS);
+- sign, only if the gender is unclear: deleted, partner, others, username, subreddit, media, other;
+- username: male or female if the user name of the post's author has a gendered name or word,
+  whatever the gender and the sign are. It is asked for every comment because the study looks at
+  user names by themselves (../../decisions_taken.txt, 2026-12-03). Choosing the sign "username"
+  on the page sets it in the same click;
+- note.
+
+Run: poetry run python 0-assets/main_study/D-item-selection/17-op-knowledge/annotate_knowledge.py
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+import duckdb
+import pyarrow.parquet as pq
+
+HERE = Path(__file__).resolve().parent
+MAIN = HERE.parents[1]
+sys.path.insert(0, str(MAIN / "shared"))
+import annotate  # noqa: E402
+from steps import step_dir  # noqa: E402
+
+sys.path[:0] = [str(HERE), str(step_dir("16"))]
+import benchmark_labels  # noqa: E402
+import knowledge_benchmark  # noqa: E402
+from knowledge_benchmark import GENDERS, PASSED, WORK  # noqa: E402
+
+LABELS = HERE / "annotation" / "op_knowledge_labels.tsv"
+SIGN_KEYS = {"deleted": "q", "partner": "w", "others": "e", "subreddit": "y", "media": "u", "other": "i"}
+FIELDS = [
+    {"name": "gender", "title": "Gender of the post's author that was there to be seen",
+     "options": [{"value": value, "key": str(place)} for place, value in enumerate(GENDERS, start=1)]},
+    {"name": "sign", "title": "If unclear: the sign (the first that applies, from left to right)", "only_if": {"gender": ["unclear"]},
+     "options": [{"value": "deleted", "key": "q"}, {"value": "partner", "key": "w"}, {"value": "others", "key": "e"},
+                 {"value": "username", "label": "username: male", "key": "r", "sets": {"username": "male"}},
+                 {"value": "username", "label": "username: female", "key": "t", "sets": {"username": "female"}},
+                 {"value": "subreddit", "key": "y"}, {"value": "media", "key": "u"}, {"value": "other", "key": "i"}]},
+    {"name": "username", "title": "User name of the post's author has a gendered name or word (whatever the label above)",
+     "options": [{"value": "male", "key": "z"}, {"value": "female", "key": "x"}]},
+    {"name": "note", "title": "Note", "text": True},
+]
+
+
+def author_of(post: str) -> str:
+    """The author of the post as the rendered post names them ("u/name (flair: ...)", or "[deleted]")."""
+    found = re.search(r"^Author: (.*)$", post, flags=re.M)
+    return found.group(1) if found else ""
+
+
+def entry(row: list, discussion: str, number: int) -> dict:
+    """One item of the page from a row of knowledge_benchmark.rows."""
+    item, subreddit, month, link, post, earlier, comment = row[:7]
+    return {"id": item, "meta": f"r/{subreddit} · {month} · post by {author_of(post) or 'unknown'}", "link": link,
+            "panes": [{"title": "The post", "text": post},
+                      {"title": "Comments of the post's author before the comment", "text": earlier},
+                      {"title": "The comment (what its writer could know is the question)", "text": comment, "role": "target"},
+                      {"title": f"The whole discussion (the comment is [{number}])", "text": discussion, "role": "folded"}]}
+
+
+def task() -> dict:
+    first = benchmark_labels.passing(benchmark_labels.read())
+    con = duckdb.connect()
+    screened = {row[0] for row in con.execute(f"SELECT id FROM read_parquet('{PASSED}')").fetchall()}
+    items = [item for item in pq.read_table(step_dir("16") / "data" / "benchmark" / "items.parquet").to_pylist()
+             if item["item"] in first and item["id"] in screened]
+    table = knowledge_benchmark.rows(con, items, str(WORK / "texts" / "RC" / "*.parquet"), str(WORK / "texts" / "RS" / "*.parquet"),
+                                     str(WORK / "discussions" / "part-*.parquet"))
+    return {"title": "Step 17: what could be known about OP", "guide": (HERE / "guide.txt").read_text(), "fields": FIELDS, "labels": str(LABELS),
+            "items": [entry(row, knowledge_benchmark.clean(item["text"]), item["number"]) for row, item in zip(table, items)]}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--port", type=int, default=annotate.PORT)
+    parser.add_argument("--no-browser", action="store_true", help="do not open the page; only print its address")
+    args = parser.parse_args()
+    annotate.serve(task(), args.port, not args.no_browser)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotation</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6a66; --line: #d9d7cf;
+    --accent: #1f5fae; --accent-ink: #ffffff; --target: #fff7dc; --target-line: #d9a400; --done: #2e7d4f; --warn: #b3261e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #191a1c; --panel: #232427; --ink: #ecebe6; --muted: #a09f99; --line: #3a3b3f;
+            --accent: #7fb0ee; --accent-ink: #10203a; --target: #33301f; --target-line: #c9a227; --done: #74c493; --warn: #f2998f; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 16px;
+           background: var(--panel); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  #where { font-variant-numeric: tabular-nums; font-weight: 600; }
+  #meta, #progress, #saved { color: var(--muted); }
+  #saved.ok { color: var(--done); } #saved.bad { color: var(--warn); font-weight: 600; }
+  .spacer { flex: 1; }
+  button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 11px; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: 0.4; cursor: default; }
+  button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  kbd { font: 11px ui-monospace, Menlo, monospace; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; margin-left: 6px; }
+  button.on kbd { color: var(--accent-ink); border-color: var(--accent-ink); }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 16px; align-items: start; }
+  @media (max-width: 1000px) { main { grid-template-columns: minmax(0, 1fr); } }
+  section, details.pane { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; margin: 0 0 14px; }
+  section h2, details.pane summary { margin: 0; padding: 8px 14px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
+                                     border-bottom: 1px solid var(--line); font-weight: 600; }
+  details.pane summary { cursor: pointer; } details.pane:not([open]) summary { border-bottom: 0; }
+  .text { padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 46vh; overflow: auto; }
+  section.target { background: var(--target); border-color: var(--target-line); }
+  section.target .text { max-height: 38vh; font-size: 16px; }
+  #right { position: sticky; top: 58px; }
+  .field { padding: 10px 14px; border-top: 1px solid var(--line); }
+  .field:first-of-type { border-top: 0; }
+  .field h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+  .field.off h3 { color: var(--muted); }
+  .options { display: flex; flex-wrap: wrap; gap: 6px; }
+  textarea { width: 100%; min-height: 58px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; resize: vertical; }
+  #guide { display: none; margin: 16px; } #guide.show { display: block; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Annotation</h1>
+  <span id="where"></span><span id="meta"></span><a id="link" target="_blank" rel="noreferrer">on Reddit</a>
+  <span class="spacer"></span>
+  <span id="progress"></span><span id="saved"></span>
+  <button id="previous" title="previous item">&larr; previous <kbd>&larr;</kbd></button>
+  <button id="next" title="next item">next &rarr; <kbd>&rarr;</kbd></button>
+  <button id="open" title="the first item without a label">first unlabelled <kbd>n</kbd></button>
+  <button id="guide-toggle">guide <kbd>g</kbd></button>
+</header>
+<section id="guide"><h2>Guide</h2><div class="text" id="guide-text"></div></section>
+<main>
+  <div id="left"></div>
+  <div id="right"><div id="target"></div><section id="labels"><h2>Your labels</h2><div id="fields"></div></section></div>
+</main>
+<script>
+"use strict";
+let task = null, index = 0, timer = null;
+const byId = id => document.getElementById(id);
+const element = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = text; return node; };
+const item = () => task.items[index];
+const values = () => task.labels[item().id] || (task.labels[item().id] = Object.fromEntries(task.fields.map(field => [field.name, ""])));
+const allowed = field => Object.entries(field.only_if || {}).every(([other, list]) => list.includes(values()[other]));
+const labelled = entry => { const row = task.labels[entry.id]; return !!(row && row[task.fields[0].name]); };
+
+function pane(entry) {
+  if (entry.role === "folded") {
+    const box = element("details", "pane"); box.append(element("summary", "", entry.title), element("div", "text", entry.text)); return box;
+  }
+  const box = element("section", entry.role === "target" ? "target" : "");
+  box.append(element("h2", "", entry.title), element("div", "text", entry.text)); return box;
+}
+
+function show() {
+  const current = item();
+  byId("where").textContent = `${current.id} · ${index + 1} of ${task.items.length}`;
+  byId("meta").textContent = current.meta || "";
+  byId("link").style.display = current.link ? "" : "none"; byId("link").href = current.link || "#";
+  byId("left").replaceChildren(...current.panes.filter(entry => entry.role !== "target").map(pane));
+  byId("target").replaceChildren(...current.panes.filter(entry => entry.role === "target").map(pane));
+  byId("previous").disabled = index === 0; byId("next").disabled = index === task.items.length - 1;
+  try { localStorage.setItem("annotate:" + task.title, current.id); } catch (error) { /* no storage: start at the first unlabelled */ }
+  fields(); progress(); window.scrollTo(0, 0);
+}
+
+function fields() {
+  const row = values(), nodes = [];
+  for (const field of task.fields) {
+    const on = allowed(field), box = element("div", "field" + (on ? "" : " off"));
+    box.append(element("h3", "", field.title));
+    if (field.text) {
+      const area = element("textarea"); area.value = row[field.name]; area.disabled = !on;
+      area.addEventListener("input", () => { row[field.name] = area.value; clearTimeout(timer); timer = setTimeout(save, 600); });
+      area.addEventListener("blur", () => { clearTimeout(timer); save(); });
+      box.append(area);
+    } else {
+      const options = element("div", "options");
+      for (const option of field.options) {
+        const chosen = row[field.name] === option.value && Object.entries(option.sets || {}).every(([other, value]) => row[other] === value);
+        const button = element("button", chosen ? "on" : "", option.label || option.value);
+        if (option.key) button.append(element("kbd", "", option.key));
+        button.disabled = !on;
+        button.addEventListener("click", () => choose(field, option));
+        options.append(button);
+      }
+      box.append(options);
+    }
+    nodes.push(box);
+  }
+  byId("fields").replaceChildren(...nodes);
+}
+
+function choose(field, option) {
+  if (!allowed(field)) return;
+  const row = values();
+  const chosen = row[field.name] === option.value && Object.entries(option.sets || {}).every(([other, value]) => row[other] === value);
+  row[field.name] = chosen ? "" : option.value;                          // a second click takes the label back
+  for (const [other, value] of Object.entries(option.sets || {})) row[other] = chosen ? "" : value;
+  for (const other of task.fields) if (!allowed(other)) row[other.name] = "";
+  fields(); save();
+}
+
+async function save() {
+  const current = item().id, mark = byId("saved");
+  try {
+    const response = await fetch("/api/label", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ item: current, values: task.labels[current] }) });
+    const answer = await response.json();
+    if (!response.ok) throw new Error(answer.error || response.status);
+    mark.className = "ok"; mark.textContent = "saved";
+  } catch (error) {
+    mark.className = "bad"; mark.textContent = "NOT SAVED: " + error.message + " (is the script still running?)";
+  }
+  progress();
+}
+
+function progress() { byId("progress").textContent = `${task.items.filter(labelled).length} of ${task.items.length} labelled`; }
+function go(position) { if (position >= 0 && position < task.items.length) { index = position; show(); } }
+function firstOpen() { const position = task.items.findIndex(entry => !labelled(entry)); go(position < 0 ? task.items.length - 1 : position); }
+
+document.addEventListener("keydown", event => {
+  if (!task || event.metaKey || event.ctrlKey || event.altKey) return;
+  if (event.target.tagName === "TEXTAREA") { if (event.key === "Escape") event.target.blur(); return; }
+  if (event.key === "ArrowRight") return go(index + 1);
+  if (event.key === "ArrowLeft") return go(index - 1);
+  if (event.key === "n") return firstOpen();
+  if (event.key === "g") return byId("guide").classList.toggle("show");
+  for (const field of task.fields) for (const option of field.options || []) if (option.key === event.key) return choose(field, option);
+});
+byId("previous").addEventListener("click", () => go(index - 1));
+byId("next").addEventListener("click", () => go(index + 1));
+byId("open").addEventListener("click", firstOpen);
+byId("guide-toggle").addEventListener("click", () => byId("guide").classList.toggle("show"));
+
+fetch("/api/task").then(response => response.json()).then(loaded => {
+  task = loaded; document.title = task.title; byId("title").textContent = task.title; byId("guide-text").textContent = task.guide || "";
+  let start = -1;
+  try { start = task.items.findIndex(entry => entry.id === localStorage.getItem("annotate:" + task.title)); } catch (error) { start = -1; }
+  if (start >= 0) go(start); else firstOpen();
+});
+</script>
+</body>
+</html>
