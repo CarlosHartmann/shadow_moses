@@ -1,4 +1,4 @@
-Written 2026-12-01. State: the author has labelled the first 266 comments of the benchmark sample (317 "OP" tokens), and the labels have been checked and agreed (2026-12-02, below). The meaning of "OP" has not been decided for any comment of the material: no filter has been run, and nothing is scored against the benchmark yet.
+Written 2026-12-01. State: the author has labelled the first 266 comments of the benchmark sample (317 "OP" tokens), and the labels have been checked and agreed (2026-12-02, below). The meaning of "OP" has not been decided for any comment of the material: no filter has been run. A first trial of language models against the benchmark was made on 2026-12-03, and the author split the step into 16a and 16b (both below).
 
 Purpose
 The study is about the anaphora that commenters use for "OP" when "OP" stands for the original poster, the author of the post under which the comment stands. Step 1 took every comment with the word "OP" in capitals, whatever it means. This step is to take out the uses that do not mean the original poster ("overpowered", the original post as a text, the opening of an anime, another person who is called "OP"), so that the later steps (15, what the commenter could know about OP; 16, the anaphora) work only on comments in which there is an original-poster "OP" to refer back to.
@@ -61,8 +61,24 @@ What is known about ways to decide the meaning (from the pilot of step 18, 2026-
 - The part-of-speech filter of the preliminary study (keep a token that spaCy's en_core_web_trf tags as a noun or proper noun): 44 tokens taken out, 27 of them as in the reference; it loses 17 tokens that are the poster ("Thanks OP", "OP" at the start of a sentence).
 - Language models, asked about the meaning as the first of five questions, with the whole discussion: gpt-6-luna with high reasoning finds 83% of the tokens that are not the poster (89% with the revised guide) and is right in 98% (95%) of those it names; gpt-6.1-terra finds 94% at 96%. Not tested: a request that asks only for the meaning, or one that sends less than the whole discussion (the post's title, the comment above, the comment); both would cost a fraction.
 
+A first trial against the labels (2026-12-03)
+- What was read: the 258 labelled comments that are usable (of the 266, 3 are not in English, 4 are taken out by the screen of step 14, 1 was written as a moderator), with 304 tokens. By the author's labels 216 of the comments have a token that means the poster, 13 have none but one that means another person, 29 have neither.
+- Who read: Claude Haiku, Sonnet and Opus as Claude Code offered them on that day, as helpers of a Claude Code session on the author's subscription, each helper with 86 comments and the meanings of guide.txt, without the labels. Once with the comment alone, once with the subreddit, the title of the post and what the comment answers. Such a trial cannot be repeated by a script: the files that were read, the answers and the scoring are kept in data/trial_2026-12-03/ (gitignored).
+- Tokens with the author's label, and comments with a poster token that the reading would drop / comments without one that it would keep: Haiku, comment alone, 86.2%, 16 of 216 / 8 of 42; Haiku with title and parent 92.8%, 6 / 9; Sonnet, comment alone, 95.4%, 3 / 10; Sonnet with title and parent 96.1%, 6 / 6; Opus with title and parent 97.0%, 3 / 4.
+- Almost all that the better readings get wrong is "another person": of the author's 13 such tokens Sonnet finds 3 from the comment alone and 8 with title and parent, Opus 9. Who a comment's "OP" is, if not the poster, shows in the discussion.
+- Read as a first stage that drops only what the comment itself shows (neither the poster nor another person): Sonnet with the comment alone drops all 29 such comments, keeps all 13 with another person, and drops 1 of the 216 with the poster (B0179). Haiku drops 6 of the 216. The word rules of op_sense.py drop 16 of the 29 and none of the 216.
+- B0179 ("Maybe you just don't understand the OP? He's asking ...") is "post" for all five readings. The author keeps "poster" (the next sentence takes it up with a pronoun), finds the case arguable because of the article, and could allow both readings. B0254, where four of five readings say another person, is clearly the poster for the author. The labels stay as they are.
+- What a helper of a session uses: 586 to 884 tokens per comment for the reading of the comment alone or with title and parent, five to six times the text, because each helper carries the session's instructions and reads everything again at each of its turns. The whole trial took about 955,000 tokens.
+
+The design (the author, 2026-12-03)
+- A language model is not to decide two things at once, least of all two that hang together. The step is therefore split:
+  16a: from the comment alone, drop the comments whose "OP" is the adjective, the post or something else;
+  16b: with the discussion, decide for the rest whether the "OP" is the poster or another person.
+- What the first stage saves: by the labels it takes out 29 of 258 comments (11%); the word rules alone take out 16 (6%) and cost nothing.
+- 16a is done by the word rules alone (the author, 2026-12-03): a model that reads the comment for it would cost more than the discussions it saves from being read. 16b then decides the meaning of what is left, with the discussion.
+
 What comes next
-- The author labels the workbook. Then the rules, the part-of-speech filter and language models are run on the same 500 comments and measured against the labels: how many original-poster tokens a method loses, how many others it lets through, and what it costs for 3.3 million comments.
+- A proposal for 16a and 16b with what each costs over the 3.27 million comments, by the interface and by the subscription. The 234 comments of the sample that the author has not labelled are the reserve for a test of the method that is chosen.
 - The method is the author's to choose. Running it over the material needs the author's word and, if it is a language model, a budget: the key given on 2026-11-30 is for preliminary testing only.
 
 Files and scripts (run from the repository root with poetry run python 0-assets/main_study/D-item-selection/16-op-meaning/SCRIPT)
