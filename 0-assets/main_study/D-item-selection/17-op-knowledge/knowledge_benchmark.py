@@ -39,9 +39,11 @@ from steps import step_dir  # noqa: E402
 
 STEP16 = step_dir("16")
 sys.path.insert(0, str(STEP16))
+import benchmark_labels  # noqa: E402
 from benchmark_sample import WORK  # noqa: E402
 from workbooks import MAX_CELL, clean, number, save, writable  # noqa: E402
 
+PASSED = step_dir("14") / "data" / "comments.parquet"  # the comments that passed the screen of step 14
 GENDERS = ("male", "female", "other", "unknown", "unclear")
 SIGNS = ("partner", "username", "subreddit", "media", "deleted", "others", "other")
 DELETED = (None, "", "[deleted]")
@@ -98,7 +100,10 @@ def main() -> None:
     path = HERE / "annotation" / "op_knowledge_benchmark.xlsx"
     if not writable(path, args.force):
         return
-    items = pq.read_table(STEP16 / "data" / "benchmark" / "items.parquet").to_pylist()
+    first = benchmark_labels.passing(benchmark_labels.read())
+    screened = {row[0] for row in duckdb.connect().execute(f"SELECT id FROM read_parquet('{PASSED}')").fetchall()}
+    items = [item for item in pq.read_table(STEP16 / "data" / "benchmark" / "items.parquet").to_pylist()
+             if item["item"] in first and item["id"] in screened]
     table = rows(duckdb.connect(), items, str(WORK / "texts" / "RC" / "*.parquet"), str(WORK / "texts" / "RS" / "*.parquet"),
                  str(WORK / "discussions" / "part-*.parquet"))
     count = save(path, "comments", HEADERS, table, 3, [[item["item"], clean(item["text"]), item["number"]] for item in items],

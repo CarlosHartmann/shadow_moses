@@ -13,6 +13,7 @@ from steps import step_dir  # noqa: E402
 
 STEP = step_dir("16")
 sys.path.insert(0, str(STEP))
+import benchmark_labels  # noqa: E402
 import benchmark_sample  # noqa: E402
 import op_sense  # noqa: E402
 
@@ -80,6 +81,28 @@ class BenchmarkTests(unittest.TestCase):
 
     def test_clean(self):
         self.assertEqual(benchmark_sample.clean("a &gt; b\x0b"), "a > b")
+
+
+
+class LabelTests(unittest.TestCase):
+    def test_which_comments_go_on(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "book.xlsx"
+            items = [dict(BenchmarkTests.ITEM, item=name, tokens=tokens, body=" ".join(["OP"] * tokens))
+                     for name, tokens in (("B0001", 2), ("B0002", 1), ("B0003", 1), ("B0004", 2), ("B0005", 1))]
+            benchmark_sample.write(items, path)
+            book = load_workbook(path)
+            sheet = book["tokens"]
+            for row, (meaning, note) in enumerate((("overpowered", None), ("poster", None), ("post", None), ("other", "Not English, I think"),
+                                                   ("poster", None), (None, None), (None, None)), start=2):
+                sheet.cell(row, 10).value, sheet.cell(row, 11).value = meaning, note
+            book.save(path)
+            labels = benchmark_labels.read(path)
+            self.assertEqual(labels["B0001"], {"meanings": ["overpowered", "poster"], "not_english": False})
+            self.assertTrue(labels["B0003"]["not_english"])
+            # B0001: its second token is the first that means the poster. B0002 has no poster, B0003 is not English,
+            # B0004 is not labelled completely, B0005 not at all.
+            self.assertEqual(benchmark_labels.passing(labels), {"B0001": 2})
 
 
 if __name__ == "__main__":

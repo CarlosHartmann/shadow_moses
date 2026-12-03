@@ -2,10 +2,10 @@ Which words in the comment are anaphora for the original poster?
 
 The study counts the third-person anaphora for "OP" where "OP" means the original poster, the author of the post under which the comment stands. An anaphor counts only if it follows the first "OP" of the comment that means the original poster.
 
-Each row of the sheet "comments" is one comment. Rows in which no "OP" means the original poster (your labels of step 16) are left empty, and so are rows of comments that are not in English (marked in step 16; if you notice one only here, write "not English" in the column "note").
+Each row of the sheet "comments" is one comment. The workbook has only the comments that you labelled in step 16 and in which, by those labels, an "OP" means the original poster; comments that are not in English or that the screen of step 14 takes out are not in it. (If you notice a comment that is not in English only here, write "not English" in the column "note".)
 
 What is shown
-- The first "OP" of the comment is written as [[OP]]. Nothing before it counts.
+- The first "OP" of the comment that means the original poster, by your labels of step 16, is written as [[OP]]. Nothing before it counts.
 - After it, every word that can be an anaphor is numbered: [1:he], [2:OP], [3:their] ... Numbered are the forms of he, she and they, double forms ("he or she", "s/he"), every further "OP" (also "op"), and the user name of the post's author. The numbers only show where to look. They were put there by a pattern, not by a judgment: most numbered words refer to somebody else.
 
 Column "anaphora for the original poster"
@@ -21,13 +21,12 @@ What does not count:
 - an "OP" that means something else (your labels of step 16) and the anaphora for another person who is called "OP";
 - words in text that the writer of the comment only quotes: lines that begin with ">", or other people's words in quotation marks. They are another writer's anaphora and would be counted twice; this holds for a repeated "OP" in a quoted line as well.
 The first "OP" itself can stand in a quoted line: it still counts as the first "OP", and what follows it in the writer's own text counts.
-If the first "OP" of the comment does not mean the original poster and a later one does, the later one is the first: do not give its number, and give only numbers after it.
 
 Column "other expressions for the original poster"
 Type the other third-person expressions for the original poster that follow the first "OP", as they are written, in their order, separated by commas: this guy, the girl, dude, the poster, a first name, it. Leave the cell empty if there is none.
 
 How to work
-- The rows are the same comments, in the same order, as in the workbooks of steps 16 and 17 (the item numbers are the same). The rows are in a random order, so you can stop after any row.
+- The rows are in the order of the workbooks of steps 16 and 17, and the item numbers are the same. The rows are in a random order, so you can stop after any row.
 - A row counts as annotated when the column of the numbers is filled (with numbers or 0).
 - The column "note" is for anything worth knowing: a doubt, or a case that these descriptions do not settle or settle wrongly. Your reading is the standard.
 - The whole discussion is in the sheet "texts" under the same item.

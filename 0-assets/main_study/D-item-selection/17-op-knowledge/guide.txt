@@ -2,7 +2,7 @@ What could the writer of the comment know about the gender of the original poste
 
 The main question of the study is which anaphor a commenter chooses for "OP" when the gender of the original poster is unknown. So for every comment it has to be said what was there to be seen about the gender of the post's author before the comment was written. What the commenter assumes does not matter here (that is the anaphor, step 18); what matters is what was visible.
 
-Each row of the sheet "comments" is one comment. Rows in which no "OP" means the original poster (your labels of step 16) are left empty, and so are rows of comments that are not in English (marked in step 16; if you notice one only here, write "not English" in the column "note").
+Each row of the sheet "comments" is one comment. The workbook has only the comments that you labelled in step 16 and in which, by those labels, an "OP" means the original poster; comments that are not in English or that the screen of step 14 takes out are not in it. (If you notice a comment that is not in English only here, write "not English" in the column "note".)
 
 Use only what was visible before the comment was written:
 - the post: its title, its content, the flair and the user name of its author (column "the post");
@@ -24,7 +24,7 @@ Column "gender to be seen":
 - Do not guess from the topic or from stereotypes.
 
 How to work
-- The rows are the same comments, in the same order, as in the workbook of step 16 (the item numbers are the same). The rows are in a random order, so you can stop after any row.
+- The rows are in the order of the workbook of step 16, and the item numbers are the same. The rows are in a random order, so you can stop after any row.
 - The column "note" is for anything worth knowing: where the gender is stated, a doubt, a case that these descriptions do not settle or settle wrongly. Your reading is the standard. Where you would decide differently from a description, decide as you see fit and say so in the note; the description is then changed.
 - The descriptions of "unclear" and its signs are a first version, made by Claude for the pilot of 2026-11-30. For the main analysis only "unknown" matters; the rest keeps apart what may be looked at later.
 - The workbook shows nobody else's answers.

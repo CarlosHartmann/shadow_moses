@@ -46,10 +46,12 @@ from steps import step_dir  # noqa: E402
 
 STEP16 = step_dir("16")
 sys.path.insert(0, str(STEP16))
+import benchmark_labels  # noqa: E402
 from benchmark_sample import WORK  # noqa: E402
 from workbooks import clean, number, save, writable  # noqa: E402
 from op_sense import OP  # noqa: E402
 
+PASSED = step_dir("14") / "data" / "comments.parquet"  # the comments that passed the screen of step 14
 DELETED = (None, "", "[deleted]")
 DOUBLE = (r"\(s\)he|s/he|he\s*/\s*she(?:\s*/\s*they)?|she\s*/\s*he|he\s+or\s+she|she\s+or\s+he|him\s*/\s*her|her\s*/\s*him|"
           r"him\s+or\s+her|her\s+or\s+him|his\s*/\s*hers?|her\s*/\s*his|his\s+or\s+hers?|her\s+or\s+his|himself\s*(?:/|or)\s*herself")
@@ -65,11 +67,13 @@ def candidate(author: str | None) -> re.Pattern:
     return re.compile(r"(?<![A-Za-z0-9_])(?i:" + "|".join(name + [DOUBLE, SINGLE, "op"]) + r")(?![A-Za-z0-9_])")
 
 
-def numbered(body: str, author: str | None) -> tuple[str, list[str]]:
-    """The comment with its first "OP" token as [[OP]] and the candidates after it as [1:word], [2:word], ...; and the candidates."""
-    first = OP.search(body)
-    if not first:
+def numbered(body: str, author: str | None, token: int = 1) -> tuple[str, list[str]]:
+    """The comment with its "OP" token number `token` (the first that means the original poster) as [[OP]] and the
+    candidates after it as [1:word], [2:word], ...; and the candidates."""
+    tokens = list(OP.finditer(body))
+    if len(tokens) < token:
         return body, []
+    first = tokens[token - 1]
     words: list[str] = []
 
     def mark(match: re.Match) -> str:
@@ -79,11 +83,11 @@ def numbered(body: str, author: str | None) -> tuple[str, list[str]]:
     return body[:first.start()] + "[[OP]]" + candidate(author).sub(mark, body[first.end():]), words
 
 
-def rows(items: list[dict], authors: dict[int, str | None]) -> tuple[list[list], int]:
+def rows(items: list[dict], authors: dict[int, str | None], first: dict[str, int] | None = None) -> tuple[list[list], int]:
     table, candidates = [], 0
     for item in items:
         author = authors.get(number(item["link_id"]))
-        text, words = numbered(html.unescape(item["body"]), author)
+        text, words = numbered(html.unescape(item["body"]), author, (first or {}).get(item["item"], 1))
         candidates += len(words)
         link = f"https://www.reddit.com/r/{item['subreddit']}/comments/{item['link_id'][3:]}/_/{item['id'][3:]}/?context=3"
         table.append([item["item"], item["subreddit"], item["month"], link, "[deleted]" if author in DELETED else f"u/{author}",
@@ -98,11 +102,14 @@ def main() -> None:
     path = HERE / "annotation" / "anaphora_benchmark.xlsx"
     if not writable(path, args.force):
         return
-    items = pq.read_table(STEP16 / "data" / "benchmark" / "items.parquet").to_pylist()
+    first = benchmark_labels.passing(benchmark_labels.read())
+    screened = {row[0] for row in duckdb.connect().execute(f"SELECT id FROM read_parquet('{PASSED}')").fetchall()}
+    items = [item for item in pq.read_table(STEP16 / "data" / "benchmark" / "items.parquet").to_pylist()
+             if item["item"] in first and item["id"] in screened]
     links = ", ".join(str(number(item["link_id"])) for item in items)
     authors = dict(duckdb.connect().execute(
         f"SELECT id, author FROM read_parquet('{WORK / 'texts' / 'RS' / '*.parquet'}') WHERE id IN ({links})").fetchall())
-    table, candidates = rows(items, authors)
+    table, candidates = rows(items, authors, first)
     count = save(path, "comments", HEADERS, table, 3, [[item["item"], clean(item["text"]), item["number"]] for item in items],
                  HERE / "guide.txt", {},
                  {"A": 6, "B": 8, "C": 18, "D": 9, "E": 12, "F": 18, "G": 36, "H": 46, "I": 90, "J": 18, "K": 28, "L": 36}, "GHIKL")

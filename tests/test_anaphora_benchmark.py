@@ -35,6 +35,11 @@ class NumberedTests(unittest.TestCase):
         self.assertEqual(self.numbered("OP and [deleted] and them.", "[deleted]")[1], ["them"])
         self.assertEqual(self.numbered("OP and them.", None)[1], ["them"])
 
+    def test_the_first_op_that_means_the_poster_can_be_a_later_token(self):
+        text, words = anaphora_benchmark.numbered("That card is OP. But OP said he likes it, and OP agrees.", "Some_Name", 2)
+        self.assertEqual(text, "That card is OP. But [[OP]] said [1:he] likes it, and [2:OP] agrees.")
+        self.assertEqual(anaphora_benchmark.numbered("OP said so", "x", 2), ("OP said so", []))
+
     def test_no_op_token(self):
         self.assertEqual(self.numbered("the OPs said he did"), ("the OPs said he did", []))
 
