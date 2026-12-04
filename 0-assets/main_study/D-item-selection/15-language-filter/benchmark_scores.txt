@@ -1,4 +1,4 @@
-Written 2026-12-03 19:20 UTC by score_language.py.
+Written 2026-12-03 22:35 UTC by score_language.py.
 Run over the benchmark: openai_gpt-6-luna__reasoning-low__benchmark__prompt-44bcac90.
 Sample: 300 comments; scored 297. No longer in the material: L0106, L0257, L0268. Without a label of english or not_english: none. Without a verdict of the model (counted as left in): none.
 
@@ -21,5 +21,6 @@ none left in wrongly among the 47 of 'rest': the sample allows up to 6.2% of the
 
 Comments on which the model and the author differ: 0
 
-Comments that the detectors let pass, read by the model (openai_gpt-6-luna__reasoning-none__passed-5000): 4,952 that are in the material; 0 called not English, 0 unclear or unread.
-With none among 4,952, up to 0.060% of the 3,175,784 comments that the detectors let pass can be of that kind: 1,921 comments.
+Comments that the detectors let pass, read by the model (openai_gpt-6-luna__reasoning-low__passed-30000__prompt-44bcac90): 30,000 that are in the material; 2 called not English, 0 unclear or unread.
+That is 0.0067%; over the 3,175,784 comments that the detectors let pass, about 212, and up to 0.0210%, 666 comments.
+Called not English: t1_e90i1ii, t1_eerhipn

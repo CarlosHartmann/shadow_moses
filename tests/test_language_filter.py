@@ -19,6 +19,7 @@ from steps import step_dir  # noqa: E402
 sys.path.insert(0, str(step_dir("15")))
 import annotate_language  # noqa: E402
 import detect_language  # noqa: E402
+import language_audit  # noqa: E402
 import language_benchmark  # noqa: E402
 import openrouter  # noqa: E402
 import review_language  # noqa: E402
@@ -168,6 +169,9 @@ class ScoreTests(unittest.TestCase):
         self.assertLess(score_language.margin(0, 5000), 0.001)
         self.assertIsNone(score_language.margin(1, 50))
         self.assertIsNone(score_language.margin(0, 0))
+        self.assertAlmostEqual(score_language.upper(0, 50), score_language.margin(0, 50), places=6)  # the same margin when nothing is found
+        self.assertGreater(score_language.upper(2, 30000), 2 / 30000)
+        self.assertLess(score_language.upper(2, 30000), 0.0003)
 
     def test_labels_and_verdicts(self):
         with tempfile.TemporaryDirectory() as name:
@@ -176,6 +180,44 @@ class ScoreTests(unittest.TestCase):
             self.assertEqual(score_language.read_labels(path), {"L1": "english", "L3": "not_english"})
         self.assertEqual(score_language.verdicts({"t1_a": {"parsed": {"verdict": "english"}}, "t1_b": {"parsed": None}, "t1_c": {}}),
                          {"t1_a": "english", "t1_b": "unread", "t1_c": "unread"})
+
+
+class AuditTests(unittest.TestCase):
+    SAID = {f"t1_n{n:02d}": "not_english" for n in range(8)} | {f"t1_e{n:02d}": "english" for n in range(9)} | {"t1_u00": "unclear"}
+    PASSED = {"t1_p00": "not_english", "t1_p01": "english"}
+
+    def test_the_sample_is_drawn_from_what_the_filter_did(self):
+        picked = language_audit.pick(self.SAID, self.PASSED, {"t1_n00", "t1_e00"}, {"removed": 3, "kept": 4})
+        self.assertEqual(sorted(row["part"] for row in picked), ["kept"] * 4 + ["passed"] + ["removed"] * 3)
+        self.assertFalse({"t1_n00", "t1_e00"} & {row["id"] for row in picked})          # the benchmark's comments are left out
+        self.assertEqual({row["of"] for row in picked if row["part"] == "removed"}, {7})  # the size of the part, without them
+        self.assertEqual({row["of"] for row in picked if row["part"] == "kept"}, {9})     # an unclear comment stays, so it is "kept"
+        self.assertEqual([row["id"] for row in picked if row["part"] == "passed"], ["t1_p00"])
+        self.assertTrue(all(row["verdict"] == "not_english" for row in picked if row["part"] != "kept"))
+        again = language_audit.pick(self.SAID, self.PASSED, {"t1_n00", "t1_e00"}, {"removed": 5, "kept": 4})  # a larger draw holds the smaller one
+        self.assertTrue({row["id"] for row in picked} <= {row["id"] for row in again})
+
+    def test_key_and_score(self):
+        key = [{"item": "A0001", "part": "removed", "id": "t1_a", "link_id": "t3_x", "subreddit": "de", "month": "2019-01", "verdict": "not_english", "of": 1000},
+               {"item": "A0002", "part": "removed", "id": "t1_b", "link_id": "t3_x", "subreddit": "de", "month": "2019-01", "verdict": "not_english", "of": 1000},
+               {"item": "A0003", "part": "kept", "id": "t1_c", "link_id": "t3_x", "subreddit": "de", "month": "2019-01", "verdict": "english", "of": 4000},
+               {"item": "A0004", "part": "kept", "id": "t1_d", "link_id": "t3_x", "subreddit": "de", "month": "2019-01", "verdict": "english", "of": 4000}]
+        with tempfile.TemporaryDirectory() as name:
+            path = Path(name) / "audit.tsv"
+            language_audit.write_key(path, key)
+            self.assertEqual(language_audit.read_key(path), key)
+        lines = language_audit.score(key, {"A0001": "not_english", "A0002": "english", "A0003": "english"})
+        self.assertIn("removed\t1,000\t2\t2\t1\t1\t0", lines)
+        self.assertIn("kept\t4,000\t2\t1\t0\t1\t0", lines)
+        self.assertTrue(any(line.startswith("removed: 1 of 2 taken out wrongly (English), 50.0%; over the 1,000 comments of the part about 500") for line in lines))
+        self.assertTrue(any(line.startswith("kept: 0 of 1 left in wrongly (not English)") and "allows up to" in line for line in lines))
+
+    def test_the_audit_page_shows_no_verdict(self):
+        task = annotate_language.task([{"item": "A0001", "part": "removed", "id": "t1_abc", "link_id": "t3_xyz", "subreddit": "de", "month": "2019-01",
+                                        "verdict": "not_english", "of": 1000, "body": "Ja"}], annotate_language.AUDIT_LABELS, "test")
+        self.assertNotIn("removed", json.dumps(task["items"]))
+        self.assertNotIn("not_english", json.dumps(task["items"]))
+        self.assertTrue(task["labels"].endswith("language_audit_labels.tsv"))
 
 
 if __name__ == "__main__":

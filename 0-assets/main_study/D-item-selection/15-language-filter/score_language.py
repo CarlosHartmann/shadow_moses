@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import math
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -91,6 +92,18 @@ def weighted(counts: dict[str, dict[str, int]], sizes: dict[str, int], name: str
 def margin(found: int, looked: int) -> float | None:
     """With none found among `looked`, the largest share that this still allows (95%); None if some were found or nothing was looked at."""
     return 1 - 0.05 ** (1 / looked) if looked and not found else None
+
+
+def upper(found: int, looked: int) -> float:
+    """The largest share that `found` among `looked` still allows (the upper end of a one-sided 95% interval, exact)."""
+    def at_most(share: float) -> float:  # the chance of finding `found` or fewer if the share were `share`
+        return sum(math.exp(math.lgamma(looked + 1) - math.lgamma(k + 1) - math.lgamma(looked - k + 1)
+                            + k * math.log(share) + (looked - k) * math.log1p(-share)) for k in range(found + 1))
+    low, high = found / looked, 1.0
+    for _ in range(60):
+        middle = (low + high) / 2
+        low, high = (middle, high) if middle < 1 and at_most(middle) > 0.05 else (low, middle)
+    return high
 
 
 def report(counts: dict[str, dict[str, int]], sizes: dict[str, int]) -> list[str]:
@@ -149,7 +162,9 @@ def main() -> None:
         if most is not None:
             lines.append(f"With none among {len(passed):,}, up to {most:.3%} of the {rest:,} comments that the detectors let pass can be of that kind: {most * rest:,.0f} comments.")
         else:
-            lines += [f"That is {len(named) / len(passed):.3%}; over the {rest:,} comments that the detectors let pass, about {len(named) / len(passed) * rest:,.0f}.",
+            most = upper(len(named), len(passed))
+            lines += [f"That is {len(named) / len(passed):.4%}; over the {rest:,} comments that the detectors let pass, about {len(named) / len(passed) * rest:,.0f}, "
+                      f"and up to {most:.4%}, {most * rest:,.0f} comments.",
                       "Called not English: " + ", ".join(named)]
     (HERE / "benchmark_scores.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
