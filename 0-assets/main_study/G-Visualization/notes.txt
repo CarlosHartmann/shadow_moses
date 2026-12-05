@@ -1,4 +1,12 @@
-Written 2026-12-01. State: empty. Nothing is built here yet.
+Written 2026-12-01; changed 2026-12-04. State: empty. Nothing is built here yet.
+
+Changed on 2026-12-04 (the author; ../decisions_taken.txt, "How much is annotated, and how")
+- There will be no live dashboard. Watching the results while the data are processed, and processing more where they are not yet clear, would let the outcome decide how much is annotated; that is not valid.
+- How many comments are annotated is fixed beforehand by a power calculation. The comments are processed in packages; whether another package follows depends only on counts of the comments that qualify, and the outcome stays unseen until a package is complete.
+- This folder is for the visualizations, which are made as the author orders them once the processing is through.
+- What is below is the note of 2026-12-01 and is kept as the record of what was planned then. Of what it says about the steps before, the random order still holds; the dashboard does not.
+
+The note of 2026-12-01
 
 Purpose (the author, 2026-12-01)
 - A dashboard: an HTML page, not hosted anywhere, that gives the author an overview of the results while the data get annotated.
