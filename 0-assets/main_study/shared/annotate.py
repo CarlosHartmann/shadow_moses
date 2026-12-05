@@ -6,10 +6,17 @@ A step that has something for the author to label describes it as a task and cal
 - "fields": what is labelled per item, in order. An option field has "name", "title" and "options"
   (each with "value", optionally "label", a "key" on the keyboard, and "sets": values that choosing
   it gives to other fields); "only_if" names values of another field under which the field can be
-  set, and it is emptied when they no longer hold. A text field has "text": True;
+  set, and it is emptied when they no longer hold. A text field has "text": True; with "selection":
+  True and a "key" it also offers to take over the words that are selected in the comment. A field
+  with "marks": True is filled by clicking words in a pane: its value is the numbers of the chosen
+  words in rising order ("1, 3, 4"), "0" if the author says that none is to be chosen, and empty as
+  long as the author has said nothing;
 - "items": what is shown, in order: "id", "meta" (a line under the id), "link", and "panes" (each a
   "title", a "text" and optionally "role": "target" for the comment that is judged, "folded" for a
-  pane that is closed at first);
+  pane that is closed at first). A pane whose words can be clicked names the field in "marks" and
+  gives "spans", the places of the words in its text ([start, end], numbered from 1 in this order),
+  and optionally "anchor", a place that is shown as the point from which the words count (the text
+  before it is shown pale);
 - "labels": the path of the file that holds the labels.
 
 The page is served on this machine only (127.0.0.1) and loads nothing from elsewhere. Every label is
@@ -58,14 +65,37 @@ def write_labels(path: Path, fields: list[dict], labels: dict[str, dict[str, str
     return len(rows)
 
 
-def checked(fields: list[dict], values: dict) -> dict[str, str]:
-    """The values of one item as they are stored. Raises ValueError for a field or a value that the task does not have."""
+def marks(name: str, value: str, most: int | None) -> str:
+    """The value of a field of clicked words as it is stored: "" (nothing said), "0" (none), or the numbers in rising order ("1, 3").
+
+    Raises ValueError for anything else: something that is no number, a number beyond `most` (the number of words that
+    can be clicked in the item, if it is known), or 0 together with other numbers.
+    """
+    parts = [part.strip() for part in value.split(",") if part.strip()]
+    if any(not part.isdecimal() for part in parts):
+        raise ValueError(f"{name}: {value!r} is no list of numbers")
+    numbers = sorted({int(part) for part in parts})
+    if numbers[:1] == [0] and len(numbers) > 1:
+        raise ValueError(f"{name}: 0 (none) cannot stand beside other numbers")
+    if most is not None and numbers and numbers[-1] > most:
+        raise ValueError(f"{name}: there is no word {numbers[-1]} (the item has {most})")
+    return ", ".join(str(number) for number in numbers)
+
+
+def checked(fields: list[dict], values: dict, limits: dict[str, int] | None = None) -> dict[str, str]:
+    """The values of one item as they are stored. Raises ValueError for a field or a value that the task does not have.
+
+    limits: per field of clicked words, how many words the item offers.
+    """
     known = {field["name"]: field for field in fields}
     if set(values) - set(known):
         raise ValueError(f"unknown field: {sorted(set(values) - set(known))}")
     result = {}
     for name, field in known.items():
         value = str(values.get(name) or "")
+        if field.get("marks"):
+            result[name] = marks(name, value, (limits or {}).get(name, 0) if limits is not None else None)
+            continue
         if not field.get("text") and value and value not in [option["value"] for option in field["options"]]:
             raise ValueError(f"{name}: {value!r} is none of its values")
         result[name] = value.strip() if field.get("text") else value
@@ -82,6 +112,7 @@ class Annotation:
     def __init__(self, task: dict) -> None:
         self.task, self.path, self.fields = task, Path(task["labels"]), task["fields"]
         self.order = [item["id"] for item in task["items"]]
+        self.limits = {item["id"]: {pane["marks"]: len(pane["spans"]) for pane in item["panes"] if pane.get("marks")} for item in task["items"]}
         self.labels = read_labels(self.path, self.fields)
         self.lock = threading.Lock()
 
@@ -93,7 +124,7 @@ class Annotation:
         if item not in self.order:
             raise ValueError(f"unknown item: {item!r}")
         with self.lock:
-            self.labels[item] = checked(self.fields, values)
+            self.labels[item] = checked(self.fields, values, self.limits[item])
             return write_labels(self.path, self.fields, self.labels, self.order)
 
 

@@ -30,9 +30,9 @@ Writes
   (of the comment in the rendered text), subreddit, month, tokens, title, parent, body, text.
 
 An existing workbook is kept (the author's labels would be lost) unless --force is given, and is
-never written while Excel has it open; the items are written in either case. The workbooks of steps
-17 and 18 are made from the same items (../17-op-knowledge/knowledge_benchmark.py,
-../../E-annotation/18-anaphora-annotation/anaphora_benchmark.py).
+never written while Excel has it open; the items are written in either case. The pages of steps 17
+and 18 show the same items (../17-op-knowledge/annotate_knowledge.py,
+../../E-annotation/18-anaphora-annotation/annotate_anaphora.py).
 Run: poetry run python 0-assets/main_study/D-item-selection/16-op-meaning/benchmark_sample.py [--comments 500]
 """
 

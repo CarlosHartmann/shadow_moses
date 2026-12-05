@@ -2,32 +2,33 @@ Which words in the comment are anaphora for the original poster?
 
 The study counts the third-person anaphora for "OP" where "OP" means the original poster, the author of the post under which the comment stands. An anaphor counts only if it follows the first "OP" of the comment that means the original poster.
 
-Each row of the sheet "comments" is one comment. The workbook has only the comments that you labelled in step 16 and in which, by those labels, an "OP" means the original poster; comments that are not in English or that the screen of step 14 takes out are not in it. (If you notice a comment that is not in English only here, write "not English" in the column "note".)
+Each screen is one comment. The page has only the comments that you labelled in step 16 and in which, by those labels, an "OP" means the original poster; comments that are not in English or that the screen of step 14 takes out are not in it. (If you notice a comment that is not in English only here, write "not English" in the note.)
 
 What is shown
-- The first "OP" of the comment that means the original poster, by your labels of step 16, is written as [[OP]]. Nothing before it counts.
-- After it, every word that can be an anaphor is numbered: [1:he], [2:OP], [3:their] ... Numbered are the forms of he, she and they, double forms ("he or she", "s/he"), every further "OP" (also "op"), and the user name of the post's author. The numbers only show where to look. They were put there by a pattern, not by a judgment: most numbered words refer to somebody else.
+- On the right, the comment. The first "OP" that means the original poster, by your labels of step 16, is framed, and the text before it is pale: nothing before it counts.
+- After it, every word that can be an anaphor has a frame of its own and a small number: the forms of he, she and they, double forms ("he or she", "s/he"), every further "OP" (also "op"), and the user name of the post's author. The frames only show where to look. They were put there by a pattern, not by a judgment: most framed words refer to somebody else.
+- On the left, the post, what the comment answers, and, folded, the whole discussion.
 
-Column "anaphora for the original poster"
-Give the numbers of the words that refer to the original poster in the third person, separated by commas: 1, 3, 4. If there is none, write 0.
+The anaphora
+Click the framed words that refer to the original poster in the third person (or press their numbers; a second click takes a word back). If there is none, click "none" (0).
 What counts:
 - pronouns for the original poster alone: he, him, his, himself; she, her, hers, herself; they, them, their, theirs, themself, themselves; and the double forms;
-- "OP" when it is repeated and means the original poster ("OP said ... I think [2:OP] is right");
+- "OP" when it is repeated and means the original poster ("OP said ... I think OP is right": the second);
 - the user name of the post's author.
 What does not count:
-- the second person: "you", "someone like you", and "OP" where the original poster is spoken to ("Good luck, [3:OP]!");
+- the second person: "you", "someone like you", and "OP" where the original poster is spoken to ("Good luck, OP!");
 - people in the original poster's story (the husband, the boss), other commenters, people in general;
 - "they", "them" or "their" for the original poster together with somebody else (OP and their partner, OP's family);
 - an "OP" that means something else (your labels of step 16) and the anaphora for another person who is called "OP";
 - words in text that the writer of the comment only quotes: lines that begin with ">", or other people's words in quotation marks. They are another writer's anaphora and would be counted twice; this holds for a repeated "OP" in a quoted line as well.
 The first "OP" itself can stand in a quoted line: it still counts as the first "OP", and what follows it in the writer's own text counts.
 
-Column "other expressions for the original poster"
-Type the other third-person expressions for the original poster that follow the first "OP", as they are written, in their order, separated by commas: this guy, the girl, dude, the poster, a first name, it. Leave the cell empty if there is none.
+Other expressions for the original poster
+The other third-person expressions for the original poster that follow the first "OP", as they are written, in their order, separated by commas: this guy, the girl, dude, the poster, a first name, it. Select the words in the comment and click "add the selected words" (a), or type them. Leave the field empty if there is none.
 
 How to work
-- The rows are in the order of the workbooks of steps 16 and 17, and the item numbers are the same. The rows are in a random order, so you can stop after any row.
-- A row counts as annotated when the column of the numbers is filled (with numbers or 0).
-- The column "note" is for anything worth knowing: a doubt, or a case that these descriptions do not settle or settle wrongly. Your reading is the standard.
-- The whole discussion is in the sheet "texts" under the same item.
-- The workbook shows nobody else's answers.
+- A comment counts as annotated when words are clicked or "none" is chosen. If a comment has only other expressions, choose "none" for the framed words and give the expressions.
+- The arrow keys go to the next and the previous comment, n to the first that is not annotated, g shows this guide. Every click is saved at once (annotation/anaphora_labels.tsv); there is nothing to save or to close. In a text field, Esc leaves the field so that the keys work again.
+- The comments are in the order of the pages of steps 16 and 17, and the item numbers are the same. The order is random, so you can stop after any comment.
+- The note is for anything worth knowing: a doubt, or a case that these descriptions do not settle or settle wrongly. Your reading is the standard.
+- The page shows nobody else's answers.

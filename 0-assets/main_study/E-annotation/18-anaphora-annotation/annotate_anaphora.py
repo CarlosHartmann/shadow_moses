@@ -1,0 +1,147 @@
+"""Step 18, part 2: the page on which the author marks the anaphora for the original poster.
+
+One comment per screen (../../shared/annotate.py): the post as step 13 rendered it, what the
+comment answers, the comment itself, and the whole discussion on demand. In the comment the first
+"OP" that means the original poster (by the author's labels of step 16) is framed and the text
+before it is pale: nothing before it counts. After it, every word that can be an anaphor
+(anaphora_benchmark.py) can be clicked. The author clicks those that are a third-person anaphor for
+the original poster, or "none"; other expressions ("this guy") are typed, or selected in the
+comment and taken over. Every click is saved at once. The page shows no answer of anybody else.
+
+The comments: those that the author labelled in step 16 and in which by those labels an "OP" means
+the original poster (../../D-item-selection/16-op-meaning/benchmark_labels.py), that are in English
+and that passed the screen of step 14, in the order of step 16's sample: the comments of step 17's
+page, with the same item numbers. When step 16 is labelled further, more comments appear here by
+themselves.
+
+What is stored, in annotation/anaphora_labels.tsv (one line per comment that has a label):
+- anaphora: the numbers of the clicked words in rising order ("1, 3, 4"), or 0 if there is none.
+  A comment counts as annotated when this is filled;
+- other: the other expressions, as they are written, separated by commas;
+- note.
+The numbers mean the words of annotation/anaphora_candidates.tsv (item, number, start and end in
+the comment's text with its entities resolved, word; and per item the "OP" token from which the
+words count), which this script writes at each start. It refuses to start if a comment that has a
+label would get other words than the file has, as that would change what the stored numbers mean.
+
+Run: poetry run python 0-assets/main_study/E-annotation/18-anaphora-annotation/annotate_anaphora.py
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import html
+import os
+import re
+import sys
+from pathlib import Path
+
+import duckdb
+import pyarrow.parquet as pq
+
+HERE = Path(__file__).resolve().parent
+MAIN = HERE.parents[1]
+sys.path.insert(0, str(MAIN / "shared"))
+import annotate  # noqa: E402
+from steps import step_dir  # noqa: E402
+
+sys.path[:0] = [str(HERE), str(step_dir("16")), str(step_dir("17"))]
+import benchmark_labels  # noqa: E402
+from anaphora_benchmark import places  # noqa: E402
+from knowledge_benchmark import PASSED, post_part  # noqa: E402
+from workbooks import clean  # noqa: E402
+
+LABELS = HERE / "annotation" / "anaphora_labels.tsv"
+CANDIDATES = HERE / "annotation" / "anaphora_candidates.tsv"
+FIELDS = [
+    {"name": "anaphora", "title": "Third-person anaphora for the original poster, after the first OP", "marks": True},
+    {"name": "other", "title": "Other expressions for the original poster after the first OP (this guy, the girl, a first name, it), separated by commas",
+     "text": True, "selection": True, "key": "a"},
+    {"name": "note", "title": "Note", "text": True},
+]
+
+
+def author_of(post: str) -> tuple[str, str | None]:
+    """The author of the post as the rendered post names them ("u/name (flair: ...)", or "[deleted]"), and the bare user name (None if deleted)."""
+    found = re.search(r"^Author: (.*)$", post, flags=re.M)
+    line = found.group(1) if found else ""
+    name = re.match(r"u/([A-Za-z0-9_-]+)", line)
+    return line, name.group(1) if name else None
+
+
+def units(text: str, place: int) -> int:
+    """The place in `text` as the page counts it (in UTF-16 units, as JavaScript does; a character beyond the basic plane takes two)."""
+    return len(text[:place].encode("utf-16-le")) // 2
+
+
+def entry(item: dict, token: int) -> tuple[dict, list[list]]:
+    """One item of the page, and its rows of the candidates file (item, token, number, start, end, word)."""
+    body = html.unescape(item["body"])
+    post = post_part(item["text"])
+    line, name = author_of(post)
+    first, found = places(body, name, token)
+    target = {"title": "The comment (click the anaphora for the original poster)", "text": body, "role": "target", "marks": "anaphora",
+              "spans": [[units(body, start), units(body, end)] for start, end in found]}
+    if first:
+        target["anchor"] = [units(body, first[0]), units(body, first[1])]
+    link = f"https://www.reddit.com/r/{item['subreddit']}/comments/{item['link_id'][3:]}/_/{item['id'][3:]}/?context=3"
+    page = {"id": item["item"], "meta": f"r/{item['subreddit']} · {item['month']} · post by {line or 'unknown'}", "link": link,
+            "panes": [{"title": "The post", "text": clean(post)},
+                      {"title": "What the comment answers", "text": clean(item["parent"])},
+                      target,
+                      {"title": f"The whole discussion (the comment is [{item['number']}])", "text": clean(item["text"]), "role": "folded"}]}
+    return page, [[item["item"], token, place, start, end, body[start:end]] for place, (start, end) in enumerate(found, start=1)] or [[item["item"], token, 0, "", "", ""]]
+
+
+def read_candidates(path: Path) -> dict[str, list[list[str]]]:
+    """The rows of the candidates file per item, as text."""
+    if not path.exists():
+        return {}
+    known: dict[str, list[list[str]]] = {}
+    with path.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle, delimiter="\t"):
+            known.setdefault(row["item"], []).append([row["item"], row["token"], row["number"], row["start"], row["end"], row["word"]])
+    return known
+
+
+def record(path: Path, rows: list[list], labelled: set[str]) -> None:
+    """Write the candidates file. Raises SystemExit if an item that has a label is in the file with other words."""
+    known, new = read_candidates(path), {}
+    for row in rows:
+        new.setdefault(row[0], []).append([str(value) for value in row])
+    changed = sorted(item for item in labelled if item in known and item in new and known[item] != new[item])
+    if changed:
+        raise SystemExit(f"{path.name}: the words that can be clicked have changed for comments that have a label ({', '.join(changed)}). "
+                         "The stored numbers would mean other words. Nothing was written.")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    with temporary.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
+        writer.writerow(["item", "token", "number", "start", "end", "word"])
+        writer.writerows(rows)
+    os.replace(temporary, path)
+
+
+def task() -> dict:
+    first = benchmark_labels.passing(benchmark_labels.read())
+    screened = {row[0] for row in duckdb.connect().execute(f"SELECT id FROM read_parquet('{PASSED}')").fetchall()}
+    items = [item for item in pq.read_table(step_dir("16") / "data" / "benchmark" / "items.parquet").to_pylist()
+             if item["item"] in first and item["id"] in screened]
+    entries = [entry(item, first[item["item"]]) for item in items]
+    labelled = {item for item, values in annotate.read_labels(LABELS, FIELDS).items() if values["anaphora"]}
+    record(CANDIDATES, [row for _, rows in entries for row in rows], labelled)
+    return {"title": "Step 18: the anaphora for OP", "guide": (HERE / "guide.txt").read_text(), "fields": FIELDS, "labels": str(LABELS),
+            "items": [page for page, _ in entries]}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--port", type=int, default=annotate.PORT)
+    parser.add_argument("--no-browser", action="store_true", help="do not open the page; only print its address")
+    args = parser.parse_args()
+    annotate.serve(task(), args.port, not args.no_browser)
+
+
+if __name__ == "__main__":
+    main()

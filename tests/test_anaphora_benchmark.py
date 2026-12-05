@@ -1,4 +1,4 @@
-"""Tests for step 18's benchmark workbook (0-assets/main_study/E-annotation/18-anaphora-annotation/anaphora_benchmark.py); they need no data."""
+"""Tests for the words that can be an anaphor in step 18 (0-assets/main_study/E-annotation/18-anaphora-annotation/anaphora_benchmark.py); they need no data."""
 
 import sys
 import unittest
@@ -47,16 +47,18 @@ class NumberedTests(unittest.TestCase):
         self.assertEqual(self.numbered("OP: the theme, other, shed, this, cooperate, hers")[1], ["hers"])
 
 
-class RowTests(unittest.TestCase):
-    def test_rows(self):
-        item = {"item": "B0001", "id": "t1_abc", "link_id": "t3_a", "subreddit": "test", "month": "2015-06", "title": "T", "parent": "the post",
-                "body": "OP &amp; his dog"}
-        table, candidates = anaphora_benchmark.rows([item], {10: "poster"})
-        self.assertEqual(candidates, 1)
-        self.assertEqual(table[0][:8], ["B0001", "test", "2015-06", "https://www.reddit.com/r/test/comments/a/_/abc/?context=3", "u/poster",
-                                        "T", "the post", "[[OP]] & [1:his] dog"])
-        self.assertEqual(table[0][8:], [None, None, None])
-        self.assertEqual(anaphora_benchmark.rows([item], {})[0][0][4], "[deleted]")
+class PlacesTests(unittest.TestCase):
+    def test_places(self):
+        body = "He told them. OP said he's sure, and OP's wife thinks they are right."
+        first, found = anaphora_benchmark.places(body, "Some_Name")
+        self.assertEqual(body[first[0]:first[1]], "OP")
+        self.assertEqual(first[0], body.index("OP"))
+        self.assertEqual([body[start:end] for start, end in found], ["he", "OP", "they"])
+        self.assertTrue(all(start > first[1] for start, _ in found))
+
+    def test_no_such_token(self):
+        self.assertEqual(anaphora_benchmark.places("the OPs said he did", "x"), (None, []))
+        self.assertEqual(anaphora_benchmark.places("OP said so", "x", 2), (None, []))
 
 
 if __name__ == "__main__":
