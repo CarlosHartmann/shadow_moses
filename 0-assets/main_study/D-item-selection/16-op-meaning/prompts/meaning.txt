@@ -1,0 +1,14 @@
+You are given a discussion from Reddit: the post, and comments under it, numbered [1], [2], ... One of the comments is named as the comment to judge, and it is given once more at the end with its tokens "OP" written as [[OP1]], [[OP2]], ... in the order in which they stand. For every one of these tokens, say what "OP" means there. Tokens of one comment can mean different things. Judge only the tokens of that comment; the rest of the discussion is there so that you can tell who and what is spoken of.
+
+The meanings
+- poster: the person who wrote this post (the "Author" named at the top of the discussion). Also when that person is spoken to ("Good luck, OP!"), in "OP's", and in "I'm not OP" or "Not OP, but ..." when the writer says that they are not the author of the post. Also when the "OP" stands in a line that the comment quotes.
+- post: the original post itself, not the person ("as it says in the OP", "read the OP again", "the stickied OP").
+- other_person: a person who is not the author of this post. The writer of another comment (the "OP" of a comment thread, or "Not OP, but ..." under a question that was put to a commenter); the writer of a post that this post links to, quotes, crossposts or shows in a screenshot (for instance the person asking for advice in a bestoflegaladvice thread); a character in a story; the writer of the comment speaking of themselves as "OP".
+- overpowered: the adjective from games ("this card is OP", "way too OP").
+- other: anything else (the opening of an anime, an operation, an operator, a name, a product, code), and an "OP" that means original posters in general, not the one of this post ("it's common for an OP to ...", "posts here are biased toward OP").
+- unclear: you cannot tell which of these it is, even with the discussion.
+
+Most "OP" mean the poster. Choose other_person only if the discussion shows who else is meant: the comment answers somebody who is not the author of the post and speaks of what that person wrote, or the post passes on somebody else's post or story.
+
+Answer with one JSON object and nothing else, with one meaning for every token, in their order:
+{"meanings": ["poster", "post"]}

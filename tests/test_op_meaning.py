@@ -1,4 +1,4 @@
-"""Tests for step 16 (0-assets/main_study/D-item-selection/16-op-meaning): the rules and the benchmark workbook; they need no data."""
+"""Tests for step 16 (0-assets/main_study/D-item-selection/16-op-meaning): the rules, the benchmark workbook and the scoring of language models; they need no data."""
 
 import sys
 import tempfile
@@ -15,6 +15,7 @@ STEP = step_dir("16")
 sys.path.insert(0, str(STEP))
 import benchmark_labels  # noqa: E402
 import benchmark_sample  # noqa: E402
+import op_meaning_models  # noqa: E402
 import op_sense  # noqa: E402
 
 
@@ -111,6 +112,81 @@ class LabelTests(unittest.TestCase):
             # B0001: its second token is the first that means the poster. B0002 has no poster, B0003 is not English,
             # B0004 is not labelled completely, B0005 not at all.
             self.assertEqual(benchmark_labels.passing(labels), {"B0001": 2})
+
+class ModelTests(unittest.TestCase):
+    def test_tokens_are_marked_in_order(self):
+        self.assertEqual(op_meaning_models.marked("OP is right. OP's dog, though, is OP; the op is not."),
+                         "[[OP1]] is right. [[OP2]]'s dog, though, is [[OP3]]; the op is not.")
+        self.assertEqual(op_meaning_models.marked("nothing here"), "nothing here")
+
+    def test_the_rules_decide_what_is_sent(self):
+        self.assertTrue(op_meaning_models.passes_rules("Thanks OP!"))
+        self.assertTrue(op_meaning_models.passes_rules("That card is so OP. Thanks OP!"))
+        self.assertFalse(op_meaning_models.passes_rules("That card is so OP."))
+
+    def test_request(self):
+        text = op_meaning_models.request_text({"text": "Discussion: x\n[4] u/a: `Thanks OP &amp; OP's dog`", "number": 4, "body": "Thanks OP &amp; OP's dog"})
+        self.assertTrue(text.startswith("Discussion: x"))
+        self.assertIn("comment [4] of this discussion", text)
+        self.assertIn("its 2 tokens marked", text)
+        self.assertTrue(text.endswith("Thanks [[OP1]] & [[OP2]]'s dog"))
+        self.assertIn("its 1 token marked", op_meaning_models.request_text({"text": "", "number": 1, "body": "OP?"}))
+
+    def test_answers(self):
+        self.assertEqual(op_meaning_models.parse('{"meanings": ["poster", "post"]}'), ({"meanings": ["poster", "post"]}, ""))
+        self.assertEqual(op_meaning_models.parse('I think: {"meanings": ["other_person"]}')[0], {"meanings": ["other_person"]})
+        for answer in ("", "poster", '{"meanings": []}', '{"meanings": ["the poster"]}', '{"meanings": "poster"}'):
+            self.assertIsNone(op_meaning_models.parse(answer)[0], answer)
+
+    def test_which_comments_are_scored(self):
+        items = [{"item": name, "id": f"t1_{name}", "body": body} for name, body in (
+            ("B1", "Thanks OP!"), ("B2", "That card is so OP."), ("B3", "Thanks OP!"), ("B4", "Thanks OP!"), ("B5", "Thanks OP!"), ("B6", "Thanks OP!"))]
+        labels = {"B1": {"meanings": ["poster"], "not_english": False}, "B2": {"meanings": ["overpowered"], "not_english": False},
+                  "B3": {"meanings": ["poster"], "not_english": True}, "B4": {"meanings": [None], "not_english": False},
+                  "B5": {"meanings": ["poster"], "not_english": False}}
+        usable = op_meaning_models.benchmark(items, labels, {"t1_B1", "t1_B2", "t1_B3", "t1_B4", "t1_B6"})
+        # B3 is not English, B4 has no label, B5 is no longer a target comment, B6 was never labelled.
+        self.assertEqual([(item["item"], item["gold"], item["sent"]) for item in usable], [("B1", ["poster"], True), ("B2", ["overpowered"], False)])
+
+    def test_first_poster(self):
+        self.assertEqual(op_meaning_models.first_poster(["post", "poster", "poster"]), 2)
+        self.assertEqual(op_meaning_models.first_poster(["post"]), 0)
+        self.assertEqual(op_meaning_models.first_poster(None), 0)
+
+    def test_score(self):
+        def item(name, gold, sent=True):
+            return {"item": name, "gold": gold, "sent": sent}
+
+        def record(*meanings):
+            return {"parsed": {"meanings": list(meanings)}}
+
+        usable = [item("same", ["poster", "post"]), item("dropped", ["poster"]), item("later", ["poster", "poster"]),
+                  item("kept", ["other_person"]), item("found", ["other_person"]), item("rules", ["overpowered"], sent=False),
+                  item("short", ["poster", "poster"]), item("unread", ["poster"]), item("missing", ["post"])]
+        records = {"same": record("poster", "post"), "dropped": record("other_person"), "later": record("post", "poster"),
+                   "kept": record("poster"), "found": record("other_person"), "short": record("poster"), "unread": {"parsed": None},
+                   "rules": record("poster")}  # an answer for a comment that was not sent counts for nothing
+        result = op_meaning_models.score(usable, records)
+        self.assertEqual((result["sent"], result["answered"], result["dropped by the rules"]), (8, 7, 1))
+        self.assertEqual(result["unusable"], ["short", "unread", "missing"])
+        self.assertEqual((result["tokens"], result["tokens same"]), (7, 4))
+        self.assertEqual(result["differences"], {"poster -> other_person": 1, "poster -> post": 1, "other_person -> poster": 1})
+        self.assertEqual((result["poster comments"], result["other comments"]), (5, 4))
+        self.assertEqual(result["dropped wrongly"], ["dropped", "short", "unread"])
+        self.assertEqual(result["other first token"], ["later"])
+        self.assertEqual(result["kept wrongly"], ["kept"])
+        self.assertEqual((result["other_person tokens"], result["other_person found"]), (2, 1))
+
+    def test_usage(self):
+        used = op_meaning_models.usage({"a": {"prompt_tokens": 1000, "completion_tokens": 20, "reasoning_tokens": 10, "cost": 0.002, "seconds": 1.0},
+                                        "b": {"prompt_tokens": 3000, "completion_tokens": 40, "reasoning_tokens": None, "cost": 0.004, "seconds": 2.0},
+                                        "c": {"prompt_tokens": None}})
+        self.assertEqual((used["prompt tokens"], used["answer tokens"], used["reasoning tokens"], used["seconds"]), (2000, 30, 5, 1.5))
+        self.assertAlmostEqual(used["dollars per 1,000"], 3.0)
+
+    def test_prompt_mark(self):
+        self.assertRegex(op_meaning_models.prompt_mark("one wording"), r"^prompt-[0-9a-f]{8}$")
+        self.assertNotEqual(op_meaning_models.prompt_mark("one wording"), op_meaning_models.prompt_mark("another wording"))
 
 
 if __name__ == "__main__":

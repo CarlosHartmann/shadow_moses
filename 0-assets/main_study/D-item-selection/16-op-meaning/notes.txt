@@ -1,4 +1,4 @@
-Written 2026-12-01. State: the author has labelled the first 266 comments of the benchmark sample (317 "OP" tokens), and the labels have been checked and agreed (2026-12-02, below). The meaning of "OP" has not been decided for any comment of the material: no filter has been run. A first trial of language models against the benchmark was made on 2026-12-03, and the author split the step into 16a and 16b (both below).
+Written 2026-12-01. State: the author has labelled the first 266 comments of the benchmark sample (317 "OP" tokens), and the labels have been checked and agreed (2026-12-02, below). The meaning of "OP" has not been decided for any comment of the material: no filter has been run. A first trial of language models against the benchmark was made on 2026-12-03, and the author split the step into 16a and 16b (both below). On 2026-12-04 five language models were asked for 16b on the benchmark, through the interface (below); no model has been chosen.
 
 Purpose
 The study is about the anaphora that commenters use for "OP" when "OP" stands for the original poster, the author of the post under which the comment stands. Step 1 took every comment with the word "OP" in capitals, whatever it means. This step is to take out the uses that do not mean the original poster ("overpowered", the original post as a text, the opening of an anime, another person who is called "OP"), so that the later steps (15, what the commenter could know about OP; 16, the anaphora) work only on comments in which there is an original-poster "OP" to refer back to.
@@ -77,13 +77,32 @@ The design (the author, 2026-12-03)
 - What the first stage saves: by the labels it takes out 29 of 258 comments (11%); the word rules alone take out 16 (6%) and cost nothing.
 - 16a is done by the word rules alone (the author, 2026-12-03): a model that reads the comment for it would cost more than the discussions it saves from being read. 16b then decides the meaning of what is left, with the discussion.
 
+16b on the benchmark (2026-12-04)
+- What was asked: op_meaning_models.py, one request per comment, with prompts/meaning.txt as the instruction and the discussion as step 13 rendered it, the comment given once more with its tokens marked. The model decides one thing, the meaning of each token. Of the 258 usable comments (304 tokens) the word rules (16a) drop 16, none of them with a poster token; 242 comments with 286 tokens were sent. Through OpenRouter with the key for tests, 2.40 US dollars for all runs.
+- The figures are in benchmark_models.txt. In short (tokens with the author's meaning of 286 / comments with a poster token dropped wrongly, of 216 / comments without one kept wrongly, of 42 / the author's 13 other_person tokens found / US dollars per 1,000 comments):
+  (the figures of 2026-12-04, before the author changed two labels; those after the change are further down)
+  openai/gpt-6.1-terra, reasoning low: 97.9% / 3 / 0 / 13 / 2.40
+  anthropic/claude-sonnet-5.5, reasoning low: 97.9% / 2 / 1 / 13 / 5.75
+  tencent/hy4-flash, reasoning low: 97.9% / 5 / 0 / 13 / 0.29
+  openai/gpt-6-luna, reasoning low, medium, high: 95.8%, 96.9%, 96.9% / 4, 5, 5 / 5, 2, 2 / 8, 11, 12 / 0.25 to 0.28
+  anthropic/claude-haiku-5.5, reasoning low, medium: 92.3%, 95.8% / 11, 6 / 6, 3 / 9, 10 / 0.30, 0.32
+- With the discussion, "another person" can be found: the three best runs find all 13 such tokens, where the readings without the discussion found 3 to 9 (the trial of 2026-12-03). The two errors differ in what they do: a comment dropped wrongly is lost; a comment kept wrongly brings anaphora into the count that are not for the poster.
+- The three best runs cannot be told apart on 286 tokens: 280 of 286 allows anything between about 95.5% and 99.2%. There are 42 comments without a poster token and 13 other_person tokens in the benchmark; "none kept wrongly" among 42 still allows up to 7%.
+- hy4-flash reasons long whatever is asked of it (674 tokens per comment, 11 seconds): with 2,000 tokens allowed, 24 answers were cut off before the answer came; they were asked again with 12,000. Its price per 1,000 comments does not hold the 24 cut-off attempts.
+- Two comments get another meaning from every run than from the author: B0081 (the post is "Date Rape AMA Is Fake"; the comment speaks of "the Date Rape OP", the writer of the AMA that the post is about: all eight runs say other_person) and the first token of B0093 (the post links to an essay; the comment speaks of the essay's writer: all eight say other_person). B0179 is "post" for six of the eight runs, as in the trial. B0254 is the poster for all eight. The labels are the author's; they are as they were.
+- The author changed the two labels on 2026-12-05, having seen what the runs said and the discussions: B0081 and the first token of B0093 are other_person (the second token of B0093 stays the poster). B0081 thereby has no poster token and leaves the pages of steps 17 and 18; in B0093 the second token is now the first that means the poster. B0179 stays the poster. These two labels were changed with the models' answers in view, so the agreement on them is no measure of the models.
+- The figures after the change (benchmark_models.txt; 215 comments with a poster token, 43 without, 15 other_person tokens; in the order of the list above): gpt-6.1-terra 98.6% / 2 / 0 / 15; claude-sonnet-5.5 98.6% / 1 / 1 / 15; hy4-flash 98.6% / 4 / 0 / 15; gpt-6-luna low, medium, high 96.5%, 97.6%, 97.6% / 3, 4, 4 / 5, 2, 2 / 10, 13, 14; claude-haiku-5.5 low, medium 93.0%, 96.5% / 10, 5 / 6, 3 / 11, 12. 282 of 286 allows anything between about 96.5% and 99.6%.
+- What a comment takes: 1,909 to 2,682 tokens read (the same text; the models count differently) and 15 to 96 written, hy4-flash 686.
+
 What comes next
-- A proposal for 16a and 16b with what each costs over the 3.27 million comments, by the interface and by the subscription. The 234 comments of the sample that the author has not labelled are the reserve for a test of the method that is chosen.
-- The method is the author's to choose. Running it over the material needs the author's word and, if it is a language model, a budget: the key given on 2026-11-30 is for preliminary testing only.
+- The author chooses the model for 16b. The 234 comments of the sample that the author has not labelled are the reserve for a test of the model that is chosen.
+- How many comments 16b reads follows from the packages (decisions_taken.txt, 2026-12-04): the step is run on the comments of a package, not on all target comments.
+- Running it over the material needs the author's word and, if it goes through the interface, a budget: the key given on 2026-11-30 is for preliminary testing only.
 
 Files and scripts (run from the repository root with poetry run python 0-assets/main_study/D-item-selection/16-op-meaning/SCRIPT)
 1. benchmark_sample.py [--comments 500] [--force]: annotation/op_meaning_benchmark.xlsx and data/benchmark/items.parquet. Reads ../14-moderation-filter/data/comments_with_op.parquet and the texts and discussions of step 13. The workbook itself is written by ../../shared/workbooks.py, which the benchmark scripts of steps 15, 17 and 18 use too.
+2. op_meaning_models.py ask --model MODEL [--reasoning low] [--budget 1.0] [--max-tokens 2000], then op_meaning_models.py score: 16b on the benchmark; the answers in data/models/RUN/, the figures in benchmark_models.txt. Reads the labels, data/benchmark/items.parquet, ../15-language-filter/data/target_comments.parquet and prompts/meaning.txt. Costs money and needs OPENROUTER_SHADOWMOSES_KEY.
 - op_sense.py is a module: the rules. They were written from the words around 9,747 tokens of a random sample of 8,249 target comments (1 in 400), which was not kept.
 - guide.txt: the meanings, as the author reads them in the workbook.
-- Tests: tests/test_op_meaning.py (the rules; the rows and the workbook of the benchmark). No test covers benchmark_sample.draw.
-- data/ is gitignored. Tracked: the scripts, guide.txt and annotation/ (the workbook, and the author's observations.txt).
+- Tests: tests/test_op_meaning.py (the rules; the rows and the workbook of the benchmark; the request, the reading of answers and the scoring of op_meaning_models.py). No test covers benchmark_sample.draw.
+- data/ is gitignored. Tracked: the scripts, guide.txt, prompts/, benchmark_models.txt and annotation/ (the workbook, and the author's observations.txt).
