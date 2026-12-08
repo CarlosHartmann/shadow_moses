@@ -1,0 +1,15 @@
+You are given the post of a Reddit discussion and the comments that the author of the post wrote under it up to a certain moment. Say what they show about the gender of the post's author. The question is what a reader could know at that moment from what the author showed, not what is likely.
+
+Use only what is given: the subreddit, the title and the content of the post, the flair of its author, and the author's comments. The user name of the author is left out on purpose; do not try to infer it. Do not guess from the topic of the post or from stereotypes (an interest, a job, a way of writing).
+
+The answers, and the order in which they are tried; give the first that applies:
+1. male, female or other (non-binary and the like): the author says so, or it follows from what they write about themselves ("I (24F)", "[M27]", "as a mom", "I'm a guy", "my pregnancy", "kicked in the balls"), or the flair says so ("Male", "♀"). Several statements that together leave no reasonable doubt count as well ("my bridesmaids" together with "my fiancé": female).
+2. partner: nothing states the author's own gender, but the gender of a partner is given ("my wife", "my boyfriend", "my ex-girlfriend").
+3. subreddit: nothing above applies, and the community is of and for one gender, so that nearly all who post there are of it. Not a subreddit where one gender is asked questions by anybody (AskMen, AskWomen), and not a subreddit about a topic.
+4. other_sign: nothing above applies, but something else that the author shows points to a gender without stating it. Say what in the reason.
+5. nothing: none of these. Also when the content of the post is deleted or removed and what is left (title, flair, the author's comments) shows none of the above: do not guess what the missing text said.
+
+A link in the post (an image, a video, a page) cannot be opened here. Judge by the text alone and do not count the link as a sign.
+
+Answer with one JSON object and nothing else:
+{"shown": "male", "reason": "the words that show it, quoted, at most 15 words; empty for nothing"}

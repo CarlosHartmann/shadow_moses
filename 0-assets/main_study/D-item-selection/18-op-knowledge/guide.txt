@@ -7,7 +7,8 @@ Each screen is one comment. Only comments are shown that you labelled in step 17
 Use only what the post's author showed before the comment was written:
 - the post: its title, its content, the flair and the user name of its author (pane "The post"; the line under the item number names the author too);
 - the post's link, if it has one: open the image, the video or the page and go by what it shows of the author, as the commenter could;
-- the comments of the post's author that are earlier than the comment (pane "Comments of the post's author before the comment"; the commenter is assumed to have read them).
+- the comments of the post's author that are earlier than the comment (pane "Comments of the post's author before the comment"; the commenter is assumed to have read them);
+- anything further that you find out about the author by looking it up, as a reader could have (who the person is that the post presents, when the post or its author is deleted; a search for a name that the post gives). Any such research is allowed.
 What other commenters say or assume about the post's author is no evidence, also not when they treat the author as a man or a woman: that people assume a gender is what the study is about. The comments above the comment (pane "The whole discussion", closed at first) are there to understand the comment.
 
 A way to go through it, stopping at the first that applies:
@@ -33,8 +34,8 @@ Second row, the sign (only if unclear). If there are several, the first that app
 Third row, the user name by itself:
 The study also looks at user names by themselves (do gendered user names count for young speakers?). So whenever the user name of the post's author has a gendered name or word, choose male or female in the third row, whatever your label in the first row is: also when the gender is stated or another sign comes first. Choosing "username: male" or "username: female" in the second row sets the third row with the same click. A user name with nothing else is never "unknown" in the first row: it is unclear, with the sign username.
 
-Fourth row, the link:
-Choose "yes" when your label in the first two rows rests on what the post's link shows and the text alone would not give it (the author is seen in the video; the image says "my wife"). A language model that reads only the text cannot know what the link shows, and is not to be judged as if it could; one that can look at images is. Leave it empty when the link shows nothing about the author, or when the text gives the same label.
+Fourth row, the link or other research:
+Choose "yes" when your label in the first two rows rests on what the post's link shows, or on what you found by looking something up, and the text alone would not give it (the author is seen in the video; the image says "my wife"; a search shows who the person of a deleted post was). A language model that reads only the text cannot know what a link shows or what a search finds, and is not to be judged as if it could; one that can look at images or search is judged on what it can do. Leave it empty when the link or the research shows nothing about the author, or when the text gives the same label.
 
 How to work
 - Click a button or press the key shown on it. A second click takes a label back. The arrow keys go to the next and the previous comment, n to the first comment without a label, g shows this guide.
@@ -43,4 +44,4 @@ How to work
 - The note is for anything worth knowing: where the gender is stated, which word of the user name is gendered, a doubt, a case that these descriptions do not settle or settle wrongly. Your reading is the standard. Where you would decide differently from a description, decide as you see fit and say so in the note; the description is then changed.
 - For the main analysis only "unknown" matters, and the weak signs are what keeps it clean: a context with a weak sign is not unknown.
 - The page shows nobody else's answers.
-- This guide was changed on 2026-12-07, after your first 56 labels: what other commenters say is no sign any more; links are opened; "deleted" comes last among the signs and covers a link that is gone and a deleted author; the fourth row is new.
+- This guide was changed on 2026-12-07, after your first 56 labels: what other commenters say is no sign any more; links are opened; "deleted" comes last among the signs and covers a link that is gone and a deleted author; the fourth row is new. On 2026-12-08: looking things up is allowed and counts like a link (fourth row).

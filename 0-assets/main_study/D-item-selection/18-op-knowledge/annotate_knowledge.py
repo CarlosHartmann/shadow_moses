@@ -20,8 +20,9 @@ What is stored, in annotation/op_knowledge_labels.tsv (one line per comment that
   whatever the gender and the sign are. It is asked for every comment because the study looks at
   user names by themselves (../../decisions_taken.txt, 2026-12-03). Choosing the sign "username"
   on the page sets it in the same click;
-- link: "yes" if the label rests on what the post's link shows (an image, a video, a page) and the
-  text alone does not give it. The author opens the links; a method that reads only the text
+- link: "yes" if the label rests on what the post's link shows (an image, a video, a page), or on
+  what the author found by looking something up (allowed since 2026-12-08), and the text alone does
+  not give it. The author opens the links; a method that reads only the text
   cannot, and is not to be judged as if it could (notes.txt, 2026-12-07);
 - note.
 
@@ -61,7 +62,7 @@ FIELDS = [
                  {"value": "deleted", "key": "q"}]},
     {"name": "username", "title": "User name of the post's author has a gendered name or word (whatever the label above)",
      "options": [{"value": "male", "key": "z"}, {"value": "female", "key": "x"}]},
-    {"name": "link", "title": "The label rests on the post's link (image, video, page): the text alone does not give it",
+    {"name": "link", "title": "The label rests on the post's link (image, video, page) or on something looked up: the text alone does not give it",
      "options": [{"value": "yes", "key": "m"}]},
     {"name": "note", "title": "Note", "text": True},
 ]

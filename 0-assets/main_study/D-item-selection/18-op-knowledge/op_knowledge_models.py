@@ -1,0 +1,278 @@
+"""Step 18 on the benchmark: what could be known about OP's gender, decided by rules and language models, scored against the author.
+
+A language model decides one thing per request (../../decisions_taken.txt), so the label of the
+author's page is put together from parts:
+- `shown` (a model, prompts/shown.txt): what the post and the earlier comments of its author show:
+  male, female, other, partner, subreddit, other_sign or nothing. The model gets the post and those
+  comments and nothing else. It does not get the comment whose writer is the question, so the
+  anaphor that this writer chose cannot colour the answer, and it does not get what other commenters
+  say, which is no evidence. The user name of the post's author is left out of the text: it is
+  the other question.
+- `username` (a model, prompts/username.txt): whether the user name of the post's author has a
+  gendered name or word. One request per user name, with the name and nothing else.
+- what needs no model (facts): the post has a link; its content is deleted or removed; its author
+  is deleted.
+label() puts them together in the order of the guide: a stated gender; else unclear with the first
+sign of partner, username, subreddit, media, other, deleted; else unknown. Nothing here opens a
+link, so "deleted" does not cover a link that no longer opens, as it does for the author.
+
+The rule for links (the author, 2026-12-07; notes.txt): what a post's link shows counts, and a
+method that reads only the text may say that the link is beyond its scope. So every run is scored
+in two readings:
+- "links set aside": a post with a link and no earlier sign is unclear with the sign media. Valid,
+  and every context under a link post is lost for the main analysis;
+- "links ignored": the text alone decides. It keeps those contexts and is wrong where the link
+  shows the gender.
+The comments whose label rests on the link (the author's fourth row) are counted apart in both.
+
+`ask --question shown|username`: the answers are kept in data/models/QUESTION/RUN/ITEM.json
+(gitignored), RUN naming the model, its reasoning and the wording of the prompt. All comments of
+the page are asked about, labelled or not; only those with a label are scored. Through OpenRouter
+it needs OPENROUTER_SHADOWMOSES_KEY and costs money (--budget); with `--via claude-code` a Claude
+model is asked through the Claude Code command line on the author's subscription
+(../../shared/claude_code.py).
+`score`: every pair of a `shown` run and a `username` run against the author's labels
+(annotation/op_knowledge_labels.tsv), written to benchmark_models.txt:
+- "unknown", which is what the main analysis rests on: of the author's unknown, how many the method
+  keeps; of the others, how many it calls unknown wrongly, and what they are for the author;
+- the first row (five values) and, where both say unclear, the sign;
+- the user name against the author's third row.
+
+Run: poetry run python 0-assets/main_study/D-item-selection/18-op-knowledge/op_knowledge_models.py ask --question shown --model MODEL [--reasoning low] [--via claude-code]
+     poetry run python 0-assets/main_study/D-item-selection/18-op-knowledge/op_knowledge_models.py score
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+MAIN = HERE.parents[1]
+sys.path[:0] = [str(HERE), str(MAIN / "shared")]
+import annotate  # noqa: E402
+import claude_code  # noqa: E402
+import openrouter  # noqa: E402
+
+RUNS = HERE / "data" / "models"
+SHOWN = ("male", "female", "other", "partner", "subreddit", "other_sign", "nothing")
+NAMES = ("male", "female", "none")
+QUESTIONS = {"shown": ("shown", SHOWN), "username": ("username", NAMES)}  # the question: the key of the answer, its values
+GONE = ("`[deleted]`", "`[removed]`", "[deleted]", "[removed]")
+AUTHOR = re.compile(r"^Author: (.*)$", flags=re.M)
+NAME = re.compile(r"^u/(\S+)")
+
+
+def facts(post: str) -> dict:
+    """What a rendered post says without a model: the user name of its author (None if deleted), whether it has a link, whether its content is gone."""
+    author = AUTHOR.search(post)
+    name = NAME.match(author.group(1)) if author else None
+    content = re.search(r"^Content: (.*)$", post, flags=re.M)
+    return {"name": name.group(1) if name else None, "link": bool(re.search(r"^Link: \S", post, flags=re.M)),
+            "content gone": bool(content) and content.group(1).strip() in GONE}
+
+
+def without_name(post: str) -> str:
+    """The post with the user name of its author left out (the flair stays)."""
+    return AUTHOR.sub(lambda line: "Author: " + NAME.sub("(user name left out)", line.group(1)), post, count=1)
+
+
+def shown_text(post: str, earlier: str) -> str:
+    """What the model reads for the question `shown`."""
+    return f"{without_name(post)}\n\n=====\nComments of the post's author under the post, up to the moment in question:\n\n{earlier}"
+
+
+def file_name(name: str) -> str:
+    """A user name as the name of a file."""
+    return name if re.fullmatch(r"[A-Za-z0-9_-]+", name) else "md5-" + hashlib.md5(name.encode()).hexdigest()[:12]
+
+
+def parser_for(question: str):
+    key, values = QUESTIONS[question]
+
+    def parse(answer: str) -> tuple[dict | None, str]:
+        found = openrouter.last_object(answer) or {}
+        if found.get(key) not in values:
+            return None, f"no answer among {', '.join(values)}: {str(found.get(key))[:60]}"
+        return {key: found[key], "why": str(found.get("reason") or found.get("word") or "")[:200]}, ""
+    return parse
+
+
+def label(shown: str | None, name: str | None, known: dict, links_set_aside: bool) -> tuple[str, str]:
+    """The first two rows of the page (gender, sign) from the parts; ("", "") if the model's answer is missing."""
+    if shown is None:
+        return "", ""
+    if shown in ("male", "female", "other"):
+        return shown, ""
+    if shown == "partner":
+        return "unclear", "partner"
+    if name in ("male", "female"):
+        return "unclear", "username"
+    if shown == "subreddit":
+        return "unclear", "subreddit"
+    if links_set_aside and known["link"]:
+        return "unclear", "media"
+    if shown == "other_sign":
+        return "unclear", "other"
+    if known["content gone"] or known["name"] is None:
+        return "unclear", "deleted"
+    return "unknown", ""
+
+
+def score(entries: list[dict], links_set_aside: bool) -> dict:
+    """The figures of one pair of runs in one reading of the links.
+
+    entries: per labelled comment the item, the author's gender, sign, username and link, the facts
+    of its post (known), and the answers shown and name (None: no answer).
+    """
+    result = {"scored": 0, "no answer": [], "on the link": [], "unknown": 0, "unknown kept": 0, "unknown lost": {}, "others": 0,
+              "unknown wrongly": [], "first row same": 0, "both unclear": 0, "sign same": 0, "table": {},
+              "names": 0, "names same": 0, "name missed": [], "name added": []}
+    for entry in entries:
+        gender, sign = label(entry["shown"], entry["name"], entry["known"], links_set_aside)
+        if not gender or (entry["known"]["name"] is not None and entry["name"] is None):   # one of the two answers is missing
+            result["no answer"].append(entry["item"])
+            continue
+        if entry["known"]["name"] is not None and entry["name"] is not None:
+            result["names"] += 1
+            theirs = entry["name"] if entry["name"] != "none" else ""
+            result["names same"] += theirs == entry["username"]
+            if entry["username"] and not theirs:
+                result["name missed"].append(f"{entry['item']} {entry['known']['name']}")
+            elif theirs and not entry["username"]:
+                result["name added"].append(f"{entry['item']} {entry['known']['name']}")
+        said = f"{gender} {sign}".strip()
+        if entry["link"] == "yes":   # the author's label rests on the link: counted apart
+            result["on the link"].append(f"{entry['item']}: {entry['gender']} {entry['sign']}".strip() + f" -> {said}")
+            continue
+        result["scored"] += 1
+        theirs = f"{entry['gender']} {entry['sign']}".strip()
+        result["table"][(theirs, said)] = result["table"].get((theirs, said), 0) + 1
+        result["first row same"] += gender == entry["gender"]
+        if entry["gender"] == "unknown":
+            result["unknown"] += 1
+            result["unknown kept"] += gender == "unknown"
+            if gender != "unknown":
+                result["unknown lost"][said] = result["unknown lost"].get(said, 0) + 1
+        else:
+            result["others"] += 1
+            if gender == "unknown":
+                result["unknown wrongly"].append(f"{entry['item']} ({theirs})")
+        if gender == entry["gender"] == "unclear":
+            result["both unclear"] += 1
+            result["sign same"] += sign == entry["sign"]
+    return result
+
+
+def lines_of(result: dict, reading: str) -> list[str]:
+    part = lambda count, of: f"{count} of {of}" + (f" ({count / of:.0%})" if of else "")  # noqa: E731
+    lost = ", ".join(f"{name} {count}" for name, count in sorted(result["unknown lost"].items(), key=lambda pair: -pair[1]))
+    table = "; ".join(f"{theirs} -> {said} {count}" for (theirs, said), count in sorted(result["table"].items(), key=lambda pair: -pair[1]) if theirs != said)
+    return [f"  {reading}: {result['scored']} comments scored" + (f"; no answer for {', '.join(result['no answer'])}" if result["no answer"] else ""),
+            f"    the author's unknown that the method keeps: {part(result['unknown kept'], result['unknown'])}" + (f"; the others become: {lost}" if lost else ""),
+            f"    called unknown wrongly: {part(len(result['unknown wrongly']), result['others'])} of the comments that are not unknown for the author"
+            + (f": {', '.join(result['unknown wrongly'])}" if result["unknown wrongly"] else ""),
+            f"    the first row is the author's in {part(result['first row same'], result['scored'])}; where both say unclear, the sign in {part(result['sign same'], result['both unclear'])}",
+            f"    differences (author -> method): {table or 'none'}",
+            f"    counted apart, the label rests on the link ({len(result['on the link'])}): {'; '.join(result['on the link']) or '-'}"]
+
+
+def name_lines(result: dict) -> list[str]:
+    return [f"  the user name: the author's third row in {result['names same']} of {result['names']} comments whose post has a user name"
+            f"; gendered for the author only: {', '.join(result['name missed']) or '-'}; gendered for the model only: {', '.join(result['name added']) or '-'}"]
+
+
+def usage_line(records: dict[str, dict], run: str) -> str:
+    rows = [record for record in records.values() if record.get("prompt_tokens")]
+    count = max(len(rows), 1)
+    return (f"{len(records)} answers; per request {sum(row['prompt_tokens'] for row in rows) / count:,.0f} tokens read, "
+            f"{sum(row.get('completion_tokens') or 0 for row in rows) / count:,.0f} written, {sum(row.get('seconds') or 0 for row in rows) / count:.1f} seconds, "
+            f"{1000 * sum(row.get('cost') or 0 for row in rows) / count:.2f} US dollars per 1,000 requests"
+            + (" at list prices (through Claude Code on the subscription; nothing was paid per token)" if run.startswith("claude-code_") else ""))
+
+
+def page_items() -> list[dict]:
+    """The comments of the author's page: item, post, the earlier comments of the post's author, and the facts of the post."""
+    import annotate_knowledge
+    items = []
+    for entry in annotate_knowledge.task()["items"]:
+        post, earlier = entry["panes"][0]["text"], entry["panes"][1]["text"]
+        items.append({"item": entry["id"], "post": post, "earlier": earlier, "known": facts(post)})
+    return items
+
+
+def gold() -> dict[str, dict[str, str]]:
+    """The author's labels of the comments that have a first row."""
+    import annotate_knowledge
+    labels = annotate.read_labels(annotate_knowledge.LABELS, annotate_knowledge.FIELDS)
+    return {item: values for item, values in labels.items() if values["gender"]}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest="command", required=True)
+    ask = commands.add_parser("ask")
+    ask.add_argument("--question", required=True, choices=tuple(QUESTIONS))
+    ask.add_argument("--model", required=True)
+    ask.add_argument("--reasoning", default="default", help=f"through OpenRouter one of {', '.join(openrouter.REASONING)}; through Claude Code the effort, one of {', '.join(claude_code.EFFORTS)}")
+    ask.add_argument("--via", default="openrouter", choices=("openrouter", "claude-code"))
+    ask.add_argument("--budget", type=float, default=1.0, help="stop when the run has cost this much (US dollars; through Claude Code: at list prices)")
+    ask.add_argument("--workers", type=int, default=8)
+    ask.add_argument("--max-tokens", type=int, default=2000)
+    commands.add_parser("score")
+    args = parser.parse_args()
+    items = page_items()
+    if args.command == "ask":
+        system = (HERE / "prompts" / f"{args.question}.txt").read_text().strip()
+        suffix = "prompt-" + hashlib.md5(system.encode()).hexdigest()[:8]
+        if args.question == "shown":
+            sent = [{"item": item["item"], "text": shown_text(item["post"], item["earlier"])} for item in items]
+        else:
+            names = sorted({item["known"]["name"] for item in items if item["known"]["name"]})
+            sent = [{"item": file_name(name), "text": name} for name in names]
+        if args.via == "claude-code":
+            if args.reasoning not in claude_code.EFFORTS:
+                parser.error(f"--reasoning must be one of {', '.join(claude_code.EFFORTS)} with --via claude-code")
+            folder = RUNS / args.question / claude_code.run_name(args.model, args.reasoning, suffix)
+            result = claude_code.ask(sent, system, parser_for(args.question), folder, args.model, args.reasoning, args.budget, args.workers)
+        else:
+            if args.reasoning not in openrouter.REASONING:
+                parser.error(f"--reasoning must be one of {', '.join(openrouter.REASONING)}")
+            folder = RUNS / args.question / openrouter.run_name(args.model, args.reasoning, suffix)
+            result = openrouter.ask(sent, system, parser_for(args.question), folder, args.model, args.reasoning, args.budget, args.workers, args.max_tokens)
+        print(f"{args.question}/{folder.name}: {len(sent)} requests; {result['counts']}; cost of this run ${result['cost of this run']:.4f}"
+              + (f" at list prices, {result['tokens of this run']:,} tokens" if args.via == "claude-code" else "")
+              + ("; stopped at the budget" if result["stopped at the budget"] else ""))
+        for error in result["errors"]:
+            print(error)
+        return
+    labels = gold()
+    scored = [item for item in items if item["item"] in labels]
+    runs = {question: {folder.name: openrouter.stored(folder) for folder in sorted((RUNS / question).glob("*")) if folder.is_dir()} for question in QUESTIONS}
+    lines = [f"Written {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC by op_knowledge_models.py score.",
+             f"Benchmark: {len(scored)} comments with a label of the author, of the {len(items)} of the page; {sum(item['known']['link'] for item in scored)} of them under a post with a link, "
+             f"{sum(labels[item['item']]['link'] == 'yes' for item in scored)} with a label that rests on the link.", "", "The runs"]
+    for question in QUESTIONS:
+        lines += [f"  {question}/{run}: {usage_line(records, run)}" for run, records in runs[question].items()]
+    for shown_run, shown_records in runs["shown"].items():
+        for name_run, name_records in runs["username"].items():
+            entries = []
+            for item in scored:
+                name = item["known"]["name"]
+                entries.append({"item": item["item"], **{field: labels[item["item"]][field] for field in ("gender", "sign", "username", "link")}, "known": item["known"],
+                                "shown": ((shown_records.get(item["item"]) or {}).get("parsed") or {}).get("shown"),
+                                "name": ((name_records.get(file_name(name)) or {}).get("parsed") or {}).get("username") if name else "none"})
+            lines += ["", f"shown: {shown_run}", f"username: {name_run}"]
+            for reading, aside in (("links set aside (a post with a link is unclear, media)", True), ("links ignored (the text alone decides)", False)):
+                lines += lines_of(score(entries, aside), reading)
+            lines += name_lines(score(entries, False))
+    (HERE / "benchmark_models.txt").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()
