@@ -9,7 +9,7 @@ What every test has in common
 - Time is the year of the comment. The groups are compared at the same years: every model has the year as a factor, so that cells which were drawn to different depths in different years do not shift a comparison.
 - Dependence. Decided 2026-12-08: the user is a random effect. The model is a logistic regression with random intercepts for the comment, the user and the subreddit. Most users will have one qualifying comment (a cap of 5 and a yield of 5% give a quarter of a comment per user and year), so the intercept for users will matter little and those for comments and subreddits more.
 - The software is Python, in this repository's environment (decided 2026-12-08; the author expected Python to suffice, and it does). Added with poetry: gpboost, which fits logistic models with several crossed random intercepts, and statsmodels, for a plain logistic regression whose standard errors allow for users (clustered). A first check on simulated data of the study's shape (40 data sets of 4,000 comments, a known difference between two groups): the mixed model found the difference in 92% of the data sets and its interval held the true value in 90%; its estimates lay somewhat below the true value (0.31 against 0.35), in 3 of 40 fits it gave no standard error, and a fit took 4 seconds. The clustered regression took a tenth of a second and never failed; it estimates the difference between the shares themselves, which is the smaller figure by its nature. Decided 2026-12-08, as proposed: the mixed model is the test, the clustered regression is reported beside it and gives the differences in percentage points; the power calculation is made with both, and what it shows about the mixed model's intervals is dealt with there (the remedy at hand is to resample users).
-- Each hypothesis has one test, named below, two-sided at 5%; the direction that the hypothesis names has to be the one found. Proposal, not answered yet: no correction across the hypotheses, each being a claim of its own that is fixed beforehand, and this is said in the preregistration. Further comparisons inside a hypothesis are named as secondary and are corrected among themselves (Holm).
+- Each hypothesis has one test, named below, two-sided at 5%; the direction that the hypothesis names has to be the one found. Decided 2026-12-08: no correction across the hypotheses, each being a claim of its own that is fixed beforehand; this is said in the preregistration, and the exact p-values are reported so that a reader can apply a stricter threshold (a correction over the nine would have asked for about 65% more qualifying comments). Further comparisons inside a hypothesis are named as secondary and are corrected among themselves (Holm).
 - The sizes are stated in percentage points of the share: every result is reported as the model's coefficient and as the difference in the share, the years weighted equally.
 
 H1. "They" has increased since 2010, over all groups.
@@ -35,7 +35,7 @@ H6. Age correlates negatively with "they".
 - Decided 2026-12-08: the silent generation is dropped; the boomers have no quota.
 - Data: the cells of age_Z, age_millennial, age_X and age_boomer. Model: "they" on the generation as a number in the order of birth (Z 0, millennial 1, X 2, boomer 3) and the year as a factor, with the random intercepts. Test: the coefficient of the generation is below zero. The boomers enter with what they have, which is little.
 - Secondary: young against old, as in H4; Z against millennial, millennial against X, Z against X, each sized for 5 points.
-- To be confirmed by the author: that H6 stays on the generations in their order, now that the one difference for age in H4 is young against old (below). The cells and the cost are the same either way.
+- Decided 2026-12-08: H6 stays on the generations in their order, also now that the one difference for age in H4 is young against old (below).
 - To be said in the article: a generation is not an age. A millennial is 14 to 29 in 2010 and 25 to 40 in 2021. With the year in the model, the test compares people born earlier and later at the same time; whether a speaker changes with age is not tested.
 
 H7. L1 against L2. Waits for the author's wording (from Stormbom). The cells of L1 and L2 exist; model and test as in H5, sized for 5 points.
@@ -66,7 +66,5 @@ What is looked at without a test
 The shares of every kind of anaphor; the curves per group over time (H1, H3); the generations and the boomers; the gender-political against the political family (H8); the display difference over time (H9); the contexts where OP's gender is known or weakly signalled; the user names with a gendered word (the hypothesis on them is the author's to word, ../decisions_taken.txt).
 
 Still the author's
-1. No correction across the hypotheses (proposed), or one.
-2. H6 on the generations in their order (proposed), or young against old only.
-3. The wording of H7.
+1. The wording of H7.
 The statement layer gets no quota for now (decided 2026-12-08; the same notes as for H9): it is exploration inside the baseline and a possible later extension.
