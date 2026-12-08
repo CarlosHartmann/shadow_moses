@@ -72,6 +72,3 @@ Beside the steps: `optional/` (compressing the largest files in place; no step d
 
 ## What cannot be reproduced from the repository alone
 The extractions that need the dumps, the index and the history disks; the annotation by hand (kept in the tracked workbooks and `annotation/` folders); the samples for checking, which were drawn from the data as they were at the time (the key files are the record); and the figures that the notes mark as checked by hand.
-
-## To Do:
-- add LLM output to column

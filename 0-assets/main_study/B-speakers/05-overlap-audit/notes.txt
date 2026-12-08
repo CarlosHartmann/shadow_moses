@@ -20,7 +20,7 @@ Why the overlaps happen
 Principle: every decision applies only to the user named, never to other users sharing a flair. Flair annotations in grouped_flairs.xlsx are therefore left untouched; decisions are stored per user (user_group_overrides sheet).
 
 Decisions: political (15 users)
-- The Decisions sheet gives the group each user belongs to ("none" for liberal_on_guns). 3a/grouping.py bars the user from the other political group (for "none", from both).
+- The Decisions sheet gives the group each user belongs to ("none" for liberal_on_guns). 3a/grouping.py bars the user from the other political group (for "none", from both). [Added 2026-12-08, decided by the author: liberal_on_guns stays in the baseline on purpose. The user's political flairs are unclear, not unreliable, and step 4 takes out of the baseline only users with "none" for gender or age. The reason cell of the row was reworded on 2026-12-08 from "Unclear flairs, remove all X from annotation workbook" to "Unclear flairs; barred from both political groups (user-level decision)", since no mark is removed from the annotation workbook; no other cell of the workbook changed.]
 - Earlier flair-level clears in grouped_flairs.xlsx were reverted (they would have affected other users).
 
 Decisions: age (871 users, plus -caturday-night- decided by hand as 1979)
@@ -45,6 +45,7 @@ Decisions: gender (70 users)
 
 Why users were deleted (age and gender)
 - Users were removed from the age and gender groups (and from the baseline) when their flairs suggested that they had lied in non-minor ways, or, for gender, had transitioned within the data timespan. Minor inconsistencies were resolved with the rules above instead.
+  [Added 2026-12-08, the author: this was decided user by user, and the reason for each user was not recorded. There is no rule that a second person could apply; the 8 age deletions and the 24 gender deletions stand as the author's judgment of each case.]
 
 Open points
 [Corrected 2026-11-30: both points are closed. The decision on the 9 users in the first point took effect with the re-run of 2026-10-17 in the second point: the sheet user_group_overrides has 9 entries for the family gender_political, and overlap_audit_check.xlsx lists no users.]
@@ -61,7 +62,7 @@ For their place in the order of the steps see "Order after a change upstream" ab
 
 What the scripts read: overlap_audit.py reads the group files of steps 3a and 3b only (../03a-grouping/grouped_subreddit_data/ and ../03b-age-grouping/), not the output of step 4; it imports the group names and the reading functions from ../04-cross-subreddit-data/cross_subreddit.py. derive_age_decisions.py imports from the scripts in ../03b-age-grouping.
 
-overlap_audit.xlsx is not created by any script. derive_age_decisions.py and apply_decisions.py need it to exist with its sheets Decisions, Age report and Gender report; it is tracked in git. No script writes the Gender report sheet (190 rows; columns Decision, user, group, subreddit, flair, years posted (comments), relevant (annotation), also annotated in other gender sheet).
+overlap_audit.xlsx is not created by any script. derive_age_decisions.py and apply_decisions.py need it to exist with its sheets Decisions, Age report and Gender report; it is tracked in git. The Gender report sheet was written by a one-off script that was meant to help clean the first annotation and was not kept as a step of its own; column A was then filled in by hand (the author, 2026-12-08). No script of the repository writes it (190 rows; columns Decision, user, group, subreddit, flair, years posted (comments), relevant (annotation), also annotated in other gender sheet).
 
 How apply_decisions.py reads the decisions: on the Decisions sheet it takes column A (user) and column B (new_value_for_categorization). "birth year YYYY" or "birth years YYYY-YYYY" goes to the age_user_overrides sheet. "delete" becomes keep_group "none" for the family age. A value that starts with "political_", and the value "none", are entered for the family political; so "none" on the Decisions sheet always means the political family. A value that starts with "gender_political_" is entered for the family gender_political. Any other value, "needs decision" included, is skipped without a message. On the Gender report sheet it takes column A (male, female, diverse or delete) and column B (user); rows with another value or none are skipped.
 

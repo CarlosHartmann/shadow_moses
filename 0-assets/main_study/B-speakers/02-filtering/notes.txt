@@ -2,6 +2,7 @@ Ensure the input file is processed without loading it entirely into memory.
 
 1. Duplicate comments must be removed. (check ID – duplicate comments are not duplicate JSON objects, it's just that the search may have hit several items within the same comment text which resulted in several search hits for the same comment)
    [Corrected 2026-11-30: several hits in one comment are not the cause in the data used. The extraction of the second attempt was run with --firstmatch, which returns a comment once (../../A-raw/01-extraction_stage/otacon_command_second-attempt.txt), and every record that passes rules 2 to 6 has _otacon_match_index 0, i.e. is a first hit. Among these records 15,217 comment IDs still occur more than once, and this rule removes the 15,226 surplus records (see the figures at the end).]
+   [Added 2026-12-08: the cause is the dump. The dump of September 2017 holds the comments of two stretches of time twice, as two records retrieved at different times, and one comment of 2018-01-01 eleven times; the counts are in ../../A-raw/01-extraction_stage/notes.txt. The script keeps the record it reads first, and in all 15,538 pairs of September 2017 that is the one retrieved earlier (within four days of the comment), so for the 27 comments edited in between the earlier text is kept.]
 2. Comments containing "i'm a bot" must be removed (case-insensitive).
 3. Comments from AutoModerator and users whose names end in "Bot" (case-sensitive), "Mod", or "Moderator" must be removed.
     keep a list of excluded users
@@ -35,6 +36,8 @@ How the rules are applied, where the list above does not say it:
 - Comments whose author is [deleted] or [removed] stay in at this step (1,476,034 of the records that pass rules 2 to 6). Steps 3a and 4 keep them out of the groups and the baseline.
 - A record with a raw line break inside a text would be read across lines and written on one line; the input has none (as many records as lines).
 The reasons for rules 4 and 5 are in ../../decisions_taken.txt: October 2021 is removed so that the data end with a whole quarter, and subreddits that begin with "u_" are the pages of single users.
+The reasons for the other rules (the author, 2026-12-08). Rule 6: before 2010 Reddit was far too small and its content too much about the same few subjects. Rule 3, "Mod" and "Moderator": these are not moderators but accounts made to help moderators, which often say so in their name and mostly post automated, canned messages. Rule 3, "Bot" with a capital only: lower-case "bot" was left out on purpose, to spare names that merely end in those letters (such as "abbot").
+Runtime: the script prints it on the console and the run of 2026-10-06 was not recorded. A read-only pass with the same rules took 12 minutes on 2026-11-30.
 
 Figures (counted on 2026-11-30 in a read-only pass over second-attempt.jsonl.zst with the functions of filtering.py; the script itself reports only the totals). Each record is counted under the first rule, in the order above, that removes it:
 - records read: 58,755,574
