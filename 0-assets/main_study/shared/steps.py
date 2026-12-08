@@ -2,7 +2,7 @@
 
 The folders of the steps are grouped by the kind of work they do (PHASES, lettered A to G). The
 numbers of the steps follow the phases; they are not the order in which the steps run (README.md
-has the run order, and the numbers that some steps had until 2026-12-01). Every script that reads the files or imports
+has the run order, and the numbers that some steps had until 2026-12-01 and until 2026-12-05). Every script that reads the files or imports
 the code of another step asks this module for that step's folder, so that moving a step means
 changing this file and nothing else.
 
@@ -26,8 +26,8 @@ PHASES = {
                    "06-baseline-reduction", "07-unique-usernames-and-subreddits", "08-native-speakers", "09-discussion-users",
                    "10-pre-2012-history-check", "11-statement-layer", "12-display-test"),
     "C-discussion-threads": ("13-trees-rebuild",),
-    "D-item-selection": ("14-moderation-filter", "15-language-filter", "16-op-meaning", "17-op-knowledge"),
-    "E-annotation": ("18-anaphora-annotation",),
+    "D-item-selection": ("14-moderation-filter", "15-language-filter", "16-packages", "17-op-meaning", "18-op-knowledge"),
+    "E-annotation": ("19-anaphora-annotation",),
     "F-analysis": (),
     "G-Visualization": (),
 }

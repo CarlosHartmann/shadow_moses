@@ -20,7 +20,7 @@ __pycache__/
 0-assets/main_study/B-speakers/06-baseline-reduction/reduced_baseline.jsonl
 0-assets/main_study/B-speakers/07-unique-usernames-and-subreddits/.progress.sqlite3
 0-assets/main_study/B-speakers/07-unique-usernames-and-subreddits/unique_comment_ids.txt
-# Steps 8 to 18
+# Steps 8 to 19
 0-assets/main_study/C-discussion-threads/13-trees-rebuild/work/
 0-assets/main_study/C-discussion-threads/13-trees-rebuild/otacon_output/
 0-assets/main_study/B-speakers/08-native-speakers/evidence/
@@ -32,8 +32,9 @@ __pycache__/
 0-assets/main_study/B-speakers/12-display-test/data/
 0-assets/main_study/D-item-selection/14-moderation-filter/data/
 0-assets/main_study/D-item-selection/15-language-filter/data/
-0-assets/main_study/D-item-selection/16-op-meaning/data/
-0-assets/main_study/E-annotation/18-anaphora-annotation/data/
+0-assets/main_study/D-item-selection/16-packages/data/
+0-assets/main_study/D-item-selection/17-op-meaning/data/
+0-assets/main_study/E-annotation/19-anaphora-annotation/data/
 
 # Archives of large files and the run log (0-assets/main_study/optional/compress_large_files.py)
 *.jsonl.zst

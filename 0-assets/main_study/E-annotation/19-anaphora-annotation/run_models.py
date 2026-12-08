@@ -1,4 +1,4 @@
-"""Step 18, pilot, part 2: the pilot items annotated by a language model through OpenRouter.
+"""Step 19, pilot, part 2: the pilot items annotated by a language model through OpenRouter.
 
 Each item of data/pilot/items.parquet (pilot_items.py) is sent on its own: the guide and the answer
 format (prompts/guide.txt or another guide given with --guide, and prompts/answer_format.txt) as the system message, the item's text as the
@@ -10,7 +10,7 @@ The key is read from the environment variable OPENROUTER_SHADOWMOSES_KEY. The te
 Reddit comments with their user names; providers that keep prompts for training are excluded unless
 --allow-data-collection is given. --budget (US dollars) stops a run before it costs more.
 
-Run: poetry run python 0-assets/main_study/E-annotation/18-anaphora-annotation/run_models.py --model MODEL [--reasoning none]
+Run: poetry run python 0-assets/main_study/E-annotation/19-anaphora-annotation/run_models.py --model MODEL [--reasoning none]
      [--guide guide_v2.txt] [--limit N] [--budget 2.0] [--workers 8]
 """
 

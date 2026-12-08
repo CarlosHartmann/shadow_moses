@@ -14,7 +14,7 @@ Terms
 - Dropped by stage 1; candidate; cleared: see "The two stages". A comment passes if its discussion is neither dropped nor a candidate without an answer.
 
 Decisions that this step follows (the author, 2026-12-02; ../../decisions_taken.txt)
-- There is a screen, as a step of its own that comes first among the steps of the item selection (step 14; the steps then numbered 14 to 17 became 15 to 18).
+- There is a screen, as a step of its own that comes first among the steps of the item selection (step 14; the steps then numbered 14 to 17 became 15 to 18, and the last three of them 17 to 19 on 2026-12-05, when the packages became step 16).
 - Two stages: a screen on this machine, then OpenAI's moderation endpoint.
 - Discussions of subreddits for teenagers that hold explicit words are not dropped on this machine but checked by the endpoint: the first stage had taken about 12% of the comments of those subreddits. In the author's view this does not break the endpoint's rule against knowingly sending forbidden material.
 - What is taken out is dropped, not flagged (the author's standing preference); data/screened_out.parquet is the list.
@@ -25,7 +25,7 @@ What the providers say (pages read on 2026-12-02; quoted so that the reason for 
 - OpenRouter's documentation describes blocked requests as errors (403) and says nothing about consequences for an account.
 
 Choices made in building the step (by Claude, without the author; each can be changed)
-- The unit is the discussion, not the comment: steps 16 to 18 send the whole discussion, so a comment cannot be used if its discussion cannot be sent. A dropped discussion takes all its comments with "OP" along, harmless ones too.
+- The unit is the discussion, not the comment: steps 17 to 19 send the whole discussion, so a comment cannot be used if its discussion cannot be sent. A dropped discussion takes all its comments with "OP" along, harmless ones too.
 - The patterns of stage 1 and their two distances (local_screen.py: EXPLICIT, ABUSE, AGE, MINOR_NARROW, MINOR_BROAD, TEEN; 120 characters for "close", 400 for a candidate). They are lists of words and of ways to state an age, written by Claude and not validated against anybody's judgment.
 - The three rules by which stage 1 drops without asking (below), and that they err on the side of dropping.
 - Stage 2 drops on the endpoint's own decision for "sexual/minors" (its flag, not a threshold of ours on its score; the score is kept). The other categories it names (sexual, violence, hate, harassment, self-harm) decide nothing.
@@ -36,7 +36,7 @@ Choices made in building the step (by Claude, without the author; each can be ch
 The comments with "OP" (comments_with_op.py; run of 2026-12-03)
 - 3,314,825 comments by 717,324 users, in 2,751,524 discussions, with 3,910,689 "OP" tokens. 388,697 comments have more than one token. 2,883,770 are study comments of step 13; the others are further "OP" comments of the same users in the discussions.
 - Comments that a user wrote as a moderator or an admin (the field "distinguished" of the comment) are left out since 2026-12-03 (../../decisions_taken.txt): 31,446 comments. Until then the table held 3,346,271 comments by 718,492 users in 2,779,724 discussions, and the figures of this file were those of that table.
-- Until 2026-12-01 the table also held the 4,722,891 comments of these users without "OP" (8,069,162 in all); they were dropped with the decision that an anaphor counts only after an "OP" in the same comment. The table of that day is kept beside the pilot that was drawn from it (../../E-annotation/18-anaphora-annotation/data/pilot/target_comments_2026-11-30.parquet).
+- Until 2026-12-01 the table also held the 4,722,891 comments of these users without "OP" (8,069,162 in all); they were dropped with the decision that an anaphor counts only after an "OP" in the same comment. The table of that day is kept beside the pilot that was drawn from it (../../E-annotation/19-anaphora-annotation/data/pilot/target_comments_2026-11-30.parquet).
 - data/comments_with_op.parquet, and data/comments.parquet after the screen, have one row per comment: id, link_id, subreddit, author (lower case, as in step 9's table), created_utc, month, groups and route (step 9), layer_groups (step 11), language (step 8: L1, L2 or ambiguous), shown (the families in which the comment carries a relevant flair of the user's own group, decided as in step 12, here for every year), group_subreddit (the subreddit is on one of step 3a's lists), any_flair, tokens, study_comment, chars, discussion_ids.
 
 The two stages (local_screen.py, summary_screen.txt; moderation.py, summary_moderation.txt; run of 2026-12-02; counted anew on 2026-12-03 without the moderator comments)
@@ -57,7 +57,7 @@ What the screen costs (screened_comments.py; summary.txt; run of 2026-12-03)
 - 47,131 comments are taken out, 1.42% of all: 26,645 by stage 1 (20,022 by the rule "close", 3,443 in adult-marked posts of teen subreddits, 3,180 in adult-marked posts with an age under 18) and 20,486 by stage 2. 3,267,694 comments by 713,614 users pass (3,710 users lose all their comments).
 - Per group of the users: the young lose most, age_Z 2.37% of their comments and age_young 2.00%; then gender_political_conservative 1.97% and gender_female 1.87%; age_millennial 1.45%, age_X 1.36%, gender_political_progressive 1.35%, age_old 1.32%, gender_male 1.21%, age_boomer 1.14%, baseline 1.12%, political_progressive 0.94%, political_conservative 0.75%.
 - Per subreddit: teenagers loses 8,386 of 111,720 comments (7.5%), relationships 3,688 (2.2%), AmItheAsshole 3,227 (1.5%), relationship_advice 3,054 (4.7%), AskReddit 2,905 (2.6%), sex 1,601 (7.9%); confession loses 9.6% and Advice 7.3% of theirs. The screen thus thins out the talk about sex, relationships and growing up more than anything else, which is where a reader's gender is often at issue. Whether that matters for the results cannot be said from here; summary.txt has the figures to judge it.
-- Of the 500 comments of step 16's benchmark sample the screen takes out 7 (5 by stage 1, 2 by stage 2); of the 266 that the author has labelled, 4 (B0117, B0202, B0204, B0209). They are left out of that benchmark and sent to no model. Two more of the 500 (B0244, which the author has labelled, and B0272) were written as a moderator and are no longer in the table; they are left out as well.
+- Of the 500 comments of step 17's benchmark sample the screen takes out 7 (5 by stage 1, 2 by stage 2); of the 266 that the author has labelled, 4 (B0117, B0202, B0204, B0209). They are left out of that benchmark and sent to no model. Two more of the 500 (B0244, which the author has labelled, and B0272) were written as a moderator and are no longer in the table; they are left out as well.
 
 What the screen does not do
 - It does not look for anything but sexual content involving minors. Other content that a model may refuse to read stays in; a refusal leaves a comment unannotated and harms nothing.

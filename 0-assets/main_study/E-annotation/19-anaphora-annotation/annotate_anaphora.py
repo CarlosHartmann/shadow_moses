@@ -1,17 +1,17 @@
-"""Step 18, part 2: the page on which the author marks the anaphora for the original poster.
+"""Step 19, part 2: the page on which the author marks the anaphora for the original poster.
 
 One comment per screen (../../shared/annotate.py): the post as step 13 rendered it, what the
 comment answers, the comment itself, and the whole discussion on demand. In the comment the first
-"OP" that means the original poster (by the author's labels of step 16) is framed and the text
+"OP" that means the original poster (by the author's labels of step 17) is framed and the text
 before it is pale: nothing before it counts. After it, every word that can be an anaphor
 (anaphora_benchmark.py) can be clicked. The author clicks those that are a third-person anaphor for
 the original poster, or "none"; other expressions ("this guy") are typed, or selected in the
 comment and taken over. Every click is saved at once. The page shows no answer of anybody else.
 
-The comments: those that the author labelled in step 16 and in which by those labels an "OP" means
-the original poster (../../D-item-selection/16-op-meaning/benchmark_labels.py), that are in English
-and that passed the screen of step 14, in the order of step 16's sample: the comments of step 17's
-page, with the same item numbers. When step 16 is labelled further, more comments appear here by
+The comments: those that the author labelled in step 17 and in which by those labels an "OP" means
+the original poster (../../D-item-selection/17-op-meaning/benchmark_labels.py), that are in English
+and that passed the screen of step 14, in the order of step 17's sample: the comments of step 18's
+page, with the same item numbers. When step 17 is labelled further, more comments appear here by
 themselves.
 
 What is stored, in annotation/anaphora_labels.tsv (one line per comment that has a label):
@@ -24,7 +24,7 @@ the comment's text with its entities resolved, word; and per item the "OP" token
 words count), which this script writes at each start. It refuses to start if a comment that has a
 label would get other words than the file has, as that would change what the stored numbers mean.
 
-Run: poetry run python 0-assets/main_study/E-annotation/18-anaphora-annotation/annotate_anaphora.py
+Run: poetry run python 0-assets/main_study/E-annotation/19-anaphora-annotation/annotate_anaphora.py
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ sys.path.insert(0, str(MAIN / "shared"))
 import annotate  # noqa: E402
 from steps import step_dir  # noqa: E402
 
-sys.path[:0] = [str(HERE), str(step_dir("16")), str(step_dir("17"))]
+sys.path[:0] = [str(HERE), str(step_dir("17")), str(step_dir("18"))]
 import benchmark_labels  # noqa: E402
 from anaphora_benchmark import places  # noqa: E402
 from knowledge_benchmark import PASSED, post_part  # noqa: E402
@@ -126,12 +126,12 @@ def record(path: Path, rows: list[list], labelled: set[str]) -> None:
 def task() -> dict:
     first = benchmark_labels.passing(benchmark_labels.read())
     screened = {row[0] for row in duckdb.connect().execute(f"SELECT id FROM read_parquet('{PASSED}')").fetchall()}
-    items = [item for item in pq.read_table(step_dir("16") / "data" / "benchmark" / "items.parquet").to_pylist()
+    items = [item for item in pq.read_table(step_dir("17") / "data" / "benchmark" / "items.parquet").to_pylist()
              if item["item"] in first and item["id"] in screened]
     entries = [entry(item, first[item["item"]]) for item in items]
     labelled = {item for item, values in annotate.read_labels(LABELS, FIELDS).items() if values["anaphora"]}
     record(CANDIDATES, [row for _, rows in entries for row in rows], labelled)
-    return {"title": "Step 18: the anaphora for OP", "guide": (HERE / "guide.txt").read_text(), "fields": FIELDS, "labels": str(LABELS),
+    return {"title": "Step 19: the anaphora for OP", "guide": (HERE / "guide.txt").read_text(), "fields": FIELDS, "labels": str(LABELS),
             "items": [page for page, _ in entries]}
 
 

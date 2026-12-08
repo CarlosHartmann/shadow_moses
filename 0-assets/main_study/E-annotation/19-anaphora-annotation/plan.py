@@ -1,4 +1,4 @@
-"""Step 18, pilot, part 5: how much data a full annotation would yield, what it could show, and what it would cost.
+"""Step 19, pilot, part 5: how much data a full annotation would yield, what it could show, and what it would cost.
 
 Part of the pilot of 2026-11-30, which was made before the decisions of 2026-12-01 (../../decisions_taken.txt;
 notes.txt, "State"): it also holds comments without "OP", asks whether OP is spoken to, and counts only
@@ -32,7 +32,7 @@ sends each text once; for that the tokens are estimated from the length of the t
 --guide-tokens and --answer-tokens, all read off pilot_models.txt) and priced with --prices.
 
 Writes plan.txt.
-Run: poetry run python 0-assets/main_study/E-annotation/18-anaphora-annotation/plan.py
+Run: poetry run python 0-assets/main_study/E-annotation/19-anaphora-annotation/plan.py
 """
 
 from __future__ import annotations

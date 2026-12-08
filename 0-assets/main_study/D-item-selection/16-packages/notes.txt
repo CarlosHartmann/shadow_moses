@@ -1,0 +1,63 @@
+Written 2026-12-05. State: a plan and a count. No package is drawn, no cap is fixed, and the power calculation is not made: it waits for figures that the author's benchmarks of steps 17 to 19 will give (below, "The power calculation").
+
+Purpose
+The steps after this one read comments with a language model, a discussion at a time: step 17 (what "OP" means), step 18 (what could be known about OP), step 19 (the anaphora). The material has 3,246,834 target comments (step 15). Not all of them are read. This step says which are, and in which order: it draws the comments in packages, so that each later step can be checked on a part of the data before the rest is run, and so that nothing is prepared that is then never annotated.
+
+What is decided (the author, 2026-12-04; ../../decisions_taken.txt, "How much is annotated, and how")
+- No one source may make up too much of the tested data: heavy users are capped just as subreddits are, at the selection.
+- How many comments are annotated is dictated by a power calculation that is made beforehand.
+- The comments are processed in packages that respect a random order. Whether another package is processed depends only on counts fixed beforehand (how many comments that qualify a cell has), never on what the anaphora turn out to be. The outcome stays unseen until a package is complete.
+- No live dashboard: the visualizations are made once the processing is through.
+- Time: the questions are the overall trend and whether it differs between the groups (the hypotheses in ../../../../1-article_src/article.qmd); not every quarter or year is a test of its own.
+- A language model decides one thing per request.
+
+How a package is to be drawn (a proposal by Claude; nothing of it is built)
+- One order for all target comments: that of md5(SEED + comment id), fixed once (cap_counts.py has the seed that the counts used). Everything that is drawn is the first so-and-so many comments of a cell in this order, so a later package only goes further down the same list, and what is done at any time is a random sample of the cell under the caps.
+- Cells: the groups of speakers by the years, so that the small groups and the early years are not left to chance. A comment belongs to the cell of every group of its author. Which groups and how fine in time is open (below).
+- Caps, applied in the same order: a user gives at most so many comments to a group; a subreddit at most such a share of a cell. A comment beyond a cap is skipped, for good.
+- A package is a list of comment ids with their cells, kept in a tracked file, like the samples of the benchmarks: the steps after it read the list, and what they did can be told from it.
+- A package goes through steps 17a, 17b, 18 and 19 one after the other. After each package only counts are looked at: per cell, the comments that are left after each step. The count after step 19 is of the comments that have at least one anaphor that counts; which anaphor it is, is not read off until the end. A script of this step is to give these counts and nothing else.
+
+What the caps would leave (cap_counts.py; cap_counts.tsv, cap_counts_by_year.tsv; 2026-12-05)
+- The flair groups are carried by few users. Comments, users, and the comments left if a user gives at most 1, 5 or 10 to the group:
+  baseline 1,326,161 comments by 633,975 users: 633,975 / 1,095,505 / 1,209,294
+  gender_male 598,484 by 14,083: 14,083 / 58,817 / 103,172
+  gender_female 406,894 by 9,231: 9,231 / 38,195 / 66,106
+  age_young 805,722 by 46,756: 46,756 / 168,685 / 263,510
+  age_old 142,269 by 2,497: 2,497 / 10,510 / 18,730
+  political_progressive 137,532 by 2,843: 2,843 / 12,016 / 21,172
+  political_conservative 64,502 by 1,589: 1,589 / 6,522 / 11,380
+  gender_political_progressive 115,504 by 3,934: 3,934 / 16,243 / 27,270
+  gender_political_conservative 69,572 by 1,540: 1,540 / 6,430 / 11,189
+  age_boomer 18,990 by 313: 313 / 1,326 / 2,353
+  L1 1,245,743 by 198,709: 198,709 / 442,308 / 557,911; L2 354,398 by 76,274: 76,274 / 156,139 / 190,520
+  (the generations Z, millennial, X and silent are in cap_counts.tsv)
+- The heaviest 1% of a group's users wrote 13% to 34% of its comments; single users have up to 5,641 comments in a group.
+- A cap per subreddit takes far less than a cap per user. After a cap of 5 per user, a limit of 10% per subreddit cuts only age_Z (teenagers), age_young, gender_political_progressive (asktransgender), gender_political_conservative (TheRedPill) and political_conservative, by 2% (political_conservative) to 20% (age_Z). Without a cap per user the biggest subreddit of a group has 4% to 19% of it.
+- By year the small groups are thin before 2013 whatever the caps: political_conservative has 191 comments in 2010 and 709 in 2011, age_boomer 96 and 169.
+- What follows: the caps and the power pull against each other in the flair groups. A cap of 5 per user leaves political_conservative 6,522 comments, and only a part of them will have an anaphor in a context where the gender is unknown. So the cap cannot be chosen apart from the power calculation: it is one of its inputs, and it may have to differ between the baseline (where a cap of 1 costs half the comments and removes the dependence between a user's comments altogether) and the flair groups.
+
+The power calculation (the plan; the author, 2026-12-05: "Make a note detailing our plans and let's move on")
+What it has to give: per cell, the number of qualifying comments at which the processing stops. A qualifying comment is one that is left after steps 17 to 19: an "OP" that means the original poster, a context in which OP's gender is unknown, and at least one anaphor that counts.
+What it needs, and where each comes from:
+1. The analysis that will be run, fixed beforehand, for each hypothesis of the article. H1 and H3 are trends over time in all groups (the share of "they", the share of "he"); H2 is a marked rise in 2014 and 2015; H4 compares how much gender and age tell against the political alignment; H5 is a difference between groups (women and gender-diverse people against men). The power is that of these tests, so they have to be written down first: the model, what stands for time (a line, or a line with a bend for H2), which groups are compared with which, how users and subreddits enter. The author's to decide; to be proposed by Claude.
+2. The smallest differences that the study should be able to find: for a difference between two groups, for a trend over the twelve years, and for a difference between the trends of two groups. The author's to set. For orientation, with a share of "they" around 0.2, a two-sided test at 5% and a power of 80%: a difference between two groups of 10 percentage points needs about 250 qualifying comments per group, 5 points 1,000, 3 points 2,800, 2 points 6,300. A trend takes about three times as much as the comparison of its two ends would if the comments are spread evenly over the years, and a difference between two trends about twice that again per group. These are rough figures from a formula for independent comments; they are not the calculation.
+3. The yield: of the comments that go into step 17, how many qualify. It comes from the author's benchmarks, which are about the same comments: 258 target comments are labelled in step 17, and the 215 of them with an original-poster "OP" go on to steps 18 and 19, whose labels are not finished. Guessed so far at 3% to 10%. With 258 comments the yield will be known only roughly (12 of 258 allows about 2% to 8%), so the calculation is made for the lower end as well.
+4. The share of "they" where the gender is unknown. The pilot of 2026-11-30 had 0.123 under another definition of what counts; the benchmark will have too few qualifying comments to say more. A way to avoid guessing: the share over the whole first package, all groups together and without looking at any group, can be taken to correct the numbers once (a blinded re-estimation of the sample size; it is a recognised procedure and does not make the stopping depend on a difference between groups). Whether to use it is the author's to decide before the first package is run.
+5. How much the comments of one user and of one subreddit hang together. Not known. The caps bound it; with a cap of 1 per user and group it is gone for users. The calculation is made with an allowance for it, named in the result.
+6. The errors of the steps before: comments dropped or kept wrongly by steps 17 and 18 (measured on the benchmarks) thin out or blur the cells and are part of the yield and of the allowance.
+How: by simulation from the model of point 1, not by the formula of point 2, because trends, differences between trends and capped users do not fit a formula for two shares. Its result is a table of quotas per cell, tracked here, before the first package is run.
+What follows from it: quota per cell divided by the yield is the number of comments that have to go into step 17 from that cell; where the caps leave fewer than that, the cell cannot reach its quota and the result says what difference it can still find. The total, times what a comment takes in each step, is the size of the work: step 17b took about 3,500 tokens of Claude Sonnet 5.5 per comment through the subscription on 2026-12-05 (../17-op-meaning/notes.txt); steps 18 and 19 are not measured yet.
+
+What is open (the author's to decide; each with what is known)
+- The cells: which groups (the flair groups of the four families; the baseline; L1 and L2; the statement layer; the display levels of step 12) and how fine in time (years; or periods, with more weight on 2013 to 2016 for H2).
+- The caps: per user and group (1, 3, 5, 10; possibly another value for the baseline than for the flair groups), per subreddit and cell (5%, 10%, 20%), and whether a user's cap holds over all years or per year.
+- The size of a package: small enough to check each step on it, large enough to say something about the yield per cell. A first package of a few thousand comments would also give the yield far better than the benchmark does.
+- The smallest differences of point 2 and the analysis of point 1.
+- Whether the share of "they" may be re-estimated once, blind, after the first package (point 4).
+- A preregistration of the stopping rule and the analysis before the first package is run (suggested by Claude on 2026-12-04; not decided).
+
+Files and scripts (run from the repository root with poetry run python 0-assets/main_study/D-item-selection/16-packages/SCRIPT)
+1. cap_counts.py (half a minute): cap_counts.tsv and cap_counts_by_year.tsv. Reads ../15-language-filter/data/target_comments.parquet. It counts comments, users and subreddits and reads nothing of what the comments say.
+- Tests: tests/test_packages.py (the counts on a small table).
+- Tracked: the script, the two tables, these notes. There is no data/ folder yet; it is gitignored for when there is.

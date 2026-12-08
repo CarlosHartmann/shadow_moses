@@ -1,8 +1,8 @@
 What could the writer of the comment know about the gender of the original poster?
 
-The main question of the study is which anaphor a commenter chooses for "OP" when the gender of the original poster is unknown. So for every comment it has to be said what was there to be seen about the gender of the post's author before the comment was written. What the commenter assumes does not matter here (that is the anaphor, step 18); what matters is what was visible.
+The main question of the study is which anaphor a commenter chooses for "OP" when the gender of the original poster is unknown. So for every comment it has to be said what was there to be seen about the gender of the post's author before the comment was written. What the commenter assumes does not matter here (that is the anaphor, step 19); what matters is what was visible.
 
-Each screen is one comment. Only comments are shown that you labelled in step 16 and in which, by those labels, an "OP" means the original poster; comments that are not in English or that the screen of step 14 takes out are not shown. (If you notice a comment that is not in English only here, write "not English" in the note.)
+Each screen is one comment. Only comments are shown that you labelled in step 17 and in which, by those labels, an "OP" means the original poster; comments that are not in English or that the screen of step 14 takes out are not shown. (If you notice a comment that is not in English only here, write "not English" in the note.)
 
 Use only what was visible before the comment was written:
 - the post: its title, its content, the flair and the user name of its author (pane "The post"; the line under the item number names the author too);

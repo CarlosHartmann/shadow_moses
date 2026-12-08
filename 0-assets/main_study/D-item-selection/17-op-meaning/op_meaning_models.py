@@ -1,15 +1,15 @@
-"""Step 16b on the benchmark: language models decide what "OP" means, with the discussion, and are scored against the author.
+"""Step 17b on the benchmark: language models decide what "OP" means, with the discussion, and are scored against the author.
 
-The step is split (notes.txt, "The design"): 16a drops, by the word rules of op_sense.py and from the
-comment alone, the comments in which no "OP" can be the original poster; 16b decides the meaning of
-every "OP" of the comments that are left, with the discussion. This script runs 16b on the comments
+The step is split (notes.txt, "The design"): 17a drops, by the word rules of op_sense.py and from the
+comment alone, the comments in which no "OP" can be the original poster; 17b decides the meaning of
+every "OP" of the comments that are left, with the discussion. This script runs 17b on the comments
 of the benchmark sample that the author has labelled (benchmark_labels.py) and that are still target
 comments (../15-language-filter/data/target_comments.parquet: passed the screen of step 14, in
 English, not written as a moderator), and says how close each model comes to the author's labels.
 
 `ask`: one request per comment. The system message is prompts/meaning.txt; the user message is the
 discussion as step 13 rendered it, the number of the comment to judge, and that comment once more
-with its tokens written as [[OP1]], [[OP2]], ... Only comments that 16a lets through are sent. The
+with its tokens written as [[OP1]], [[OP2]], ... Only comments that 17a lets through are sent. The
 answers are kept in data/models/RUN/ITEM.json (gitignored), one file per comment; RUN names the
 model, its reasoning and the wording of the prompt, so answers to one wording are never taken up
 under another. Needs the environment variable OPENROUTER_SHADOWMOSES_KEY; costs money (--budget).
@@ -64,7 +64,7 @@ def marked(body: str) -> str:
 
 
 def passes_rules(body: str) -> bool:
-    """16a: a comment goes on if the word rules leave at least one "OP" that can be the original poster."""
+    """17a: a comment goes on if the word rules leave at least one "OP" that can be the original poster."""
     return "poster" in senses(body)
 
 
@@ -88,7 +88,7 @@ def prompt_mark(system: str) -> str:
 
 
 def benchmark(items: list[dict], labels: dict[str, dict], targets: set[str]) -> list[dict]:
-    """The labelled comments that are still target comments: the item, the author's meanings, and whether 16a lets it through."""
+    """The labelled comments that are still target comments: the item, the author's meanings, and whether 17a lets it through."""
     usable = []
     for item in items:
         entry = labels.get(item["item"])

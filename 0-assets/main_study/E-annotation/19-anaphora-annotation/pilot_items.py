@@ -1,4 +1,4 @@
-"""Step 18, pilot, part 1: the pilot sample, as items that a person or a model can annotate.
+"""Step 19, pilot, part 1: the pilot sample, as items that a person or a model can annotate.
 
 Part of the pilot of 2026-11-30, which was made before the decisions of 2026-12-01 (../../decisions_taken.txt;
 notes.txt, "State"): it also holds comments without "OP", asks whether OP is spoken to, and counts only
@@ -25,7 +25,7 @@ Writes (data/ is gitignored)
   reads);
 - data/pilot/batches/batch_NN.txt: the items in batches, for annotators who read files.
 
-Run: poetry run python 0-assets/main_study/E-annotation/18-anaphora-annotation/pilot_items.py [--op 480 --pronoun 160]
+Run: poetry run python 0-assets/main_study/E-annotation/19-anaphora-annotation/pilot_items.py [--op 480 --pronoun 160]
 """
 
 from __future__ import annotations

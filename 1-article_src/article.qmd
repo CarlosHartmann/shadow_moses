@@ -66,6 +66,6 @@ H5: Women and gender-diverse people are more likely to use specific, gender-unkn
 
 – H5 based on Laitinen, potentially Curzan, and my own _themself_ study.
 
-– To do: formulate a hypothesis on gendered signals in usernames. A paper on singular _they_ (reference to be added) claims that gendered signals in usernames do not count for young speakers, without giving evidence. This dataset can confirm or (partially) reject the claim: the cases in which a username is the only cue to the OP's gender are catalogued (step 17, sign "username"), and the age groups of the commenters are known.
+– To do: formulate a hypothesis on gendered signals in usernames. A paper on singular _they_ (reference to be added) claims that gendered signals in usernames do not count for young speakers, without giving evidence. This dataset can confirm or (partially) reject the claim: the cases in which a username is the only cue to the OP's gender are catalogued (step 18, sign "username"), and the age groups of the commenters are known.
 
 – An equal number is of comments is sampled per month but analysis should probably go by blocks of 3, 4, or 6 months.

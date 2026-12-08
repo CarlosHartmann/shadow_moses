@@ -1,8 +1,8 @@
-"""Step 17, part 1: what is shown of a comment for the question what its writer could know about OP's gender.
+"""Step 18, part 1: what is shown of a comment for the question what its writer could know about OP's gender.
 
-The comments are those of step 16's benchmark sample (../16-op-meaning/benchmark_sample.py,
+The comments are those of step 17's benchmark sample (../17-op-meaning/benchmark_sample.py,
 data/benchmark/items.parquet: a random sample of the comments with "OP"), so that the author's
-labels of steps 16, 17 and 18 are about the same comments and the three steps can be measured one
+labels of steps 17, 18 and 19 are about the same comments and the three steps can be measured one
 after the other and together.
 
 What was there to be seen is taken from the discussion as step 13 rendered it, which is also what a
@@ -31,7 +31,7 @@ MAIN = HERE.parents[1]
 sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
 
-STEP16 = step_dir("16")
+STEP16 = step_dir("17")
 sys.path.insert(0, str(STEP16))
 from benchmark_sample import WORK  # noqa: E402
 from workbooks import clean, number  # noqa: E402

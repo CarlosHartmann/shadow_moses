@@ -1,10 +1,10 @@
-"""Step 16: the author's labels of the benchmark sample, as scripts read them.
+"""Step 17: the author's labels of the benchmark sample, as scripts read them.
 
 The labels are in annotation/op_meaning_benchmark.xlsx, one row per "OP" token (benchmark_sample.py
 wrote the workbook; notes.txt says how the labels were arrived at). A comment is marked as not
 English by the meaning "not_english" or by a note that begins with "not English".
 
-The benchmark workbooks of steps 17 and 18 show only the comments that pass here (passing): every
+The benchmark workbooks of steps 18 and 19 show only the comments that pass here (passing): every
 token has a label, the comment is in English, and at least one token means the original poster.
 """
 
@@ -31,6 +31,6 @@ def read(path: Path = WORKBOOK) -> dict[str, dict]:
 
 
 def passing(labels: dict[str, dict]) -> dict[str, int]:
-    """Per item that goes on to steps 17 and 18: the number (from 1) of its first token that means the original poster."""
+    """Per item that goes on to steps 18 and 19: the number (from 1) of its first token that means the original poster."""
     return {item: entry["meanings"].index("poster") + 1 for item, entry in labels.items()
             if all(entry["meanings"]) and not entry["not_english"] and "poster" in entry["meanings"]}

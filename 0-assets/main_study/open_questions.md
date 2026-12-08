@@ -12,13 +12,13 @@ On 2026-11-30 the notes of every step were checked against the code and the data
 6. Part A, question 4: the criterion by which 32 users were deleted in the overlap audit.
 7. Part B, question 11 and part C, question 12: whether the L1/L2 labels and the annotation keys are to be tracked, and what to do about Reddit user names in tracked files if the repository becomes public.
 8. Step 12 (B-speakers/12-display-test/notes.txt, last section): whether level 2 of the display test is restricted to comments without any flair, and why comments without the flair in the subreddit of the flair are in neither level (part C, question 16).
-9. The pilot of step 18 (E-annotation/18-anaphora-annotation/notes.txt, "Open points"; the folder was 14-anaphora-annotation until 2026-12-01; several of these points were decided on that day, see decisions_taken.txt, "What the study counts"): the review of the pilot's reference (annotation/pilot_review.xlsx), what "gender unknown" means for the hypotheses, whether an "OP" who is the author of a linked post is a referent of the study, and whether and with what budget the full annotation is run.
+9. The pilot of step 19 (E-annotation/19-anaphora-annotation/notes.txt, "Open points"; the folder was 14-anaphora-annotation until 2026-12-01; several of these points were decided on that day, see decisions_taken.txt, "What the study counts"): the review of the pilot's reference (annotation/pilot_review.xlsx), what "gender unknown" means for the hypotheses, whether an "OP" who is the author of a linked post is a referent of the study, and whether and with what budget the full annotation is run.
 
 ## Answered or overtaken during the review
 - Part C, question 17 (runtime of step 12's script): about 40 seconds since the summary was extended on 2026-11-30; notes and script now agree.
 - Part C, questions 19 to 25 and part A, question 23 (what the README should say): README.md was rewritten on 2026-11-30 from the notes. Still the author's: the "To Do" line kept at its end, one line each on 0-assets/preliminary_study/ and 1-article_src/ if the present ones are wrong, and whether the dependencies used only by the preliminary study stay in pyproject.toml.
 - Part C, question 22 (step 16 had no notes): it has them now.
-- Part A, question 14 (which statistics count the further occurrences of "OP" as anaphors): answered by the author on 2026-12-01. A repeated "OP" is one of the anaphora of the study and is counted in step 18 (decisions_taken.txt, "What the study counts").
+- Part A, question 14 (which statistics count the further occurrences of "OP" as anaphors): answered by the author on 2026-12-01. A repeated "OP" is one of the anaphora of the study and is counted in step 19 (decisions_taken.txt, "What the study counts").
 - Part B, question 2 (a sentence for the notes of step 7 on the six subreddits): the notes of step 7 now state that the six are in the index and were never added to indexed_subreddits.txt; the cause is part B, question 1.
 
 

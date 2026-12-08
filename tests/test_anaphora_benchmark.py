@@ -1,4 +1,4 @@
-"""Tests for the words that can be an anaphor in step 18 (0-assets/main_study/E-annotation/18-anaphora-annotation/anaphora_benchmark.py); they need no data."""
+"""Tests for the words that can be an anaphor in step 19 (0-assets/main_study/E-annotation/19-anaphora-annotation/anaphora_benchmark.py); they need no data."""
 
 import sys
 import unittest
@@ -8,7 +8,7 @@ MAIN = Path(__file__).resolve().parents[1] / "0-assets" / "main_study"
 sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
 
-STEP = step_dir("18")
+STEP = step_dir("19")
 sys.path.insert(0, str(STEP))
 import anaphora_benchmark  # noqa: E402
 

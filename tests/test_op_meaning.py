@@ -1,4 +1,4 @@
-"""Tests for step 16 (0-assets/main_study/D-item-selection/16-op-meaning): the rules, the benchmark workbook and the scoring of language models; they need no data."""
+"""Tests for step 17 (0-assets/main_study/D-item-selection/17-op-meaning): the rules, the benchmark workbook and the scoring of language models; they need no data."""
 
 import sys
 import tempfile
@@ -11,7 +11,7 @@ MAIN = Path(__file__).resolve().parents[1] / "0-assets" / "main_study"
 sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
 
-STEP = step_dir("16")
+STEP = step_dir("17")
 sys.path.insert(0, str(STEP))
 import benchmark_labels  # noqa: E402
 import benchmark_sample  # noqa: E402

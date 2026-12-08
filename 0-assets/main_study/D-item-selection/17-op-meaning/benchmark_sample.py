@@ -1,4 +1,4 @@
-"""Step 16, part 2: a random sample of target comments in which the author says what each "OP" means.
+"""Step 17, part 2: a random sample of target comments in which the author says what each "OP" means.
 
 Whatever decides the meaning of "OP" for the whole material (rules, a language model) has to be
 measured against the author's own reading. This script draws the sample for that and writes the
@@ -30,10 +30,10 @@ Writes
   (of the comment in the rendered text), subreddit, month, tokens, title, parent, body, text.
 
 An existing workbook is kept (the author's labels would be lost) unless --force is given, and is
-never written while Excel has it open; the items are written in either case. The pages of steps 17
-and 18 show the same items (../17-op-knowledge/annotate_knowledge.py,
-../../E-annotation/18-anaphora-annotation/annotate_anaphora.py).
-Run: poetry run python 0-assets/main_study/D-item-selection/16-op-meaning/benchmark_sample.py [--comments 500]
+never written while Excel has it open; the items are written in either case. The pages of steps 18
+and 18 show the same items (../18-op-knowledge/annotate_knowledge.py,
+../../E-annotation/19-anaphora-annotation/annotate_anaphora.py).
+Run: poetry run python 0-assets/main_study/D-item-selection/17-op-meaning/benchmark_sample.py [--comments 500]
 """
 
 from __future__ import annotations

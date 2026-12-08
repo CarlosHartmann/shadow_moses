@@ -1,4 +1,4 @@
-"""Tests for the pilot of step 18 (0-assets/main_study/E-annotation/18-anaphora-annotation): the parts that need no data and no model."""
+"""Tests for the pilot of step 19 (0-assets/main_study/E-annotation/19-anaphora-annotation): the parts that need no data and no model."""
 
 import sys
 import unittest
@@ -9,7 +9,7 @@ MAIN = Path(__file__).resolve().parents[1] / "0-assets" / "main_study"
 sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
 
-STEP = step_dir("18")
+STEP = step_dir("19")
 sys.path.insert(0, str(STEP))
 import pilot_items  # noqa: E402
 import plan  # noqa: E402

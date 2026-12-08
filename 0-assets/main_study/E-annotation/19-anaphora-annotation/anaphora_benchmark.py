@@ -1,4 +1,4 @@
-"""Step 18, part 1: the words of a comment that can be an anaphor for the original poster.
+"""Step 19, part 1: the words of a comment that can be an anaphor for the original poster.
 
 What counts is decided by the author (../../decisions_taken.txt, "What the study counts"): the
 third-person anaphora for the original poster that follow the first "OP" of the comment that means
@@ -32,7 +32,7 @@ MAIN = HERE.parents[1]
 sys.path.insert(0, str(MAIN / "shared"))
 from steps import step_dir  # noqa: E402
 
-sys.path.insert(0, str(step_dir("16")))
+sys.path.insert(0, str(step_dir("17")))
 from op_sense import OP  # noqa: E402
 
 DELETED = (None, "", "[deleted]")

@@ -1,4 +1,4 @@
-"""Tests for the annotation page (0-assets/main_study/shared/annotate.py) and the tasks of steps 17 and 18. They need no data."""
+"""Tests for the annotation page (0-assets/main_study/shared/annotate.py) and the tasks of steps 18 and 19. They need no data."""
 
 import json
 import sys
@@ -14,10 +14,10 @@ sys.path.insert(0, str(MAIN / "shared"))
 import annotate  # noqa: E402
 from steps import step_dir  # noqa: E402
 
-sys.path.insert(0, str(step_dir("17")))
+sys.path.insert(0, str(step_dir("18")))
 import annotate_knowledge  # noqa: E402
 
-sys.path.insert(0, str(step_dir("18")))
+sys.path.insert(0, str(step_dir("19")))
 import annotate_anaphora  # noqa: E402
 
 FIELDS = annotate_knowledge.FIELDS
