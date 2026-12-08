@@ -55,7 +55,7 @@ H3: The use of _he_ for a singular, gender-unknown referent has significantly de
 
 H4: Speaker gender and age are stronger predictors for specific singular _they_ use than socio-political alignment.
 
-H5: Women and gender-diverse people are more likely to use specific, gender-unknown singular _they_ than men.
+H5: Women are more likely to use specific, gender-unknown singular _they_ than men.
 
 H6: Age negatively correlates with the usage rate of specific, gender-unknown singular _they_.
 
