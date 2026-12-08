@@ -148,6 +148,15 @@ class ModelTests(unittest.TestCase):
         # B3 is not English, B4 has no label, B5 is no longer a target comment, B6 was never labelled.
         self.assertEqual([(item["item"], item["gold"], item["sent"]) for item in usable], [("B1", ["poster"], True), ("B2", ["overpowered"], False)])
 
+    def test_the_reserve_is_what_has_no_label(self):
+        items = [{"item": name, "id": f"t1_{name}", "body": body} for name, body in (
+            ("B1", "Thanks OP!"), ("B2", "Thanks OP!"), ("B3", "That card is so OP."), ("B4", "Thanks OP!"), ("B5", "OP and OP"))]
+        labels = {"B1": {"meanings": ["poster"], "not_english": False}, "B2": {"meanings": [None], "not_english": False},
+                  "B5": {"meanings": [None, "poster"], "not_english": False}}
+        # B1 is labelled, B5 in part; B4 is no target comment; B2 (a row without a label) and B3 (no row) are the reserve.
+        self.assertEqual([(item["item"], item["sent"]) for item in op_meaning_models.reserve(items, labels, {"t1_B1", "t1_B2", "t1_B3", "t1_B5"})],
+                         [("B2", True), ("B3", False)])
+
     def test_first_poster(self):
         self.assertEqual(op_meaning_models.first_poster(["post", "poster", "poster"]), 2)
         self.assertEqual(op_meaning_models.first_poster(["post"]), 0)
