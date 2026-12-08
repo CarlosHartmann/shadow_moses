@@ -47,7 +47,7 @@ Lorem Ipsum.
 
 ## Hypotheses
 
-H1: The use of specific singular _they_ has significantly increased since 2010 over using gendered anaphora among all groups considered in the study.
+H1: The use of specific singular _they_ has significantly increased since 2010 over using gendered anaphora or other gender-avoiding anaphora among all groups considered in the study.
 
 H2: There was a marked increase ("explosion") in the use of specific, gender-unknown singular _they_ in 2014–2015.
 
@@ -56,6 +56,12 @@ H3: The use of _he_ for a singular, gender-unknown referent has significantly de
 H4: Speaker gender and age are stronger predictors for specific singular _they_ use than socio-political alignment.
 
 H5: Women and gender-diverse people are more likely to use specific, gender-unknown singular _they_ than men.
+
+H6: Age negatively correlates with the usage rate of specific, gender-unknown singular _they_.
+
+H7: [Hypothesis for L1 vs L2 based on Stormbom's findings]
+
+H8: There is a significantly higher usage rate of specific singular _they_ over gender-assuming _he_ for gender-unknown referents in contexts where the Reddit user is posting as openly progressive than when they are posting anonymously.
 
 
 # Notes
