@@ -77,3 +77,5 @@ H9: There is a significantly higher usage rate of specific singular _they_ over 
 – To do: formulate a hypothesis on gendered signals in usernames. A paper on singular _they_ (reference to be added) claims that gendered signals in usernames do not count for young speakers, without giving evidence. This dataset can confirm or (partially) reject the claim: the cases in which a username is the only cue to the OP's gender are catalogued (step 18, sign "username"), and the age groups of the commenters are known.
 
 – An equal number is of comments is sampled per month but analysis should probably go by blocks of 3, 4, or 6 months.
+
+– To do: cite the Pew Research Center for the generations (Dimock 2019, "Defining generations: Where Millennials end and Generation Z begins", Pew Research Center, 17 January 2019, https://www.pewresearch.org/short-reads/2019/01/17/where-millennials-end-and-generation-z-begins/): boomers born 1946–1964, Generation X 1965–1980, millennials 1981–1996, Generation Z from 1997 on. Young are millennials and Generation Z, old are Generation X and the boomers.
