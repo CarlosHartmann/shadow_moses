@@ -13,7 +13,8 @@ __pycache__/
 0-assets/main_study/B-speakers/03a-grouping/grouped_subreddit_data/*.jsonl
 0-assets/main_study/B-speakers/03a-grouping/grouped_subreddit_data/grouping_runtime.log
 0-assets/main_study/B-speakers/03b-age-grouping/*.jsonl
-0-assets/main_study/B-speakers/04-cross-subreddit-data/cross_subreddit_data/
+0-assets/main_study/B-speakers/04-cross-subreddit-data/cross_subreddit_data/*
+!0-assets/main_study/B-speakers/04-cross-subreddit-data/cross_subreddit_data/quarterly_statistics.xlsx
 # Step 5: copies of overlap_audit.xlsx that derive_age_decisions.py makes before rewriting it
 0-assets/main_study/B-speakers/05-overlap-audit/backup/
 # Steps 6 and 7
@@ -23,8 +24,11 @@ __pycache__/
 # Steps 8 to 19
 0-assets/main_study/C-discussion-threads/13-trees-rebuild/work/
 0-assets/main_study/C-discussion-threads/13-trees-rebuild/otacon_output/
-0-assets/main_study/B-speakers/08-native-speakers/evidence/
-0-assets/main_study/B-speakers/08-native-speakers/lists/
+0-assets/main_study/B-speakers/08-native-speakers/evidence/*
+!0-assets/main_study/B-speakers/08-native-speakers/evidence/test_key.tsv
+!0-assets/main_study/B-speakers/08-native-speakers/evidence/test2_key.tsv
+0-assets/main_study/B-speakers/08-native-speakers/lists/*
+!0-assets/main_study/B-speakers/08-native-speakers/lists/labels.tsv
 0-assets/main_study/B-speakers/09-discussion-users/data/
 0-assets/main_study/B-speakers/09-discussion-users/annotation_backup/
 0-assets/main_study/B-speakers/10-pre-2012-history-check/data/
