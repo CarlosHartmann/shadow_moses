@@ -38,7 +38,7 @@ from workbooks import clean, number  # noqa: E402
 
 PASSED = step_dir("14") / "data" / "comments.parquet"  # the comments that passed the screen of step 14
 GENDERS = ("male", "female", "other", "unknown", "unclear")
-SIGNS = ("deleted", "partner", "others", "username", "subreddit", "media", "other")  # the weak signs, in the order in which the first that applies is given
+SIGNS = ("partner", "username", "subreddit", "media", "other", "deleted")  # the weak signs, in the order in which the first that applies is given
 DELETED = (None, "", "[deleted]")
 COMMENT_CUT = 2_000
 

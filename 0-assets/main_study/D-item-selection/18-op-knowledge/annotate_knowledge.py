@@ -2,9 +2,9 @@
 
 One comment per screen (../../shared/annotate.py): the post as step 13 rendered it, the comments of
 the post's author that are earlier than the comment, the comment itself, and the whole discussion
-on demand. The author clicks the gender that was there to be seen, the sign if it is unclear, and
-whether the user name of the post's author has a gendered name or word; every click is saved at
-once. The page shows no answer of anybody else.
+on demand. The author clicks the gender that was there to be seen, the sign if it is unclear,
+whether the user name of the post's author has a gendered name or word, and whether the label
+rests on the post's link; every click is saved at once. The page shows no answer of anybody else.
 
 The comments: those that the author labelled in step 17 and in which by those labels an "OP" means
 the original poster (../17-op-meaning/benchmark_labels.py), that are in English and that passed
@@ -13,11 +13,16 @@ comments appear here by themselves.
 
 What is stored, in annotation/op_knowledge_labels.tsv (one line per comment that has a label):
 - gender: male, female, other, unknown, unclear (GENDERS);
-- sign, only if the gender is unclear: deleted, partner, others, username, subreddit, media, other;
+- sign, only if the gender is unclear: partner, username, subreddit, media, other, deleted (SIGNS,
+  the first that applies in this order; "others", what other commenters say, was a sign until
+  2026-12-07, when the author decided that it is no evidence);
 - username: male or female if the user name of the post's author has a gendered name or word,
   whatever the gender and the sign are. It is asked for every comment because the study looks at
   user names by themselves (../../decisions_taken.txt, 2026-12-03). Choosing the sign "username"
   on the page sets it in the same click;
+- link: "yes" if the label rests on what the post's link shows (an image, a video, a page) and the
+  text alone does not give it. The author opens the links; a method that reads only the text
+  cannot, and is not to be judged as if it could (notes.txt, 2026-12-07);
 - note.
 
 Run: poetry run python 0-assets/main_study/D-item-selection/18-op-knowledge/annotate_knowledge.py
@@ -45,17 +50,19 @@ import knowledge_benchmark  # noqa: E402
 from knowledge_benchmark import GENDERS, PASSED, WORK  # noqa: E402
 
 LABELS = HERE / "annotation" / "op_knowledge_labels.tsv"
-SIGN_KEYS = {"deleted": "q", "partner": "w", "others": "e", "subreddit": "y", "media": "u", "other": "i"}
 FIELDS = [
     {"name": "gender", "title": "Gender of the post's author that was there to be seen",
      "options": [{"value": value, "key": str(place)} for place, value in enumerate(GENDERS, start=1)]},
     {"name": "sign", "title": "If unclear: the sign (the first that applies, from left to right)", "only_if": {"gender": ["unclear"]},
-     "options": [{"value": "deleted", "key": "q"}, {"value": "partner", "key": "w"}, {"value": "others", "key": "e"},
+     "options": [{"value": "partner", "key": "w"},
                  {"value": "username", "label": "username: male", "key": "r", "sets": {"username": "male"}},
                  {"value": "username", "label": "username: female", "key": "t", "sets": {"username": "female"}},
-                 {"value": "subreddit", "key": "y"}, {"value": "media", "key": "u"}, {"value": "other", "key": "i"}]},
+                 {"value": "subreddit", "key": "y"}, {"value": "media", "key": "u"}, {"value": "other", "key": "i"},
+                 {"value": "deleted", "key": "q"}]},
     {"name": "username", "title": "User name of the post's author has a gendered name or word (whatever the label above)",
      "options": [{"value": "male", "key": "z"}, {"value": "female", "key": "x"}]},
+    {"name": "link", "title": "The label rests on the post's link (image, video, page): the text alone does not give it",
+     "options": [{"value": "yes", "key": "m"}]},
     {"name": "note", "title": "Note", "text": True},
 ]
 

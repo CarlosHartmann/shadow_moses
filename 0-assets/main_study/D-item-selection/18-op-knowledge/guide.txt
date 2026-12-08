@@ -4,39 +4,43 @@ The main question of the study is which anaphor a commenter chooses for "OP" whe
 
 Each screen is one comment. Only comments are shown that you labelled in step 17 and in which, by those labels, an "OP" means the original poster; comments that are not in English or that the screen of step 14 takes out are not shown. (If you notice a comment that is not in English only here, write "not English" in the note.)
 
-Use only what was visible before the comment was written:
+Use only what the post's author showed before the comment was written:
 - the post: its title, its content, the flair and the user name of its author (pane "The post"; the line under the item number names the author too);
-- the comments of the post's author that are earlier than the comment (pane "Comments of the post's author before the comment"; the commenter is assumed to have read them);
-- the comments above the comment (pane "The whole discussion", closed at first).
+- the post's link, if it has one: open the image, the video or the page and go by what it shows of the author, as the commenter could;
+- the comments of the post's author that are earlier than the comment (pane "Comments of the post's author before the comment"; the commenter is assumed to have read them).
+What other commenters say or assume about the post's author is no evidence, also not when they treat the author as a man or a woman: that people assume a gender is what the study is about. The comments above the comment (pane "The whole discussion", closed at first) are there to understand the comment.
 
 A way to go through it, stopping at the first that applies:
-1. Is the gender stated? Then male, female or other.
-2. Is the content of the post deleted or removed, and nothing is stated in what is left? Then unclear, with the sign deleted.
-3. Is there another weak sign? Then unclear, with that sign.
+1. Is the gender stated, or does the link show it? Then male, female or other.
+2. Is there a weak sign? Then unclear, with that sign.
+3. Is something of what the commenter saw gone (the content of the post, the link, the author's name)? Then unclear, with the sign deleted.
 4. None of these: unknown.
 
 First row of buttons, the gender that was there to be seen:
-- male, female or other (non-binary and the like): the post's author says so, or it follows from what they write about themselves ("I (24F)", "[M27]", "as a mom", "I'm a guy", "my pregnancy"), or their flair says so. Several statements that together leave no reasonable doubt count as well ("my bridesmaids" and "my fiancé": female; "the men I've been with" together with "how men are different from me": female).
+- male, female or other (non-binary and the like): the post's author says so, or it follows from what they write about themselves ("I (24F)", "[M27]", "as a mom", "I'm a guy", "my pregnancy", "kicked in the balls"), or their flair says so, or the link shows it (the author is seen in the video). Several statements that together leave no reasonable doubt count as well ("my bridesmaids" and "my fiancé": female; "the men I've been with" together with "how men are different from me": female).
 - unknown: nothing that was visible shows it.
-- unclear: there are only weak signs, or what the commenter saw is not in the text. Then give the sign in the second row.
-- Do not guess from the topic or from stereotypes, and do not go by what the commenter assumes.
+- unclear: there are only weak signs, or something of what the commenter saw is gone. Then give the sign in the second row.
+- Do not guess from the topic or from stereotypes, and do not go by what the commenter or other commenters assume.
 
 Second row, the sign (only if unclear). If there are several, the first that applies from left to right:
-- deleted: the content of the post was deleted or removed, so what the commenter saw is gone;
-- partner: only the gender of a partner is given ("my wife", "my boyfriend");
-- others: earlier comments by other people treat the author as male or female, without a statement by the author being visible;
-- username: male, or username: female: the user name clearly contains a gendered name or word ("Jeff", "mike", "girl", "mom") and suggests that gender; do not read a gender into letters or style;
+- partner: only the gender of a partner is given ("my wife", "my boyfriend", "want wife");
+- username: male, or username: female: the user name clearly contains a gendered name or word and suggests that gender: a name ("Jeff", "mike", "Gavin"), a word for a person ("girl", "mom", "king"), a word for the body of one sex ("beard"). Do not read a gender into letters or style;
 - subreddit: the community is of and for one gender, so that nearly all who post there are of it (men among themselves, or women). It stays a weak sign: somebody of the other gender can post there. Not a subreddit where one gender is asked questions (AskMen, AskWomen): there anybody posts;
-- media: the post is an image, a video or a link that may show or name the author;
-- other: anything else (say what in the note).
+- media: the post has a link that may show or name the author, and you could not look at it for a reason other than that it is gone (it is too long, it wants an account);
+- other: anything else (say what in the note);
+- deleted: something of what the commenter saw is gone, and no sign before this one applies: the content of the post was deleted or removed; its link no longer opens; or the author of the post is deleted, so that the user name is gone (also when the text of the post is still there). Do not judge from the title whether the gender would have been said in what is gone.
 
 Third row, the user name by itself:
-The study also looks at user names by themselves (do gendered user names count for young speakers?). So whenever the user name of the post's author has a gendered name or word, choose male or female in the third row, whatever your label in the first row is: also when the gender is stated or the post is deleted. Choosing "username: male" or "username: female" in the second row sets the third row with the same click.
+The study also looks at user names by themselves (do gendered user names count for young speakers?). So whenever the user name of the post's author has a gendered name or word, choose male or female in the third row, whatever your label in the first row is: also when the gender is stated or another sign comes first. Choosing "username: male" or "username: female" in the second row sets the third row with the same click. A user name with nothing else is never "unknown" in the first row: it is unclear, with the sign username.
+
+Fourth row, the link:
+Choose "yes" when your label in the first two rows rests on what the post's link shows and the text alone would not give it (the author is seen in the video; the image says "my wife"). A language model that reads only the text cannot know what the link shows, and is not to be judged as if it could; one that can look at images is. Leave it empty when the link shows nothing about the author, or when the text gives the same label.
 
 How to work
 - Click a button or press the key shown on it. A second click takes a label back. The arrow keys go to the next and the previous comment, n to the first comment without a label, g shows this guide.
 - Every click is saved at once, in annotation/op_knowledge_labels.tsv. There is nothing to save or to close; you can stop at any time and go on later.
 - The comments are in a random order, so you can stop after any of them.
-- The note is for anything worth knowing: where the gender is stated, a doubt, a case that these descriptions do not settle or settle wrongly. Your reading is the standard. Where you would decide differently from a description, decide as you see fit and say so in the note; the description is then changed.
-- The descriptions of "unclear" and its signs are a first version by Claude. For the main analysis only "unknown" matters, and the weak signs are what keeps it clean: a context with a weak sign is not unknown.
+- The note is for anything worth knowing: where the gender is stated, which word of the user name is gendered, a doubt, a case that these descriptions do not settle or settle wrongly. Your reading is the standard. Where you would decide differently from a description, decide as you see fit and say so in the note; the description is then changed.
+- For the main analysis only "unknown" matters, and the weak signs are what keeps it clean: a context with a weak sign is not unknown.
 - The page shows nobody else's answers.
+- This guide was changed on 2026-12-07, after your first 56 labels: what other commenters say is no sign any more; links are opened; "deleted" comes last among the signs and covers a link that is gone and a deleted author; the fourth row is new.

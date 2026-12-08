@@ -27,21 +27,21 @@ class LabelFileTests(unittest.TestCase):
     def test_round_trip_keeps_tabs_quotes_and_line_breaks(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "sub" / "labels.tsv"
-            labels = {"B0002": {"gender": "unclear", "sign": "username", "username": "male", "note": 'a "quoted"\tnote\nwith two lines'},
-                      "B0001": {"gender": "female", "sign": "", "username": "", "note": ""},
-                      "B0003": {"gender": "", "sign": "", "username": "", "note": ""}}
+            labels = {"B0002": {"gender": "unclear", "sign": "username", "username": "male", "link": "", "note": 'a "quoted"\tnote\nwith two lines'},
+                      "B0001": {"gender": "female", "sign": "", "username": "", "link": "yes", "note": ""},
+                      "B0003": {"gender": "", "sign": "", "username": "", "link": "", "note": ""}}
             self.assertEqual(annotate.write_labels(path, FIELDS, labels, ["B0001", "B0002", "B0003"]), 2)  # an item without any label is not written
-            self.assertEqual(path.read_text().splitlines()[0], "item\tgender\tsign\tusername\tnote")
+            self.assertEqual(path.read_text().splitlines()[0], "item\tgender\tsign\tusername\tlink\tnote")
             self.assertEqual(annotate.read_labels(path, FIELDS), {item: labels[item] for item in ("B0001", "B0002")})
             self.assertFalse(list(path.parent.glob("*.tmp")))
             self.assertEqual(annotate.read_labels(Path(folder) / "none.tsv", FIELDS), {})
 
     def test_checked(self):
         self.assertEqual(annotate.checked(FIELDS, {"gender": "unclear", "sign": "partner", "note": "  x "}),
-                         {"gender": "unclear", "sign": "partner", "username": "", "note": "x"})
+                         {"gender": "unclear", "sign": "partner", "username": "", "link": "", "note": "x"})
         # the sign belongs to "unclear": with another gender it is emptied; the user name is kept whatever the gender
         self.assertEqual(annotate.checked(FIELDS, {"gender": "female", "sign": "partner", "username": "male"}),
-                         {"gender": "female", "sign": "", "username": "male", "note": ""})
+                         {"gender": "female", "sign": "", "username": "male", "link": "", "note": ""})
         for wrong in ({"gender": "man"}, {"sign": "username: male"}, {"colour": "red"}):
             with self.assertRaises(ValueError):
                 annotate.checked(FIELDS, wrong)
@@ -67,7 +67,7 @@ class PageTests(unittest.TestCase):
                     return json.loads(urllib.request.urlopen(request).read())
 
                 self.assertEqual(post({"item": "B0002", "values": {"gender": "unclear", "sign": "username", "username": "female"}})["saved"], 1)
-                self.assertEqual(annotate.read_labels(path, FIELDS)["B0002"], {"gender": "unclear", "sign": "username", "username": "female", "note": ""})
+                self.assertEqual(annotate.read_labels(path, FIELDS)["B0002"], {"gender": "unclear", "sign": "username", "username": "female", "link": "", "note": ""})
                 for wrong in ({"item": "B0009", "values": {}}, {"item": "B0001", "values": {"gender": "man"}}):
                     with self.assertRaises(urllib.error.HTTPError):
                         post(wrong)
@@ -94,6 +94,15 @@ class TaskTests(unittest.TestCase):
         keys = [option["key"] for field in annotate_knowledge.FIELDS for option in field.get("options", [])]
         self.assertEqual(len(keys), len(set(keys)))  # no key twice
         self.assertFalse(set(keys) & {"n", "g"})      # these two belong to the page
+
+    def test_the_signs_and_the_link(self):
+        fields = {field["name"]: field for field in annotate_knowledge.FIELDS}
+        signs = [option["value"] for option in fields["sign"]["options"]]
+        self.assertEqual(list(dict.fromkeys(signs)), list(annotate_knowledge.knowledge_benchmark.SIGNS))  # the order of the buttons is the order of the signs
+        self.assertNotIn("others", signs)   # what other commenters say is no evidence (the author, 2026-12-07)
+        self.assertEqual(signs[-1], "deleted")
+        values = {"gender": "female", "link": "yes", "sign": "partner"}
+        self.assertEqual(annotate.checked(annotate_knowledge.FIELDS, values), {"gender": "female", "sign": "", "username": "", "link": "yes", "note": ""})
 
 
 class MarksTests(unittest.TestCase):
