@@ -1,0 +1,72 @@
+Written 2026-12-08 by Claude as a proposal, and changed the same day to the author's answers. State: nothing here is run on the material and nothing about the anaphora is computed. What the author has decided is marked "decided" with its date or place; everything else is a proposal. The power calculation (../D-item-selection/16-packages/notes.txt) simulates exactly these tests, so they have to be fixed before it; the preregistration takes them over.
+
+What every test has in common
+- Which comments: a target comment of a package (step 16) in which an "OP" means the original poster (step 17), written where OP's gender was unknown (step 18), with at least one third-person anaphor for OP after the first such "OP" (step 19). A comment without such an anaphor is disregarded. Decided: ../decisions_taken.txt, "What the study counts".
+- The unit is the anaphor (decided 2026-12-08): every anaphor for OP in such a comment counts, and the figures are shares of the anaphora: how many are "they", how many "he", "she", a double form, a repeated "OP", the user name, another expression. For the tests on "they" an anaphor is "they" (they, them, their, theirs, themself, themselves) or an alternative, whatever the alternative is; for H3 it is a male anaphor (he, him, his, himself, and expressions such as "this guy") or not.
+- What follows from the unit: the anaphora of one comment are mostly alike, so a comment with five anaphora tells little more than a comment with one, while it counts five times in a plain share. The models therefore have the comment as a level of its own (below). The quotas stay counted in qualifying comments; how many anaphora a comment has comes from the author's labels of step 19.
+- A comment counts in a cell only if that cell drew it (draw_packages.py). A comparison inside a family uses the cells of that family and no other comment.
+- Before the analysis, the tenth per subreddit is applied once more to the qualifying comments of each cell, by the order that the draw used for it and never by the outcome (decided 2026-12-08): among the comments that qualify a subreddit can have more than a tenth although it had no more among those drawn.
+- Time is the year of the comment. The groups are compared at the same years: every model has the year as a factor, so that cells which were drawn to different depths in different years do not shift a comparison.
+- Dependence. Decided 2026-12-08: the user is a random effect. The model is a logistic regression with random intercepts for the comment, the user and the subreddit. Most users will have one qualifying comment (a cap of 5 and a yield of 5% give a quarter of a comment per user and year), so the intercept for users will matter little and those for comments and subreddits more.
+- The software is Python, in this repository's environment (decided 2026-12-08; the author expected Python to suffice, and it does). Added with poetry: gpboost, which fits logistic models with several crossed random intercepts, and statsmodels, for a plain logistic regression whose standard errors allow for users (clustered). A first check on simulated data of the study's shape (40 data sets of 4,000 comments, a known difference between two groups): the mixed model found the difference in 92% of the data sets and its interval held the true value in 90%; its estimates lay somewhat below the true value (0.31 against 0.35), in 3 of 40 fits it gave no standard error, and a fit took 4 seconds. The clustered regression took a tenth of a second and never failed; it estimates the difference between the shares themselves, which is the smaller figure by its nature. Decided 2026-12-08, as proposed: the mixed model is the test, the clustered regression is reported beside it and gives the differences in percentage points; the power calculation is made with both, and what it shows about the mixed model's intervals is dealt with there (the remedy at hand is to resample users).
+- Each hypothesis has one test, named below, two-sided at 5%; the direction that the hypothesis names has to be the one found. Proposal, not answered yet: no correction across the hypotheses, each being a claim of its own that is fixed beforehand, and this is said in the preregistration. Further comparisons inside a hypothesis are named as secondary and are corrected among themselves (Holm).
+- The sizes are stated in percentage points of the share: every result is reported as the model's coefficient and as the difference in the share, the years weighted equally.
+
+H1. "They" has increased since 2010, over all groups.
+- Decided 2026-12-08: tested over the groups together, not in each group; sized for a change of 5 points over the twelve years.
+- Data: every qualifying comment of every cell, each comment once.
+- Model: "they" on the year as a number (2010 to 2021), with one indicator for each group of the comment's author (the groups with cells; they also account for the cells being drawn to different depths), and the random intercepts.
+- Test: the coefficient of the year is above zero.
+- Exploration, no test: the same curve per group, drawn at the end.
+
+H2. An "explosion" of "they" in 2014 and 2015.
+- Decided 2026-12-08: an explosion is a rise that is steeper than in the years around it; for the sizing, 10 points or more in the two years.
+- Data and indicators as in H1. Model: the year enters as a line with two bends, at the end of 2013 and at the end of 2015, so that there are three slopes: 2010 to 2013, 2013 to 2015, 2015 to 2021.
+- Test: the slope of 2013 to 2015 is above the mean of the other two. Reported beside it: the rise of the share from 2013 to 2015, with its interval, set against the 10 points.
+
+H3. "He" has decreased since 2010, over all groups.
+- As H1, with the male anaphora as the outcome. Test: the coefficient of the year is below zero. Sized for 5 points (decided 2026-12-08).
+
+H5. Women use "they" more than men.
+- Reworded by the author's word on 2026-12-08 (1-article_src/article.qmd): the material has no group of gender-diverse people, so the hypothesis names women and men.
+- Data: the cells of gender_female and gender_male. Model: "they" on the group and the year as a factor, with the random intercepts. Test: the coefficient of the group. Sized for 5 points (decided 2026-12-08).
+
+H6. Age correlates negatively with "they".
+- Decided 2026-12-08: the silent generation is dropped; the boomers have no quota.
+- Data: the cells of age_Z, age_millennial, age_X and age_boomer. Model: "they" on the generation as a number in the order of birth (Z 0, millennial 1, X 2, boomer 3) and the year as a factor, with the random intercepts. Test: the coefficient of the generation is below zero. The boomers enter with what they have, which is little.
+- Secondary: young against old, as in H4; Z against millennial, millennial against X, Z against X, each sized for 5 points.
+- To be confirmed by the author: that H6 stays on the generations in their order, now that the one difference for age in H4 is young against old (below). The cells and the cost are the same either way.
+- To be said in the article: a generation is not an age. A millennial is 14 to 29 in 2010 and 25 to 40 in 2021. With the year in the model, the test compares people born earlier and later at the same time; whether a speaker changes with age is not tested.
+
+H7. L1 against L2. Waits for the author's wording (from Stormbom). The cells of L1 and L2 exist; model and test as in H5, sized for 5 points.
+
+H8. Progressive users use "they" more than conservative ones.
+- Decided 2026-12-08: the political and the gender-political groups are taken together; sized for 5 points.
+- Data: the cells of the four groups, each comment once. Model: "they" on the alignment (progressive, conservative), the family (political, gender-political), and the year as a factor, with the random intercepts. Test: the coefficient of the alignment.
+- Users who are in both families: 64 with the same alignment in both, who count once; 12 with opposite alignments (1,519 target comments), who are left out of this test, as a user in both groups of one family is left out of the cells.
+- Exploration, no test (decided): whether the difference is another in the gender-political family than in the political one (the product of alignment and family).
+
+H4. Gender and age predict "they" more strongly than political alignment.
+- Decided 2026-12-08: the main test sets one measure per family beside the others, with users resampled; the check is a model with gender and age for the users known in both; the gender-political groups count as political alignment. The measure is one difference per family that is named beforehand: for gender, women against men (H5); for age, young against old, young being the generations Z and millennial, old X and the boomers; for political alignment, progressive against conservative (H8). The generations stay for the exploration.
+- Young against old is made from the cells of the generations, which exist; no further cells are drawn. Inside young and old each generation is weighted by its share of the lists, so that "young" is what young users wrote and not what the quotas made of it.
+- Each difference is the model's coefficient, without its sign. H4 holds if the difference for gender is larger than the one for political alignment, and the one for age too; both have to hold, so each is tested at 5%.
+- How: users are resampled with replacement inside each group, all models are fitted again, and the two differences between the measures get their intervals from that.
+- Why one difference per family and not all groups: a family with more groups has more chances of a large distance between two of them, and choosing the two that lie farthest apart after the fact inflates it. Why not the distance from the baseline: flair users may differ from the baseline as such, so two groups of a family can both lie far from it and not differ from each other. The baseline is shown in every figure as the common reference.
+- What it can find: each difference is sized for 5 points, so its standard error is about 1.8 points and that of a difference between two of them about 2.5. H4 is likely to be found only if the gap for gender, and the gap for age, exceeds the gap for political alignment by about 7 points. A finer H4 needs quotas of its own.
+- The check: for the users with a gender and a generation (7,285 in the target comments), "they" on both and the year. It shows whether each still tells something when the other is known. It says nothing about political alignment: 196 users have a gender and an alignment, 193 a generation and an alignment.
+
+H9. "They" is more frequent where a progressive user posts with the flair than where the same user posts without it.
+- Decided: the display levels of step 12 (level 1, the flair is on the comment; level 2, a comment in an unrelated subreddit); the same users in both; "they" against all alternatives; only comments from June 2015 on. Decided 2026-12-08: it is done last, after the other hypotheses, and the difference to be found is small, 3 or even 2 points.
+- Whether the data are enough is in ../D-item-selection/16-packages/notes.txt, "H9 and the statement layer": 2 points are out of reach, 3 points at best just within it.
+- It needs cells of its own: the users of the progressive groups who have comments of both levels, by level and year. Model, proposal: "they" on the level and the year as a factor, with the random intercepts. Test: the coefficient of the level.
+- Limits that no model removes: level 1 lies in the subreddits of the group, level 2 elsewhere, so the test compares places as much as display (../B-speakers/12-display-test/notes.txt); and level 1 lies in so few subreddits that no subreddit can be held to a tenth there.
+- Exploration, no test (decided): the difference over time.
+
+What is looked at without a test
+The shares of every kind of anaphor; the curves per group over time (H1, H3); the generations and the boomers; the gender-political against the political family (H8); the display difference over time (H9); the contexts where OP's gender is known or weakly signalled; the user names with a gendered word (the hypothesis on them is the author's to word, ../decisions_taken.txt).
+
+Still the author's
+1. No correction across the hypotheses (proposed), or one.
+2. H6 on the generations in their order (proposed), or young against old only.
+3. The wording of H7.
+The statement layer gets no quota for now (decided 2026-12-08; the same notes as for H9): it is exploration inside the baseline and a possible later extension.

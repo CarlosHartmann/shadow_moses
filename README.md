@@ -34,7 +34,7 @@ The pipeline is in `0-assets/main_study/`. The folders of the steps are grouped 
   C-discussion-threads/    13                      the data in a new structure: one discussion around every comment
   D-item-selection/        14 to 18                which comments count, by what they say (from here on the content, not the context)
   E-annotation/            19                      the anaphora
-  F-analysis/                                      empty so far
+  F-analysis/                                      the analysis per hypothesis, as a proposal (analysis_plan.txt); nothing is run
   G-Visualization/                                 the figures of the article, made once the processing is through (no live dashboard: decisions_taken.txt, 2026-12-04); empty so far
   shared/, optional/                               code that several steps use; compressing the largest files
 ```
