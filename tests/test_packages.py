@@ -52,6 +52,15 @@ class CapCountTests(unittest.TestCase):
         self.assertEqual(rows[("baseline", "2016")], (1, 1))
         self.assertLessEqual(sum(row[1] for key, row in rows.items() if key[0] == "L1"), 5)
 
+    def test_a_cap_per_user_and_year(self):
+        with tempfile.TemporaryDirectory() as folder:
+            con = duckdb.connect()
+            cap_counts.load(con, self.table(folder))
+            rows = {(row[0], row[1]): row[2:] for row in cap_counts.user_years(con, (1, 3))}
+        # g in 2015: 6 comments of ann and 2 of bob, two users; at most 1 each leaves 2, at most 3 each leaves 5
+        self.assertEqual(rows[("g", "2015")], (8, 2, 2, 5))
+        self.assertEqual(rows[("g", "2016")], (2, 1, 1, 2))   # ann is sampled again in her second year
+
     def test_the_order_is_the_same_each_time(self):
         with tempfile.TemporaryDirectory() as folder:
             path, places = self.table(folder), []

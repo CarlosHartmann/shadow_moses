@@ -21,6 +21,10 @@ cap_counts_by_year.tsv: per group and year, the comments, and those left with a 
 in the group over all years and no subreddit above 10% within the year. A user's comments under a
 cap are their first in the order of md5(SEED + comment id), the order in which packages would be
 drawn, so the years of a heavy user's comments are a random part of their years.
+cap_counts_per_user_and_year.tsv: per group and year, the comments, the users, and the comments
+left if a user gives at most 1, 3, 5 or 10 comments to the group in that year (the cap that the
+author chose on 2026-12-08: a user may be sampled again in another year, because users may change
+how they speak).
 
 Run: poetry run python 0-assets/main_study/D-item-selection/16-packages/cap_counts.py
 """
@@ -42,6 +46,7 @@ SEED = "packages-2026-12-05:"
 USER_CAPS = (1, 3, 5, 10, 20)
 SHARES = (0.05, 0.10, 0.20)
 BY_YEAR = (5, 0.10)  # the cap per user and the share per subreddit of cap_counts_by_year.tsv
+YEAR_CAPS = (1, 3, 5, 10)  # the caps per user and year of cap_counts_per_user_and_year.tsv
 
 
 def load(con: duckdb.DuckDBPyConnection, targets: str) -> None:
@@ -52,7 +57,8 @@ def load(con: duckdb.DuckDBPyConnection, targets: str) -> None:
             SELECT id, author, subreddit, left(month, 4) AS year, unnest(groups) AS grp FROM read_parquet('{targets}')
             UNION ALL
             SELECT id, author, subreddit, left(month, 4), language FROM read_parquet('{targets}') WHERE language IN ('L1', 'L2'))
-        SELECT *, row_number() OVER (PARTITION BY grp, author ORDER BY md5('{SEED}' || id)) AS place FROM spread""")
+        SELECT *, row_number() OVER (PARTITION BY grp, author ORDER BY md5('{SEED}' || id)) AS place,
+               row_number() OVER (PARTITION BY grp, author, year ORDER BY md5('{SEED}' || id)) AS place_in_year FROM spread""")
 
 
 def groups(con: duckdb.DuckDBPyConnection) -> list[list]:
@@ -83,6 +89,12 @@ def years(con: duckdb.DuckDBPyConnection, cap: int, share: float) -> list[tuple]
         SELECT grp, year, comments, coalesce(kept, 0) FROM whole LEFT JOIN kept USING (grp, year) ORDER BY 1, 2""").fetchall()
 
 
+def user_years(con: duckdb.DuckDBPyConnection, caps: tuple[int, ...] = YEAR_CAPS) -> list[tuple]:
+    """The lines of cap_counts_per_user_and_year.tsv: group, year, comments, users, and the comments left under each cap per user and year."""
+    left = ", ".join(f"count(*) FILTER (WHERE place_in_year <= {cap})" for cap in caps)
+    return con.execute(f"SELECT grp, year, count(*), count(DISTINCT author), {left} FROM members GROUP BY 1, 2 ORDER BY 1, 2").fetchall()
+
+
 def write(path: Path, header: list[str], rows: list) -> None:
     path.write_text("\n".join("\t".join(str(value) for value in row) for row in [header] + list(rows)) + "\n")
 
@@ -96,6 +108,11 @@ def main() -> None:
     table = groups(con)
     write(HERE / "cap_counts.tsv", header, table)
     write(HERE / "cap_counts_by_year.tsv", ["group", "year", "comments", f"left with at most {BY_YEAR[0]} per user and {BY_YEAR[1]:.0%} per subreddit and year"], years(con, *BY_YEAR))
+    by_user_year = user_years(con)
+    write(HERE / "cap_counts_per_user_and_year.tsv", ["group", "year", "comments", "users"] + [f"left with at most {cap} per user and year" for cap in YEAR_CAPS], by_user_year)
+    for name in sorted({row[0] for row in by_user_year}):
+        sums = [sum(row[place] for row in by_user_year if row[0] == name) for place in range(4, 4 + len(YEAR_CAPS))]
+        print(f"{name:32} per user and year, at most " + "; ".join(f"{cap}: {left:>9,}" for cap, left in zip(YEAR_CAPS, sums)))
     for row in table:
         print(f"{row[0]:32} {row[1]:>10,} comments {row[2]:>8,} users; heaviest 1%: {row[5]:.0%}; {row[6]} {row[7]:.0%}; cap 5: {row[10]:>9,}; and 10% per subreddit: {row[14]:>9,}")
 
