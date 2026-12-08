@@ -1,0 +1,8 @@
+Written 2026-12-05 11:11 UTC by language_audit.py score.
+part	comments of the part	in the sample	labelled	not English (author)	English (author)	unclear (author)
+removed	20,787	100	100	97	3	0
+kept	66,611	100	100	0	100	0
+passed	2	2	2	1	1	0
+
+removed: 3 of 100 taken out wrongly (English), 3.0%; over the 20,787 comments of the part about 624
+kept: 0 of 100 left in wrongly (not English), 0.0%; over the 66,611 comments of the part about 0 (with none found, the sample allows up to 3.0%, 1,966 comments)
