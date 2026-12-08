@@ -61,7 +61,9 @@ H6: Age negatively correlates with the usage rate of specific, gender-unknown si
 
 H7: [Hypothesis for L1 vs L2 based on Stormbom's findings]
 
-H8: There is a significantly higher usage rate of specific singular _they_ over gender-assuming _he_ for gender-unknown referents in contexts where the Reddit user is posting as openly progressive than when they are posting anonymously.
+H8: People with politically and gender-politically progressive views use specific, gender-unknown singular _they_ significantly more often than their conservative counterparts.
+
+H9: There is a significantly higher usage rate of specific singular _they_ over all alternatives for gender-unknown referents in contexts where the Reddit user is posting as openly progressive than when they are posting anonymously.
 
 
 # Notes
