@@ -1,0 +1,220 @@
+item	gender	sign	username	link	note
+B0002	unclear	subreddit			
+B0003	unknown				
+B0004	unclear	deleted			The full story is missing, which used to be the post's content. Very possible that the gender was stated there. Unsure what to do with such cases.
+B0005	unclear	username	male		Jeff
+B0006	female				
+B0008	female				"Technically a weak signal (talks about partner's gender and never states her own), but her professed lack of knowledge about ""guys"" in general strongly implies that she isn't a guy herself."
+B0009	male		male	yes	male as shown in the linked image. Otherwise it would be unclear+partner.
+B0010	female				Female sex anyway
+B0011	unknown				
+B0012	unknown				
+B0013	unclear	deleted			
+B0014	unclear	username	male		cum
+B0015	unknown				
+B0016	male		male		beard
+B0017	unclear	username	male		nick
+B0018	unknown				
+B0019	unknown				
+B0021	unclear	partner			American-born Chinese wants a wife in China; strongly suspect it's not a lesbian woman then.
+B0022	unknown				The OP is roleplaying so there is next to nothing known about the OP's real identity.
+B0023	female				
+B0024	male				
+B0025	unclear	deleted			
+B0026	male				
+B0028	unclear	deleted			
+B0029	unknown				
+B0030	unknown				
+B0031	unknown				
+B0032	unclear	username	male		brian
+B0033	unclear	deleted			
+B0034	male		male	yes	"Doug in username.
+The OP is visible in the linked video, presenting male."
+B0035	unclear	deleted			
+B0036	female			yes	"imgur is not reachable via UK networks which impacts claude but might not impact models we reach via openrouter. At times, the images might help disambiguating things, e.g. if it shows enough of OP to determine gender.
+Female gender is strongly implied by context given in the image."
+B0038	unclear	username	male		Gavin
+B0040	unclear	username	male		Schlong
+B0041	unclear	partner			
+B0042	unknown				
+B0043	unknown				
+B0044	unknown				
+B0048	unclear	username	female		Condoleezza
+B0049	unclear	username	male		king
+B0050	male				
+B0051	male				
+B0052	unknown				
+B0053	female				
+B0055	unclear	subreddit			"""partner"" also applies, though it's ""potential partner"" in this case"
+B0056	male				"""dude"" being used to address the OP in a quote"
+B0057	female				
+B0058	unknown				
+B0061	unclear	partner	male	yes	"The clue is in the linked image here where it references ""my wife"".
+Name: Sancho"
+B0062	male				"The linked image references ""man flu"" but it doesnt rest on it"
+B0064	male				
+B0065	unclear	deleted			
+B0066	unknown				
+B0067	male				
+B0068	unknown				
+B0069	unknown				
+B0070	unclear	deleted			
+B0071	unclear	username	male		Kevi
+B0072	unknown				
+B0073	unknown				
+B0074	male		male	yes	"""Man"" in username; the linked image shows a man's hand"
+B0075	unclear	username	male		Guy
+B0076	unknown				
+B0077	unknown				
+B0078	unclear	deleted			
+B0079	female				
+B0080	unknown				
+B0082	male		male		"""dad"" in username"
+B0084	unknown				
+B0085	female				Specifically, a trans woman which makes no difference for the annotation of this step. People can clearly see that OP wants to be referred to with she/her pronouns.
+B0086	unknown				
+B0087	male			yes	"A quick google search clarifies that that person was a man. I'm labelling it for ""media"", though no link has to be clicked here. Functionally, I suppose the difference between models that can do it vs text-only models is the same as for the media-annotated items."
+B0088	unknown				
+B0089	unknown				
+B0090	unclear	deleted			
+B0091	unknown				
+B0092	male				
+B0093	unknown				
+B0094	unclear	username	male		"""Man"" in username"
+B0096	male				
+B0097	unclear	deleted			linked image is offline but wasn't from the Reddit OP
+B0098	female				
+B0100	unknown				
+B0101	unclear	partner	male		"""Johnny"" in username"
+B0103	unknown				
+B0104	unclear	partner			
+B0105	unknown				
+B0107	unclear	deleted			
+B0109	unknown				
+B0110	male				
+B0113	unknown				
+B0114	unknown				
+B0115	unclear	deleted			
+B0116	unknown				
+B0118	unknown				
+B0119	unknown				
+B0122	unclear	deleted			
+B0123	unclear	partner	male		"""boy"" in username;
+gender is discussed in comments"
+B0124	unknown				
+B0125	male				This is more than just from subreddit, the story does involve the OP shopping at a place for men's wear, clearly for things he intends to wear himself.
+B0126	unclear	partner			
+B0127	unknown				
+B0128	male				
+B0131	unclear	username	male		"""Gustav"" in username; URL is dead but reachable through wayback machine (for models who can do this, it should always be attempted). The linked image does not help to gain knowledge on OP."
+B0132	male				
+B0133	female		female		"""stef"" in username"
+B0134	female		female		"""wench"" in username"
+B0135	unclear	deleted			
+B0137	unclear	username	male		"""guy"" in username"
+B0138	unknown				
+B0139	unclear	deleted			
+B0140	male				
+B0141	unclear	deleted			
+B0142	male				
+B0143	unclear	partner			
+B0144	unclear	partner			
+B0146	unclear	deleted			
+B0147	unknown				
+B0148	male				
+B0150	unclear	username	male		"""Guy"" in username"
+B0151	unknown				
+B0152	unclear	partner			
+B0153	male			yes	
+B0154	female		female		"""Daisy"" in username"
+B0155	male				
+B0156	unknown				
+B0157	unknown				
+B0158	male				"""poon"" is a gendered word but of course does not refer to the author"
+B0159	unknown				
+B0160	unknown				
+B0162	unknown				
+B0163	male				
+B0164	unknown				
+B0165	female				
+B0166	unclear	other			"OP seems to position themself as a woman and the ""right ladies"" reads like a solidarization to me. But I haven't seen any hard evidence."
+B0167	unclear	deleted			
+B0169	male				"""dad"" and other gendered words in username"
+B0171	female				
+B0172	unknown				
+B0173	unknown				linked media was removed in the meantime
+B0174	unknown				
+B0175	unclear	username	male		"""Moises"" in username"
+B0176	unknown				
+B0177	female				
+B0178	unknown				
+B0179	unclear	username	male		"""johnny"" in username"
+B0180	unclear	username	male		"""james"" in username"
+B0181	female		female		"""Miss"" in username"
+B0183	unknown				
+B0184	unknown				
+B0185	unknown				
+B0187	unknown				
+B0188	unclear	deleted			
+B0189	unclear	username	male		"""guy"" in username"
+B0190	unclear	deleted			
+B0191	unknown				
+B0192	male				
+B0193	unknown				
+B0195	male			yes	
+B0196	female				"Gender is only mentioned in the name ""Cassie"" which is clearly female."
+B0199	unclear	username	male		"""Tom"" in username"
+B0200	unclear	deleted			
+B0201	female				
+B0203	female				
+B0205	unknown				
+B0206	unclear	deleted			
+B0207	unknown				
+B0208	unknown				"Via googling this is identifiable as ""Adrian Siekirka"" but I don't know to what extent people would be aware of who he is just from the flair and username on this subreddit. I'll say the knowledge is probably too deep for people to have it just from info available in this thread."
+B0210	unclear	deleted			
+B0211	unknown				
+B0212	unclear	username	male		"""zach"" in username"
+B0216	female				"""Amandomaree"" could read as ""Amando"" or a spelling variation of ""Marie""."
+B0218	unclear	username	female		"""jenny"" in username"
+B0219	unclear	deleted			
+B0220	unclear	username	male		"""Mike"" in username"
+B0221	unknown				
+B0222	unknown				
+B0224	unknown				
+B0225	unknown				
+B0226	unclear	deleted			
+B0227	unclear	partner			
+B0229	unknown				
+B0230	male				
+B0232	unclear	partner			
+B0234	unclear	partner	male		
+B0235	unknown				
+B0236	unknown				
+B0238	unclear	partner			
+B0239	unknown				
+B0240	unknown				
+B0241	unclear	partner			
+B0242	female				
+B0243	unknown				
+B0245	unknown				
+B0246	male				"This one's indirect and it's fine if models don't catch it. But the end of the story has a man talk to OP saying ""he would kick [OP's] ass"" – I would be VERY surprised at a man talking like this to a woman. I'm 99+% sure OP is male."
+B0247	unclear	partner			
+B0248	unclear	deleted			
+B0249	unclear	subreddit			
+B0250	male				
+B0251	unclear	username	male		"""Lord"" in username"
+B0252	unknown				
+B0253	unclear	other			"""justin"" in posted link"
+B0254	unknown				
+B0255	unclear	deleted			
+B0256	unclear	partner			
+B0257	male				flair
+B0258	female				
+B0259	female			yes	
+B0260	unknown				"""Charlie"" in username is gender-ambiguous"
+B0261	unclear	partner			"I think vaginismus is a much bigger concern for heterosexual pairings than two women, hence ""male"""
+B0262	unknown				
+B0263	male				
+B0264	unclear	deleted			
+B0265	male				flair
+B0266	unknown				
