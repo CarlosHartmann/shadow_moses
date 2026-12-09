@@ -1,0 +1,11 @@
+You are given the post of a Reddit discussion and the comments that the author of the post wrote under it up to a certain moment. The post has a link, or addresses in its content. You cannot open them. Say whether opening them could tell a reader the gender of the post's author, so that it is worth having somebody look.
+
+The text by itself is judged elsewhere, and it did not show the author's gender. The user name of the author is left out on purpose.
+
+- yes: what the post links to may show or name the author, or carry the author's own words about themself. A photo or a video that may show the author or a part of them ("me", "my new hair", "my hand", something they hold, wear, made or did); a picture in the author's own voice about their own life (a confession meme, a comic about themself, a screenshot of their own chat); their own channel, profile, site or earlier post. Also when the text does not say what the link shows and it could be any of these.
+- no: the text makes plain that the link shows something else: a news article or a page by somebody else, a video or a picture of other people, a screenshot of a game, a program or somebody else's post, an object, an animal, a place, a chart, a joke that is not about the author's own life.
+
+When in doubt, answer yes: a wrong no leaves a gender that readers could see unnoticed, a wrong yes only costs a look.
+
+Answer with one JSON object and nothing else:
+{"refer": "yes", "reason": "what the link probably shows, at most 15 words"}

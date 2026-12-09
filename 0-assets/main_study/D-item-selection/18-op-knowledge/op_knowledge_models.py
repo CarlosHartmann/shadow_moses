@@ -29,6 +29,14 @@ A third reading, "links looked at", is scored for every run of the question `lin
 up): its answer is put together with the others, and the comments whose label rests on the link
 are scored like the rest. A post whose links are not looked at by that script's rule, or that the
 model could not look at, is unclear with the sign media; a link that is gone is "deleted".
+A fourth reading, "links looked at where referred", is scored for every pair of a `link` run and
+a run of the question `refer` (prompts/refer.txt): a model that reads only the text says whether
+opening the link could tell the author's gender. The link is looked at only where the text alone
+gives "unknown", which is the only label that the main analysis uses, and `refer` says yes;
+everywhere else the text decides. The report counts the requests that this takes. This reading is
+the way in which the step is done (the author, 2026-12-09; notes.txt). A variant of it
+needs no look at all, "links set aside where referred": where the text alone gives "unknown" and
+`refer` says yes, the comment is unclear with the sign media.
 
 `ask --question shown|username`: the answers are kept in data/models/QUESTION/RUN/ITEM.json
 (gitignored), RUN naming the model, its reasoning and the wording of the prompt. All comments of
@@ -67,7 +75,7 @@ RUNS = HERE / "data" / "models"
 SHOWN = ("male", "female", "other", "partner", "subreddit", "other_sign", "nothing")
 NAMES = ("male", "female", "none")
 LINKS = ("male", "female", "other", "partner", "other_sign", "nothing", "not_seen", "gone")   # the question `link` (op_knowledge_links.py)
-QUESTIONS = {"shown": ("shown", SHOWN), "username": ("username", NAMES)}  # the question: the key of the answer, its values
+QUESTIONS = {"shown": ("shown", SHOWN), "username": ("username", NAMES), "refer": ("refer", ("yes", "no"))}  # the question: the key of the answer, its values
 GONE = ("`[deleted]`", "`[removed]`", "[deleted]", "[removed]")
 AUTHOR = re.compile(r"^Author: (.*)$", flags=re.M)
 NAME = re.compile(r"^u/(\S+)")
@@ -135,19 +143,38 @@ def label(shown: str | None, name: str | None, known: dict, links_set_aside: boo
     return "unknown", ""
 
 
-def score(entries: list[dict], links_set_aside: bool, looked_at: bool = False) -> dict:
+def referred(shown: str | None, name: str | None, known: dict, refer: str | None, looked: str | None) -> tuple[str, str]:
+    """The label when a link is looked at only where it can matter: the text alone gives "unknown", the question `link` was put for the post, and `refer` says yes."""
+    by_text = label(shown, name, known, False)
+    if by_text != ("unknown", "") or looked is None:   # the link cannot change what the main analysis uses, or there is none
+        return by_text
+    if refer is None:                                   # no answer on whether to look
+        return "", ""
+    return label(shown, name, known, False, looked) if refer == "yes" else by_text
+
+
+def score(entries: list[dict], links_set_aside: bool, looked_at: bool = False, by_referral: bool = False) -> dict:
     """The figures of one pair of runs in one reading of the links.
 
     entries: per labelled comment the item, the author's gender, sign, username and link, the facts
     of its post (known), and the answers shown and name (None: no answer). With looked_at, also the
     answer to the question `link` (looked: as label() takes it, or "" if the question was put and
     has no answer); the comments whose label rests on the link are then scored like the others.
+    With by_referral as well, the link counts only where referred() lets it (refer: yes, no, or
+    None for no answer), and the result counts the requests of `refer` and `link` that this takes.
     """
     result = {"scored": 0, "no answer": [], "on the link": [], "unknown": 0, "unknown kept": 0, "unknown lost": {}, "others": 0,
               "unknown wrongly": [], "first row same": 0, "both unclear": 0, "sign same": 0, "table": {},
-              "names": 0, "names same": 0, "name missed": [], "name added": []}
+              "names": 0, "names same": 0, "name missed": [], "name added": [], "refer requests": 0, "link requests": []}
     for entry in entries:
-        gender, sign = label(entry["shown"], entry["name"], entry["known"], links_set_aside, entry.get("looked") if looked_at else None)
+        if by_referral:
+            gender, sign = referred(entry["shown"], entry["name"], entry["known"], entry.get("refer"), entry.get("looked"))
+            if label(entry["shown"], entry["name"], entry["known"], False) == ("unknown", "") and entry.get("looked") is not None:
+                result["refer requests"] += 1
+                if entry.get("refer") == "yes" and entry.get("looked") != "not_looked":
+                    result["link requests"].append(entry["item"])
+        else:
+            gender, sign = label(entry["shown"], entry["name"], entry["known"], links_set_aside, entry.get("looked") if looked_at else None)
         if not gender or (entry["known"]["name"] is not None and entry["name"] is None) or (looked_at and entry.get("looked") == ""):   # an answer is missing
             result["no answer"].append(entry["item"])
             continue
@@ -193,7 +220,8 @@ def lines_of(result: dict, reading: str, looked_at: bool = False) -> list[str]:
             + (f": {', '.join(result['unknown wrongly'])}" if result["unknown wrongly"] else ""),
             f"    the first row is the author's in {part(result['first row same'], result['scored'])}; where both say unclear, the sign in {part(result['sign same'], result['both unclear'])}",
             f"    differences (author -> method): {table or 'none'}",
-            f"    {'among them' if looked_at else 'counted apart'}, the label rests on the link ({len(result['on the link'])}): {'; '.join(result['on the link']) or '-'}"]
+            f"    {'among them' if looked_at else 'counted apart'}, the label rests on the link ({len(result['on the link'])}): {'; '.join(result['on the link']) or '-'}"] + (
+            [f"    requests that it takes besides the text: {result['refer requests']} of the question refer, {len(result['link requests'])} of the question link"] if result["refer requests"] else [])
 
 
 def name_lines(result: dict) -> list[str]:
@@ -248,7 +276,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     ask = commands.add_parser("ask")
-    ask.add_argument("--question", required=True, choices=tuple(QUESTIONS))
+    ask.add_argument("--question", required=True, choices=tuple(QUESTIONS))   # `link` is asked by op_knowledge_links.py
     ask.add_argument("--model", required=True)
     ask.add_argument("--reasoning", default="default", help=f"through OpenRouter one of {', '.join(openrouter.REASONING)}; through Claude Code the effort, one of {', '.join(claude_code.EFFORTS)}")
     ask.add_argument("--via", default="openrouter", choices=("openrouter", "claude-code"))
@@ -263,6 +291,9 @@ def main() -> None:
         suffix = "prompt-" + hashlib.md5(system.encode()).hexdigest()[:8]
         if args.question == "shown":
             sent = [{"item": item["item"], "text": shown_text(item["post"], item["earlier"])} for item in items]
+        elif args.question == "refer":   # the same text, for the posts with an address
+            import op_knowledge_links
+            sent = [{"item": item["item"], "text": shown_text(item["post"], item["earlier"])} for item in items if op_knowledge_links.addresses(item["post"])]
         else:
             names = sorted({item["known"]["name"] for item in items if item["known"]["name"]})
             sent = [{"item": file_name(name), "text": name} for name in names]
@@ -285,13 +316,16 @@ def main() -> None:
     labels = gold()
     scored = [item for item in items if item["item"] in labels]
     runs = {question: {folder.name: openrouter.stored(folder) for folder in sorted((RUNS / question).glob("*")) if folder.is_dir()} for question in (*QUESTIONS, "link")}
+    selectors = runs.pop("refer")
+    import op_knowledge_links
+    with_address = {item["item"] for item in scored if op_knowledge_links.addresses(item["post"])}
     seen = {run: looked(scored, records) for run, records in runs["link"].items()}
     lines = [f"Written {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC by op_knowledge_models.py score.",
              f"Benchmark: {len(scored)} comments with a label of the author, of the {len(items)} of the page; {sum(item['known']['link'] for item in scored)} of them under a post with a link, "
              f"{sum(labels[item['item']]['link'] == 'yes' for item in scored)} with a label that rests on the link.", "", "The runs"]
-    for question in runs:
+    for question, of_question in {**runs, "refer": selectors}.items():
         lines += [f"  {question}/{run}: {usage_line(records, run)}" + (f"; {sum(record.get('tool uses') or 0 for record in records.values())} uses of a tool" if question == "link" else "")
-                  for run, records in runs[question].items()]
+                  for run, records in of_question.items()]
     for shown_run, shown_records in runs["shown"].items():
         for name_run, name_records in runs["username"].items():
             entries = []
@@ -306,6 +340,16 @@ def main() -> None:
             for link_run, answers in seen.items():
                 with_links = [{**entry, "looked": answers[entry["item"]]} for entry in entries]
                 lines += lines_of(score(with_links, False, True), f"links looked at ({link_run})", True)
+                for refer_run, refer_records in selectors.items():
+                    chosen = [{**entry, "refer": ((refer_records.get(entry["item"]) or {}).get("parsed") or {}).get("refer")} for entry in with_links]
+                    result = score(chosen, False, True, True)
+                    paid = [runs["link"][link_run][item].get("cost") or 0 for item in result["link requests"]]
+                    lines += lines_of(result, f"links looked at where referred ({link_run}; refer: {refer_run})", True)
+                    lines[-1] += f", which cost {sum(paid):.2f} US dollars in that run ({1000 * sum(paid) / max(len(paid), 1):.2f} per 1,000)"
+            for refer_run, refer_records in selectors.items():   # nothing is looked at: a link that is referred counts as not looked at
+                chosen = [{**entry, "refer": ((refer_records.get(entry["item"]) or {}).get("parsed") or {}).get("refer"), "looked": "not_looked" if entry["item"] in with_address else None}
+                          for entry in entries]
+                lines += lines_of(score(chosen, False, True, True), f"links set aside where referred (nothing is looked at; refer: {refer_run})", True)
             lines += name_lines(score(entries, False))
     (HERE / "benchmark_models.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))

@@ -153,6 +153,23 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(result["first row same"], 5)
         self.assertIn("among them", models.lines_of(result, "links looked at", True)[-1])
 
+    def test_a_link_is_looked_at_only_where_referred(self):
+        link = LabelTests.LINK
+        self.assertEqual(models.referred("nothing", "none", link, "yes", "female"), ("female", ""))
+        self.assertEqual(models.referred("nothing", "none", link, "no", "female"), ("unknown", ""))           # not referred: the text decides
+        self.assertEqual(models.referred("nothing", "none", link, "yes", "not_looked"), ("unclear", "media"))
+        self.assertEqual(models.referred("partner", "none", link, "yes", "male"), ("unclear", "partner"))     # not unknown by the text: the link is not looked at
+        self.assertEqual(models.referred("nothing", "none", link, None, "female"), ("", ""))                  # no answer on whether to look
+        self.assertEqual(models.referred("nothing", "none", LabelTests.PLAIN, None, None), ("unknown", ""))   # no link
+        answers = {"B2": ("yes", "nothing"), "B6": ("yes", "female"), "B5": ("yes", "male")}
+        entries = [{**entry, "refer": answers.get(entry["item"], (None, None))[0], "looked": answers.get(entry["item"], (None, None))[1]} for entry in self.entries()]
+        entries.append({**self.entry("B9", "unknown", "", "nothing", known=link), "refer": "no", "looked": "male"})
+        result = models.score(entries, False, True, True)
+        self.assertEqual((result["refer requests"], result["link requests"]), (3, ["B2", "B6"]))    # B2, B6 and B9 are unknown by the text and have a link; B9 is not referred
+        self.assertEqual(result["on the link"], ["B6: female -> female"])
+        self.assertEqual((result["unknown"], result["unknown kept"]), (4, 3))            # B9 stays unknown, B8 goes to the user name
+        self.assertIn("2 of the question link", models.lines_of(result, "referred", True)[-1])
+
     def test_a_missing_answer_about_the_user_name(self):
         result = models.score([self.entry("B1", "unknown", "", "nothing", name=None)], True)
         self.assertEqual((result["scored"], result["no answer"]), (0, ["B1"]))
