@@ -1,10 +1,10 @@
 # Open questions to the author
 
-First written on 2026-11-30, when the notes of every step were checked against the code and the data: 68 questions in three parts. Reviewed on 2026-12-08 and answered by the author the same day. One question remains, and it needs a disk, not an answer. The numbers are those of 2026-11-30, so that the notes that refer to them still do; C26 and C27 were added on 2026-12-08. A question is answered when its answer stands in the notes it names; it is then taken out here and listed under "Closed".
+First written on 2026-11-30, when the notes of every step were checked against the code and the data: 68 questions in three parts. Reviewed on 2026-12-08 and answered by the author the same day. The last one, which needed a disk and not an answer, was closed on 2026-12-09; none remains. The numbers are those of 2026-11-30, so that the notes that refer to them still do; C26 and C27 were added on 2026-12-08. A question is answered when its answer stands in the notes it names; it is then taken out here and listed under "Closed".
 
 ## What remains
 
-A12. **Step 1: the file list and checksums of the dumps.** The dumps are the monthly comment dumps of Pushshift (the author, 2026-12-08; in the notes of step 1, `A-raw/01-extraction_stage/notes.txt`). Still wanted for the record: the list of the files under `/Volumes/rdisk2/redditdata/comments` with their sizes and checksums, which Claude takes when the volume is attached and visible to its session (on 2026-12-08 it was not: only the internal disk was mounted). On the same occasion the size of the first attempt's output can be counted, if that file is on an attached disk (the number of its comments was not recorded).
+Nothing. The last question, A12, was closed on 2026-12-09 (below).
 
 ---
 
@@ -27,7 +27,7 @@ Answered by the author on 2026-12-08:
 - A9 (January or June 2015): the two dates differ on purpose. decisions_taken.txt.
 - A10 ("too young"): it should read "too old". decisions_taken.txt.
 - A11 (the run of the second attempt): started 2026-09-30 on this machine, about a week, otacon at c05875c; otacon, the "associated repository", joins its output into one file at the end. Notes of step 1.
-- A13 (why the first attempt was given up): too few comments, so the recall had to be too low; the number not recorded. Notes of step 1, decisions_taken.txt.
+- A13 (why the first attempt was given up): too few comments, so the recall had to be too low; the number was not recorded then and was counted on the disk on 2026-12-08 (502,451 comments, 0.86% of the second attempt). Notes of step 1, decisions_taken.txt.
 - A15 (reasons for three rules of step 2): Reddit before 2010 too small and too uniform; "Mod" accounts are helper accounts with canned messages; lower-case "bot" left out to spare ordinary names. Notes of step 2.
 - A16 (the Gender report sheet): a one-off script that was not kept. Notes of step 5.
 - A19 (51 or 54 flairs put back): 51 leaves out the flairs that only mention testosterone. decisions_taken.txt.
@@ -76,6 +76,9 @@ Closed by Claude on 2026-12-08, by counting or because it was answered already:
 - C21 (README, step 13: the order of the bot detection and the rendering): the notes of step 13 give the order since 2026-11-30 (detect_bots.py before render_discussions.py) and say why.
 - C23, part b (step 8 is run with `poetry run python`): yes; the notes of step 8 were corrected on 2026-11-30.
 - From the list of 2026-11-30, "the pilot of step 19": what "gender unknown" means (the main goal is the contexts where nothing shows the gender; weak signs are "unclear"; decisions_taken.txt, 2026-12-01 and 2026-12-07), whether an "OP" who is the author of a linked post counts (no: it is another person; 2026-12-01), and whether and with what budget the annotation is run (in packages sized by a power calculation, up to 1,000 US dollars and the end of February 2027, a ceiling that can rise to 3,000 dollars and by two months; 2026-12-04 and 2026-12-08). What is left of it is C27.
+
+Closed by Claude on 2026-12-09, when the author had attached the volume of the dumps:
+- A12 (the file list and checksums of the dumps): taken with `A-raw/01-extraction_stage/dump_checksums.py`. `dumps_comments.tsv` (229 files, RC_2005-12 to RC_2024-12) and `dumps_submissions.tsv` (235 files, RS_2005-06 to RS_2024-12) in that folder give the size, the time of change and the SHA-256 checksum of every dump on the disk. Notes of step 1; the notes of step 13 point to them.
 
 During the review of 2026-11-30:
 - A14 (which statistics count the further occurrences of "OP" as anaphors): a repeated "OP" is one of the anaphora of the study and is counted in step 19 (the author, 2026-12-01; decisions_taken.txt, "What the study counts").

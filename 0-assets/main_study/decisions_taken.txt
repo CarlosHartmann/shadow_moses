@@ -1,5 +1,5 @@
 The search was for comments who refer to "OP" (Original Poster) that are identifiable along sociolinguistically relevant metadata.
-The first attempt at finding relevant data was by using the automatic SpaCy analysis to filter out uses of "OP" as adjectives. This proved insufficiently precise as the resulting dataset was much too small. [Added 2026-12-08, the author: the reason was the yield, not the precision. The attempt returned so few comments that its recall had to be unacceptably low. The number was not recorded.]
+The first attempt at finding relevant data was by using the automatic SpaCy analysis to filter out uses of "OP" as adjectives. This proved insufficiently precise as the resulting dataset was much too small. [Added 2026-12-08, the author: the reason was the yield, not the precision. The attempt returned so few comments that its recall had to be unacceptably low. The number was not recorded. Counted later on the disk of the dumps: 502,451 comments, against 58,755,574 of the second attempt; the notes of step 1.]
 
 The second attempt removed this filter step, instead moving it to a later stage when an LLM would assess this.
 There, only the first mention of "OP" as standalone word (case-sensitive) was considered a datapoint and extracted.
