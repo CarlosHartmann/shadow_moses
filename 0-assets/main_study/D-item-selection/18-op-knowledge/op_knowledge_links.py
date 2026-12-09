@@ -11,10 +11,12 @@ Which posts are asked about: those with an address (the "Link:" line, or address
 and those whose author or content is deleted (the case for which the guide names a lookup).
 
 Which addresses are not looked at, by a rule and before anything is retrieved: those of a post that
-is marked over 18 and those of a post in a subreddit for teenagers (both as step 14 has them, in
-its data/screen.parquet). The screen of step 14 read the text of the discussions and not what their
-links show, so these two kinds are left out here; no request is made for such a post, and its link
-counts as not looked at (unclear, media).
+is marked over 18 (as step 14 has it, in its data/screen.parquet). The screen of step 14 read the
+text of the discussions and not what their links show: an explicit image can show somebody under
+18 without the text saying so. No request is made for such a post, and its link counts as not
+looked at (unclear, media). The links of a post in a subreddit for teenagers that is not marked
+over 18 are looked at like any other (the author, 2026-12-09; until then the rule left them out as
+well). A post that is both was taken out by step 14.
 
 `fetch`: retrieves every other address once and writes data/links/links.tsv (gitignored, like the
 images next to it): per address its kind and, for an image, the file that is sent (the first frame,
@@ -189,19 +191,21 @@ def page_items() -> list[dict]:
 
 
 def not_looked_at(items: list[dict]) -> dict[str, str]:
-    """Per item whose links are not looked at, the reason (the marks of step 14's screen)."""
+    """Per item whose links are not looked at, the reason (the mark of step 14's screen)."""
     import duckdb
     wanted = ", ".join(f"'{item['discussion']}'" for item in items)
-    marks = {discussion: (adult, teen) for discussion, adult, teen in duckdb.connect().execute(
-        f"SELECT discussion_id, over_18, teen_subreddit FROM read_parquet('{SCREEN}') WHERE discussion_id IN ({wanted})").fetchall()}
+    adult = dict(duckdb.connect().execute(f"SELECT discussion_id, over_18 FROM read_parquet('{SCREEN}') WHERE discussion_id IN ({wanted})").fetchall())
+    return reasons_for(items, adult)
+
+
+def reasons_for(items: list[dict], adult: dict[str, bool]) -> dict[str, str]:
+    """adult: per discussion of the screen whether its post is marked over 18."""
     reasons = {}
     for item in items:
-        if item["discussion"] not in marks:
+        if item["discussion"] not in adult:
             reasons[item["item"]] = "the discussion is not in the screen of step 14"
-        elif marks[item["discussion"]][0]:
+        elif adult[item["discussion"]]:
             reasons[item["item"]] = "the post is marked over 18"
-        elif marks[item["discussion"]][1]:
-            reasons[item["item"]] = "a subreddit for teenagers"
     return reasons
 
 

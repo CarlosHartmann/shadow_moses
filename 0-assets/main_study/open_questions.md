@@ -4,10 +4,9 @@ First written on 2026-11-30, when the notes of every step were checked against t
 
 ## What remains
 
-Three questions that the decision for the method of step 18 leaves (2026-12-09; `D-item-selection/18-op-knowledge/notes.txt`, "The method of this step"). None of them holds up the annotation of step 19's benchmark; all three have to be answered before step 18 is run on the material.
+Two questions that the decision for the method of step 18 leaves (a third, C29, was answered the same evening) (2026-12-09; `D-item-selection/18-op-knowledge/notes.txt`, "The method of this step"). None of them holds up the annotation of step 19's benchmark; both have to be answered before step 18 is run on the material.
 
 - C28 (the models of step 18): which model answers the questions about the text (`shown`, `username`, `refer`) and which one looks at the links (`link`). On the benchmark Claude Sonnet 5.5 for the text gave 70 of 75 "unknown" as the author has them, with Sonnet or gpt-6.1-terra looking; terra as the model that refers looks at more links and keeps fewer contexts. Claude's proposal: Sonnet for the text, terra for the looking (about 4.70 US dollars per 1,000 comments).
-- C29 (which images are sent to a model): Claude made a rule for the test without the author: the links of posts marked over 18 and of posts in subreddits for teenagers are neither retrieved nor sent, and such a post counts as one that could not be seen. Does the rule stand? And are the other images sent without a check of their own? On the benchmark the author had seen every image; in the material nobody has. A check before sending is possible (OpenAI's moderation endpoint takes images) and needs the other key.
 - C30 (the prompts of step 18): are the prompts of `username` and `shown` revised before the step is run? Four of the five comments that the method wrongly calls unknown on the benchmark are theirs (two user names, a partner who is spoken of only in the comments, an indirect reading). A revision would be made on one part of the benchmark and tested on the rest; it costs a few requests.
 
 The last question of the first list, A12, was closed on 2026-12-09 (below).
@@ -17,6 +16,9 @@ The last question of the first list, A12, was closed on 2026-12-09 (below).
 ## Closed
 
 Each entry says where the answer stands. "The author" means the author's answer of 2026-12-08.
+
+Answered by the author on 2026-12-09:
+- C29 (which images are sent to a model): the links of posts marked over 18 are neither retrieved nor sent; those of posts in subreddits for teenagers that are not marked over 18 are, and the images are sent without a check of their own. Notes of step 18 ("The method of this step"; "After the decision" for what one such image held), decisions_taken.txt.
 
 Answered by the author on 2026-12-08:
 - A1 (four misspelled subreddit names in step 3a): not corrected; the author takes it as a very small limitation of the study, to be stated in its report. The counts and the reasons are in the notes of step 3a; decisions_taken.txt.

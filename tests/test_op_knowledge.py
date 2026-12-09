@@ -189,6 +189,11 @@ class LinkTests(unittest.TestCase):
         self.assertTrue(links.asked({"name": None, "link": False, "content gone": False}, []))
         self.assertFalse(links.asked(LabelTests.PLAIN, []))
 
+    def test_which_links_are_not_looked_at(self):
+        items = [{"item": "B1", "discussion": "adult"}, {"item": "B2", "discussion": "plain"}, {"item": "B3", "discussion": "missing"}]
+        self.assertEqual(links.reasons_for(items, {"adult": True, "plain": False}),   # a subreddit for teenagers alone is no reason: the rule reads only the mark
+                         {"B1": "the post is marked over 18", "B3": "the discussion is not in the screen of step 14"})
+
     def test_videos_and_pages_of_imgur(self):
         self.assertTrue(links.VIDEO.search(links.host("https://www.youtube.com/watch?v=x")))
         self.assertTrue(links.VIDEO.search(links.host("https://v.redd.it/abc")))
