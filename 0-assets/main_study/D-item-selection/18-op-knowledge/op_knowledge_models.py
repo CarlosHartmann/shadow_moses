@@ -44,10 +44,13 @@ the page are asked about, labelled or not; only those with a label are scored. T
 it needs OPENROUTER_SHADOWMOSES_KEY and costs money (--budget); with `--via claude-code` a Claude
 model is asked through the Claude Code command line on the author's subscription
 (../../shared/claude_code.py).
---host fixes the one endpoint that may answer through OpenRouter (../../shared/openrouter.py),
-which then stands in the name of the run.
+The name of a run ends with a mark of the wording of its prompt (prompt_mark), and --host fixes
+the one endpoint that may answer through OpenRouter (../../shared/openrouter.py), which then
+stands in the name as well.
 `score`: every pair of a `shown` run and a `username` run against the author's labels
-(annotation/op_knowledge_labels.tsv), written to benchmark_models.txt:
+(annotation/op_knowledge_labels.tsv), written to benchmark_models.txt. Only the runs made with the
+prompts as they are now are scored; a run with another wording is named in the report and left
+out (the wordings that were tried and not kept are in prompts/tried/, named by their mark). Per pair:
 - "unknown", which is what the main analysis rests on: of the author's unknown, how many the method
   keeps; of the others, how many it calls unknown wrongly, and what they are for the author;
 - the first row (five values) and, where both say unclear, the sign;
@@ -240,6 +243,11 @@ def usage_line(records: dict[str, dict], run: str) -> str:
             + (" at list prices (through Claude Code on the subscription; nothing was paid per token)" if run.startswith("claude-code_") else ""))
 
 
+def prompt_mark(question: str) -> str:
+    """What the name of a run says about the wording of its prompt: the start of the MD5 of prompts/QUESTION.txt as it is now."""
+    return "prompt-" + hashlib.md5((HERE / "prompts" / f"{question}.txt").read_text().strip().encode()).hexdigest()[:8]
+
+
 def page_items() -> list[dict]:
     """The comments of the author's page: item, post, the earlier comments of the post's author, and the facts of the post."""
     import annotate_knowledge
@@ -291,7 +299,7 @@ def main() -> None:
     items = page_items()
     if args.command == "ask":
         system = (HERE / "prompts" / f"{args.question}.txt").read_text().strip()
-        suffix = "prompt-" + hashlib.md5(system.encode()).hexdigest()[:8]
+        suffix = prompt_mark(args.question)
         if args.question == "shown":
             sent = [{"item": item["item"], "text": shown_text(item["post"], item["earlier"])} for item in items]
         elif args.question == "refer":   # the same text, for the posts with an address
@@ -321,7 +329,9 @@ def main() -> None:
         return
     labels = gold()
     scored = [item for item in items if item["item"] in labels]
-    runs = {question: {folder.name: openrouter.stored(folder) for folder in sorted((RUNS / question).glob("*")) if folder.is_dir()} for question in (*QUESTIONS, "link")}
+    folders = {question: [folder for folder in sorted((RUNS / question).glob("*")) if folder.is_dir()] for question in (*QUESTIONS, "link")}
+    runs = {question: {folder.name: openrouter.stored(folder) for folder in of_question if folder.name.endswith(prompt_mark(question))} for question, of_question in folders.items()}
+    earlier = [f"{question}/{folder.name}" for question, of_question in folders.items() for folder in of_question if not folder.name.endswith(prompt_mark(question))]
     selectors = runs.pop("refer")
     import op_knowledge_links
     with_address = {item["item"] for item in scored if op_knowledge_links.addresses(item["post"])}
@@ -332,6 +342,8 @@ def main() -> None:
     for question, of_question in {**runs, "refer": selectors}.items():
         lines += [f"  {question}/{run}: {usage_line(records, run)}" + (f"; {sum(record.get('tool uses') or 0 for record in records.values())} uses of a tool" if question == "link" else "")
                   for run, records in of_question.items()]
+    if earlier:
+        lines += ["  Made with another wording of the prompt and not scored here (notes.txt has their figures; prompts/tried/ has the wordings): " + ", ".join(earlier)]
     for shown_run, shown_records in runs["shown"].items():
         for name_run, name_records in runs["username"].items():
             entries = []

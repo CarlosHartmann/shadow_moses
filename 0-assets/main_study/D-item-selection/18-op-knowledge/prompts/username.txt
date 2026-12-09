@@ -1,7 +1,7 @@
 You are given one Reddit user name. Say whether it clearly contains a gendered name or word, and which gender it suggests.
 
-- male or female: the user name contains a given name that is used for one gender ("Jeff", "mike", "Gavin", "Sarah"), a word for a person of one gender ("girl", "mom", "king", "dude", "lady"), or a word for the body of one sex ("beard"). The name or word must be recognisable as such in the user name, also when it is joined to other words or to digits ("thatguyjeff22", "Sarah_reads").
-- none: there is no such name or word. Do not read a gender into single letters, digits, style or interests. A name that is used for both genders ("Alex", "Sam", "Taylor") is none.
+- male or female: the user name contains a given name that is used for one gender ("Jeff", "mike", "Gavin", "Sarah"), a word for a person of one gender ("girl", "mom", "king", "dude", "lady"), or a word for the body of one sex, crude words included ("beard", "boobs", "dick"). The name or word must be recognisable as such in the user name, also when it is joined to other words or to digits ("thatguyjeff22", "Sarah_reads").
+- none: there is no such name or word. Do not read a gender into single letters, digits, style or interests. A name that is used for both genders ("Alex", "Sam", "Taylor") is none. A gendered word that is plainly about somebody or something else is none as well: a relative, a partner or other people whom the user name talks about, a shop or a brand ("mywifesaysno", "ihatemydad", "NoGirlsAllowed", "VictoriasSecretSale").
 
-Answer with one JSON object and nothing else:
+Answer with one JSON object and nothing else. The value of "username" is your answer, one of male, female or none; do not repeat the user name in it:
 {"username": "male", "word": "the gendered name or word in it; empty for none"}

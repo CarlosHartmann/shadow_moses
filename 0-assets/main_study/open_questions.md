@@ -1,13 +1,12 @@
 # Open questions to the author
 
-First written on 2026-11-30, when the notes of every step were checked against the code and the data: 68 questions in three parts. Reviewed on 2026-12-08 and answered by the author the same day. The last one, which needed a disk and not an answer, was closed on 2026-12-09. Three new ones, C28 to C30, were added the same day, when the method of step 18 was decided. The numbers are those of 2026-11-30, so that the notes that refer to them still do; C26 and C27 were added on 2026-12-08, C28 to C30 on 2026-12-09. A question is answered when its answer stands in the notes it names; it is then taken out here and listed under "Closed".
+First written on 2026-11-30, when the notes of every step were checked against the code and the data: 68 questions in three parts. Reviewed on 2026-12-08 and answered by the author the same day. The last one, which needed a disk and not an answer, was closed on 2026-12-09. Three new ones, C28 to C30, were added the same day, when the method of step 18 was decided; two of them were answered that evening. The numbers are those of 2026-11-30, so that the notes that refer to them still do; C26 and C27 were added on 2026-12-08, C28 to C30 on 2026-12-09. A question is answered when its answer stands in the notes it names; it is then taken out here and listed under "Closed".
 
 ## What remains
 
-Two questions that the decision for the method of step 18 leaves (a third, C29, was answered the same evening) (2026-12-09; `D-item-selection/18-op-knowledge/notes.txt`, "The method of this step"). None of them holds up the annotation of step 19's benchmark; both have to be answered before step 18 is run on the material.
+One question that the decision for the method of step 18 leaves (2026-12-09; `D-item-selection/18-op-knowledge/notes.txt`, "The method of this step" and "After the decision"). It does not hold up the annotation of step 19's benchmark; it has to be answered before step 18 is run on the material.
 
-- C28 (the models of step 18): which model answers the questions about the text (`shown`, `username`, `refer`) and which one looks at the links (`link`). On the benchmark Claude Sonnet 5.5 for the text gave 70 of 75 "unknown" as the author has them, with Sonnet or gpt-6.1-terra looking; terra as the model that refers looks at more links and keeps fewer contexts. Claude's proposal: Sonnet for the text, terra for the looking (about 4.70 US dollars per 1,000 comments).
-- C30 (the prompts of step 18): are the prompts of `username` and `shown` revised before the step is run? Four of the five comments that the method wrongly calls unknown on the benchmark are theirs (two user names, a partner who is spoken of only in the comments, an indirect reading). A revision would be made on one part of the benchmark and tested on the rest; it costs a few requests.
+- C28 (the models of step 18): which model answers the questions about the text (`shown`, `username`, `refer`) and which one looks at the links (`link`). The author looks at it later (2026-12-09) and wants models with open weights tested first: four of them are to read the benchmarks of steps 17b and 18 through fixed hosts, at the author's word (the notes of both steps, "What comes next"). What is known: the figures of the afternoon (70 of 75 "unknown" right with Sonnet) came from a run through the subscription that cannot be repeated; through the interface with a fixed host Sonnet reads the text with 74 of 87 right and gpt-6.1-terra with 75 of 82, at a third of the price; as the model that refers, terra looks at more links and keeps fewer contexts. Claude's proposal of the afternoon (Sonnet for the text) does not stand.
 
 The last question of the first list, A12, was closed on 2026-12-09 (below).
 
@@ -19,6 +18,7 @@ Each entry says where the answer stands. "The author" means the author's answer 
 
 Answered by the author on 2026-12-09:
 - C29 (which images are sent to a model): the links of posts marked over 18 are neither retrieved nor sent; those of posts in subreddits for teenagers that are not marked over 18 are, and the images are sent without a check of their own. Notes of step 18 ("The method of this step"; "After the decision" for what one such image held), decisions_taken.txt.
+- C30 (the prompts of step 18): revised and scored again on all comments. The revised `username` is kept, the revised `shown` is not. Notes of step 18 ("After the decision"), decisions_taken.txt.
 
 Answered by the author on 2026-12-08:
 - A1 (four misspelled subreddit names in step 3a): not corrected; the author takes it as a very small limitation of the study, to be stated in its report. The counts and the reasons are in the notes of step 3a; decisions_taken.txt.

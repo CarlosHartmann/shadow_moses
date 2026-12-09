@@ -1,0 +1,7 @@
+You are given one Reddit user name. Say whether it clearly contains a gendered name or word, and which gender it suggests.
+
+- male or female: the user name contains a given name that is used for one gender ("Jeff", "mike", "Gavin", "Sarah"), a word for a person of one gender ("girl", "mom", "king", "dude", "lady"), or a word for the body of one sex ("beard"). The name or word must be recognisable as such in the user name, also when it is joined to other words or to digits ("thatguyjeff22", "Sarah_reads").
+- none: there is no such name or word. Do not read a gender into single letters, digits, style or interests. A name that is used for both genders ("Alex", "Sam", "Taylor") is none.
+
+Answer with one JSON object and nothing else:
+{"username": "male", "word": "the gendered name or word in it; empty for none"}
