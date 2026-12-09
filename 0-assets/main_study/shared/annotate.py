@@ -17,7 +17,13 @@ A step that has something for the author to label describes it as a task and cal
   gives "spans", the places of the words in its text ([start, end], numbered from 1 in this order),
   and optionally "anchor", a place that is shown as the point from which the words count (the text
   before it is shown pale);
-- "labels": the path of the file that holds the labels.
+- "labels": the path of the file that holds the labels;
+- "warnings", optional: labels that do not go together. Each has "when" (per field, the values under
+  which it holds; all of them must hold) and a "text", which the page shows above the labels of an
+  item as long as it holds. A warning refuses nothing: the labels are saved as they are.
+
+Addresses in the texts (http://, https://, www.) are shown as links that open in a new tab, except
+in a pane whose words can be clicked.
 
 The page is served on this machine only (127.0.0.1) and loads nothing from elsewhere. Every label is
 written to the file at once, so there is nothing to save and nothing to close. The file is a table
@@ -118,6 +124,7 @@ class Annotation:
 
     def state(self) -> dict:
         return {"title": self.task["title"], "guide": self.task.get("guide", ""), "fields": self.fields, "items": self.task["items"],
+                "warnings": self.task.get("warnings", []),
                 "labels": {item: self.labels[item] for item in self.order if item in self.labels}, "file": str(self.path)}
 
     def label(self, item: str, values: dict) -> int:

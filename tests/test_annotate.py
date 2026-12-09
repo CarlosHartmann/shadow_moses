@@ -51,7 +51,8 @@ class PageTests(unittest.TestCase):
     def test_the_page_serves_the_task_and_saves_a_label(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "labels.tsv"
-            task = {"title": "Test", "guide": "the guide", "fields": FIELDS, "labels": str(path),
+            warnings = [{"when": {"gender": ["unknown"]}, "text": "a warning"}]
+            task = {"title": "Test", "guide": "the guide", "fields": FIELDS, "labels": str(path), "warnings": warnings,
                     "items": [{"id": "B0001", "panes": [{"title": "The comment", "text": "OP said so", "role": "target"}]}, {"id": "B0002", "panes": []}]}
             running = annotate.server(task, port=0)
             thread = threading.Thread(target=running.serve_forever, daemon=True)
@@ -61,6 +62,7 @@ class PageTests(unittest.TestCase):
                 self.assertIn(b"<title>Annotation</title>", urllib.request.urlopen(address + "/").read())
                 state = json.loads(urllib.request.urlopen(address + "/api/task").read())
                 self.assertEqual((state["title"], [item["id"] for item in state["items"]], state["labels"]), ("Test", ["B0001", "B0002"], {}))
+                self.assertEqual(state["warnings"], warnings)   # the page shows them; a task without any gets an empty list
 
                 def post(body: dict) -> dict:
                     request = urllib.request.Request(address + "/api/label", json.dumps(body).encode(), {"Content-Type": "application/json"})
@@ -94,6 +96,14 @@ class TaskTests(unittest.TestCase):
         keys = [option["key"] for field in annotate_knowledge.FIELDS for option in field.get("options", [])]
         self.assertEqual(len(keys), len(set(keys)))  # no key twice
         self.assertFalse(set(keys) & {"n", "g"})      # these two belong to the page
+
+    def test_unknown_with_a_gendered_user_name_gets_a_warning(self):
+        fields = {field["name"]: [option["value"] for option in field.get("options", [])] for field in annotate_knowledge.FIELDS}
+        for warning in annotate_knowledge.WARNINGS:   # every warning names fields and values that the page has
+            self.assertTrue(warning["text"])
+            for name, values in warning["when"].items():
+                self.assertLessEqual(set(values), set(fields[name]))
+        self.assertIn({"gender": ["unknown"], "username": ["male", "female"]}, [warning["when"] for warning in annotate_knowledge.WARNINGS])
 
     def test_the_signs_and_the_link(self):
         fields = {field["name"]: field for field in annotate_knowledge.FIELDS}

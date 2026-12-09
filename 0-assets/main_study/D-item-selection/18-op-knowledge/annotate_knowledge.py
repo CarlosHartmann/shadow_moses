@@ -66,6 +66,12 @@ FIELDS = [
      "options": [{"value": "yes", "key": "m"}]},
     {"name": "note", "title": "Note", "text": True},
 ]
+# Labels that do not go together by the guide; the page says so above the labels (the author, 2026-12-09, after
+# "unknown" with a user name in the third row had come up in three checks).
+WARNINGS = [
+    {"when": {"gender": ["unknown"], "username": ["male", "female"]},
+     "text": "A gendered user name with nothing else is not unknown: choose unclear, with the sign username."},
+]
 
 
 def author_of(post: str) -> str:
@@ -92,7 +98,7 @@ def task() -> dict:
              if item["item"] in first and item["id"] in screened]
     table = knowledge_benchmark.rows(con, items, str(WORK / "texts" / "RC" / "*.parquet"), str(WORK / "texts" / "RS" / "*.parquet"),
                                      str(WORK / "discussions" / "part-*.parquet"))
-    return {"title": "Step 18: what could be known about OP", "guide": (HERE / "guide.txt").read_text(), "fields": FIELDS, "labels": str(LABELS),
+    return {"title": "Step 18: what could be known about OP", "guide": (HERE / "guide.txt").read_text(), "fields": FIELDS, "warnings": WARNINGS, "labels": str(LABELS),
             "items": [entry(row, knowledge_benchmark.clean(item["text"]), item["number"]) for row, item in zip(table, items)]}
 
 

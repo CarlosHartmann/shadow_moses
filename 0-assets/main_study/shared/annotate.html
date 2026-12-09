@@ -56,6 +56,7 @@
   .chosen { margin: 0 0 8px; } .chosen.empty { color: var(--muted); }
   .hint { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
   a { color: var(--accent); }
+  .warning { margin: 0; padding: 8px 14px; color: var(--warn); font-weight: 600; border-bottom: 1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -86,12 +87,38 @@ const labelled = entry => { const row = task.labels[entry.id]; return !!(row && 
 const numbers = value => new Set((value || "").split(",").map(part => part.trim()).filter(part => part !== "").map(Number));
 const marksPane = field => item().panes.find(entry => entry.marks === field.name);
 
+// The addresses in a text (http://, https://, www.) as links that open in a new tab; everything else stays text.
+// What often follows an address is not part of it: a full stop or comma, marks of emphasis, and the bracket that
+// closes a link of Reddit's markdown ("[words](address)"), unless the address has an open bracket of its own.
+const ADDRESS = /(?:https?:\/\/|www\.)[^\s<>"`\[\]]+/g;
+const count = (text, sign) => text.split(sign).length - 1;
+function linked(text) {
+  const nodes = []; let at = 0;
+  for (const found of text.matchAll(ADDRESS)) {
+    let shown = found[0];
+    if (shown.startsWith("www.") && found.index > 0 && /[\w.@\/-]/.test(text[found.index - 1])) continue;   // "awww.", a part of another address
+    for (;;) {
+      const last = shown[shown.length - 1];
+      if (".,;:!?'*~\\".includes(last) || (last === ")" && count(shown, ")") > count(shown, "("))) shown = shown.slice(0, -1); else break;
+    }
+    if (shown.replace(/^(?:https?:\/\/|www\.)/, "").length < 3) continue;
+    const link = element("a", "", shown);
+    link.href = (shown.startsWith("www.") ? "http://" : "") + shown.replace(/\\([_*~()])/g, "$1");   // "\_" is Reddit's way of writing "_"
+    link.target = "_blank"; link.rel = "noreferrer noopener";
+    if (found.index > at) nodes.push(text.slice(at, found.index));
+    nodes.push(link); at = found.index + shown.length;
+  }
+  if (at < text.length) nodes.push(text.slice(at));
+  return nodes;
+}
+function plain(text) { const box = element("div", "text"); box.append(...linked(text)); return box; }
+
 function pane(entry) {
   if (entry.role === "folded") {
-    const box = element("details", "pane"); box.append(element("summary", "", entry.title), element("div", "text", entry.text)); return box;
+    const box = element("details", "pane"); box.append(element("summary", "", entry.title), plain(entry.text)); return box;
   }
   const box = element("section", entry.role === "target" ? "target" : "");
-  box.append(element("h2", "", entry.title), entry.marks ? marked(entry) : element("div", "text", entry.text)); return box;
+  box.append(element("h2", "", entry.title), entry.marks ? marked(entry) : plain(entry.text)); return box;
 }
 
 // A pane whose words can be clicked: the text before the anchor pale, the anchor framed, each word of "spans" a button with its number.
@@ -128,6 +155,8 @@ function show() {
 
 function fields() {
   const row = values(), nodes = [];
+  for (const warning of task.warnings || [])   // labels that the task says do not go together
+    if (Object.entries(warning.when).every(([name, list]) => list.includes(row[name]))) nodes.push(element("p", "warning", warning.text));
   for (const field of task.fields) {
     const on = allowed(field), box = element("div", "field" + (on ? "" : " off"));
     box.append(element("h3", "", field.title));
