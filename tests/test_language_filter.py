@@ -83,6 +83,12 @@ class ReviewTests(unittest.TestCase):
     def test_run_name(self):
         self.assertEqual(openrouter.run_name("openai/gpt-6-luna", "high", "benchmark"), "openai_gpt-6-luna__reasoning-high__benchmark")
         self.assertEqual(openrouter.run_name("a/b"), "a_b")
+        self.assertEqual(openrouter.run_name("tencent/hy4", "low", "prompt-1234abcd", "deepinfra/fp8"), "tencent_hy4__reasoning-low__host-deepinfra-fp8__prompt-1234abcd")
+
+    def test_who_may_serve_a_request(self):
+        self.assertEqual(openrouter.provider(), {"data_collection": "deny"})
+        self.assertEqual(openrouter.provider("deepinfra/fp8"), {"data_collection": "deny", "only": ["deepinfra/fp8"], "allow_fallbacks": False})   # one endpoint and no other
+        self.assertEqual(openrouter.provider(allow_data_collection=True), {})
 
     def test_a_run_is_named_after_the_wording_of_its_prompt(self):
         mark = review_language.prompt_mark("Say whether it is English.")

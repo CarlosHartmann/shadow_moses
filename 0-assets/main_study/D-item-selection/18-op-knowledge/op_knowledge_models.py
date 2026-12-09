@@ -44,6 +44,8 @@ the page are asked about, labelled or not; only those with a label are scored. T
 it needs OPENROUTER_SHADOWMOSES_KEY and costs money (--budget); with `--via claude-code` a Claude
 model is asked through the Claude Code command line on the author's subscription
 (../../shared/claude_code.py).
+--host fixes the one endpoint that may answer through OpenRouter (../../shared/openrouter.py),
+which then stands in the name of the run.
 `score`: every pair of a `shown` run and a `username` run against the author's labels
 (annotation/op_knowledge_labels.tsv), written to benchmark_models.txt:
 - "unknown", which is what the main analysis rests on: of the author's unknown, how many the method
@@ -51,7 +53,7 @@ model is asked through the Claude Code command line on the author's subscription
 - the first row (five values) and, where both say unclear, the sign;
 - the user name against the author's third row.
 
-Run: poetry run python 0-assets/main_study/D-item-selection/18-op-knowledge/op_knowledge_models.py ask --question shown --model MODEL [--reasoning low] [--via claude-code]
+Run: poetry run python 0-assets/main_study/D-item-selection/18-op-knowledge/op_knowledge_models.py ask --question shown --model MODEL [--reasoning low] [--via claude-code] [--host HOST]
      poetry run python 0-assets/main_study/D-item-selection/18-op-knowledge/op_knowledge_models.py score
 """
 
@@ -283,6 +285,7 @@ def main() -> None:
     ask.add_argument("--budget", type=float, default=1.0, help="stop when the run has cost this much (US dollars; through Claude Code: at list prices)")
     ask.add_argument("--workers", type=int, default=8)
     ask.add_argument("--max-tokens", type=int, default=2000)
+    ask.add_argument("--host", default="", help="through OpenRouter: the one endpoint that may answer (shared/openrouter.py; `openrouter.py hosts MODEL` lists them)")
     commands.add_parser("score")
     args = parser.parse_args()
     items = page_items()
@@ -300,15 +303,18 @@ def main() -> None:
         if args.via == "claude-code":
             if args.reasoning not in claude_code.EFFORTS:
                 parser.error(f"--reasoning must be one of {', '.join(claude_code.EFFORTS)} with --via claude-code")
+            if args.host:
+                parser.error("--host is for requests through OpenRouter")
             folder = RUNS / args.question / claude_code.run_name(args.model, args.reasoning, suffix)
             result = claude_code.ask(sent, system, parser_for(args.question), folder, args.model, args.reasoning, args.budget, args.workers)
         else:
             if args.reasoning not in openrouter.REASONING:
                 parser.error(f"--reasoning must be one of {', '.join(openrouter.REASONING)}")
-            folder = RUNS / args.question / openrouter.run_name(args.model, args.reasoning, suffix)
-            result = openrouter.ask(sent, system, parser_for(args.question), folder, args.model, args.reasoning, args.budget, args.workers, args.max_tokens)
+            folder = RUNS / args.question / openrouter.run_name(args.model, args.reasoning, suffix, args.host)
+            result = openrouter.ask(sent, system, parser_for(args.question), folder, args.model, args.reasoning, args.budget, args.workers, args.max_tokens, host=args.host)
         print(f"{args.question}/{folder.name}: {len(sent)} requests; {result['counts']}; cost of this run ${result['cost of this run']:.4f}"
               + (f" at list prices, {result['tokens of this run']:,} tokens" if args.via == "claude-code" else "")
+              + (f"; answered by {', '.join(result['answered by'])}" if result.get("answered by") else "")
               + ("; stopped at the budget" if result["stopped at the budget"] else ""))
         for error in result["errors"]:
             print(error)

@@ -193,6 +193,7 @@ def main() -> None:
     ask.add_argument("--budget", type=float, default=1.0, help="stop when the run has cost this much (US dollars; through Claude Code: at list prices)")
     ask.add_argument("--workers", type=int, default=8)
     ask.add_argument("--max-tokens", type=int, default=2000)
+    ask.add_argument("--host", default="", help="through OpenRouter: the one endpoint that may answer (shared/openrouter.py; `openrouter.py hosts MODEL` lists them)")
     commands.add_parser("score")
     args = parser.parse_args()
     items = pq.read_table(HERE / "data" / "benchmark" / "items.parquet").to_pylist()
@@ -206,16 +207,19 @@ def main() -> None:
         if args.via == "claude-code":
             if args.reasoning not in claude_code.EFFORTS:
                 parser.error(f"--reasoning must be one of {', '.join(claude_code.EFFORTS)} with --via claude-code")
+            if args.host:
+                parser.error("--host is for requests through OpenRouter")
             folder = RUNS / claude_code.run_name(args.model, args.reasoning, suffix)
             result = claude_code.ask(sent, system, parse, folder, args.model, args.reasoning, args.budget, args.workers)
         else:
             if args.reasoning not in openrouter.REASONING:
                 parser.error(f"--reasoning must be one of {', '.join(openrouter.REASONING)}")
-            folder = RUNS / openrouter.run_name(args.model, args.reasoning, suffix)
-            result = openrouter.ask(sent, system, parse, folder, args.model, args.reasoning, args.budget, args.workers, args.max_tokens)
+            folder = RUNS / openrouter.run_name(args.model, args.reasoning, suffix, args.host)
+            result = openrouter.ask(sent, system, parse, folder, args.model, args.reasoning, args.budget, args.workers, args.max_tokens, host=args.host)
         print(f"{folder.name}: {len(asked)} {'comments of the reserve' if args.reserve else 'usable comments'}, {len(sent)} sent; {result['counts']}; "
               f"cost of this run ${result['cost of this run']:.4f}"
               + (f" at list prices, {result['tokens of this run']:,} tokens" if args.via == "claude-code" else "")
+              + (f"; answered by {', '.join(result['answered by'])}" if result.get("answered by") else "")
               + ("; stopped at the budget" if result["stopped at the budget"] else ""))
         for error in result["errors"]:
             print(error)
