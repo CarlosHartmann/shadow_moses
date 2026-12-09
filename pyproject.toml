@@ -21,7 +21,9 @@ dependencies = [
     "lingua-language-detector (>=2.0,<2.2)",
     "fast-langdetect (>=1.2.0,<2.0.0)",
     "statsmodels (>=0.15.0,<0.16.0)",
-    "gpboost (>=1.8.0,<2.0.0)"
+    "gpboost (>=1.8.0,<2.0.0)",
+    "pillow (>=13.0.0,<14.0.0)",
+    "httpx (>=0.29.0,<0.30.0)"
 ]
 
 [tool.poetry]

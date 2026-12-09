@@ -11,6 +11,7 @@ from steps import step_dir  # noqa: E402
 STEP = step_dir("18")
 sys.path.insert(0, str(STEP))
 import knowledge_benchmark  # noqa: E402
+import op_knowledge_links as links  # noqa: E402
 import op_knowledge_models as models  # noqa: E402
 
 
@@ -94,6 +95,18 @@ class LabelTests(unittest.TestCase):
     def test_no_answer(self):
         self.assertEqual(models.label(None, "none", self.PLAIN, True), ("", ""))
 
+    def test_what_a_link_that_was_looked_at_adds(self):
+        self.assertEqual(models.label("nothing", "none", self.LINK, False, "female"), ("female", ""))
+        self.assertEqual(models.label("male", "none", self.LINK, False, "female"), ("male", ""))                  # what the text states comes first
+        self.assertEqual(models.label("nothing", "male", self.LINK, False, "partner"), ("unclear", "partner"))
+        self.assertEqual(models.label("nothing", "male", self.LINK, False, "not_seen"), ("unclear", "username"))
+        self.assertEqual(models.label("other_sign", "none", self.LINK, False, "not_seen"), ("unclear", "media"))  # could not be looked at
+        self.assertEqual(models.label("nothing", "none", self.LINK, False, "not_looked"), ("unclear", "media"))   # not looked at by the rule
+        self.assertEqual(models.label("nothing", "none", self.LINK, False, "other_sign"), ("unclear", "other"))
+        self.assertEqual(models.label("nothing", "none", self.LINK, False, "gone"), ("unclear", "deleted"))
+        self.assertEqual(models.label("nothing", "none", self.LINK, False, "nothing"), ("unknown", ""))
+        self.assertEqual(models.label("nothing", "none", self.LINK, False, None), ("unknown", ""))                # the question was not put
+
     def test_the_answers_that_can_be_read(self):
         self.assertEqual(models.parser_for("shown")('{"shown": "partner", "reason": "my wife"}'), ({"shown": "partner", "why": "my wife"}, ""))
         self.assertIsNone(models.parser_for("shown")('{"shown": "unknown"}')[0])
@@ -129,9 +142,74 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(result["on the link"], ["B6: female -> unknown"])   # where the text alone is wrong
         self.assertTrue(all(isinstance(line, str) for line in models.lines_of(result, "links ignored") + models.name_lines(result)))
 
+    def test_links_looked_at(self):
+        answers = {"B2": "nothing", "B6": "female"}
+        entries = [{**entry, "looked": answers.get(entry["item"])} for entry in self.entries()] + [
+            {**self.entry("B9", "unknown", "", "nothing", known=LabelTests.LINK), "looked": ""}]            # asked, no answer
+        result = models.score(entries, False, True)
+        self.assertEqual((result["scored"], result["no answer"]), (7, ["B7", "B9"]))                        # B6 is scored like the others
+        self.assertEqual((result["unknown"], result["unknown kept"]), (3, 2))
+        self.assertEqual(result["on the link"], ["B6: female -> female"])
+        self.assertEqual(result["first row same"], 5)
+        self.assertIn("among them", models.lines_of(result, "links looked at", True)[-1])
+
     def test_a_missing_answer_about_the_user_name(self):
         result = models.score([self.entry("B1", "unknown", "", "nothing", name=None)], True)
         self.assertEqual((result["scored"], result["no answer"]), (0, ["B1"]))
+
+
+class LinkTests(unittest.TestCase):
+    POST = ("Post subreddit: test\nAuthor: u/someone\nPosted: 2015-06-01 10:00 UTC\nTitle: A title\nLink: https://i.redd.it/abc.jpg\n"
+            "Content: ```see [this](https://imgur.com/a/Xy12z), https://example.org/a\\_b. and again https://i.redd.it/abc.jpg and http://d.example/4 and http://e.example/5```")
+
+    def test_the_addresses_of_a_post(self):
+        self.assertEqual(links.addresses(self.POST), ["https://i.redd.it/abc.jpg", "https://imgur.com/a/Xy12z", "https://example.org/a_b"])   # each once, at most three
+        self.assertEqual(links.addresses("Post subreddit: test\nAuthor: u/someone\nTitle: A title\nContent: `text`"), [])
+
+    def test_which_posts_are_asked_about(self):
+        self.assertTrue(links.asked(LabelTests.PLAIN, ["https://i.redd.it/abc.jpg"]))
+        self.assertTrue(links.asked(LabelTests.GONE, []))
+        self.assertTrue(links.asked({"name": None, "link": False, "content gone": False}, []))
+        self.assertFalse(links.asked(LabelTests.PLAIN, []))
+
+    def test_videos_and_pages_of_imgur(self):
+        self.assertTrue(links.VIDEO.search(links.host("https://www.youtube.com/watch?v=x")))
+        self.assertTrue(links.VIDEO.search(links.host("https://v.redd.it/abc")))
+        self.assertFalse(links.VIDEO.search(links.host("https://i.redd.it/abc.jpg")))
+        self.assertEqual(links.IMGUR_PAGE.match("/WUWy6lR").group(1), "WUWy6lR")
+        self.assertEqual(links.IMGUR_PAGE.match("/a/ad01x").group(1), "ad01x")
+
+    def test_an_image_as_it_is_sent(self):
+        import io
+        from PIL import Image
+        big = io.BytesIO()
+        Image.new("RGBA", (4000, 1000), "red").save(big, "PNG")
+        sent = Image.open(io.BytesIO(links.for_sending(big.getvalue())))
+        self.assertEqual((sent.format, sent.size), ("JPEG", (links.SIDE, links.SIDE // 4)))
+
+    def test_what_is_sent(self):
+        item = {"post": self.POST, "earlier": "None in the discussion.", "known": {"name": None, "link": True, "content gone": False}}
+        rows = [{"address": "https://i.redd.it/abc.jpg", "kind": "image", "note": "", "file": "B1_1.jpg"},
+                {"address": "https://youtu.be/x", "kind": "video", "note": "", "file": ""},
+                {"address": "https://i.redd.it/old.jpg", "kind": "image", "note": "gone; copy of the Wayback Machine of 20190526", "file": "B1_3.jpg"},
+                {"address": "https://i.redd.it/no.jpg", "kind": "gone", "note": "status 404", "file": ""}]
+        text, files = links.what_is_sent(item, rows)
+        self.assertEqual(files, ["B1_1.jpg", "B1_3.jpg"])
+        self.assertIn("1. https://i.redd.it/abc.jpg: an image, attached as image 1", text)
+        self.assertIn("attached as image 2 (gone; copy of the Wayback Machine of 20190526)", text)
+        self.assertIn("4. https://i.redd.it/no.jpg: gone", text)
+        self.assertIn("Note: the author of the post is deleted.", text)
+        self.assertNotIn("u/someone", text)                                       # the user name is left out, as for the other question
+        self.assertIn("The post has no address.", links.what_is_sent(item, [])[0])
+
+    def test_the_answers_that_can_be_read(self):
+        self.assertEqual(links.parse('I looked.\n{"link": "not_seen", "reason": "a video"}'), ({"link": "not_seen", "why": "a video"}, ""))
+        self.assertIsNone(links.parse('{"link": "unknown"}')[0])
+        response = {"output": [{"type": "reasoning", "encrypted_content": "x", "summary": []}, {"type": "openrouter:web_search", "id": "1", "action": {"query": "q"}},
+                               {"type": "message", "content": [{"type": "output_text", "text": "{}"}]}]}
+        answer, others = links.answer_of(response)
+        self.assertEqual((answer, links.uses(others)), ("{}", 1))
+        self.assertNotIn("encrypted_content", others[0])
 
 
 if __name__ == "__main__":

@@ -24,6 +24,11 @@ in two readings:
 - "links ignored": the text alone decides. It keeps those contexts and is wrong where the link
   shows the gender.
 The comments whose label rests on the link (the author's fourth row) are counted apart in both.
+A third reading, "links looked at", is scored for every run of the question `link`
+(op_knowledge_links.py: a model that gets the images of the post's addresses and may look things
+up): its answer is put together with the others, and the comments whose label rests on the link
+are scored like the rest. A post whose links are not looked at by that script's rule, or that the
+model could not look at, is unclear with the sign media; a link that is gone is "deleted".
 
 `ask --question shown|username`: the answers are kept in data/models/QUESTION/RUN/ITEM.json
 (gitignored), RUN naming the model, its reasoning and the wording of the prompt. All comments of
@@ -61,6 +66,7 @@ import openrouter  # noqa: E402
 RUNS = HERE / "data" / "models"
 SHOWN = ("male", "female", "other", "partner", "subreddit", "other_sign", "nothing")
 NAMES = ("male", "female", "none")
+LINKS = ("male", "female", "other", "partner", "other_sign", "nothing", "not_seen", "gone")   # the question `link` (op_knowledge_links.py)
 QUESTIONS = {"shown": ("shown", SHOWN), "username": ("username", NAMES)}  # the question: the key of the answer, its values
 GONE = ("`[deleted]`", "`[removed]`", "[deleted]", "[removed]")
 AUTHOR = re.compile(r"^Author: (.*)$", flags=re.M)
@@ -102,39 +108,47 @@ def parser_for(question: str):
     return parse
 
 
-def label(shown: str | None, name: str | None, known: dict, links_set_aside: bool) -> tuple[str, str]:
-    """The first two rows of the page (gender, sign) from the parts; ("", "") if the model's answer is missing."""
+def label(shown: str | None, name: str | None, known: dict, links_set_aside: bool, looked: str | None = None) -> tuple[str, str]:
+    """The first two rows of the page (gender, sign) from the parts; ("", "") if the model's answer is missing.
+
+    looked: what the question `link` gave for the post (one of LINKS), "not_looked" if its links
+    are not looked at by the rule of op_knowledge_links.py, None if the question was not put.
+    """
     if shown is None:
         return "", ""
     if shown in ("male", "female", "other"):
         return shown, ""
-    if shown == "partner":
+    if looked in ("male", "female", "other"):
+        return looked, ""
+    if "partner" in (shown, looked):
         return "unclear", "partner"
     if name in ("male", "female"):
         return "unclear", "username"
     if shown == "subreddit":
         return "unclear", "subreddit"
-    if links_set_aside and known["link"]:
+    if (links_set_aside and known["link"]) or looked in ("not_seen", "not_looked"):
         return "unclear", "media"
-    if shown == "other_sign":
+    if "other_sign" in (shown, looked):
         return "unclear", "other"
-    if known["content gone"] or known["name"] is None:
+    if known["content gone"] or known["name"] is None or looked == "gone":
         return "unclear", "deleted"
     return "unknown", ""
 
 
-def score(entries: list[dict], links_set_aside: bool) -> dict:
+def score(entries: list[dict], links_set_aside: bool, looked_at: bool = False) -> dict:
     """The figures of one pair of runs in one reading of the links.
 
     entries: per labelled comment the item, the author's gender, sign, username and link, the facts
-    of its post (known), and the answers shown and name (None: no answer).
+    of its post (known), and the answers shown and name (None: no answer). With looked_at, also the
+    answer to the question `link` (looked: as label() takes it, or "" if the question was put and
+    has no answer); the comments whose label rests on the link are then scored like the others.
     """
     result = {"scored": 0, "no answer": [], "on the link": [], "unknown": 0, "unknown kept": 0, "unknown lost": {}, "others": 0,
               "unknown wrongly": [], "first row same": 0, "both unclear": 0, "sign same": 0, "table": {},
               "names": 0, "names same": 0, "name missed": [], "name added": []}
     for entry in entries:
-        gender, sign = label(entry["shown"], entry["name"], entry["known"], links_set_aside)
-        if not gender or (entry["known"]["name"] is not None and entry["name"] is None):   # one of the two answers is missing
+        gender, sign = label(entry["shown"], entry["name"], entry["known"], links_set_aside, entry.get("looked") if looked_at else None)
+        if not gender or (entry["known"]["name"] is not None and entry["name"] is None) or (looked_at and entry.get("looked") == ""):   # an answer is missing
             result["no answer"].append(entry["item"])
             continue
         if entry["known"]["name"] is not None and entry["name"] is not None:
@@ -146,9 +160,10 @@ def score(entries: list[dict], links_set_aside: bool) -> dict:
             elif theirs and not entry["username"]:
                 result["name added"].append(f"{entry['item']} {entry['known']['name']}")
         said = f"{gender} {sign}".strip()
-        if entry["link"] == "yes":   # the author's label rests on the link: counted apart
+        if entry["link"] == "yes":   # the author's label rests on the link: counted apart, unless the method looks at links
             result["on the link"].append(f"{entry['item']}: {entry['gender']} {entry['sign']}".strip() + f" -> {said}")
-            continue
+            if not looked_at:
+                continue
         result["scored"] += 1
         theirs = f"{entry['gender']} {entry['sign']}".strip()
         result["table"][(theirs, said)] = result["table"].get((theirs, said), 0) + 1
@@ -168,7 +183,7 @@ def score(entries: list[dict], links_set_aside: bool) -> dict:
     return result
 
 
-def lines_of(result: dict, reading: str) -> list[str]:
+def lines_of(result: dict, reading: str, looked_at: bool = False) -> list[str]:
     part = lambda count, of: f"{count} of {of}" + (f" ({count / of:.0%})" if of else "")  # noqa: E731
     lost = ", ".join(f"{name} {count}" for name, count in sorted(result["unknown lost"].items(), key=lambda pair: -pair[1]))
     table = "; ".join(f"{theirs} -> {said} {count}" for (theirs, said), count in sorted(result["table"].items(), key=lambda pair: -pair[1]) if theirs != said)
@@ -178,7 +193,7 @@ def lines_of(result: dict, reading: str) -> list[str]:
             + (f": {', '.join(result['unknown wrongly'])}" if result["unknown wrongly"] else ""),
             f"    the first row is the author's in {part(result['first row same'], result['scored'])}; where both say unclear, the sign in {part(result['sign same'], result['both unclear'])}",
             f"    differences (author -> method): {table or 'none'}",
-            f"    counted apart, the label rests on the link ({len(result['on the link'])}): {'; '.join(result['on the link']) or '-'}"]
+            f"    {'among them' if looked_at else 'counted apart'}, the label rests on the link ({len(result['on the link'])}): {'; '.join(result['on the link']) or '-'}"]
 
 
 def name_lines(result: dict) -> list[str]:
@@ -203,6 +218,23 @@ def page_items() -> list[dict]:
         post, earlier = entry["panes"][0]["text"], entry["panes"][1]["text"]
         items.append({"item": entry["id"], "post": post, "earlier": earlier, "known": facts(post)})
     return items
+
+
+def looked(items: list[dict], records: dict[str, dict]) -> dict[str, str | None]:
+    """Per item what the question `link` gave in a run: its answer, "not_looked" (the rule of op_knowledge_links.py), "" (asked, no answer), None (not asked)."""
+    import op_knowledge_links as links
+    table: dict[str, list[str]] = {}
+    for row in links.read_table():
+        table.setdefault(row["item"], []).append(row["kind"])
+    answers: dict[str, str | None] = {}
+    for item in items:
+        if "not looked at" in table.get(item["item"], []):
+            answers[item["item"]] = "not_looked"
+        elif links.asked(item["known"], links.addresses(item["post"])):
+            answers[item["item"]] = ((records.get(item["item"]) or {}).get("parsed") or {}).get("link") or ""
+        else:
+            answers[item["item"]] = None
+    return answers
 
 
 def gold() -> dict[str, dict[str, str]]:
@@ -252,12 +284,14 @@ def main() -> None:
         return
     labels = gold()
     scored = [item for item in items if item["item"] in labels]
-    runs = {question: {folder.name: openrouter.stored(folder) for folder in sorted((RUNS / question).glob("*")) if folder.is_dir()} for question in QUESTIONS}
+    runs = {question: {folder.name: openrouter.stored(folder) for folder in sorted((RUNS / question).glob("*")) if folder.is_dir()} for question in (*QUESTIONS, "link")}
+    seen = {run: looked(scored, records) for run, records in runs["link"].items()}
     lines = [f"Written {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC by op_knowledge_models.py score.",
              f"Benchmark: {len(scored)} comments with a label of the author, of the {len(items)} of the page; {sum(item['known']['link'] for item in scored)} of them under a post with a link, "
              f"{sum(labels[item['item']]['link'] == 'yes' for item in scored)} with a label that rests on the link.", "", "The runs"]
-    for question in QUESTIONS:
-        lines += [f"  {question}/{run}: {usage_line(records, run)}" for run, records in runs[question].items()]
+    for question in runs:
+        lines += [f"  {question}/{run}: {usage_line(records, run)}" + (f"; {sum(record.get('tool uses') or 0 for record in records.values())} uses of a tool" if question == "link" else "")
+                  for run, records in runs[question].items()]
     for shown_run, shown_records in runs["shown"].items():
         for name_run, name_records in runs["username"].items():
             entries = []
@@ -269,6 +303,9 @@ def main() -> None:
             lines += ["", f"shown: {shown_run}", f"username: {name_run}"]
             for reading, aside in (("links set aside (a post with a link is unclear, media)", True), ("links ignored (the text alone decides)", False)):
                 lines += lines_of(score(entries, aside), reading)
+            for link_run, answers in seen.items():
+                with_links = [{**entry, "looked": answers[entry["item"]]} for entry in entries]
+                lines += lines_of(score(with_links, False, True), f"links looked at ({link_run})", True)
             lines += name_lines(score(entries, False))
     (HERE / "benchmark_models.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))

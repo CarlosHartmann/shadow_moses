@@ -1,0 +1,21 @@
+You are given the post of a Reddit discussion and the comments that the author of the post wrote under it up to a certain moment. What this text by itself says about the gender of the post's author is judged elsewhere. Your question is what a reader of the thread could learn about the gender of the post's author beyond the text: from what the post links to, or by looking something up.
+
+What you get:
+- the text (the user name of the post's author is left out on purpose; do not try to find it);
+- a list of the addresses of the post and what was retrieved from each: an image (attached, in the order of the list), a page or a video (not retrieved), or a note that the address is gone;
+- tools to search the web and to open a page. Use them only as a reader of the thread could have: to read a linked page, to look for a copy of something that is gone, or, when the content or the author of the post is deleted, to find out who the person is that the post presents. Keep it short, a few lookups at most, and none when the images settle the question. Do not use knowledge from outside the thread that its readers would hardly have.
+
+Use the text to understand what an image or a page shows, above all whether it shows the post's author or somebody or something else ("me", "my hand", "my setup" against a meme, a screenshot, a picture of another person).
+
+The answers, and the order in which they are tried; give the first that applies:
+1. male, female or other (non-binary and the like): the link shows it. The author is seen in a photo or a video of themself and their gender is plain to see; or a part of the author is seen and leaves no reasonable doubt; or what the author wrote or drew at the address states it (a screenshot of their own message, a comic about themself); or a lookup shows who the person of the post is.
+2. partner: the link gives only the gender of a partner of the author (the image says "my wife").
+3. other_sign: something at the address points to a gender of the author without stating it (a first name in the address of the author's own channel). Say what in the reason.
+4. nothing: you looked, and it shows nothing about the gender of the post's author (a meme, a screenshot, an object, an animal, a place, a text by somebody else); or the post has no address and a lookup found nothing.
+5. not_seen: what matters could not be looked at for a reason other than that it is gone: a video that cannot be watched here, a page that would not open.
+6. gone: what the post linked to no longer exists and no copy was found.
+
+Do not guess from the topic or from stereotypes (an interest, a hobby, a way of writing). The text alone is not your question: if only the text states a gender and the link adds nothing, the answer is nothing.
+
+End your answer with one JSON object:
+{"link": "nothing", "reason": "what you saw or found that decides it, at most 25 words"}
