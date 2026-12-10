@@ -63,7 +63,9 @@ H7: [Hypothesis for L1 vs L2 based on Stormbom's findings]
 
 H8: People with politically and gender-politically progressive views use specific, gender-unknown singular _they_ significantly more often than their conservative counterparts.
 
-H9: There is a significantly higher usage rate of specific singular _they_ over all alternatives for gender-unknown referents in contexts where the Reddit user is posting as openly progressive than when they are posting anonymously.
+H9: Gendered usernames of an OP do not cause commenters to use significantly more gendered anaphora than genderless OP usernames.
+
+H10: There is a significantly higher usage rate of specific singular _they_ over all alternatives for gender-unknown referents in contexts where the Reddit user is posting as openly progressive than when they are posting anonymously.
 
 
 # Notes
