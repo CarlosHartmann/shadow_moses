@@ -227,7 +227,7 @@ function fields() {
       const none = element("button", row[field.name] === "0" ? "on" : "", "none"); none.append(element("kbd", "", "0"));
       none.addEventListener("click", () => toggleMark(field, 0));
       const options = element("div", "options"); options.append(none); box.append(options);
-      box.append(element("p", "hint", pane && pane.spans.length ? `Click the words in the comment, or press their numbers (1 to 9). The comment has ${pane.spans.length}.` : "The comment has no word that can be clicked."));
+      box.append(element("p", "hint", pane && pane.spans.length ? `Click the words in the comment, or press their numbers: 1 to 9${pane.spans.length > 9 ? ", and with Shift held 10 to 19 (Shift+0 is 10, Shift+3 is 13)" : ""}. The comment has ${pane.spans.length}.` : "The comment has no word that can be clicked."));
     } else if (field.text) {
       const area = element("textarea"); area.value = row[field.name]; area.disabled = !on;
       area.addEventListener("input", () => { row[field.name] = area.value; clearTimeout(timer); timer = setTimeout(save, 600); });
@@ -310,6 +310,8 @@ function firstOpen() { const position = task.items.findIndex(entry => !labelled(
 document.addEventListener("keydown", event => {
   if (!task || event.metaKey || event.ctrlKey || event.altKey) return;
   if (event.target.tagName === "TEXTAREA") { if (event.key === "Escape") event.target.blur(); return; }
+  const digit = /^(?:Digit|Numpad)([0-9])$/.exec(event.code || ""), clicked = task.fields.find(field => field.marks);
+  if (clicked && digit && event.shiftKey) return toggleMark(clicked, 10 + Number(digit[1]));   // the words 10 to 19: Shift and the last digit, whatever the keyboard writes with Shift
   if (event.key === "ArrowRight") return go(index + 1);
   if (event.key === "ArrowLeft") return go(index - 1);
   if (event.key === "n") return firstOpen();

@@ -32,7 +32,8 @@ framed), or "none", and the values of its other fields; the id of an item leads 
 for looking over what was clicked and changes nothing.
 
 The keys n, g, c, the arrows and, in a task with clicked words, the digits are the page's own: a
-field cannot have them.
+field cannot have them. A digit chooses the words 1 to 9 (0: none); with Shift held it chooses the
+words 10 to 19 (Shift+0 is 10), by the key and not by the sign that the keyboard writes with Shift.
 
 The page is served on this machine only (127.0.0.1) and loads nothing from elsewhere. Every label is
 written to the file at once, so there is nothing to save and nothing to close. The file is a table

@@ -167,14 +167,15 @@ class MarksTests(unittest.TestCase):
 class AnaphoraTaskTests(unittest.TestCase):
     ITEM = {"item": "B0002", "id": "t1_abc", "link_id": "t3_a", "subreddit": "test", "month": "2015-06", "number": 3, "parent": "the post",
             "body": "\U0001F600 He &amp; OP: he said u/Some_Name lost his keys",
-            "text": "Discussion: t1_x\nPost subreddit: test\nAuthor: u/Some_Name (flair: \"F\")\nTitle: T\n\nDiscussion:\n\n[3] u/a: x"}
+            "text": "Discussion: t1_x\nPost subreddit: test\nAuthor: u/Some_Name (flair: \"F\")\nTitle: T\n\nDiscussion:\n\n[3] u/a, 2015-06-01 10:00 UTC, reply to the post:\n`x`\n"}
 
     def test_item(self):
         page, rows = annotate_anaphora.entry(self.ITEM, 1)
         self.assertEqual((page["id"], page["meta"], page["link"]),
                          ("B0002", 'r/test · 2015-06 · post by u/Some_Name (flair: "F")', "https://www.reddit.com/r/test/comments/a/_/abc/?context=3"))
         self.assertEqual([(pane["title"][:12], pane.get("role")) for pane in page["panes"]],
-                         [("The post", None), ("What the com", None), ("The comment ", "target"), ("The whole di", "folded")])
+                         [("The post", None), ("What the com", None), ("The comment ", "target"), ("Other commen", None), ("The whole di", "folded")])
+        self.assertEqual(page["panes"][3]["text"], "None in the discussion.")
         self.assertNotIn("Discussion:", page["panes"][0]["text"])
         target = page["panes"][2]
         body = "\U0001F600 He & OP: he said u/Some_Name lost his keys"
@@ -185,6 +186,23 @@ class AnaphoraTaskTests(unittest.TestCase):
         self.assertEqual([row[:3] for row in rows], [["B0002", 1, 1], ["B0002", 1, 2], ["B0002", 1, 3]])
         self.assertEqual(target["spans"], [[row[3] + 1, row[4] + 1] for row in rows])
         self.assertEqual(target["anchor"], [body.index("OP") + 1, body.index("OP") + 3])
+
+    def test_the_writers_other_comments(self):
+        discussion = ('Discussion: t1_x\nAuthor: u/P\nTitle: T\n\nContext (the comments above the discussion, only the direct chain):\n\n'
+                      '[1] u/a (flair: "x, y"), 2015-06-01 10:00 UTC, reply to the post:\n`first`\n\nDiscussion:\n\n'
+                      '[2] u/b, 2015-06-01 11:00 UTC, reply to [1]:\n```two\n\nlines with ``` inside```\n\n'
+                      '[3] u/a (the post\'s author), 2015-06-01 12:00 UTC, reply to [2]:\n`OP said so`\n\n'
+                      '[4] [deleted], time unknown, reply to a comment not shown:\n`[deleted]`\n\n'
+                      '[5] u/a, 2015-06-01 13:00 UTC, reply to [4]:\n(empty)\n\nThe post\'s author, u/P, has no other comments in the thread.\n')
+        comments = annotate_anaphora.comments_of(discussion)
+        self.assertEqual([(comment["number"], comment["author"], comment["to"]) for comment in comments],
+                         [(1, "u/a", "to the post"), (2, "u/b", "to [1]"), (3, "u/a", "to [2]"), (4, "[deleted]", "to a comment not shown"), (5, "u/a", "to [4]")])
+        self.assertEqual([comment["body"] for comment in comments], ["first", "two\n\nlines with ``` inside", "OP said so", "[deleted]", "(empty)"])
+        self.assertEqual(annotate_anaphora.other_comments(discussion, 3),
+                         "2:\n\n[1] 2015-06-01 10:00 UTC, earlier, reply to the post:\nfirst\n\n[5] 2015-06-01 13:00 UTC, later, reply to [4]:\n(empty)")
+        self.assertEqual(annotate_anaphora.other_comments(discussion, 2), "None in the discussion.")
+        self.assertIn("deleted", annotate_anaphora.other_comments(discussion, 4))
+        self.assertIn("not found", annotate_anaphora.other_comments(discussion, 9))
 
     def test_the_words_in_quoted_lines_are_pale(self):
         body = "&gt; OP said she is sure\n&gt;he agreed\n\nNo, OP thinks they &gt; he\n  &gt; and she\n&gt;!he did it!&lt;"

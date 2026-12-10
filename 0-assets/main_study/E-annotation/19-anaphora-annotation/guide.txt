@@ -8,10 +8,10 @@ What is shown
 - On the right, the comment. The first "OP" that means the original poster, by your labels of step 17, is framed, and the text before it is pale: nothing before it counts.
 - After it, every word that can be an anaphor has a frame of its own and a small number: the forms of he, she and they, double forms ("he or she", "s/he"), every further "OP" (also "op"), and the user name of the post's author. The frames only show where to look. They were put there by a pattern, not by a judgment: most framed words refer to somebody else.
 - A frame with a pale, dashed line stands in a line that begins with ">": the writer only quotes there, and by the rule below such words do not count. They can still be clicked, and they have the numbers they always had. Quotations in quotation marks are not recognised; their frames look like the others.
-- On the left, the post, what the comment answers, and, folded, the whole discussion.
+- On the left, the post, what the comment answers, what the comment's writer wrote elsewhere in the discussion (each with whether it is earlier or later than the comment), and, folded, the whole discussion.
 
 The anaphora
-Click the framed words that refer to the original poster in the third person (or press their numbers; a second click takes a word back). If there is none, click "none" (0).
+Click the framed words that refer to the original poster in the third person (or press their numbers; a second click takes a word back). The keys 1 to 9 are the words 1 to 9; with Shift held they are the words above nine: Shift+0 is 10, Shift+1 is 11, up to 19. If there is none, click "none" (0).
 What counts:
 - pronouns for the original poster alone: he, him, his, himself; she, her, hers, herself; they, them, their, theirs, themself, themselves; and the double forms;
 - "OP" when it is repeated and means the original poster ("OP said ... I think OP is right": the second);
@@ -37,4 +37,4 @@ How to work
 - The comments are in the order of the pages of steps 17 and 18, and the item numbers are the same. The order is random, so you can stop after any comment.
 - The note is for anything worth knowing: a doubt, or a case that these descriptions do not settle or settle wrongly. Your reading is the standard.
 - The page shows nobody else's answers.
-- This guide was changed on 2026-12-09, after your first 55 labels: a description through somebody else ("her husband") is an other expression; an expression that may or may not mean the original poster is given with a note; a comment that switches from "you" to the third person. On the same day the page got the pale frames in quoted lines, "not sure" and "your clicks"; none of them changes what a label means.
+- This guide was changed on 2026-12-09, after your first 55 labels: a description through somebody else ("her husband") is an other expression; an expression that may or may not mean the original poster is given with a note; a comment that switches from "you" to the third person. On the same day the page got the pale frames in quoted lines, "not sure" and "your clicks"; none of them changes what a label means. On 2026-12-10 came the writer's other comments and the keys for the words above nine.

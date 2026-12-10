@@ -1,7 +1,8 @@
 """Step 19, part 2: the page on which the author marks the anaphora for the original poster.
 
 One comment per screen (../../shared/annotate.py): the post as step 13 rendered it, what the
-comment answers, the comment itself, and the whole discussion on demand. In the comment the first
+comment answers, what the comment's writer wrote elsewhere in the discussion (other_comments()),
+the comment itself, and the whole discussion on demand. In the comment the first
 "OP" that means the original poster (by the author's labels of step 17) is framed and the text
 before it is pale: nothing before it counts. After it, every word that can be an anaphor
 (anaphora_benchmark.py) can be clicked. The author clicks those that are a third-person anaphor for
@@ -69,6 +70,7 @@ FIELDS = [
      "options": [{"value": "yes", "label": "not sure", "key": "u"}]},
     {"name": "note", "title": "Note", "text": True},
 ]
+HEADER = re.compile(r"^\[(\d+)\] (u/[^\s,]+|\[deleted\]|\[unknown\])[^\n]*?, (\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC|time unknown), reply (to [^\n]*):\n", flags=re.M)  # the line above a comment in a rendered discussion
 QUOTED = re.compile(r"^[ \t]*>(?!!).*$", flags=re.M)  # a line of Reddit's markdown that quotes; ">!" opens hidden text (a spoiler), no quote
 
 
@@ -84,6 +86,35 @@ def quoted(body: str, found: list[tuple[int, int]]) -> list[int]:
     """The numbers (from 1) of the places in `found` that stand in a line that the writer only quotes (it begins with ">")."""
     lines = [match.span() for match in QUOTED.finditer(body)]
     return [place for place, (start, _) in enumerate(found, start=1) if any(first <= start < last for first, last in lines)]
+
+
+def comments_of(discussion: str) -> list[dict]:
+    """The comments of a discussion as step 13 rendered it (render_discussions.py): number, author as written there ("u/name", "[deleted]"), time, what it answers, body."""
+    found, comments = list(HEADER.finditer(discussion)), []
+    for match, following in zip(found, found[1:] + [None]):
+        rest = discussion[match.end():following.start() if following else len(discussion)]
+        line = rest.split("\n", 1)[0]
+        if rest.startswith("```"):   # a longer body stands between three backticks and can hold backticks itself: it ends at the last three
+            body = rest[3:max(rest.rfind("```"), 3)]
+        else:
+            body = line[1:-1] if len(line) > 1 and line[0] == line[-1] == "`" else line
+        comments.append({"number": int(match.group(1)), "author": match.group(2), "time": match.group(3), "to": match.group(4), "body": body})
+    return comments
+
+
+def other_comments(discussion: str, number: int) -> str:
+    """What the writer of comment `number` wrote elsewhere in the rendered discussion, in its order, each with whether it is earlier or later than the comment."""
+    comments = comments_of(discussion)
+    own = next((comment for comment in comments if comment["number"] == number), None)
+    if own is None:
+        return "The comment was not found in the discussion."
+    if not own["author"].startswith("u/"):
+        return "The writer of the comment is deleted, so their other comments cannot be told from those of others."
+    others = [comment for comment in comments if comment["author"] == own["author"] and comment["number"] != number]
+    if not others:
+        return "None in the discussion."
+    when = lambda time: "" if "unknown" in (time, own["time"]) or time == own["time"] else (", earlier" if time < own["time"] else ", later")  # noqa: E731
+    return f"{len(others)}:\n\n" + "\n\n".join(f"[{comment['number']}] {comment['time']}{when(comment['time'])}, reply {comment['to']}:\n{comment['body']}" for comment in others)
 
 
 def units(text: str, place: int) -> int:
@@ -106,6 +137,7 @@ def entry(item: dict, token: int) -> tuple[dict, list[list]]:
             "panes": [{"title": "The post", "text": clean(post)},
                       {"title": "What the comment answers", "text": clean(item["parent"])},
                       target,
+                      {"title": "Other comments of the comment's writer in the discussion", "text": clean(other_comments(item["text"], item["number"]))},
                       {"title": f"The whole discussion (the comment is [{item['number']}])", "text": clean(item["text"]), "role": "folded"}]}
     return page, [[item["item"], token, place, start, end, body[start:end]] for place, (start, end) in enumerate(found, start=1)] or [[item["item"], token, 0, "", "", ""]]
 
