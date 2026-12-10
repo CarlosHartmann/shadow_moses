@@ -130,9 +130,11 @@ class MarksTests(unittest.TestCase):
 
     def test_checked(self):
         self.assertEqual(annotate.checked(self.FIELDS, {"anaphora": "2,1", "other": " this guy ", "note": ""}, {"anaphora": 2}),
-                         {"anaphora": "1, 2", "other": "this guy", "note": ""})
-        with self.assertRaises(ValueError):
-            annotate.checked(self.FIELDS, {"anaphora": "3"}, {"anaphora": 2})
+                         {"anaphora": "1, 2", "other": "this guy", "unsure": "", "note": ""})
+        self.assertEqual(annotate.checked(self.FIELDS, {"anaphora": "0", "unsure": "yes"}, {"anaphora": 2})["unsure"], "yes")
+        for wrong in ({"anaphora": "3"}, {"anaphora": "1", "unsure": "maybe"}):
+            with self.assertRaises(ValueError):
+                annotate.checked(self.FIELDS, wrong, {"anaphora": 2})
         with self.assertRaises(ValueError):
             annotate.checked(self.FIELDS, {"anaphora": "1"}, {})  # the item has no word to click
 
@@ -149,13 +151,14 @@ class MarksTests(unittest.TestCase):
                     request = urllib.request.Request(address + "/api/label", json.dumps(body).encode(), {"Content-Type": "application/json"})
                     return json.loads(urllib.request.urlopen(request).read())
 
-                self.assertEqual(post({"item": "B0001", "values": {"anaphora": "1", "other": "the guy"}})["values"], {"anaphora": "1", "other": "the guy", "note": ""})
+                self.assertEqual(post({"item": "B0001", "values": {"anaphora": "1", "other": "the guy"}})["values"],
+                                 {"anaphora": "1", "other": "the guy", "unsure": "", "note": ""})
                 self.assertEqual(post({"item": "B0002", "values": {"anaphora": "0"}})["saved"], 2)
                 for wrong in ({"item": "B0001", "values": {"anaphora": "2"}}, {"item": "B0002", "values": {"anaphora": "1"}}):
                     with self.assertRaises(urllib.error.HTTPError):
                         post(wrong)
-                self.assertEqual(annotate.read_labels(path, self.FIELDS), {"B0001": {"anaphora": "1", "other": "the guy", "note": ""},
-                                                                          "B0002": {"anaphora": "0", "other": "", "note": ""}})
+                self.assertEqual(annotate.read_labels(path, self.FIELDS), {"B0001": {"anaphora": "1", "other": "the guy", "unsure": "", "note": ""},
+                                                                          "B0002": {"anaphora": "0", "other": "", "unsure": "", "note": ""}})
             finally:
                 running.shutdown()
                 running.server_close()
@@ -183,6 +186,13 @@ class AnaphoraTaskTests(unittest.TestCase):
         self.assertEqual(target["spans"], [[row[3] + 1, row[4] + 1] for row in rows])
         self.assertEqual(target["anchor"], [body.index("OP") + 1, body.index("OP") + 3])
 
+    def test_the_words_in_quoted_lines_are_pale(self):
+        body = "&gt; OP said she is sure\n&gt;he agreed\n\nNo, OP thinks they &gt; he\n  &gt; and she\n&gt;!he did it!&lt;"
+        page, rows = annotate_anaphora.entry(dict(self.ITEM, body=body), 1)
+        self.assertEqual([row[5] for row in rows], ["she", "he", "OP", "they", "he", "she", "he"])
+        self.assertEqual(page["panes"][2]["pale"], [1, 2, 6])  # ">" inside a line and ">!" (hidden text) are no quotes
+        self.assertEqual(annotate_anaphora.entry(self.ITEM, 1)[0]["panes"][2]["pale"], [])
+
     def test_an_item_without_a_word_and_a_deleted_author(self):
         page, rows = annotate_anaphora.entry(dict(self.ITEM, body="Thanks OP!", text="Post subreddit: test\nAuthor: [deleted]\nTitle: T"), 1)
         self.assertEqual((page["panes"][2]["spans"], rows), ([], [["B0002", 1, 0, "", "", ""]]))
@@ -205,8 +215,20 @@ class AnaphoraTaskTests(unittest.TestCase):
             self.assertEqual(len(annotate_anaphora.read_candidates(path)["B0002"]), 1)
 
     def test_fields(self):
-        self.assertTrue(annotate_anaphora.FIELDS[0]["marks"])  # the page counts a comment as annotated by its first field
-        self.assertNotIn(annotate_anaphora.FIELDS[1]["key"], ("n", "g") + tuple("0123456789"))
+        fields = annotate_anaphora.FIELDS
+        self.assertTrue(fields[0]["marks"])  # the page counts a comment as annotated by its first field
+        keys = [field["key"] for field in fields if "key" in field] + [option["key"] for field in fields for option in field.get("options", [])]
+        self.assertEqual(sorted(keys), ["a", "u"])
+        self.assertFalse(set(keys) & set("ngc0123456789"))  # the page's own keys
+
+    def test_labels_from_before_the_mark_not_sure(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "labels.tsv"
+            path.write_text("item\tanaphora\tother\tnote\nB0001\t1, 3\ther husband\ta note\nB0002\t0\t\t\n")
+            labels = annotate.read_labels(path, annotate_anaphora.FIELDS)
+            self.assertEqual(labels["B0001"], {"anaphora": "1, 3", "other": "her husband", "unsure": "", "note": "a note"})
+            annotate.write_labels(path, annotate_anaphora.FIELDS, labels, ["B0001", "B0002"])
+            self.assertEqual(path.read_text().splitlines(), ["item\tanaphora\tother\tunsure\tnote", "B0001\t1, 3\ther husband\t\ta note", "B0002\t0\t\t\t"])
 
 
 if __name__ == "__main__":

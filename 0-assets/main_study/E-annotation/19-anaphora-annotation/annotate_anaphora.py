@@ -8,6 +8,11 @@ before it is pale: nothing before it counts. After it, every word that can be an
 the original poster, or "none"; other expressions ("this guy") are typed, or selected in the
 comment and taken over. Every click is saved at once. The page shows no answer of anybody else.
 
+Three aids, none of which changes what a label means: the frames of the words in lines that the
+writer only quotes (quoted()) are pale, as by the guide such words do not count (they can still be
+clicked, and their numbers are the same); "not sure" (u) marks a comment as one to look at again;
+and "your clicks" (c) lists every chosen word in its sentence.
+
 The comments: those that the author labelled in step 17 and in which by those labels an "OP" means
 the original poster (../../D-item-selection/17-op-meaning/benchmark_labels.py), that are in English
 and that passed the screen of step 14, in the order of step 17's sample: the comments of step 18's
@@ -18,6 +23,8 @@ What is stored, in annotation/anaphora_labels.tsv (one line per comment that has
 - anaphora: the numbers of the clicked words in rising order ("1, 3, 4"), or 0 if there is none.
   A comment counts as annotated when this is filled;
 - other: the other expressions, as they are written, separated by commas;
+- unsure: "yes" if the author marked the comment as not sure, else empty (lines written before the column
+  was added on 2026-12-09 lack it, which reads as empty);
 - note.
 The numbers mean the words of annotation/anaphora_candidates.tsv (item, number, start and end in
 the comment's text with its entities resolved, word; and per item the "OP" token from which the
@@ -58,8 +65,11 @@ FIELDS = [
     {"name": "anaphora", "title": "Third-person anaphora for the original poster, after the first OP", "marks": True},
     {"name": "other", "title": "Other expressions for the original poster after the first OP (this guy, the girl, a first name, it), separated by commas",
      "text": True, "selection": True, "key": "a"},
+    {"name": "unsure", "title": "Not sure about this comment? Mark it, to find it again (say why in the note if you like)",
+     "options": [{"value": "yes", "label": "not sure", "key": "u"}]},
     {"name": "note", "title": "Note", "text": True},
 ]
+QUOTED = re.compile(r"^[ \t]*>(?!!).*$", flags=re.M)  # a line of Reddit's markdown that quotes; ">!" opens hidden text (a spoiler), no quote
 
 
 def author_of(post: str) -> tuple[str, str | None]:
@@ -68,6 +78,12 @@ def author_of(post: str) -> tuple[str, str | None]:
     line = found.group(1) if found else ""
     name = re.match(r"u/([A-Za-z0-9_-]+)", line)
     return line, name.group(1) if name else None
+
+
+def quoted(body: str, found: list[tuple[int, int]]) -> list[int]:
+    """The numbers (from 1) of the places in `found` that stand in a line that the writer only quotes (it begins with ">")."""
+    lines = [match.span() for match in QUOTED.finditer(body)]
+    return [place for place, (start, _) in enumerate(found, start=1) if any(first <= start < last for first, last in lines)]
 
 
 def units(text: str, place: int) -> int:
@@ -82,7 +98,7 @@ def entry(item: dict, token: int) -> tuple[dict, list[list]]:
     line, name = author_of(post)
     first, found = places(body, name, token)
     target = {"title": "The comment (click the anaphora for the original poster)", "text": body, "role": "target", "marks": "anaphora",
-              "spans": [[units(body, start), units(body, end)] for start, end in found]}
+              "spans": [[units(body, start), units(body, end)] for start, end in found], "pale": quoted(body, found)}
     if first:
         target["anchor"] = [units(body, first[0]), units(body, first[1])]
     link = f"https://www.reddit.com/r/{item['subreddit']}/comments/{item['link_id'][3:]}/_/{item['id'][3:]}/?context=3"

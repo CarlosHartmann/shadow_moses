@@ -16,7 +16,8 @@ A step that has something for the author to label describes it as a task and cal
   pane that is closed at first). A pane whose words can be clicked names the field in "marks" and
   gives "spans", the places of the words in its text ([start, end], numbered from 1 in this order),
   and optionally "anchor", a place that is shown as the point from which the words count (the text
-  before it is shown pale);
+  before it is shown pale), and "pale", the numbers of the words whose frames are shown pale (they
+  can be clicked like the others);
 - "labels": the path of the file that holds the labels;
 - "warnings", optional: labels that do not go together. Each has "when" (per field, the values under
   which it holds; all of them must hold) and a "text", which the page shows above the labels of an
@@ -24,6 +25,14 @@ A step that has something for the author to label describes it as a task and cal
 
 Addresses in the texts (http://, https://, www.) are shown as links that open in a new tab, except
 in a pane whose words can be clicked.
+
+A task with a field of clicked words also gets "your clicks" (c): every annotated item with the
+sentences in which words were chosen (the chosen words filled, the other words of these sentences
+framed), or "none", and the values of its other fields; the id of an item leads to it. It is there
+for looking over what was clicked and changes nothing.
+
+The keys n, g, c, the arrows and, in a task with clicked words, the digits are the page's own: a
+field cannot have them.
 
 The page is served on this machine only (127.0.0.1) and loads nothing from elsewhere. Every label is
 written to the file at once, so there is nothing to save and nothing to close. The file is a table

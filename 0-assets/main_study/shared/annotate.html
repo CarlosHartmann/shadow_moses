@@ -38,7 +38,7 @@
   .text { padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 46vh; overflow: auto; }
   section.target { background: var(--target); border-color: var(--target-line); }
   section.target .text { max-height: 38vh; font-size: 16px; }
-  #right { position: sticky; top: 58px; }
+  #right { position: sticky; top: calc(var(--header, 48px) + 10px); }
   .field { padding: 10px 14px; border-top: 1px solid var(--line); }
   .field:first-of-type { border-top: 0; }
   .field h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
@@ -53,6 +53,15 @@
   .mark:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
   .mark.on { background: var(--accent); color: var(--accent-ink); }
   .mark.on::after { color: var(--accent-ink); }
+  .mark.pale { border-style: dashed; border-color: var(--muted); color: var(--muted); }
+  .mark.pale.on { border-style: solid; border-color: var(--accent); color: var(--accent-ink); }
+  #overview { display: none; margin: 16px; } #overview.show { display: block; }
+  #overview .text { max-height: 70vh; white-space: normal; }
+  #overview .mark { cursor: default; } #overview .mark:not(.on):hover { background: none; }
+  .row { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 0 12px; padding: 6px 0; border-top: 1px solid var(--line); }
+  .row button { justify-self: start; align-self: start; padding: 0 7px; font-variant-numeric: tabular-nums; }
+  .row p { margin: 0 0 3px; }
+  .rest { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
   .chosen { margin: 0 0 8px; } .chosen.empty { color: var(--muted); }
   .hint { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
   a { color: var(--accent); }
@@ -68,9 +77,11 @@
   <button id="previous" title="previous item">&larr; previous <kbd>&larr;</kbd></button>
   <button id="next" title="next item">next &rarr; <kbd>&rarr;</kbd></button>
   <button id="open" title="the first item without a label">first unlabelled <kbd>n</kbd></button>
+  <button id="overview-toggle" title="every word you chose, in its sentence">your clicks <kbd>c</kbd></button>
   <button id="guide-toggle">guide <kbd>g</kbd></button>
 </header>
 <section id="guide"><h2>Guide</h2><div class="text" id="guide-text"></div></section>
+<section id="overview"><h2>Your clicks so far</h2><div class="text" id="overview-text"></div></section>
 <main>
   <div id="left"></div>
   <div id="right"><div id="target"></div><section id="labels"><h2>Your labels</h2><div id="fields"></div></section></div>
@@ -121,16 +132,17 @@ function pane(entry) {
   box.append(element("h2", "", entry.title), entry.marks ? marked(entry) : plain(entry.text)); return box;
 }
 
-// A pane whose words can be clicked: the text before the anchor pale, the anchor framed, each word of "spans" a button with its number.
+// A pane whose words can be clicked: the text before the anchor pale, the anchor framed, each word of "spans" a button with its number
+// (its frame pale if the pane names it in "pale").
 function marked(entry) {
-  const box = element("div", "text"), text = entry.text, field = task.fields.find(candidate => candidate.name === entry.marks);
+  const box = element("div", "text"), text = entry.text, field = task.fields.find(candidate => candidate.name === entry.marks), pale = new Set(entry.pale || []);
   const pieces = entry.spans.map(([start, end], place) => ({ start, end, number: place + 1 }));
   if (entry.anchor) pieces.push({ start: entry.anchor[0], end: entry.anchor[1], anchor: true });
   pieces.sort((one, other) => one.start - other.start);
   let at = 0;
   for (const piece of pieces) {
     if (piece.start > at) box.append(entry.anchor && piece.start <= entry.anchor[0] ? element("span", "before", text.slice(at, piece.start)) : text.slice(at, piece.start));
-    const node = element("span", piece.anchor ? "anchor" : "mark", text.slice(piece.start, piece.end));
+    const node = element("span", piece.anchor ? "anchor" : "mark" + (pale.has(piece.number) ? " pale" : ""), text.slice(piece.start, piece.end));
     if (!piece.anchor) {
       node.dataset.number = piece.number; node.dataset.field = entry.marks;
       node.addEventListener("click", () => toggleMark(field, piece.number));
@@ -140,6 +152,53 @@ function marked(entry) {
   if (at < text.length) box.append(text.slice(at));
   return box;
 }
+
+// For looking over one's clicks: every annotated item with the sentences that hold a chosen word (the chosen words filled, the other
+// words of these sentences framed), or "none", and what its other fields say; the items with "none" and nothing else come together at
+// the end, each with the number of its framed words. The id of an item leads to it. Nothing can be changed here.
+const WIDE = 160;   // the most characters of a sentence that are shown on each side of a chosen word
+function sentence(text, start, end) {
+  const head = text.slice(0, start).match(/[^.!?\n]*$/)[0], tail = text.slice(end).match(/^[^.!?\n]*[.!?]*/)[0];
+  return { start: start - Math.min(head.length, WIDE), end: end + Math.min(tail.length, WIDE), cutBefore: head.length > WIDE, cutAfter: tail.length > WIDE };
+}
+function overview() {
+  const field = task.fields.find(candidate => candidate.marks), rows = [], bare = element("div", "options");
+  let some = 0, none = 0;
+  task.items.forEach((entry, position) => {
+    const row = task.labels[entry.id], pane = entry.panes.find(candidate => candidate.marks === field.name);
+    if (!row || !row[field.name] || !pane) return;
+    const chosen = numbers(row[field.name]), pale = new Set(pane.pale || []), content = element("div"), ranges = [];
+    const words = pane.spans.map(([start, end], place) => ({ start, end, number: place + 1 })).sort((one, other) => one.start - other.start);
+    for (const range of words.filter(word => chosen.has(word.number)).map(word => sentence(pane.text, word.start, word.end))) {
+      const last = ranges[ranges.length - 1];
+      if (last && range.start <= last.end) { if (range.end > last.end) { last.end = range.end; last.cutAfter = range.cutAfter; } } else ranges.push(range);
+    }
+    for (const range of ranges) {
+      const line = element("p"); let at = range.start;
+      if (range.cutBefore) line.append("… ");
+      for (const word of words.filter(word => word.start >= range.start && word.end <= range.end)) {
+        line.append(pane.text.slice(at, word.start));
+        const node = element("span", "mark" + (chosen.has(word.number) ? " on" : "") + (pale.has(word.number) ? " pale" : ""), pane.text.slice(word.start, word.end));
+        node.dataset.number = word.number; line.append(node); at = word.end;
+      }
+      line.append(pane.text.slice(at, range.end) + (range.cutAfter ? " …" : "")); content.append(line);
+    }
+    const rest = task.fields.filter(other => other !== field && row[other.name]).map(other => `${other.name}: ${row[other.name]}`);
+    const jump = element("button", "", entry.id), box = element("div", "row");
+    jump.addEventListener("click", () => { byId("overview").classList.remove("show"); go(position); });
+    if (ranges.length) some += 1; else none += 1;
+    if (!ranges.length && !rest.length) { jump.append(element("kbd", "", pane.spans.length)); bare.append(jump); return; }
+    if (!ranges.length) content.append(element("p", "rest", `none of the ${pane.spans.length} framed words`));
+    if (rest.length) content.append(element("p", "rest", rest.join("  ·  ")));
+    box.append(jump, content); rows.push(box);
+  });
+  const head = `${some + none} annotated: ${some} with chosen words, ${none} with none. Chosen words are filled, the other framed words of the same sentences are not. The number of a comment leads to it.`;
+  const last = element("div", "row"), told = element("div");
+  told.append(element("p", "rest", `"None" and nothing else (${bare.childElementCount}), each with the number of its framed words:`), bare);
+  last.append(element("span"), told);
+  byId("overview-text").replaceChildren(element("p", "rest", head), ...rows, ...(bare.childElementCount ? [last] : []));
+}
+function toggleOverview() { if (byId("overview").classList.toggle("show")) { overview(); window.scrollTo(0, 0); } }
 
 function show() {
   const current = item();
@@ -195,7 +254,8 @@ function fields() {
     nodes.push(box);
   }
   byId("fields").replaceChildren(...nodes);
-  for (const node of document.querySelectorAll(".mark")) node.classList.toggle("on", numbers(row[node.dataset.field]).has(Number(node.dataset.number)));
+  for (const node of document.querySelectorAll(".mark[data-field]")) node.classList.toggle("on", numbers(row[node.dataset.field]).has(Number(node.dataset.number)));
+  if (byId("overview").classList.contains("show")) overview();
 }
 
 // A click on a word (or its number) chooses it or takes it back; 0 says that there is none, and takes back what was chosen.
@@ -254,19 +314,25 @@ document.addEventListener("keydown", event => {
   if (event.key === "ArrowLeft") return go(index - 1);
   if (event.key === "n") return firstOpen();
   if (event.key === "g") return byId("guide").classList.toggle("show");
+  if (event.key === "c" && task.fields.some(field => field.marks)) return toggleOverview();
   for (const field of task.fields) for (const option of field.options || []) if (option.key === event.key) return choose(field, option);
   for (const field of task.fields) {
     if (field.marks && /^[0-9]$/.test(event.key)) return toggleMark(field, Number(event.key));
     if (field.selection && field.key === event.key) return addSelection(field);
   }
 });
+// What stays in view while the page scrolls stands under the header, however many lines the header takes.
+const lower = () => document.documentElement.style.setProperty("--header", document.querySelector("header").offsetHeight + "px");
+window.addEventListener("resize", lower); lower();
 byId("previous").addEventListener("click", () => go(index - 1));
 byId("next").addEventListener("click", () => go(index + 1));
 byId("open").addEventListener("click", firstOpen);
 byId("guide-toggle").addEventListener("click", () => byId("guide").classList.toggle("show"));
+byId("overview-toggle").addEventListener("click", toggleOverview);
 
 fetch("/api/task").then(response => response.json()).then(loaded => {
   task = loaded; document.title = task.title; byId("title").textContent = task.title; byId("guide-text").textContent = task.guide || "";
+  byId("overview-toggle").style.display = task.fields.some(field => field.marks) ? "" : "none"; lower();
   let start = -1;
   try { start = task.items.findIndex(entry => entry.id === localStorage.getItem("annotate:" + task.title)); } catch (error) { start = -1; }
   if (start >= 0) go(start); else firstOpen();
