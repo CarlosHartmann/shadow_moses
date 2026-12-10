@@ -1,4 +1,4 @@
-Written 2026-12-05 11:25 UTC by op_meaning_models.py score.
+Written 2026-12-09 22:32 UTC by op_meaning_models.py score.
 Benchmark: 258 labelled comments that are target comments, 304 tokens; 242 go on from 17a (the word rules), 16 are dropped there.
 
 anthropic_claude-haiku-5.5__reasoning-low__prompt-50437368
@@ -37,6 +37,15 @@ claude-code_claude-sonnet-5-5__effort-low__prompt-50437368
   differences (author -> model): poster -> other_person 3, poster -> post 2, other -> poster 1
   per comment: 3,502 tokens read, 43 written (27 of them reasoning), 2.1 seconds; 11.66 US dollars per 1,000 comments at list prices (asked through Claude Code on the subscription; nothing was paid per token)
 
+mistralai_mistral-large-4-0__reasoning-low__host-mistral-zdr__prompt-50437368
+  sent 242, answered 242; answers that cannot be used: none
+  tokens with the author's meaning: 280 of 286 (97.9%)
+  comments with a poster token: 215; dropped wrongly 1 (B0031); another first poster token 0 (-)
+  comments without one: 43 (16 dropped by the rules); kept wrongly 4 (B0083, B0130, B0217, B0233)
+  the author's other_person tokens found: 13 of 15
+  differences (author -> model): other_person -> poster 2, overpowered -> poster 2, poster -> other_person 1, post -> other_person 1
+  per comment: 1,959 tokens read, 1,132 written (1,121 of them reasoning), 12.7 seconds; 3.48 US dollars per 1,000 comments
+
 openai_gpt-6-luna__reasoning-high__prompt-50437368
   sent 242, answered 242; answers that cannot be used: none
   tokens with the author's meaning: 279 of 286 (97.6%)
@@ -73,6 +82,15 @@ openai_gpt-6.1-terra__reasoning-low__prompt-50437368
   differences (author -> model): post -> other 2, poster -> other_person 1, poster -> post 1
   per comment: 1,909 tokens read, 15 written (4 of them reasoning), 1.5 seconds; 2.40 US dollars per 1,000 comments
 
+qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16__prompt-50437368
+  sent 242, answered 242; answers that cannot be used: B0079
+  tokens with the author's meaning: 267 of 285 (93.7%)
+  comments with a poster token: 215; dropped wrongly 10 (B0014, B0031, B0079, B0097, B0103, B0141, B0224, B0248, B0255, B0260); another first poster token 1 (B0093)
+  comments without one: 43 (16 dropped by the rules); kept wrongly 3 (B0059, B0108, B0213)
+  the author's other_person tokens found: 12 of 15
+  differences (author -> model): poster -> other_person 10, other_person -> poster 3, post -> other_person 3, post -> poster 1, other -> other_person 1
+  per comment: 2,065 tokens read, 126 written (117 of them reasoning), 2.4 seconds; 0.17 US dollars per 1,000 comments
+
 tencent_hy4-flash__reasoning-low__prompt-50437368
   sent 242, answered 242; answers that cannot be used: none
   tokens with the author's meaning: 282 of 286 (98.6%)
@@ -81,4 +99,22 @@ tencent_hy4-flash__reasoning-low__prompt-50437368
   the author's other_person tokens found: 15 of 15
   differences (author -> model): poster -> other_person 3, poster -> post 1
   per comment: 1,974 tokens read, 686 written (674 of them reasoning), 11.2 seconds; 0.29 US dollars per 1,000 comments
+
+tencent_hy4__reasoning-none__host-deepinfra-fp8__prompt-50437368
+  sent 242, answered 242; answers that cannot be used: none
+  tokens with the author's meaning: 274 of 286 (95.8%)
+  comments with a poster token: 215; dropped wrongly 10 (B0011, B0013, B0057, B0077, B0089, B0097, B0135, B0179, B0189, B0190); another first poster token 0 (-)
+  comments without one: 43 (16 dropped by the rules); kept wrongly 0 (-)
+  the author's other_person tokens found: 15 of 15
+  differences (author -> model): poster -> other_person 8, poster -> post 3, post -> other_person 1
+  per comment: 1,977 tokens read, 11 written (0 of them reasoning), 1.9 seconds; 1.27 US dollars per 1,000 comments
+
+z-ai_glm-5.4__reasoning-low__host-nebius-fp8__prompt-50437368
+  sent 242, answered 242; answers that cannot be used: none
+  tokens with the author's meaning: 283 of 286 (99.0%)
+  comments with a poster token: 215; dropped wrongly 0 (-); another first poster token 0 (-)
+  comments without one: 43 (16 dropped by the rules); kept wrongly 2 (B0020, B0120)
+  the author's other_person tokens found: 15 of 15
+  differences (author -> model): other -> poster 2, post -> other_person 1
+  per comment: 1,938 tokens read, 11 written (3 of them reasoning), 1.8 seconds; 2.26 US dollars per 1,000 comments
 

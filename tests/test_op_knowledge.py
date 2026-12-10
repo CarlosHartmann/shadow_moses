@@ -170,6 +170,19 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual((result["unknown"], result["unknown kept"]), (4, 3))            # B9 stays unknown, B8 goes to the user name
         self.assertIn("2 of the question link", models.lines_of(result, "referred", True)[-1])
 
+    def test_which_runs_are_scored_together(self):
+        sonnet, terra, open_weight = "anthropic_sonnet__reasoning-low__host-anthropic", "openai_terra", "tencent_hy4__reasoning-none__host-deepinfra-fp8"
+        shown = [f"{run}__prompt-aaaa1111" for run in (sonnet, terra, open_weight, "qwen_q__reasoning-low")]
+        names = [f"{run}__prompt-bbbb2222" for run in (terra, open_weight, sonnet, "tencent_hy4__reasoning-low__host-deepinfra-fp8")]
+        together, alone = models.paired(shown, names)
+        self.assertEqual(together, [(shown[0], names[2]), (shown[1], names[0]), (shown[2], names[1])])
+        self.assertEqual(alone, [f"shown/{shown[3]}", f"username/{names[3]}"])  # another reasoning is another run
+        refer = ["anthropic_sonnet__prompt-cccc3333", "openai_terra__prompt-cccc3333", "tencent_hy4__reasoning-none__prompt-cccc3333", "z-ai_glm__prompt-cccc3333"]
+        link = ["anthropic_sonnet__prompt-dddd4444"]
+        self.assertEqual(models.selectors_for(shown[2], refer, link), [refer[0], refer[2]])  # its own, and that of the model that looks at links
+        self.assertEqual(models.selectors_for(shown[0], refer, link), [refer[0]])
+        self.assertEqual(models.selectors_for(shown[1], refer, []), [refer[1]])
+
     def test_a_missing_answer_about_the_user_name(self):
         result = models.score([self.entry("B1", "unknown", "", "nothing", name=None)], True)
         self.assertEqual((result["scored"], result["no answer"]), (0, ["B1"]))

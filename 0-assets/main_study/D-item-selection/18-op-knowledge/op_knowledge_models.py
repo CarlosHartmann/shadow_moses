@@ -47,10 +47,14 @@ model is asked through the Claude Code command line on the author's subscription
 The name of a run ends with a mark of the wording of its prompt (prompt_mark), and --host fixes
 the one endpoint that may answer through OpenRouter (../../shared/openrouter.py), which then
 stands in the name as well.
-`score`: every pair of a `shown` run and a `username` run against the author's labels
-(annotation/op_knowledge_labels.tsv), written to benchmark_models.txt. Only the runs made with the
-prompts as they are now are scored; a run with another wording is named in the report and left
-out (the wordings that were tried and not kept are in prompts/tried/, named by their mark). Per pair:
+`score`: every `shown` run together with the `username` run of the same model, reasoning and host
+(paired()), against the author's labels (annotation/op_knowledge_labels.tsv), written to
+benchmark_models.txt. A run without such a partner is named and not scored. The fourth reading is
+scored with the `refer` runs of the pair's own model and of the models that have a `link` run
+(selectors_for()), so that the report grows with the models and not with their combinations. Only
+the runs made with the prompts as they are now are scored; a run with another wording is named in
+the report and left out (the wordings that were tried and not kept are in prompts/tried/, named by
+their mark). Per pair:
 - "unknown", which is what the main analysis rests on: of the author's unknown, how many the method
   keeps; of the others, how many it calls unknown wrongly, and what they are for the author;
 - the first row (five values) and, where both say unclear, the sign;
@@ -248,6 +252,30 @@ def prompt_mark(question: str) -> str:
     return "prompt-" + hashlib.md5((HERE / "prompts" / f"{question}.txt").read_text().strip().encode()).hexdigest()[:8]
 
 
+def setting(run: str) -> str:
+    """The name of a run without the mark of its prompt: the model, its reasoning and its host."""
+    return run.rsplit("__prompt-", 1)[0]
+
+
+def model_of(run: str) -> str:
+    """The model in the name of a run: what stands before the first "__"."""
+    return run.split("__", 1)[0]
+
+
+def paired(shown: list[str], names: list[str]) -> tuple[list[tuple[str, str]], list[str]]:
+    """The runs that are scored together, a `shown` run with the `username` run of the same model, reasoning and host; and the runs without such a partner."""
+    by_setting = {setting(run): run for run in names}
+    together = [(run, by_setting[setting(run)]) for run in shown if setting(run) in by_setting]
+    used = {run for pair in together for run in pair}
+    return together, [f"shown/{run}" for run in shown if run not in used] + [f"username/{run}" for run in names if run not in used]
+
+
+def selectors_for(shown_run: str, refer: list[str], link: list[str]) -> list[str]:
+    """The `refer` runs with which a pair is scored: those of its own model, and those of the models that have a `link` run."""
+    wanted = {model_of(shown_run)} | {model_of(run) for run in link}
+    return [run for run in refer if model_of(run) in wanted]
+
+
 def page_items() -> list[dict]:
     """The comments of the author's page: item, post, the earlier comments of the post's author, and the facts of the post."""
     import annotate_knowledge
@@ -329,7 +357,7 @@ def main() -> None:
         return
     labels = gold()
     scored = [item for item in items if item["item"] in labels]
-    folders = {question: [folder for folder in sorted((RUNS / question).glob("*")) if folder.is_dir()] for question in (*QUESTIONS, "link")}
+    folders = {question: [folder for folder in sorted((RUNS / question).glob("*")) if folder.is_dir() and any(folder.iterdir())] for question in (*QUESTIONS, "link")}
     runs = {question: {folder.name: openrouter.stored(folder) for folder in of_question if folder.name.endswith(prompt_mark(question))} for question, of_question in folders.items()}
     earlier = [f"{question}/{folder.name}" for question, of_question in folders.items() for folder in of_question if not folder.name.endswith(prompt_mark(question))]
     selectors = runs.pop("refer")
@@ -344,31 +372,34 @@ def main() -> None:
                   for run, records in of_question.items()]
     if earlier:
         lines += ["  Made with another wording of the prompt and not scored here (notes.txt has their figures; prompts/tried/ has the wordings): " + ", ".join(earlier)]
-    for shown_run, shown_records in runs["shown"].items():
-        for name_run, name_records in runs["username"].items():
-            entries = []
-            for item in scored:
-                name = item["known"]["name"]
-                entries.append({"item": item["item"], **{field: labels[item["item"]][field] for field in ("gender", "sign", "username", "link")}, "known": item["known"],
-                                "shown": ((shown_records.get(item["item"]) or {}).get("parsed") or {}).get("shown"),
-                                "name": ((name_records.get(file_name(name)) or {}).get("parsed") or {}).get("username") if name else "none"})
-            lines += ["", f"shown: {shown_run}", f"username: {name_run}"]
-            for reading, aside in (("links set aside (a post with a link is unclear, media)", True), ("links ignored (the text alone decides)", False)):
-                lines += lines_of(score(entries, aside), reading)
-            for link_run, answers in seen.items():
-                with_links = [{**entry, "looked": answers[entry["item"]]} for entry in entries]
-                lines += lines_of(score(with_links, False, True), f"links looked at ({link_run})", True)
-                for refer_run, refer_records in selectors.items():
-                    chosen = [{**entry, "refer": ((refer_records.get(entry["item"]) or {}).get("parsed") or {}).get("refer")} for entry in with_links]
-                    result = score(chosen, False, True, True)
-                    paid = [runs["link"][link_run][item].get("cost") or 0 for item in result["link requests"]]
-                    lines += lines_of(result, f"links looked at where referred ({link_run}; refer: {refer_run})", True)
-                    lines[-1] += f", which cost {sum(paid):.2f} US dollars in that run ({1000 * sum(paid) / max(len(paid), 1):.2f} per 1,000)"
-            for refer_run, refer_records in selectors.items():   # nothing is looked at: a link that is referred counts as not looked at
-                chosen = [{**entry, "refer": ((refer_records.get(entry["item"]) or {}).get("parsed") or {}).get("refer"), "looked": "not_looked" if entry["item"] in with_address else None}
-                          for entry in entries]
-                lines += lines_of(score(chosen, False, True, True), f"links set aside where referred (nothing is looked at; refer: {refer_run})", True)
-            lines += name_lines(score(entries, False))
+    together, alone = paired(list(runs["shown"]), list(runs["username"]))
+    if alone:
+        lines += ["  Without a run of the other text question by the same model, reasoning and host, and not scored here: " + ", ".join(alone)]
+    for shown_run, name_run in together:
+        shown_records, name_records, own = runs["shown"][shown_run], runs["username"][name_run], selectors_for(shown_run, list(selectors), list(runs["link"]))
+        entries = []
+        for item in scored:
+            name = item["known"]["name"]
+            entries.append({"item": item["item"], **{field: labels[item["item"]][field] for field in ("gender", "sign", "username", "link")}, "known": item["known"],
+                            "shown": ((shown_records.get(item["item"]) or {}).get("parsed") or {}).get("shown"),
+                            "name": ((name_records.get(file_name(name)) or {}).get("parsed") or {}).get("username") if name else "none"})
+        lines += ["", f"shown: {shown_run}", f"username: {name_run}"]
+        for reading, aside in (("links set aside (a post with a link is unclear, media)", True), ("links ignored (the text alone decides)", False)):
+            lines += lines_of(score(entries, aside), reading)
+        for link_run, answers in seen.items():
+            with_links = [{**entry, "looked": answers[entry["item"]]} for entry in entries]
+            lines += lines_of(score(with_links, False, True), f"links looked at ({link_run})", True)
+            for refer_run in own:
+                chosen = [{**entry, "refer": ((selectors[refer_run].get(entry["item"]) or {}).get("parsed") or {}).get("refer")} for entry in with_links]
+                result = score(chosen, False, True, True)
+                paid = [runs["link"][link_run][item].get("cost") or 0 for item in result["link requests"]]
+                lines += lines_of(result, f"links looked at where referred ({link_run}; refer: {refer_run})", True)
+                lines[-1] += f", which cost {sum(paid):.2f} US dollars in that run ({1000 * sum(paid) / max(len(paid), 1):.2f} per 1,000)"
+        for refer_run in own:   # nothing is looked at: a link that is referred counts as not looked at
+            chosen = [{**entry, "refer": ((selectors[refer_run].get(entry["item"]) or {}).get("parsed") or {}).get("refer"), "looked": "not_looked" if entry["item"] in with_address else None}
+                      for entry in entries]
+            lines += lines_of(score(chosen, False, True, True), f"links set aside where referred (nothing is looked at; refer: {refer_run})", True)
+        lines += name_lines(score(entries, False))
     (HERE / "benchmark_models.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
