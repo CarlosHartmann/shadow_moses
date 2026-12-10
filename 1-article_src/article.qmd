@@ -47,25 +47,29 @@ Lorem Ipsum.
 
 ## Hypotheses
 
-H1: The use of specific singular _they_ has significantly increased since 2010 over using gendered anaphora or other gender-avoiding anaphora among all groups considered in the study.
+All hypotheses concern Reddit comments from 2010 to 2021 that refer back to the author of the post (OP) when OP's gender is unknown. Each is a claim about the share that one kind of anaphor has among all anaphora referring to OP; most concern the share of specific, gender-unknown singular _they_ (SGU _they_).
 
-H2: There was a marked increase ("explosion") in the use of specific, gender-unknown singular _they_ in 2014–2015.
+H1: Between 2010 and 2021, the share of SGU _they_ increased, across all groups of commenters taken together.
 
-H3: The use of _he_ for a singular, gender-unknown referent has significantly decreased since 2010 over all groups considered in the study.
+H2: Between 2010 and 2021, the share of male anaphora decreased, across all groups of commenters taken together.
 
-H4: Speaker gender and age are stronger predictors for specific singular _they_ use than socio-political alignment.
+H3: Female Reddit users use SGU _they_ for a larger share of their anaphora than male Reddit users.
 
-H5: Women are significantly more likely to use specific, gender-unknown singular _they_ than men.
+H4: The share of SGU _they_ correlates with generational membership, with younger generations leading the older ones.
 
-H6: Age negatively correlates with the usage rate of specific, gender-unknown singular _they_.
+H5: L2 speakers of English use a smaller share of SGU _they_ than L1 speakers of English.
 
-H7: L2 speakers of English use specific, gender-unknown singular _they_ significantly less often than L1 speakers.
+H6: People who espouse politically or gender-politically progressive views on Reddit use a larger share of SGU _they_ than those who espouse conservative views.
 
-H8: People with politically and gender-politically progressive views use specific, gender-unknown singular _they_ significantly more often than their conservative counterparts.
+H7: The difference in the share of SGU _they_ between female and male Reddit users, and the difference between young commenters (Generation Z and millennials) and old ones (Generation X and boomers), are each larger than the difference between people who espouse progressive and people who espouse conservative views on Reddit (i.e., gender and age each matter more than socio-political orientation).
 
-H9: Gendered usernames of an OP do not cause young commenters to use significantly more gendered anaphora than genderless OP usernames.
+H8: For young commenters, the share of gendered anaphora is no more than 5 percentage points higher when OP's user name suggests a gender than when it does not.
 
-H10: There is a significantly higher usage rate of specific singular _they_ over all alternatives for gender-unknown referents in contexts where the Reddit user is posting as openly progressive than when they are posting anonymously.
+H9: Progressive commenters use a larger share of SGU _they_ where their progressive flair is displayed on the comment than in unrelated subreddits where it is not.
+
+## Questions for exploration
+
+Q1: Did the share of SGU _they_ begin to rise markedly more steeply at some point between 2014 and 2016?
 
 
 # Notes
@@ -74,7 +78,7 @@ H10: There is a significantly higher usage rate of specific singular _they_ over
 
 – Never forget to do proper descriptive analysis, i.e., visualizing and examining thoroughly. Also valid, lots of testing is not always required, even insufficient without solid understanding of data.
 
-– H5 based on Laitinen, potentially Curzan, and my own _themself_ study.
+– H3 based on Laitinen, potentially Curzan, and my own _themself_ study.
 
 – To do: formulate a hypothesis on gendered signals in usernames. A paper on singular _they_ (reference to be added) claims that gendered signals in usernames do not count for young speakers, without giving evidence. This dataset can confirm or (partially) reject the claim: the cases in which a username is the only cue to the OP's gender are catalogued (step 18, sign "username"), and the age groups of the commenters are known.
 
@@ -82,11 +86,11 @@ H10: There is a significantly higher usage rate of specific singular _they_ over
 
 – To do: cite the Pew Research Center for the generations (Dimock 2019, "Defining generations: Where Millennials end and Generation Z begins", Pew Research Center, 17 January 2019, https://www.pewresearch.org/short-reads/2019/01/17/where-millennials-end-and-generation-z-begins/): boomers born 1946–1964, Generation X 1965–1980, millennials 1981–1996, Generation Z from 1997 on. Young are millennials and Generation Z, old are Generation X and the boomers.
 
-## H7 basis, AI-generated summaries from Stormbom, Hekanaho, LaScotte
+## H5 basis, AI-generated summaries from Stormbom, Hekanaho, LaScotte
 
-Written by Claude on 2026-12-10 from its reading of the texts in the author's Zotero library. To be checked against the sources before anything is cited. H7 as worded by the author on 2026-12-10 (see Hypotheses), on the basis of these summaries.
+Written by Claude on 2026-12-10 from its reading of the texts in the author's Zotero library. To be checked against the sources before anything is cited. H5 as worded by the author on 2026-12-10 (see Hypotheses), on the basis of these summaries.
 
-What the evidence covers: all three authors study generic (epicene) uses. None tests singular _they_ for a specific referent of unknown gender, which is our case. Hekanaho (2020: 29–34) names it ("unknown/uncertain gender they", her type 3) but does not measure it. The basis for H7 is therefore an extrapolation from generic to specific uses.
+What the evidence covers: all three authors study generic (epicene) uses. None tests singular _they_ for a specific referent of unknown gender, which is our case. Hekanaho (2020: 29–34) names it ("unknown/uncertain gender they", her type 3) but does not measure it. The basis for H5 is therefore an extrapolation from generic to specific uses.
 
 ### Stormbom (2018, 2019, 2020, 2022; dissertation 2021)
 
@@ -104,13 +108,13 @@ What the evidence covers: all three authors study generic (epicene) uses. None t
 
 – No effect of time spent in an English-speaking country, nor of the participants' age or gender (2022: 883, 891). Note that 94% of the participants were 18–29.
 
-– The 2020 article (open-access research articles) does not separate L1 and L2 authors and adds nothing direct to H7.
+– The 2020 article (open-access research articles) does not separate L1 and L2 authors and adds nothing direct to H5.
 
 ### Hekanaho (2020)
 
 – Online survey in early 2017 with 1,128 participants; 84% were recruited on Reddit (§5.4). 77% are L1 English speakers (American, British, Canadian, Australian), 16% L1 Finnish, 5% L1 Swedish (n = 60) and 4% bilingual (§7.2).
 
-– Her hypothesis (ii)f has the direction of H7: "due to greater conformance to prescriptive norms, non-native speakers of English use gendered pronouns more often than native speakers of English", after Pauwels (2010: 27) (§2.3.3, §8.1).
+– Her hypothesis (ii)f has the direction of H5: "due to greater conformance to prescriptive norms, non-native speakers of English use gendered pronouns more often than native speakers of English", after Pauwels (2010: 27) (§2.3.3, §8.1).
 
 – Confirmed for generic pronouns. In free writing ("A successful person is someone who…"), the share of participants who used any gendered pronoun was: American English 15%, Canadian 10%, British 5%, Australian 3%; Finnish 39%, Swedish 31%. In the cloze items: American 27%, Canadian 18%, British 9%, Australian 6%; Finnish 30%, Swedish 25% (Figure 13, §8.4). In regressions with age, gender, education and attitudes, the odds ratio for Finnish against American English speakers was about 3.5 in free writing and about 2 in the cloze items. Swedish speakers did not differ significantly, but there were few of them (§8.2.3, §8.3.2).
 
@@ -126,9 +130,9 @@ What the evidence covers: all three authors study generic (epicene) uses. None t
 
 – 34 ESL students at a US intensive English programme, mostly L1 Arabic, Chinese and Korean, writing on one generic prompt ("the ideal student"). Exploratory, with no L1 group.
 
-– The one point relevant to us: 10 of the 34 (29%) avoided pronouns altogether by repeating the noun (pp. 91–92). In his L1 study with the same prompt (LaScotte 2016), 4 of 38 used no pronoun. The difference is not tested. In our data, avoidance would show as a repeated "OP". It is taken up as an exploration (0-assets/main_study/F-analysis/analysis_plan.txt, H7).
+– The one point relevant to us: 10 of the 34 (29%) avoided pronouns altogether by repeating the noun (pp. 91–92). In his L1 study with the same prompt (LaScotte 2016), 4 of 38 used no pronoun. The difference is not tested. In our data, avoidance would show as a repeated "OP". It is taken up as an exploration (0-assets/main_study/F-analysis/analysis_plan.txt, H5).
 
-### What follows for H7 (Claude's reading)
+### What follows for H5 (Claude's reading)
 
 – Direction: all three point to less _they_ among L2 speakers. Three mechanisms point the same way: L1 transfer (Stormbom), conformity to prescriptive norms (Hekanaho, Pauwels) and innovations reaching L2 speakers later (Hekanaho). The third applies to specific uses more strongly than to generic ones.
 

@@ -7,7 +7,7 @@ Decisions that this step follows (the author, 2026-12-01; ../../decisions_taken.
 - The knowledge about OP is a filter or grouping of its own, on what was there to be seen: the post, the author's flair, and the author's comments that precede the studied comment in time. The commenter is assumed to have read them.
 - The main goal is the contexts in which the gender is fully unknown. Contexts in which it is known, and contexts with weak signs only, are of interest but come later, if at all.
 - Whatever decides this for the material is developed and measured against the author's own annotation of a random sample.
-- Gendered signals in user names are catalogued and go into the analysis (2026-12-03): a paper on singular "they" claims without evidence that they do not count for young speakers, and this dataset can test that (H9 of the article since 2026-12-10; ../../F-analysis/analysis_plan.txt). See "User names" below.
+- Gendered signals in user names are catalogued and go into the analysis (2026-12-03): a paper on singular "they" claims without evidence that they do not count for young speakers, and this dataset can test that (H8 of the article since the evening of 2026-12-10, H9 earlier that day; ../../F-analysis/analysis_plan.txt). See "User names" below.
 - Comments that are not in English are disregarded (2026-12-01): they are marked in step 17's workbook, or here by "not English" in the note, and count towards no figure.
 
 The method of this step (decided by the author on 2026-12-09: "step 18 should be done via the fourth way")

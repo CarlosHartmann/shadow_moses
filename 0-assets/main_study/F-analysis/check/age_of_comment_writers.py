@@ -1,6 +1,6 @@
 """How many target comments are by writers whose age the statement layer knows.
 
-For H9, which the author put to young commenters on 2026-12-10 (../analysis_plan.txt).
+For H8 (H9 when this was written), which the author put to young commenters on 2026-12-10 (../analysis_plan.txt).
 The script counts comments and their writers and nothing about the anaphora. It prints
 only and writes no file.
 
