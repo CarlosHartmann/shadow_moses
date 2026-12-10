@@ -59,7 +59,7 @@ H5: Women are significantly more likely to use specific, gender-unknown singular
 
 H6: Age negatively correlates with the usage rate of specific, gender-unknown singular _they_.
 
-H7: [Hypothesis for L1 vs L2 based on Stormbom's findings]
+H7: L2 speakers of English use specific, gender-unknown singular _they_ significantly less often than L1 speakers.
 
 H8: People with politically and gender-politically progressive views use specific, gender-unknown singular _they_ significantly more often than their conservative counterparts.
 
@@ -81,3 +81,57 @@ H10: There is a significantly higher usage rate of specific singular _they_ over
 – An equal number is of comments is sampled per month but analysis should probably go by blocks of 3, 4, or 6 months.
 
 – To do: cite the Pew Research Center for the generations (Dimock 2019, "Defining generations: Where Millennials end and Generation Z begins", Pew Research Center, 17 January 2019, https://www.pewresearch.org/short-reads/2019/01/17/where-millennials-end-and-generation-z-begins/): boomers born 1946–1964, Generation X 1965–1980, millennials 1981–1996, Generation Z from 1997 on. Young are millennials and Generation Z, old are Generation X and the boomers.
+
+## H7 basis, AI-generated summaries from Stormbom, Hekanaho, LaScotte
+
+Written by Claude on 2026-12-10 from its reading of the texts in the author's Zotero library. To be checked against the sources before anything is cited. H7 as worded by the author on 2026-12-10 (see Hypotheses), on the basis of these summaries.
+
+What the evidence covers: all three authors study generic (epicene) uses. None tests singular _they_ for a specific referent of unknown gender, which is our case. Hekanaho (2020: 29–34) names it ("unknown/uncertain gender they", her type 3) but does not measure it. The basis for H7 is therefore an extrapolation from generic to specific uses.
+
+### Stormbom (2018, 2019, 2020, 2022; dissertation 2021)
+
+– The only direct L1–L2 comparison is Stormbom 2018: student essays from 1991–2004, ICLE (13 European L1s) against LOCNESS (British and American). Shares of the epicene pronouns, L2 against L1: _they_ 15.1% against 48.4%, _he_ 56.0% against 25.9%, _he or she_ 28.9% against 25.7%. The differences for _he_ and _they_ are significant; the one for _he or she_ is not reported as significant. (Table 3. Read in the accepted manuscript; the published pages, 1–22, were not checked.)
+
+– Individuation: the more an antecedent picks out one distinct individual, the more it takes _he_ and the less _they_, in L1 and L2 alike. Her scale runs definite NPs > indefinite NPs > quantificational NPs > indefinite pronouns. The L1–L2 gap is relatively largest at the individuated end. With definite NPs, _they_ is 6.7% in L2 against 35.9% in L1, about fivefold. With indefinite pronouns it is 34.7% against 84.9%, about 2.4-fold (2018, Tables 6–7). "OP" is a definite, specific, real referent and thus more individuated than anything in her data. On her account, that is where L2 _they_ should lag most.
+
+– An assumption she states, not a finding: "learners who do not use singular they generically are also unlikely to produce specific uses of singular they, including non-binary reference" (2022: 890).
+
+– L1 background, from an elicitation experiment in 2018 with 338 students from eight L1s (2022). Share of _they_: Danish 87.6%, Swedish 85.7%, Finnish 84.7%, Czech 74.2%, German 68.2%, French 56.1%, Italian 31.8%, Russian 30.4%. She explains this by L1 grammatical gender with generic masculines (conceptual transfer, "thinking for speaking") together with how far gender-fair language reform has gone in the L1 community (2022: 889–891; dissertation, ch. 8.1). The experiment has no L1 English group.
+
+– Change over time: the seven L1 groups present in both ICLE (1990s) and the experiment (2018) all moved strongly from _he_ to _they_, and their order stayed about the same (dissertation, Table 13). In L1 Swedish students' academic writing from the 1970s to the 2010s, _they_ appeared first with low-individuation antecedents, and with definite and indefinite NPs only from the 2000s on (2019).
+
+– Register: informal language favours _they_ and suppresses _he or she_, in L2 as well. L1 Swedish students used 85.7% _they_ in the experiment, which was informal, against 50.9% in academic writing, where _he or she_ took 39.2% (dissertation, Table 11).
+
+– No effect of time spent in an English-speaking country, nor of the participants' age or gender (2022: 883, 891). Note that 94% of the participants were 18–29.
+
+– The 2020 article (open-access research articles) does not separate L1 and L2 authors and adds nothing direct to H7.
+
+### Hekanaho (2020)
+
+– Online survey in early 2017 with 1,128 participants; 84% were recruited on Reddit (§5.4). 77% are L1 English speakers (American, British, Canadian, Australian), 16% L1 Finnish, 5% L1 Swedish (n = 60) and 4% bilingual (§7.2).
+
+– Her hypothesis (ii)f has the direction of H7: "due to greater conformance to prescriptive norms, non-native speakers of English use gendered pronouns more often than native speakers of English", after Pauwels (2010: 27) (§2.3.3, §8.1).
+
+– Confirmed for generic pronouns. In free writing ("A successful person is someone who…"), the share of participants who used any gendered pronoun was: American English 15%, Canadian 10%, British 5%, Australian 3%; Finnish 39%, Swedish 31%. In the cloze items: American 27%, Canadian 18%, British 9%, Australian 6%; Finnish 30%, Swedish 25% (Figure 13, §8.4). In regressions with age, gender, education and attitudes, the odds ratio for Finnish against American English speakers was about 3.5 in free writing and about 2 in the cloze items. Swedish speakers did not differ significantly, but there were few of them (§8.2.3, §8.3.2).
+
+– Finnish is genderless, which on Stormbom's account should favour _they_. The Finnish speakers nevertheless show the largest gap to the L1 speakers.
+
+– Monitored and unmonitored use: from free writing to the cloze items, L1 speakers moved towards gendered forms and Finnish speakers towards _they_ (§8.4). So the gap was largest in the less monitored task, the one closer to a Reddit comment.
+
+– Specific _they_ for nonbinary people ("Lee", "Chris"; acceptability only): L2 speakers rejected it more often. Against British English speakers, the odds of "unacceptable" were about 2 times higher for Finnish speakers (and for Canadian English speakers) and about 4.5 times higher for Swedish speakers (§10.2, §10.3). She proposes two mechanisms: L2 speakers keep to prescriptive rules more closely, and innovations start with native speakers (§13.2).
+
+– Also relevant: older participants and participants with a graduate education used gendered pronouns more often (§8.2.3, §8.3.2).
+
+### LaScotte (2021)
+
+– 34 ESL students at a US intensive English programme, mostly L1 Arabic, Chinese and Korean, writing on one generic prompt ("the ideal student"). Exploratory, with no L1 group.
+
+– The one point relevant to us: 10 of the 34 (29%) avoided pronouns altogether by repeating the noun (pp. 91–92). In his L1 study with the same prompt (LaScotte 2016), 4 of 38 used no pronoun. The difference is not tested. In our data, avoidance would show as a repeated "OP". It is taken up as an exploration (0-assets/main_study/F-analysis/analysis_plan.txt, H7).
+
+### What follows for H7 (Claude's reading)
+
+– Direction: all three point to less _they_ among L2 speakers. Three mechanisms point the same way: L1 transfer (Stormbom), conformity to prescriptive norms (Hekanaho, Pauwels) and innovations reaching L2 speakers later (Hekanaho). The third applies to specific uses more strongly than to generic ones.
+
+– Size: none of them gives a figure for our case. Stormbom's 33 points come from 1990s essays, and Hekanaho's figures are shares of participants, not of anaphora. The 5 points of the analysis plan are a decision, not an estimate.
+
+– What weakens the basis: it rests on three extrapolations (generic to specific uses, formal or elicited writing to informal Reddit comments, learners to users). Also, the L1s of our L2 users are not known one by one, and the mix of L1s affects the size of the gap.
