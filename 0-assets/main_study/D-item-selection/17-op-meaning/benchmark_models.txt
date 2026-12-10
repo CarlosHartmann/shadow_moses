@@ -1,4 +1,4 @@
-Written 2026-12-09 22:32 UTC by op_meaning_models.py score.
+Written 2026-12-10 17:05 UTC by op_meaning_models.py score.
 Benchmark: 258 labelled comments that are target comments, 304 tokens; 242 go on from 17a (the word rules), 16 are dropped there.
 
 anthropic_claude-haiku-5.5__reasoning-low__prompt-50437368
@@ -91,6 +91,15 @@ qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16__prompt-50437368
   differences (author -> model): poster -> other_person 10, other_person -> poster 3, post -> other_person 3, post -> poster 1, other -> other_person 1
   per comment: 2,065 tokens read, 126 written (117 of them reasoning), 2.4 seconds; 0.17 US dollars per 1,000 comments
 
+tencent_hy4-flash__reasoning-low__host-deepinfra-fp8__prompt-50437368
+  sent 242, answered 242; answers that cannot be used: none
+  tokens with the author's meaning: 278 of 286 (97.2%)
+  comments with a poster token: 215; dropped wrongly 6 (B0013, B0091, B0093, B0153, B0179, B0190); another first poster token 0 (-)
+  comments without one: 43 (16 dropped by the rules); kept wrongly 2 (B0059, B0120)
+  the author's other_person tokens found: 14 of 15
+  differences (author -> model): poster -> other_person 4, poster -> post 2, other_person -> poster 1, other -> poster 1
+  per comment: 1,974 tokens read, 797 written (786 of them reasoning), 5.2 seconds; 0.33 US dollars per 1,000 comments
+
 tencent_hy4-flash__reasoning-low__prompt-50437368
   sent 242, answered 242; answers that cannot be used: none
   tokens with the author's meaning: 282 of 286 (98.6%)
@@ -99,6 +108,15 @@ tencent_hy4-flash__reasoning-low__prompt-50437368
   the author's other_person tokens found: 15 of 15
   differences (author -> model): poster -> other_person 3, poster -> post 1
   per comment: 1,974 tokens read, 686 written (674 of them reasoning), 11.2 seconds; 0.29 US dollars per 1,000 comments
+
+tencent_hy4__reasoning-low__host-deepinfra-fp8__prompt-50437368
+  sent 242, answered 145; answers that cannot be used: B0006, B0013, B0023, B0038, B0044, B0053, B0054, B0057, B0059, B0077, B0083, B0089, B0093, B0097, B0112, B0135, B0136, B0142, B0143, B0144, B0145, B0149, B0153, B0165, B0166, B0167, B0168, B0169, B0171, B0172, B0173, B0174, B0175, B0176, B0177, B0178, B0179, B0180, B0181, B0183, B0184, B0185, B0187, B0188, B0189, B0190, B0191, B0192, B0193, B0194, B0195, B0196, B0198, B0199, B0200, B0201, B0203, B0205, B0206, B0207, B0208, B0210, B0211, B0212, B0213, B0214, B0216, B0217, B0218, B0219, B0220, B0221, B0222, B0223, B0224, B0225, B0226, B0227, B0228, B0229, B0230, B0232, B0233, B0234, B0235, B0236, B0238, B0239, B0240, B0241, B0242, B0243, B0245, B0246, B0247, B0248, B0249, B0250, B0251, B0252, B0253, B0254, B0255, B0256, B0257, B0258, B0259, B0260, B0261, B0262, B0263, B0264, B0265, B0266
+  tokens with the author's meaning: 161 of 161 (100.0%)
+  comments with a poster token: 215; dropped wrongly 98 (B0006, B0013, B0023, B0038, B0044, B0053, B0057, B0077, B0089, B0093, B0097, B0135, B0142, B0143, B0144, B0153, B0165, B0166, B0167, B0169, B0171, B0172, B0173, B0174, B0175, B0176, B0177, B0178, B0179, B0180, B0181, B0183, B0184, B0185, B0187, B0188, B0189, B0190, B0191, B0192, B0193, B0195, B0196, B0199, B0200, B0201, B0203, B0205, B0206, B0207, B0208, B0210, B0211, B0212, B0216, B0218, B0219, B0220, B0221, B0222, B0224, B0225, B0226, B0227, B0229, B0230, B0232, B0234, B0235, B0236, B0238, B0239, B0240, B0241, B0242, B0243, B0245, B0246, B0247, B0248, B0249, B0250, B0251, B0252, B0253, B0254, B0255, B0256, B0257, B0258, B0259, B0260, B0261, B0262, B0263, B0264, B0265, B0266); another first poster token 0 (-)
+  comments without one: 43 (16 dropped by the rules); kept wrongly 0 (-)
+  the author's other_person tokens found: 3 of 3
+  differences (author -> model): none
+  per comment: 1,974 tokens read, 3,962 written (3,951 of them reasoning), 58.4 seconds; 11.15 US dollars per 1,000 comments
 
 tencent_hy4__reasoning-none__host-deepinfra-fp8__prompt-50437368
   sent 242, answered 242; answers that cannot be used: none

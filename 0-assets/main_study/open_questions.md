@@ -1,12 +1,10 @@
 # Open questions to the author
 
-First written on 2026-11-30, when the notes of every step were checked against the code and the data: 68 questions in three parts. Reviewed on 2026-12-08 and answered by the author the same day. The last one, which needed a disk and not an answer, was closed on 2026-12-09. Three new ones, C28 to C30, were added the same day, when the method of step 18 was decided; two of them were answered that evening. The numbers are those of 2026-11-30, so that the notes that refer to them still do; C26 and C27 were added on 2026-12-08, C28 to C30 on 2026-12-09. A question is answered when its answer stands in the notes it names; it is then taken out here and listed under "Closed".
+First written on 2026-11-30, when the notes of every step were checked against the code and the data: 68 questions in three parts. Reviewed on 2026-12-08 and answered by the author the same day. The last one, which needed a disk and not an answer, was closed on 2026-12-09. Three new ones, C28 to C30, were added the same day, when the method of step 18 was decided; two of them were answered that evening and the third on 2026-12-10. The numbers are those of 2026-11-30, so that the notes that refer to them still do; C26 and C27 were added on 2026-12-08, C28 to C30 on 2026-12-09. A question is answered when its answer stands in the notes it names; it is then taken out here and listed under "Closed".
 
 ## What remains
 
-One question that the decision for the method of step 18 leaves (2026-12-09; `D-item-selection/18-op-knowledge/notes.txt`, "The method of this step" and "After the decision"). It does not hold up the annotation of step 19's benchmark; it has to be answered before step 18 is run on the material.
-
-- C28 (the models of step 18): which model answers the questions about the text (`shown`, `username`, `refer`) and which one looks at the links (`link`). The author looks at it later (2026-12-09) and wanted models with open weights tested first: four of them read the benchmarks of steps 17b and 18 through fixed hosts in the night of 2026-12-09 (the notes of both steps, "models with open weights"). On step 18 none reads the text better than gpt-6.1-terra; tencent/hy4 without reasoning is as rarely wrong at a third of the price and keeps fewer contexts (69 of the author's 80 unknown against 75). On step 17b z-ai/glm-5.4 is level with terra and Sonnet, which reopens whether 17b stays with the subscription. What is known: the figures of the afternoon (70 of 75 "unknown" right with Sonnet) came from a run through the subscription that cannot be repeated; through the interface with a fixed host Sonnet reads the text with 74 of 87 right and gpt-6.1-terra with 75 of 82, at a third of the price; as the model that refers, terra looks at more links and keeps fewer contexts. Claude's proposal of the afternoon (Sonnet for the text) does not stand.
+Nothing. C28, the last of the three questions that the decision for the method of step 18 left, was answered on 2026-12-10 (below).
 
 The last question of the first list, A12, was closed on 2026-12-09 (below).
 
@@ -15,6 +13,9 @@ The last question of the first list, A12, was closed on 2026-12-09 (below).
 ## Closed
 
 Each entry says where the answer stands. "The author" means the author's answer of 2026-12-08.
+
+Answered by the author on 2026-12-10:
+- C28 (the models of step 18, and with it the model of 17b): 17b by z-ai/glm-5.4 at a fixed host; step 18 by gpt-6.1-terra for `shown`, `username` and `link` and by Claude Sonnet 5.5 for `refer`. Four models with open weights, hy4 with reasoning and hy4-flash at a fixed host were tested first. decisions_taken.txt; the notes of steps 17 and 18.
 
 Answered by the author on 2026-12-09:
 - C29 (which images are sent to a model): the links of posts marked over 18 are neither retrieved nor sent; those of posts in subreddits for teenagers that are not marked over 18 are, and the images are sent without a check of their own. Notes of step 18 ("The method of this step"; "After the decision" for what one such image held), decisions_taken.txt.
