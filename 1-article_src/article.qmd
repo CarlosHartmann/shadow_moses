@@ -71,6 +71,36 @@ H9: Progressive commenters use a larger share of SGU _they_ where their progress
 
 Q1: Did the share of SGU _they_ begin to rise markedly more steeply at some point between 2014 and 2016?
 
+Q2: How are the anaphora for OP divided among all their kinds (_they_, _he_, _she_, double forms, a repeated "OP", the user name, other expressions)?
+
+Q3 (H1, H2): Do the groups of commenters differ in how the shares of SGU _they_ and of male anaphora changed between 2010 and 2021?
+
+Q4 (H4): Do the boomers, of whom the data have few, continue the order of the generations?
+
+Q5 (H5): Does the share of SGU _they_ among L2 speakers of English depend on the gender system of their L1 (grammatical gender, natural and grammatical gender combined, no gender)?
+
+Q6 (H5): Did the gap between L1 and L2 speakers of English narrow between 2010 and 2021?
+
+Q7 (H5): Where the content suggests OP's gender by a stereotype, do L2 speakers follow the stereotype more often than L1 speakers?
+
+Q8 (H5): Do L2 speakers avoid a pronoun, by repeating "OP" or giving the user name, more often than L1 speakers?
+
+Q9 (H5): Does the gap between L1 and L2 speakers differ between the generations, and how much does it change when generation is not controlled for?
+
+Q10 (H6): Is the difference between progressive and conservative views another for political than for gender-political views?
+
+Q11 (H8): Does a user name that suggests a gender affect older commenters as it affects young ones?
+
+Q12 (H8): Does the difference that a gendered user name makes change from one generation of commenters to the next (age-grading)?
+
+Q13 (H8): Do female user names show another pattern than male ones (markedness of gender)?
+
+Q14 (H9): Did the difference between displayed and undisplayed progressive flairs change between June 2015 and 2021?
+
+Q15: Is SGU _they_ also used, and increasingly so, where OP's gender is known or only weakly signalled?
+
+Q16: Do users whose group membership shows only in their comment history differ in their share of SGU _they_ from users who display it as a flair?
+
 
 # Notes
 
