@@ -1,0 +1,15 @@
+Does the user name have a gendered name or word?
+
+The study asks whether a gendered user name of the original poster makes commenters use gendered anaphora (H8). Which user names are gendered is your judgment. Each screen is one user name of the author of a post, and nothing else: no post, no subreddit, no answer of a model. A commenter may have known more; here only the name is judged.
+
+The labels
+- male (1) or female (2): the user name clearly contains a gendered name or word and suggests that gender: a given name ("Jeff", "mike", "Gavin"), a word for a person ("girl", "mom", "king"), a word for the body of one sex ("beard"). The name or word counts also when it is joined to other words or to digits.
+- none (3): there is no such name or word. Do not read a gender into letters or style. A gendered word that is plainly about somebody else does not count ("NoPoon4me", "dadsdroopyballsack", "grandpaiscrazybutcoo").
+These are the rules of the third row of step 18's page, where you judged user names beside their posts; your reading is the standard.
+
+How to work
+- A user name counts as judged when one of the three is chosen. Every click is saved at once (annotation/user_name_labels.tsv).
+- "not sure" (u) marks a name to look at again or to discuss; the note can say why. It changes nothing about the label.
+- The arrow keys go to the next and the previous name, n to the first that is not judged, g shows this guide. In the note field, Esc leaves the field so that the keys work again.
+- The names are a random sample in a random order, so you can stop after any name; what is judged up to there is a random sample too.
+- The names of the comments that you labelled on step 18's page are not among them.

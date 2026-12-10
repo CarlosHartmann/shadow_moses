@@ -12,6 +12,11 @@ author's page is put together from parts:
   gendered name or word. One request per user name, with the name and nothing else.
 - what needs no model (facts): the post has a link; its content is deleted or removed; its author
   is deleted.
+- `name_pass` (a model, prompts/name_pass.txt): a first pass over the user names for the author, who
+  decides which user names are gendered (the author, 2026-12-10; notes.txt). It answers "maybe"
+  or "no" and is there to sort out the names in which nothing can be read as a hint to a gender;
+  it has to miss few and may flag many. It is no part of the label: scored is how many of the
+  author's gendered user names it flags and how many names it flags in all, which is the author's work.
 label() puts them together in the order of the guide: a stated gender; else unclear with the first
 sign of partner, username, subreddit, media, other, deleted; else unknown. Nothing here opens a
 link, so "deleted" does not cover a link that no longer opens, as it does for the author.
@@ -38,7 +43,7 @@ the way in which the step is done (the author, 2026-12-09; notes.txt). A variant
 needs no look at all, "links set aside where referred": where the text alone gives "unknown" and
 `refer` says yes, the comment is unclear with the sign media.
 
-`ask --question shown|username`: the answers are kept in data/models/QUESTION/RUN/ITEM.json
+`ask --question shown|username|refer|name_pass`: the answers are kept in data/models/QUESTION/RUN/ITEM.json
 (gitignored), RUN naming the model, its reasoning and the wording of the prompt. All comments of
 the page are asked about, labelled or not; only those with a label are scored. Through OpenRouter
 it needs OPENROUTER_SHADOWMOSES_KEY and costs money (--budget); with `--via claude-code` a Claude
@@ -84,7 +89,8 @@ RUNS = HERE / "data" / "models"
 SHOWN = ("male", "female", "other", "partner", "subreddit", "other_sign", "nothing")
 NAMES = ("male", "female", "none")
 LINKS = ("male", "female", "other", "partner", "other_sign", "nothing", "not_seen", "gone")   # the question `link` (op_knowledge_links.py)
-QUESTIONS = {"shown": ("shown", SHOWN), "username": ("username", NAMES), "refer": ("refer", ("yes", "no"))}  # the question: the key of the answer, its values
+QUESTIONS = {"shown": ("shown", SHOWN), "username": ("username", NAMES), "refer": ("refer", ("yes", "no")),
+             "name_pass": ("gendered", ("maybe", "no"))}  # the question: the key of the answer, its values
 GONE = ("`[deleted]`", "`[removed]`", "[deleted]", "[removed]")
 AUTHOR = re.compile(r"^Author: (.*)$", flags=re.M)
 NAME = re.compile(r"^u/(\S+)")
@@ -238,6 +244,22 @@ def name_lines(result: dict) -> list[str]:
             f"; gendered for the author only: {', '.join(result['name missed']) or '-'}; gendered for the model only: {', '.join(result['name added']) or '-'}"]
 
 
+def first_pass(records: dict[str, dict], names: dict[str, str]) -> dict:
+    """A run of `name_pass` against the author: `names` gives per user name the author's third row (male, female, none).
+    A user name without an answer counts as flagged: it would go to the author."""
+    answer = {name: ((records.get(file_name(name)) or {}).get("parsed") or {}).get("gendered") for name in names}
+    flagged = {name for name, value in answer.items() if value != "no"}
+    gendered = {name for name, row in names.items() if row != "none"}
+    return {"names": len(names), "unanswered": sum(value is None for value in answer.values()), "flagged": len(flagged), "gendered": len(gendered),
+            "found": len(gendered & flagged), "missed": sorted(gendered - flagged), "flagged for nothing": len(flagged - gendered)}
+
+
+def first_pass_line(run: str, result: dict) -> str:
+    return (f"  {run}: flags {result['flagged']} of {result['names']} user names ({result['flagged'] / max(result['names'], 1):.0%}; {result['unanswered']} of them without an answer), "
+            f"among them {result['found']} of the author's {result['gendered']} gendered ones; missed: {', '.join(result['missed']) or '-'}; "
+            f"the author would look at {result['flagged for nothing']} names that are not gendered")
+
+
 def usage_line(records: dict[str, dict], run: str) -> str:
     rows = [record for record in records.values() if record.get("prompt_tokens")]
     count = max(len(rows), 1)
@@ -360,14 +382,14 @@ def main() -> None:
     folders = {question: [folder for folder in sorted((RUNS / question).glob("*")) if folder.is_dir() and any(folder.iterdir())] for question in (*QUESTIONS, "link")}
     runs = {question: {folder.name: openrouter.stored(folder) for folder in of_question if folder.name.endswith(prompt_mark(question))} for question, of_question in folders.items()}
     earlier = [f"{question}/{folder.name}" for question, of_question in folders.items() for folder in of_question if not folder.name.endswith(prompt_mark(question))]
-    selectors = runs.pop("refer")
+    selectors, passes = runs.pop("refer"), runs.pop("name_pass")
     import op_knowledge_links
     with_address = {item["item"] for item in scored if op_knowledge_links.addresses(item["post"])}
     seen = {run: looked(scored, records) for run, records in runs["link"].items()}
     lines = [f"Written {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC by op_knowledge_models.py score.",
              f"Benchmark: {len(scored)} comments with a label of the author, of the {len(items)} of the page; {sum(item['known']['link'] for item in scored)} of them under a post with a link, "
              f"{sum(labels[item['item']]['link'] == 'yes' for item in scored)} with a label that rests on the link.", "", "The runs"]
-    for question, of_question in {**runs, "refer": selectors}.items():
+    for question, of_question in {**runs, "refer": selectors, "name_pass": passes}.items():
         lines += [f"  {question}/{run}: {usage_line(records, run)}" + (f"; {sum(record.get('tool uses') or 0 for record in records.values())} uses of a tool" if question == "link" else "")
                   for run, records in of_question.items()]
     if earlier:
@@ -400,6 +422,13 @@ def main() -> None:
                       for entry in entries]
             lines += lines_of(score(chosen, False, True, True), f"links set aside where referred (nothing is looked at; refer: {refer_run})", True)
         lines += name_lines(score(entries, False))
+    if passes:
+        names = {item["known"]["name"]: labels[item["item"]]["username"] or "none" for item in scored if item["known"]["name"]}
+        lines += ["", "The first pass over the user names (name_pass): the model only sorts out the names without any hint; the author decides about the others"]
+        lines += [first_pass_line(run, first_pass(records, names)) for run, records in passes.items()]
+        for run, records in runs["username"].items():   # for comparison: the precise question, used as if it were a first pass
+            as_pass = {name: {"parsed": {"gendered": "no" if (record.get("parsed") or {}).get("username") == "none" else "maybe"}} for name, record in records.items() if record.get("parsed")}
+            lines += [first_pass_line(f"for comparison, username/{run}", first_pass(as_pass, names))]
     (HERE / "benchmark_models.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

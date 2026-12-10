@@ -1,4 +1,4 @@
-Written 2026-12-10 17:05 UTC by op_knowledge_models.py score.
+Written 2026-12-10 17:35 UTC by op_knowledge_models.py score.
 Benchmark: 215 comments with a label of the author, of the 215 of the page; 77 of them under a post with a link, 9 with a label that rests on the link.
 
 The runs
@@ -27,6 +27,10 @@ The runs
   refer/tencent_hy4__reasoning-low__host-deepinfra-fp8__prompt-d4efdcd3: 51 answers; per request 763 tokens read, 5,948 written, 113.8 seconds, 15.30 US dollars per 1,000 requests
   refer/tencent_hy4__reasoning-none__host-deepinfra-fp8__prompt-d4efdcd3: 97 answers; per request 840 tokens read, 25 written, 3.1 seconds, 0.55 US dollars per 1,000 requests
   refer/z-ai_glm-5.4__reasoning-low__host-nebius-fp8__prompt-d4efdcd3: 97 answers; per request 820 tokens read, 41 written, 2.9 seconds, 1.08 US dollars per 1,000 requests
+  name_pass/qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16__prompt-76cb4fda: 180 answers; per request 497 tokens read, 93 written, 1.5 seconds, 0.06 US dollars per 1,000 requests
+  name_pass/tencent_hy4-flash__reasoning-low__host-deepinfra-fp8__prompt-76cb4fda: 180 answers; per request 482 tokens read, 780 written, 8.2 seconds, 0.24 US dollars per 1,000 requests
+  name_pass/tencent_hy4__reasoning-none__host-deepinfra-fp8__prompt-76cb4fda: 180 answers; per request 485 tokens read, 14 written, 1.5 seconds, 0.14 US dollars per 1,000 requests
+  name_pass/z-ai_glm-5.4__reasoning-low__host-nebius-fp8__prompt-76cb4fda: 180 answers; per request 472 tokens read, 23 written, 1.8 seconds, 0.30 US dollars per 1,000 requests
   Made with another wording of the prompt and not scored here (notes.txt has their figures; prompts/tried/ has the wordings): shown/anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic__prompt-0e8dd097, shown/claude-code_claude-sonnet-5-5__effort-low__prompt-0e8dd097, shown/openai_gpt-6.1-terra__prompt-0e8dd097, username/anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic__prompt-6a4855bc, username/claude-code_claude-sonnet-5-5__effort-low__prompt-6a4855bc, username/openai_gpt-6.1-terra__prompt-6a4855bc
 
 shown: anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic__prompt-f4c4d479
@@ -735,3 +739,17 @@ username: z-ai_glm-5.4__reasoning-low__host-nebius-fp8__prompt-34e0864c
     among them, the label rests on the link (9): B0009: male -> female; B0034: male -> unclear username; B0036: female -> unclear media; B0061: unclear partner -> unclear username; B0074: male -> unclear partner; B0087: male -> unclear deleted; B0153: male -> unclear deleted; B0195: male -> unknown; B0259: female -> unclear media
     requests that it takes besides the text: 56 of the question refer, 0 of the question link
   the user name: the author's third row in 170 of 180 comments whose post has a user name; gendered for the author only: B0014 chocolaty_cum, B0133 thestef121, B0218 notjennyschecter, B0251 LordOfAnemons; gendered for the model only: B0029 habibulin, B0143 dax180, B0208 asiekierka, B0216 Amandomaree, B0230 KaizenWeylin, B0260 charliesinthebushes
+
+The first pass over the user names (name_pass): the model only sorts out the names without any hint; the author decides about the others
+  qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16__prompt-76cb4fda: flags 60 of 180 user names (33%; 0 of them without an answer), among them 36 of the author's 36 gendered ones; missed: -; the author would look at 24 names that are not gendered
+  tencent_hy4-flash__reasoning-low__host-deepinfra-fp8__prompt-76cb4fda: flags 151 of 180 user names (84%; 25 of them without an answer), among them 36 of the author's 36 gendered ones; missed: -; the author would look at 115 names that are not gendered
+  tencent_hy4__reasoning-none__host-deepinfra-fp8__prompt-76cb4fda: flags 102 of 180 user names (57%; 0 of them without an answer), among them 36 of the author's 36 gendered ones; missed: -; the author would look at 66 names that are not gendered
+  z-ai_glm-5.4__reasoning-low__host-nebius-fp8__prompt-76cb4fda: flags 60 of 180 user names (33%; 0 of them without an answer), among them 36 of the author's 36 gendered ones; missed: -; the author would look at 24 names that are not gendered
+  for comparison, username/anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic__prompt-34e0864c: flags 39 of 180 user names (22%; 0 of them without an answer), among them 33 of the author's 36 gendered ones; missed: chocolaty_cum, notjennyschecter, thestef121; the author would look at 6 names that are not gendered
+  for comparison, username/claude-code_claude-sonnet-5-5__effort-low__prompt-34e0864c: flags 41 of 180 user names (23%; 0 of them without an answer), among them 33 of the author's 36 gendered ones; missed: chocolaty_cum, notjennyschecter, thestef121; the author would look at 8 names that are not gendered
+  for comparison, username/mistralai_mistral-large-4-0__reasoning-low__host-mistral-zdr__prompt-34e0864c: flags 45 of 180 user names (25%; 0 of them without an answer), among them 34 of the author's 36 gendered ones; missed: notjennyschecter, thestef121; the author would look at 11 names that are not gendered
+  for comparison, username/openai_gpt-6.1-terra__prompt-34e0864c: flags 43 of 180 user names (24%; 0 of them without an answer), among them 33 of the author's 36 gendered ones; missed: chocolaty_cum, thestef121, wellkevi01; the author would look at 10 names that are not gendered
+  for comparison, username/qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16__prompt-34e0864c: flags 36 of 180 user names (20%; 0 of them without an answer), among them 33 of the author's 36 gendered ones; missed: chocolaty_cum, thestef121, wellkevi01; the author would look at 3 names that are not gendered
+  for comparison, username/tencent_hy4__reasoning-low__host-deepinfra-fp8__prompt-34e0864c: flags 49 of 180 user names (27%; 14 of them without an answer), among them 34 of the author's 36 gendered ones; missed: notjennyschecter, thestef121; the author would look at 15 names that are not gendered
+  for comparison, username/tencent_hy4__reasoning-none__host-deepinfra-fp8__prompt-34e0864c: flags 44 of 180 user names (24%; 0 of them without an answer), among them 33 of the author's 36 gendered ones; missed: Saddad66, thestef121, wellkevi01; the author would look at 11 names that are not gendered
+  for comparison, username/z-ai_glm-5.4__reasoning-low__host-nebius-fp8__prompt-34e0864c: flags 38 of 180 user names (21%; 0 of them without an answer), among them 32 of the author's 36 gendered ones; missed: LordOfAnemons, chocolaty_cum, notjennyschecter, thestef121; the author would look at 6 names that are not gendered

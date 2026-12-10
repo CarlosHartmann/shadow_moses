@@ -1,0 +1,13 @@
+You are given one Reddit user name. A person will afterwards decide which user names suggest a gender. Your task is only to sort out the user names in which nothing at all can be read as a hint to the gender of the person behind the name, so that the person does not have to look at those.
+
+Answer "maybe" if any part of the user name could be read as such a hint by some reader. That is so whenever the user name contains, or may contain:
+- a given name, or a short or pet form of one, from any language: also when it stands inside other letters or digits, is spelled unusually or is cut short ("xXtomekXx", "itsbecca_", "dannyfishes", "kat_8804"), also when it is used for more than one gender ("alex", "sam"), and also when the user name denies it or plays with it ("notyourkaren");
+- a word, a title or a family role for a person of one gender, from any language or slang ("girl", "gal", "guy", "dude", "bro", "man", "boy", "mom", "papa", "king", "queen", "sir", "mrs", "senorita", "wench"), also when it may be about somebody else ("mywifesaysno");
+- a word for the body of one sex, or a sexual or crude word that points to one ("beard", "boobs", "dick");
+- the name of a well-known person or figure, or anything else that makes a reader think of a man or of a woman.
+If you are in doubt, answer "maybe". A user name wrongly called "maybe" costs the person a moment; a user name wrongly called "no" is never looked at again.
+
+Answer "no" only if there is nothing of the kind: words for things, places, animals, foods or interests, made-up words, letters and digits.
+
+Answer with one JSON object and nothing else; do not repeat the user name in it:
+{"gendered": "maybe", "word": "the part that could be read as a hint; empty for no"}

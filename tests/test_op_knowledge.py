@@ -12,6 +12,7 @@ STEP = step_dir("18")
 sys.path.insert(0, str(STEP))
 import knowledge_benchmark  # noqa: E402
 import op_knowledge_links as links  # noqa: E402
+import name_sample  # noqa: E402
 import op_knowledge_models as models  # noqa: E402
 
 
@@ -182,6 +183,24 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(models.selectors_for(shown[2], refer, link), [refer[0], refer[2]])  # its own, and that of the model that looks at links
         self.assertEqual(models.selectors_for(shown[0], refer, link), [refer[0]])
         self.assertEqual(models.selectors_for(shown[1], refer, []), [refer[1]])
+
+    def test_which_user_names_are_drawn(self):
+        rows = [("t1_a", "t3_1", "cats", "2015-01", "Anna_b"), ("t1_b", "t3_2", "cats", "2015-01", "[deleted]"), ("t1_c", "t3_1", "cats", "2015-02", "anna_b"),
+                ("t1_d", "t3_3", "Cats", "2015-02", "kettle"), ("t1_e", "t3_4", "cats", "2015-03", "third"), ("t1_f", "t3_5", "dogs", "2015-03", "Judged"),
+                ("t1_g", "t3_6", "dogs", "2015-03", "rex"), ("t1_h", "t3_7", "dogs", "2015-03", "never_reached")]
+        names, passed = name_sample.choose(rows, [], 3, {"judged"}, cap=2)
+        self.assertEqual([(entry["item"], entry["name"], entry["id"]) for entry in names], [("N0001", "Anna_b", "t1_a"), ("N0002", "kettle", "t1_d"), ("N0003", "rex", "t1_g")])
+        self.assertEqual(dict(passed), {"the author of the post is deleted": 1, "the name is in the sample already": 1, "the subreddit has 2 names already": 1, "the name is in step 17's sample": 1})
+        more, _ = name_sample.choose(rows, names, 4, {"judged"}, cap=2)   # a larger draw keeps what there is
+        self.assertEqual([entry["name"] for entry in more], ["Anna_b", "kettle", "rex", "never_reached"])
+
+    def test_the_first_pass_over_the_user_names(self):
+        names = {"itsbecca": "female", "tom_h": "male", "kettle": "none", "mr_x": "none", "quiet": "none"}
+        records = {"itsbecca": {"parsed": {"gendered": "maybe"}}, "tom_h": {"parsed": {"gendered": "no"}}, "kettle": {"parsed": {"gendered": "no"}},
+                   "mr_x": {"parsed": {"gendered": "maybe"}}}
+        result = models.first_pass(records, names)
+        self.assertEqual((result["flagged"], result["found"], result["missed"], result["flagged for nothing"], result["unanswered"]), (3, 1, ["tom_h"], 2, 1))
+        self.assertIn("flags 3 of 5 user names (60%; 1 of them without an answer)", models.first_pass_line("run", result))
 
     def test_a_missing_answer_about_the_user_name(self):
         result = models.score([self.entry("B1", "unknown", "", "nothing", name=None)], True)
