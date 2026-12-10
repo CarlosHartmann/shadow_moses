@@ -55,7 +55,7 @@ H3: The use of _he_ for a singular, gender-unknown referent has significantly de
 
 H4: Speaker gender and age are stronger predictors for specific singular _they_ use than socio-political alignment.
 
-H5: Women are more likely to use specific, gender-unknown singular _they_ than men.
+H5: Women are significantly more likely to use specific, gender-unknown singular _they_ than men.
 
 H6: Age negatively correlates with the usage rate of specific, gender-unknown singular _they_.
 
@@ -63,7 +63,7 @@ H7: [Hypothesis for L1 vs L2 based on Stormbom's findings]
 
 H8: People with politically and gender-politically progressive views use specific, gender-unknown singular _they_ significantly more often than their conservative counterparts.
 
-H9: Gendered usernames of an OP do not cause commenters to use significantly more gendered anaphora than genderless OP usernames.
+H9: Gendered usernames of an OP do not cause young commenters to use significantly more gendered anaphora than genderless OP usernames.
 
 H10: There is a significantly higher usage rate of specific singular _they_ over all alternatives for gender-unknown referents in contexts where the Reddit user is posting as openly progressive than when they are posting anonymously.
 
