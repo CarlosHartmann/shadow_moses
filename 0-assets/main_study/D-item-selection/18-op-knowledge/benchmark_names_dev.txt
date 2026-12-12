@@ -1,0 +1,40 @@
+The two questions about a user name on the dev half of the author's sample (the names 1 to 500; name_models.py score --half dev)
+For the author: 61 male, 14 female, 39 arguable, 386 none.
+The prompts: name_pass prompt-f2b55846, name_strict prompt-974f547d. Runs with an earlier wording are not listed.
+
+name_pass/qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16__prompt-f2b55846: 500 answers; per request 563 tokens read, 92 written, 1.4 seconds, 0.07 US dollars per 1,000 requests
+name_pass/z-ai_glm-5.4__reasoning-low__host-nebius-fp8__prompt-f2b55846: 500 answers; per request 537 tokens read, 25 written, 3.1 seconds, 0.29 US dollars per 1,000 requests
+name_strict/anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic__prompt-974f547d: 500 answers; per request 1,132 tokens read, 43 written, 0.9 seconds, 2.70 US dollars per 1,000 requests
+name_strict/openai_gpt-6.1-terra__host-openai__prompt-974f547d: 500 answers; per request 877 tokens read, 44 written, 2.0 seconds, 1.10 US dollars per 1,000 requests
+
+qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16  then  anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic
+  first pass: flags 195 of 500 names (39%); finds 111 of the author's 114 gendered and arguable names (97.4%)
+  strict question: takes 43 names as gendered, 0 of them not so for the author, 0 with the other gender; of the author's 75 gendered names 43 are taken (57%)
+  left to the author: 152 names (30%); without an answer: first pass 0, strict 0
+  the bars (at least 95% found, at most 2 wrong, none with the other gender): met
+  missed by the first pass: HirezStew (arguable); Yosoff (arguable); mathos666 (arguable)
+  wrongly taken as gendered: -
+
+qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16  then  openai_gpt-6.1-terra__host-openai
+  first pass: flags 195 of 500 names (39%); finds 111 of the author's 114 gendered and arguable names (97.4%)
+  strict question: takes 52 names as gendered, 1 of them not so for the author, 0 with the other gender; of the author's 75 gendered names 51 are taken (68%)
+  left to the author: 143 names (29%); without an answer: first pass 0, strict 0
+  the bars (at least 95% found, at most 2 wrong, none with the other gender): met
+  missed by the first pass: HirezStew (arguable); Yosoff (arguable); mathos666 (arguable)
+  wrongly taken as gendered: BuddyEndsleigh (none)
+
+z-ai_glm-5.4__reasoning-low__host-nebius-fp8  then  anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic
+  first pass: flags 205 of 500 names (41%); finds 111 of the author's 114 gendered and arguable names (97.4%)
+  strict question: takes 43 names as gendered, 0 of them not so for the author, 0 with the other gender; of the author's 75 gendered names 43 are taken (57%)
+  left to the author: 162 names (32%); without an answer: first pass 0, strict 0
+  the bars (at least 95% found, at most 2 wrong, none with the other gender): met
+  missed by the first pass: Doggielino (arguable); enkhrypthor (arguable); GridReXX (arguable)
+  wrongly taken as gendered: -
+
+z-ai_glm-5.4__reasoning-low__host-nebius-fp8  then  openai_gpt-6.1-terra__host-openai
+  first pass: flags 205 of 500 names (41%); finds 111 of the author's 114 gendered and arguable names (97.4%)
+  strict question: takes 52 names as gendered, 1 of them not so for the author, 0 with the other gender; of the author's 75 gendered names 51 are taken (68%)
+  left to the author: 153 names (31%); without an answer: first pass 0, strict 0
+  the bars (at least 95% found, at most 2 wrong, none with the other gender): met
+  missed by the first pass: Doggielino (arguable); enkhrypthor (arguable); GridReXX (arguable)
+  wrongly taken as gendered: BuddyEndsleigh (none)

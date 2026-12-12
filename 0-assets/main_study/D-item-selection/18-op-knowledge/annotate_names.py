@@ -6,8 +6,9 @@ order. The author's labels are what a first pass by a model over the user names 
 against (op_knowledge_models.py, the question `name_pass`; notes.txt).
 
 What is stored, in annotation/user_name_labels.tsv (one line per name that has a label):
-- username: male, female or none (the rules of the third row of the step's other page, guide_names.txt).
-  A name counts as judged when this is filled;
+- username: male, female, none or arguable (guide_names.txt). Male and female are for the names that nearly
+  every reader would read so; arguable (since 2026-12-12) is a name that can be read as gendered but need not
+  be, and such a name is in neither group of H8. A name counts as judged when this is filled;
 - unsure: "yes" if the author marked the name as not sure;
 - note.
 
@@ -31,7 +32,8 @@ LABELS = HERE / "annotation" / "user_name_labels.tsv"
 PORT = annotate.PORT + 1
 FIELDS = [
     {"name": "username", "title": "Does the user name have a gendered name or word?",
-     "options": [{"value": "male", "key": "1"}, {"value": "female", "key": "2"}, {"value": "none", "key": "3"}]},
+     "options": [{"value": "male", "key": "1"}, {"value": "female", "key": "2"}, {"value": "none", "key": "3"},
+                 {"value": "arguable", "key": "4"}]},
     {"name": "unsure", "title": "Not sure about this name? Mark it, to find it again (say why in the note if you like)",
      "options": [{"value": "yes", "label": "not sure", "key": "u"}]},
     {"name": "note", "title": "Note", "text": True},

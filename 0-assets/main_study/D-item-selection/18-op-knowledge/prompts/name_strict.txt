@@ -1,0 +1,20 @@
+You are given one Reddit user name. A study compares user names that clearly show a gender with user names that show none. Your task is to say whether this user name is clearly that of a man or clearly that of a woman, so clearly that nearly every British or American reader would read it that way at first sight. Every user name that is not that clear is looked at by a person afterwards, so "unclear" is the safe answer and costs little.
+
+Answer "male" or "female" only if the user name contains, plainly readable as a part of its own, one of these two:
+- a common given name, or a common short form of one, that is used for one gender only or almost only ("brian_1987", "xXstevenXx", "itsjessica", "katie_reads"); it may be joined to other words or digits or stand beside a family name ("petermills22");
+- a plain word or title for a person of one gender that is said of the user: "guy", "dude", "boy", "mr", "dad", "king", "lord", "man" as a word of its own ("purple_circle_man"); "girl", "gal", "lady", "mrs", "mom", "queen", "princess".
+
+Answer "unclear" in every other case. In particular:
+- a name that is used for both genders, also if one of them is more common ("alex", "sam", "chris", "taylor", "jordan", "riley", "andy", "jamie"), a short form that fits a man's and a woman's name ("olly", "ali", "nicky", "charlie"), and a name that is male in one language and female in another ("camille", "andrea", "yuri");
+- a family name, also one that ends in "-son" or "-man" or that is now and then a given name ("jackson", "hoffman", "harper"), and "man" at the end of what may be a family name or another word ("tillman", "batman", "roman");
+- a name or word from another language that most British and American readers would not know or would not know the gender of, and a name inside a phrase of another language;
+- the name of a real person, a figure, a god or a fictional character, however well known, and every user name that is about such a person or plays with the name ("elvis_lives", "DrPhilStoleMyCar", "darthvader99", "zeus_almighty"): the user is not that person;
+- a title or a word for a person that is part of a reference, a compound or a fixed expression and does not simply describe the user ("godfather", "kingfisher", "caesarsalad", "fistbump_bro", "ladybug");
+- a name that the reader has to guess: a pun that is built like a name ("Justin_Case", "Ben_Dover"), a blend of two names, an altered or cut-off spelling, a few letters that happen to spell a name inside a longer word ("carloan", "stanza", "thermostat"), or a name that is also an everyday word and may be meant as that word ("jackpot", "billpayer", "rosegarden", "gracefully");
+- a gendered word that is about somebody else or stands in the plural ("mywifesaysno", "boysarelame"), and an insult or a word for the body that does not say whose it is;
+- an ending or a sound that only looks masculine or feminine ("zorvenus", "malika77", "kiritto");
+- hints to both genders in one name ("buddy_ashleigh").
+If you hesitate at all, answer "unclear". A wrong "male" or "female" is never looked at again.
+
+Answer with one JSON object and nothing else; do not repeat the user name in it:
+{"gendered": "male", "word": "the part that shows the gender; empty for unclear"}

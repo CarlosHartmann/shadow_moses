@@ -14,6 +14,7 @@ import knowledge_benchmark  # noqa: E402
 import op_knowledge_links as links  # noqa: E402
 import name_sample  # noqa: E402
 import op_knowledge_models as models  # noqa: E402
+import name_models  # noqa: E402
 
 
 class PostTests(unittest.TestCase):
@@ -264,6 +265,46 @@ class LinkTests(unittest.TestCase):
         answer, others = links.answer_of(response)
         self.assertEqual((answer, links.uses(others)), ("{}", 1))
         self.assertNotIn("encrypted_content", others[0])
+
+
+class NameQuestionTests(unittest.TestCase):
+    def test_the_authors_label_with_the_arguable_names(self):
+        labels = {"N1": "male", "N2": "female", "N3": "none", "N4": "male", "N5": "arguable", "N6": ""}
+        self.assertEqual(name_models.labelled(labels, {"N2", "N3"}),
+                         {"N1": "male", "N2": "arguable", "N3": "none", "N4": "male", "N5": "arguable"})   # a name that is none stays none
+
+    def test_what_the_two_answers_make_of_a_name(self):
+        self.assertEqual(name_models.taken("no", "male"), "none")          # the strict answer of a name that is not flagged is not used
+        self.assertEqual(name_models.taken("maybe", "female"), "female")
+        self.assertEqual(name_models.taken("maybe", "unclear"), "review")
+        self.assertEqual(name_models.taken("maybe", None), "review")       # no answer to the strict question: the author judges
+        self.assertEqual(name_models.taken(None, "male"), "male")          # no answer of the first pass counts as flagged
+
+    def test_the_bars(self):
+        entries = [{"item": f"N{n}", "name": f"name{n}", "label": label} for n, label in enumerate(
+            ["male"] * 10 + ["female"] * 4 + ["arguable"] * 6 + ["none"] * 20, 1)]
+        passed = {entry["item"]: "no" if entry["label"] == "none" else "maybe" for entry in entries}
+        strict = {entry["item"]: entry["label"] if entry["label"] in name_models.GENDERS else "unclear" for entry in entries}
+        result = name_models.measure(entries, passed, strict)
+        self.assertEqual((result["flagged"], result["found"], result["to find"], result["accepted"], result["review"]), (20, 20, 20, 14, 6))
+        self.assertEqual((result["wrong"], result["clear accepted"], result["meets"]), ([], 14, True))
+        passed["N1"] = passed["N15"] = "no"                                    # two of twenty missed: 90% found
+        missed = name_models.measure(entries, passed, strict)
+        self.assertEqual(([entry["item"] for entry in missed["missed"]], missed["found"], missed["meets"]), (["N1", "N15"], 18, False))
+        passed["N1"] = passed["N15"] = "maybe"
+        strict.update({"N15": "male", "N16": "female", "N21": "male"})         # two arguable names and one that is none are taken
+        passed["N21"] = "maybe"
+        wrong = name_models.measure(entries, passed, strict)
+        self.assertEqual(([entry["item"] for entry in wrong["wrong"]], wrong["swapped"], wrong["meets"]), (["N15", "N16", "N21"], [], False))
+        strict.update({"N15": "unclear", "N16": "unclear", "N21": "unclear", "N2": "female"})   # one male name taken as female
+        swapped = name_models.measure(entries, passed, strict)
+        self.assertEqual(([entry["item"] for entry in swapped["swapped"]], len(swapped["wrong"]), swapped["meets"]), (["N2"], 1, False))
+
+    def test_the_halves_and_the_answers_that_can_be_read(self):
+        self.assertEqual(name_models.HALVES, {"dev": (1, 500), "test": (501, 1000)})
+        self.assertEqual(name_models.parser_for("name_strict")('{"gendered": "unclear", "word": ""}')[0], {"gendered": "unclear", "why": ""})
+        self.assertIsNone(name_models.parser_for("name_strict")('{"gendered": "maybe"}')[0])
+        self.assertIsNone(name_models.parser_for("name_pass")('{"gendered": "male"}')[0])
 
 
 if __name__ == "__main__":
