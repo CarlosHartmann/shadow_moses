@@ -1,0 +1,228 @@
+The questions about the anaphora on the dev half of the author's benchmark (the comments 1 to 107 of the page; anaphora_models.py score --half dev)
+107 comments, 52 of them with numbered words (191 words, 71 of which the author counts); 3 comments with other expressions.
+A comment without numbered words is exact for every run: nothing is asked about it.
+The prompts: words prompt-ab093369, word prompt-bc747450, other prompt-3c065a56. Runs with an earlier wording are not listed.
+
+words/anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic__prompt-ab093369: 52 answers; per request 1,586 tokens read, 94 written, 1.3 seconds, 4.11 US dollars per 1,000 requests
+words/mistralai_mistral-large-4-0__reasoning-low__host-mistral-zdr__prompt-ab093369: 52 answers; per request 1,157 tokens read, 1,808 written, 15.9 seconds, 4.61 US dollars per 1,000 requests
+words/openai_gpt-6.1-terra__host-openai__prompt-ab093369: 52 answers; per request 1,119 tokens read, 63 written, 2.0 seconds, 1.61 US dollars per 1,000 requests
+words/qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16__prompt-ab093369: 52 answers; per request 1,199 tokens read, 202 written, 2.0 seconds, 0.14 US dollars per 1,000 requests
+words/tencent_hy4-flash__reasoning-low__host-deepinfra-fp8__prompt-ab093369: 38 answers; per request 1,090 tokens read, 905 written, 23.4 seconds, 0.32 US dollars per 1,000 requests
+words/tencent_hy4__reasoning-low__host-deepinfra-fp8__prompt-ab093369: 51 answers; per request 1,154 tokens read, 6,601 written, 96.8 seconds, 17.17 US dollars per 1,000 requests
+words/tencent_hy4__reasoning-none__host-deepinfra-fp8__prompt-ab093369: 52 answers; per request 1,161 tokens read, 10 written, 1.4 seconds, 0.70 US dollars per 1,000 requests
+words/z-ai_glm-5.4__reasoning-low__host-nebius-fp8__prompt-ab093369: 52 answers; per request 1,139 tokens read, 34 written, 2.4 seconds, 1.44 US dollars per 1,000 requests
+word/anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic__prompt-bc747450: 191 answers; per request 1,670 tokens read, 59 written, 1.0 seconds, 3.93 US dollars per 1,000 requests
+word/mistralai_mistral-large-4-0__reasoning-low__host-mistral-zdr__prompt-bc747450: 191 answers; per request 1,217 tokens read, 837 written, 9.1 seconds, 2.32 US dollars per 1,000 requests
+word/openai_gpt-6.1-terra__host-openai__prompt-bc747450: 191 answers; per request 1,178 tokens read, 19 written, 1.3 seconds, 1.46 US dollars per 1,000 requests
+word/qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16__prompt-bc747450: 191 answers; per request 1,263 tokens read, 122 written, 1.6 seconds, 0.12 US dollars per 1,000 requests
+word/tencent_hy4-flash__reasoning-low__host-deepinfra-fp8__prompt-bc747450: 115 answers; per request 1,174 tokens read, 467 written, 15.8 seconds, 0.17 US dollars per 1,000 requests
+word/tencent_hy4__reasoning-none__host-deepinfra-fp8__prompt-bc747450: 191 answers; per request 1,223 tokens read, 8 written, 1.2 seconds, 0.29 US dollars per 1,000 requests
+word/tencent_hy4__reasoning-none__host-tencent-fp4__prompt-bc747450: 191 answers; per request 1,223 tokens read, 8 written, 1.8 seconds, 0.41 US dollars per 1,000 requests
+word/tencent_hy4__reasoning-none__host-together__prompt-bc747450: 191 answers; per request 1,223 tokens read, 8 written, 0.7 seconds, 0.71 US dollars per 1,000 requests
+word/z-ai_glm-5.4__reasoning-low__host-nebius-fp8__prompt-bc747450: 191 answers; per request 1,199 tokens read, 17 written, 15.7 seconds, 0.94 US dollars per 1,000 requests
+other/anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic__prompt-3c065a56: 107 answers; per request 1,299 tokens read, 21 written, 0.8 seconds, 2.81 US dollars per 1,000 requests
+other/openai_gpt-6.1-terra__host-openai__prompt-3c065a56: 107 answers; per request 899 tokens read, 35 written, 1.6 seconds, 1.19 US dollars per 1,000 requests
+other/z-ai_glm-5.4__reasoning-low__host-nebius-fp8__prompt-3c065a56: 107 answers; per request 913 tokens read, 12 written, 6.9 seconds, 1.02 US dollars per 1,000 requests
+
+words: anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic
+  comments exactly as the author has them: 105 of 107 (98%); of those with numbered words 50 of 52 (96%)
+  numbered words decided as by the author: 189 of 191 (99%); by the number of words in the comment: 1 or 2 26/27, 3 to 5 13/14, 6 and more 11/11
+    he         46 words,  0 otherwise; the author counts 29, the model 29, both 29
+    she        51 words,  0 otherwise; the author counts 9, the model 9, both 9
+    they       65 words,  2 otherwise; the author counts 8, the model 10, both 8
+    double      1 words,  0 otherwise; the author counts 0, the model 0, both 0
+    OP         28 words,  0 otherwise; the author counts 25, the model 25, both 25
+  the bars (at least 90% of the comments exact, at most 3 forms of they otherwise): met; with 90% of the comments with numbered words in place of the first: met
+  comments that differ: B0116, B0131
+
+words: mistralai_mistral-large-4-0__reasoning-low__host-mistral-zdr
+  comments exactly as the author has them: 104 of 107 (97%); of those with numbered words 49 of 52 (94%)
+  numbered words decided as by the author: 186 of 191 (97%); by the number of words in the comment: 1 or 2 26/27, 3 to 5 13/14, 6 and more 10/11
+    he         46 words,  3 otherwise; the author counts 29, the model 32, both 29
+    she        51 words,  0 otherwise; the author counts 9, the model 9, both 9
+    they       65 words,  2 otherwise; the author counts 8, the model 10, both 8
+    double      1 words,  0 otherwise; the author counts 0, the model 0, both 0
+    OP         28 words,  0 otherwise; the author counts 25, the model 25, both 25
+  the bars (at least 90% of the comments exact, at most 3 forms of they otherwise): met; with 90% of the comments with numbered words in place of the first: met
+  comments that differ: B0023, B0082, B0131
+
+words: openai_gpt-6.1-terra__host-openai
+  comments exactly as the author has them: 105 of 107 (98%); of those with numbered words 50 of 52 (96%)
+  numbered words decided as by the author: 189 of 191 (99%); by the number of words in the comment: 1 or 2 26/27, 3 to 5 13/14, 6 and more 11/11
+    he         46 words,  0 otherwise; the author counts 29, the model 29, both 29
+    she        51 words,  0 otherwise; the author counts 9, the model 9, both 9
+    they       65 words,  2 otherwise; the author counts 8, the model 10, both 8
+    double      1 words,  0 otherwise; the author counts 0, the model 0, both 0
+    OP         28 words,  0 otherwise; the author counts 25, the model 25, both 25
+  the bars (at least 90% of the comments exact, at most 3 forms of they otherwise): met; with 90% of the comments with numbered words in place of the first: met
+  comments that differ: B0023, B0131
+
+words: qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16
+  comments exactly as the author has them: 102 of 107 (95%); of those with numbered words 47 of 52 (90%)
+  numbered words decided as by the author: 181 of 191 (95%); by the number of words in the comment: 1 or 2 25/27, 3 to 5 13/14, 6 and more 9/11
+    he         46 words,  6 otherwise; the author counts 29, the model 33, both 28
+    she        51 words,  0 otherwise; the author counts 9, the model 9, both 9
+    they       65 words,  3 otherwise; the author counts 8, the model 11, both 8
+    double      1 words,  0 otherwise; the author counts 0, the model 0, both 0
+    OP         28 words,  1 otherwise; the author counts 25, the model 26, both 25
+  the bars (at least 90% of the comments exact, at most 3 forms of they otherwise): met; with 90% of the comments with numbered words in place of the first: met
+  comments that differ: B0019, B0025, B0082, B0131, B0132
+
+words: tencent_hy4-flash__reasoning-low__host-deepinfra-fp8
+  comments exactly as the author has them: 91 of 107 (85%); of those with numbered words 36 of 52 (69%); without a usable answer 14
+  numbered words decided as by the author: 133 of 191 (70%); by the number of words in the comment: 1 or 2 20/27, 3 to 5 9/14, 6 and more 7/11
+    he         46 words, 13 otherwise; the author counts 29, the model 23, both 20
+    she        51 words, 20 otherwise; the author counts 9, the model 8, both 8
+    they       65 words, 18 otherwise; the author counts 8, the model 8, both 7
+    double      1 words,  0 otherwise; the author counts 0, the model 0, both 0
+    OP         28 words,  7 otherwise; the author counts 25, the model 18, both 18
+  the bars (at least 90% of the comments exact, at most 3 forms of they otherwise): not met; with 90% of the comments with numbered words in place of the first: not met
+  comments that differ: B0002, B0004, B0006, B0022, B0024, B0066, B0072, B0074, B0079, B0080, B0082, B0098, B0101, B0113, B0116, B0131
+
+words: tencent_hy4__reasoning-low__host-deepinfra-fp8
+  comments exactly as the author has them: 94 of 107 (88%); of those with numbered words 39 of 52 (75%); without a usable answer 13
+  numbered words decided as by the author: 137 of 191 (72%); by the number of words in the comment: 1 or 2 22/27, 3 to 5 10/14, 6 and more 7/11
+    he         46 words, 20 otherwise; the author counts 29, the model 17, both 17
+    she        51 words,  7 otherwise; the author counts 9, the model 9, both 9
+    they       65 words, 14 otherwise; the author counts 8, the model 5, both 5
+    double      1 words,  1 otherwise; the author counts 0, the model 0, both 0
+    OP         28 words, 12 otherwise; the author counts 25, the model 14, both 14
+  the bars (at least 90% of the comments exact, at most 3 forms of they otherwise): not met; with 90% of the comments with numbered words in place of the first: not met
+  comments that differ: B0004, B0006, B0019, B0022, B0023, B0024, B0026, B0033, B0044, B0053, B0082, B0093, B0131
+
+words: tencent_hy4__reasoning-none__host-deepinfra-fp8
+  comments exactly as the author has them: 90 of 107 (84%); of those with numbered words 35 of 52 (67%); without a usable answer 5
+  numbered words decided as by the author: 169 of 191 (88%); by the number of words in the comment: 1 or 2 20/27, 3 to 5 7/14, 6 and more 8/11
+    he         46 words,  8 otherwise; the author counts 29, the model 32, both 27
+    she        51 words,  6 otherwise; the author counts 9, the model 3, both 3
+    they       65 words,  5 otherwise; the author counts 8, the model 9, both 6
+    double      1 words,  0 otherwise; the author counts 0, the model 0, both 0
+    OP         28 words,  3 otherwise; the author counts 25, the model 22, both 22
+  the bars (at least 90% of the comments exact, at most 3 forms of they otherwise): not met; with 90% of the comments with numbered words in place of the first: not met
+  comments that differ: B0006, B0008, B0011, B0013, B0019, B0029, B0030, B0048, B0049, B0075, B0093, B0101, B0113, B0116, B0122, B0131, B0134
+
+words: z-ai_glm-5.4__reasoning-low__host-nebius-fp8
+  comments exactly as the author has them: 101 of 107 (94%); of those with numbered words 46 of 52 (88%)
+  numbered words decided as by the author: 182 of 191 (95%); by the number of words in the comment: 1 or 2 25/27, 3 to 5 13/14, 6 and more 8/11
+    he         46 words,  3 otherwise; the author counts 29, the model 32, both 29
+    she        51 words,  0 otherwise; the author counts 9, the model 9, both 9
+    they       65 words,  5 otherwise; the author counts 8, the model 13, both 8
+    double      1 words,  0 otherwise; the author counts 0, the model 0, both 0
+    OP         28 words,  1 otherwise; the author counts 25, the model 26, both 25
+  the bars (at least 90% of the comments exact, at most 3 forms of they otherwise): not met; with 90% of the comments with numbered words in place of the first: not met
+  comments that differ: B0019, B0023, B0082, B0116, B0128, B0131
+
+word: anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic
+  comments exactly as the author has them: 105 of 107 (98%); of those with numbered words 50 of 52 (96%)
+  numbered words decided as by the author: 188 of 191 (98%); by the number of words in the comment: 1 or 2 27/27, 3 to 5 13/14, 6 and more 10/11
+    he         46 words,  2 otherwise; the author counts 29, the model 31, both 29
+    she        51 words,  0 otherwise; the author counts 9, the model 9, both 9
+    they       65 words,  1 otherwise; the author counts 8, the model 9, both 8
+    double      1 words,  0 otherwise; the author counts 0, the model 0, both 0
+    OP         28 words,  0 otherwise; the author counts 25, the model 25, both 25
+  the bars (at least 90% of the comments exact, at most 3 forms of they otherwise): met; with 90% of the comments with numbered words in place of the first: met
+  comments that differ: B0082, B0131
+
+word: mistralai_mistral-large-4-0__reasoning-low__host-mistral-zdr
+  comments exactly as the author has them: 104 of 107 (97%); of those with numbered words 49 of 52 (94%); without a usable answer 1
+  numbered words decided as by the author: 183 of 191 (96%); by the number of words in the comment: 1 or 2 27/27, 3 to 5 12/14, 6 and more 10/11
+    he         46 words,  7 otherwise; the author counts 29, the model 32, both 29
+    she        51 words,  0 otherwise; the author counts 9, the model 9, both 9
+    they       65 words,  1 otherwise; the author counts 8, the model 9, both 8
+    double      1 words,  0 otherwise; the author counts 0, the model 0, both 0
+    OP         28 words,  0 otherwise; the author counts 25, the model 25, both 25
+  the bars (at least 90% of the comments exact, at most 3 forms of they otherwise): met; with 90% of the comments with numbered words in place of the first: met
+  comments that differ: B0030, B0082, B0131
+
+word: openai_gpt-6.1-terra__host-openai
+  comments exactly as the author has them: 105 of 107 (98%); of those with numbered words 50 of 52 (96%)
+  numbered words decided as by the author: 189 of 191 (99%); by the number of words in the comment: 1 or 2 26/27, 3 to 5 13/14, 6 and more 11/11
+    he         46 words,  0 otherwise; the author counts 29, the model 29, both 29
+    she        51 words,  0 otherwise; the author counts 9, the model 9, both 9
+    they       65 words,  2 otherwise; the author counts 8, the model 10, both 8
+    double      1 words,  0 otherwise; the author counts 0, the model 0, both 0
+    OP         28 words,  0 otherwise; the author counts 25, the model 25, both 25
+  the bars (at least 90% of the comments exact, at most 3 forms of they otherwise): met; with 90% of the comments with numbered words in place of the first: met
+  comments that differ: B0023, B0131
+
+word: qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16
+  comments exactly as the author has them: 103 of 107 (96%); of those with numbered words 48 of 52 (92%)
+  numbered words decided as by the author: 183 of 191 (96%); by the number of words in the comment: 1 or 2 26/27, 3 to 5 12/14, 6 and more 10/11
+    he         46 words,  4 otherwise; the author counts 29, the model 33, both 29
+    she        51 words,  0 otherwise; the author counts 9, the model 9, both 9
+    they       65 words,  4 otherwise; the author counts 8, the model 12, both 8
+    double      1 words,  0 otherwise; the author counts 0, the model 0, both 0
+    OP         28 words,  0 otherwise; the author counts 25, the model 25, both 25
+  the bars (at least 90% of the comments exact, at most 3 forms of they otherwise): not met; with 90% of the comments with numbered words in place of the first: not met
+  comments that differ: B0082, B0093, B0116, B0131
+
+word: tencent_hy4-flash__reasoning-low__host-deepinfra-fp8
+  comments exactly as the author has them: 75 of 107 (70%); of those with numbered words 20 of 52 (38%); without a usable answer 31
+  numbered words decided as by the author: 41 of 191 (21%); by the number of words in the comment: 1 or 2 15/27, 3 to 5 5/14, 6 and more 0/11
+    he         46 words, 38 otherwise; the author counts 29, the model 7, both 7
+    she        51 words, 43 otherwise; the author counts 9, the model 1, both 1
+    they       65 words, 48 otherwise; the author counts 8, the model 4, both 3
+    double      1 words,  0 otherwise; the author counts 0, the model 0, both 0
+    OP         28 words, 21 otherwise; the author counts 25, the model 6, both 6
+  the bars (at least 90% of the comments exact, at most 3 forms of they otherwise): not met; with 90% of the comments with numbered words in place of the first: not met
+  comments that differ: B0002, B0003, B0004, B0008, B0009, B0011, B0018, B0019, B0022, B0026, B0028, B0029, B0030, B0032, B0033, B0035, B0051, B0053, B0064, B0066, B0075, B0079, B0080, B0082, B0085, B0093, B0097, B0101, B0122, B0125, B0128, B0131
+
+word: tencent_hy4__reasoning-none__host-deepinfra-fp8
+  comments exactly as the author has them: 103 of 107 (96%); of those with numbered words 48 of 52 (92%)
+  numbered words decided as by the author: 186 of 191 (97%); by the number of words in the comment: 1 or 2 25/27, 3 to 5 13/14, 6 and more 10/11
+    he         46 words,  0 otherwise; the author counts 29, the model 29, both 29
+    she        51 words,  0 otherwise; the author counts 9, the model 9, both 9
+    they       65 words,  2 otherwise; the author counts 8, the model 10, both 8
+    double      1 words,  0 otherwise; the author counts 0, the model 0, both 0
+    OP         28 words,  3 otherwise; the author counts 25, the model 26, both 24
+  the bars (at least 90% of the comments exact, at most 3 forms of they otherwise): met; with 90% of the comments with numbered words in place of the first: met
+  comments that differ: B0025, B0082, B0116, B0131
+
+word: tencent_hy4__reasoning-none__host-tencent-fp4
+  comments exactly as the author has them: 104 of 107 (97%); of those with numbered words 49 of 52 (94%)
+  numbered words decided as by the author: 188 of 191 (98%); by the number of words in the comment: 1 or 2 26/27, 3 to 5 13/14, 6 and more 10/11
+    he         46 words,  0 otherwise; the author counts 29, the model 29, both 29
+    she        51 words,  0 otherwise; the author counts 9, the model 9, both 9
+    they       65 words,  2 otherwise; the author counts 8, the model 10, both 8
+    double      1 words,  0 otherwise; the author counts 0, the model 0, both 0
+    OP         28 words,  1 otherwise; the author counts 25, the model 24, both 24
+  the bars (at least 90% of the comments exact, at most 3 forms of they otherwise): met; with 90% of the comments with numbered words in place of the first: met
+  comments that differ: B0082, B0116, B0131
+
+word: tencent_hy4__reasoning-none__host-together
+  comments exactly as the author has them: 104 of 107 (97%); of those with numbered words 49 of 52 (94%)
+  numbered words decided as by the author: 188 of 191 (98%); by the number of words in the comment: 1 or 2 26/27, 3 to 5 13/14, 6 and more 10/11
+    he         46 words,  0 otherwise; the author counts 29, the model 29, both 29
+    she        51 words,  0 otherwise; the author counts 9, the model 9, both 9
+    they       65 words,  2 otherwise; the author counts 8, the model 10, both 8
+    double      1 words,  0 otherwise; the author counts 0, the model 0, both 0
+    OP         28 words,  1 otherwise; the author counts 25, the model 24, both 24
+  the bars (at least 90% of the comments exact, at most 3 forms of they otherwise): met; with 90% of the comments with numbered words in place of the first: met
+  comments that differ: B0082, B0116, B0131
+
+word: z-ai_glm-5.4__reasoning-low__host-nebius-fp8
+  comments exactly as the author has them: 104 of 107 (97%); of those with numbered words 49 of 52 (94%)
+  numbered words decided as by the author: 185 of 191 (97%); by the number of words in the comment: 1 or 2 26/27, 3 to 5 13/14, 6 and more 10/11
+    he         46 words,  3 otherwise; the author counts 29, the model 32, both 29
+    she        51 words,  0 otherwise; the author counts 9, the model 9, both 9
+    they       65 words,  3 otherwise; the author counts 8, the model 11, both 8
+    double      1 words,  0 otherwise; the author counts 0, the model 0, both 0
+    OP         28 words,  0 otherwise; the author counts 25, the model 25, both 25
+  the bars (at least 90% of the comments exact, at most 3 forms of they otherwise): met; with 90% of the comments with numbered words in place of the first: met
+  comments that differ: B0023, B0082, B0131
+
+other: anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic
+  comments with the author's expressions and no others: 105 of 107; of the author's 3 expressions 1 are found; 1 are given that the author does not have
+    B0013: the author the guy | the model the guy you’re spending this time on
+    B0131: the author their friend | the model -
+
+other: openai_gpt-6.1-terra__host-openai
+  comments with the author's expressions and no others: 105 of 107; of the author's 3 expressions 2 are found; 3 are given that the author does not have
+    B0011: the author - | the model a responsible adult
+    B0013: the author the guy | the model the guy you’re spending this time on, a troll
+
+other: z-ai_glm-5.4__reasoning-low__host-nebius-fp8
+  comments with the author's expressions and no others: 104 of 107; of the author's 3 expressions 1 are found; 3 are given that the author does not have
+    B0013: the author the guy | the model the guy you’re spending this time on
+    B0079: the author - | the model she, her ex husband
+    B0131: the author their friend | the model -

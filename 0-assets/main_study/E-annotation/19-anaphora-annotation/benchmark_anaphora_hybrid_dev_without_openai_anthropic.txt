@@ -1,0 +1,24 @@
+Single runs and hybrids on the dev half of the author's benchmark (anaphora_models.py hybrid --half dev --without openai anthropic), from the stored answers; nothing is asked.
+52 comments with numbered words; by their number of words, up to 2: 27, up to 5: 41.
+
+Every run alone, the cheapest first:
+  qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16 (words): 47 of 52 comments with numbered words exact, 181 of 191 words, 3 forms of they otherwise; 0.14 US dollars per 1,000 comments with numbered words; bars met
+  tencent_hy4-flash__reasoning-low__host-deepinfra-fp8 (words): 36 of 52 comments with numbered words exact, 133 of 191 words, 18 forms of they otherwise; 0.23 US dollars per 1,000 comments with numbered words; bars not met
+  tencent_hy4-flash__reasoning-low__host-deepinfra-fp8 (word): 20 of 52 comments with numbered words exact, 41 of 191 words, 48 forms of they otherwise; 0.37 US dollars per 1,000 comments with numbered words; bars not met
+  qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16 (word): 48 of 52 comments with numbered words exact, 183 of 191 words, 4 forms of they otherwise; 0.44 US dollars per 1,000 comments with numbered words; bars not met
+  tencent_hy4__reasoning-none__host-deepinfra-fp8 (words): 35 of 52 comments with numbered words exact, 169 of 191 words, 5 forms of they otherwise; 0.70 US dollars per 1,000 comments with numbered words; bars not met
+  tencent_hy4__reasoning-none__host-deepinfra-fp8 (word): 48 of 52 comments with numbered words exact, 186 of 191 words, 2 forms of they otherwise; 1.05 US dollars per 1,000 comments with numbered words; bars met
+  z-ai_glm-5.4__reasoning-low__host-nebius-fp8 (words): 46 of 52 comments with numbered words exact, 182 of 191 words, 5 forms of they otherwise; 1.44 US dollars per 1,000 comments with numbered words; bars not met
+  z-ai_glm-5.4__reasoning-low__host-nebius-fp8 (word): 49 of 52 comments with numbered words exact, 185 of 191 words, 3 forms of they otherwise; 3.44 US dollars per 1,000 comments with numbered words; bars met
+  mistralai_mistral-large-4-0__reasoning-low__host-mistral-zdr (words): 49 of 52 comments with numbered words exact, 186 of 191 words, 2 forms of they otherwise; 4.61 US dollars per 1,000 comments with numbered words; bars met
+  mistralai_mistral-large-4-0__reasoning-low__host-mistral-zdr (word): 49 of 52 comments with numbered words exact, 183 of 191 words, 1 forms of they otherwise; 8.51 US dollars per 1,000 comments with numbered words; bars met
+  tencent_hy4__reasoning-low__host-deepinfra-fp8 (words): 39 of 52 comments with numbered words exact, 137 of 191 words, 14 forms of they otherwise; 16.84 US dollars per 1,000 comments with numbered words; bars not met
+
+Hybrids of two runs: 220 were put together from the same answers; 55 meet the bars.
+Among the single runs and the hybrids that meet the bars, those that nothing cheaper equals in comments exact:
+  qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16 (words): 47 of 52 comments with numbered words exact, 181 of 191 words, 3 forms of they otherwise; 0.14 US dollars per 1,000 comments with numbered words; bars met
+  up to 5 words qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16 (words), more qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16 (word): 48 of 52 comments with numbered words exact, 183 of 191 words, 2 forms of they otherwise; 0.36 US dollars per 1,000 comments with numbered words; bars met
+  up to 2 words qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16 (word), more tencent_hy4__reasoning-none__host-deepinfra-fp8 (word): 49 of 52 comments with numbered words exact, 187 of 191 words, 2 forms of they otherwise; 0.77 US dollars per 1,000 comments with numbered words; bars met
+  up to 2 words mistralai_mistral-large-4-0__reasoning-low__host-mistral-zdr (word), more tencent_hy4__reasoning-none__host-deepinfra-fp8 (word): 50 of 52 comments with numbered words exact, 188 of 191 words, 1 forms of they otherwise; 2.69 US dollars per 1,000 comments with numbered words; bars met
+
+With so many hybrids tried on so few comments, the best of them looks better here than it is; a hybrid that is chosen has to be measured once on the other half.

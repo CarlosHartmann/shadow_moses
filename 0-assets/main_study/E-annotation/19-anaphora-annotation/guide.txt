@@ -29,6 +29,7 @@ Other expressions for the original poster
 The other third-person expressions for the original poster that follow the first "OP", as they are written, in their order, separated by commas: this guy, the girl, dude, the poster, a first name, it. Select the words in the comment and click "add the selected words" (a), or type them. Leave the field empty if there is none.
 A description of the original poster through somebody else counts as such an expression, as a whole: "her husband" where the husband is the original poster, "the boy's mother". The framed word inside it ("her") means the other person and is not clicked.
 An expression that may or may not mean the original poster is treated like a framed word that can be read either way: it is given only if the reading as the original poster is clearly the one that is meant; if not, it is left out, the comment is marked "not sure" and the note says which expression.
+A noun that says what the original poster is does not count as such an expression: in "OP is a troll" or "Hes a click baiter" the subject is the anaphor and "a troll", "a click baiter" are not (you, on 2026-12-12: "copula expressions do not count as anaphor if an OP-anaphor is the subject of that copula expression"). Your labels were made this way before the rule was written down; none was changed.
 
 How to work
 - A comment counts as annotated when words are clicked or "none" is chosen. If a comment has only other expressions, choose "none" for the framed words and give the expressions.
