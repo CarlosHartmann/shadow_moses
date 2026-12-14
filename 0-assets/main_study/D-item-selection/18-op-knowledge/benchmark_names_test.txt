@@ -4,6 +4,7 @@ The prompts: name_pass prompt-f2b55846, name_strict prompt-974f547d. Runs with a
 
 name_pass/qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16__prompt-f2b55846: 500 answers; per request 562 tokens read, 99 written, 1.4 seconds, 0.07 US dollars per 1,000 requests
 name_strict/anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic__prompt-974f547d: 500 answers; per request 1,132 tokens read, 46 written, 0.9 seconds, 2.72 US dollars per 1,000 requests
+name_strict/tencent_hy4__reasoning-none__host-tencent-fp4__prompt-974f547d: 500 answers; per request 908 tokens read, 14 written, 1.7 seconds, 0.06 US dollars per 1,000 requests
 
 qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16  then  anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic
   first pass: flags 186 of 500 names (37%); finds 100 of the author's 106 gendered and arguable names (94.3%)
@@ -12,3 +13,11 @@ qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16  then  anthropic_claude
   the bars (at least 95% found, at most 2 wrong, none with the other gender): not met
   missed by the first pass: Carpediemmy (arguable); Caprica_C (arguable); babiest-yoda (arguable); Heilos52 (arguable); RoadKiehl (arguable); pacman12a (male)
   wrongly taken as gendered: MyCoolLewis (arguable); seanayates2 (arguable)
+
+qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16  then  tencent_hy4__reasoning-none__host-tencent-fp4
+  first pass: flags 186 of 500 names (37%); finds 100 of the author's 106 gendered and arguable names (94.3%)
+  strict question: takes 38 names as gendered, 3 of them not so for the author, 0 with the other gender; of the author's 73 gendered names 35 are taken (48%)
+  left to the author: 148 names (30%); without an answer: first pass 0, strict 0
+  the bars (at least 95% found, at most 2 wrong, none with the other gender): not met
+  missed by the first pass: Carpediemmy (arguable); Caprica_C (arguable); babiest-yoda (arguable); Heilos52 (arguable); RoadKiehl (arguable); pacman12a (male)
+  wrongly taken as gendered: thanksmom001 (none); vietnamesegals (none); DadsCell (none)

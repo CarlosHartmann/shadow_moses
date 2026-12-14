@@ -5,7 +5,12 @@ The prompts: name_pass prompt-f2b55846, name_strict prompt-974f547d. Runs with a
 name_pass/qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16__prompt-f2b55846: 500 answers; per request 563 tokens read, 92 written, 1.4 seconds, 0.07 US dollars per 1,000 requests
 name_pass/z-ai_glm-5.4__reasoning-low__host-nebius-fp8__prompt-f2b55846: 500 answers; per request 537 tokens read, 25 written, 3.1 seconds, 0.29 US dollars per 1,000 requests
 name_strict/anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic__prompt-974f547d: 500 answers; per request 1,132 tokens read, 43 written, 0.9 seconds, 2.70 US dollars per 1,000 requests
+name_strict/mistralai_mistral-large-4-0__reasoning-low__host-mistral-zdr__prompt-974f547d: 500 answers; per request 894 tokens read, 976 written, 10.0 seconds, 2.38 US dollars per 1,000 requests
 name_strict/openai_gpt-6.1-terra__host-openai__prompt-974f547d: 500 answers; per request 877 tokens read, 44 written, 2.0 seconds, 1.10 US dollars per 1,000 requests
+name_strict/tencent_hy4__reasoning-none__host-deepinfra-fp8__prompt-974f547d: 500 answers; per request 908 tokens read, 14 written, 1.4 seconds, 0.08 US dollars per 1,000 requests
+name_strict/tencent_hy4__reasoning-none__host-tencent-fp4__prompt-974f547d: 500 answers; per request 908 tokens read, 14 written, 1.8 seconds, 0.11 US dollars per 1,000 requests
+name_strict/tencent_hy4__reasoning-none__host-together__prompt-974f547d: 500 answers; per request 908 tokens read, 14 written, 0.6 seconds, 0.39 US dollars per 1,000 requests
+name_strict/z-ai_glm-5.4__reasoning-low__host-nebius-fp8__prompt-974f547d: 500 answers; per request 887 tokens read, 21 written, 1.2 seconds, 0.40 US dollars per 1,000 requests
 
 qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16  then  anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic
   first pass: flags 195 of 500 names (39%); finds 111 of the author's 114 gendered and arguable names (97.4%)
@@ -15,6 +20,14 @@ qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16  then  anthropic_claude
   missed by the first pass: HirezStew (arguable); Yosoff (arguable); mathos666 (arguable)
   wrongly taken as gendered: -
 
+qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16  then  mistralai_mistral-large-4-0__reasoning-low__host-mistral-zdr
+  first pass: flags 195 of 500 names (39%); finds 111 of the author's 114 gendered and arguable names (97.4%)
+  strict question: takes 63 names as gendered, 6 of them not so for the author, 0 with the other gender; of the author's 75 gendered names 57 are taken (76%)
+  left to the author: 132 names (26%); without an answer: first pass 0, strict 0
+  the bars (at least 95% found, at most 2 wrong, none with the other gender): not met
+  missed by the first pass: HirezStew (arguable); Yosoff (arguable); mathos666 (arguable)
+  wrongly taken as gendered: GloriaVictis101 (arguable); stevgolds (arguable); mart0n (arguable); BuddyEndsleigh (none); tommemans05 (arguable); Kent_C_Strait (arguable)
+
 qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16  then  openai_gpt-6.1-terra__host-openai
   first pass: flags 195 of 500 names (39%); finds 111 of the author's 114 gendered and arguable names (97.4%)
   strict question: takes 52 names as gendered, 1 of them not so for the author, 0 with the other gender; of the author's 75 gendered names 51 are taken (68%)
@@ -22,6 +35,38 @@ qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16  then  openai_gpt-6.1-t
   the bars (at least 95% found, at most 2 wrong, none with the other gender): met
   missed by the first pass: HirezStew (arguable); Yosoff (arguable); mathos666 (arguable)
   wrongly taken as gendered: BuddyEndsleigh (none)
+
+qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16  then  tencent_hy4__reasoning-none__host-deepinfra-fp8
+  first pass: flags 195 of 500 names (39%); finds 111 of the author's 114 gendered and arguable names (97.4%)
+  strict question: takes 37 names as gendered, 0 of them not so for the author, 0 with the other gender; of the author's 75 gendered names 37 are taken (49%)
+  left to the author: 158 names (32%); without an answer: first pass 0, strict 0
+  the bars (at least 95% found, at most 2 wrong, none with the other gender): met
+  missed by the first pass: HirezStew (arguable); Yosoff (arguable); mathos666 (arguable)
+  wrongly taken as gendered: -
+
+qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16  then  tencent_hy4__reasoning-none__host-tencent-fp4
+  first pass: flags 195 of 500 names (39%); finds 111 of the author's 114 gendered and arguable names (97.4%)
+  strict question: takes 42 names as gendered, 0 of them not so for the author, 0 with the other gender; of the author's 75 gendered names 42 are taken (56%)
+  left to the author: 153 names (31%); without an answer: first pass 0, strict 0
+  the bars (at least 95% found, at most 2 wrong, none with the other gender): met
+  missed by the first pass: HirezStew (arguable); Yosoff (arguable); mathos666 (arguable)
+  wrongly taken as gendered: -
+
+qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16  then  tencent_hy4__reasoning-none__host-together
+  first pass: flags 195 of 500 names (39%); finds 111 of the author's 114 gendered and arguable names (97.4%)
+  strict question: takes 38 names as gendered, 0 of them not so for the author, 0 with the other gender; of the author's 75 gendered names 38 are taken (51%)
+  left to the author: 157 names (31%); without an answer: first pass 0, strict 0
+  the bars (at least 95% found, at most 2 wrong, none with the other gender): met
+  missed by the first pass: HirezStew (arguable); Yosoff (arguable); mathos666 (arguable)
+  wrongly taken as gendered: -
+
+qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16  then  z-ai_glm-5.4__reasoning-low__host-nebius-fp8
+  first pass: flags 195 of 500 names (39%); finds 111 of the author's 114 gendered and arguable names (97.4%)
+  strict question: takes 48 names as gendered, 3 of them not so for the author, 0 with the other gender; of the author's 75 gendered names 45 are taken (60%)
+  left to the author: 147 names (29%); without an answer: first pass 0, strict 0
+  the bars (at least 95% found, at most 2 wrong, none with the other gender): not met
+  missed by the first pass: HirezStew (arguable); Yosoff (arguable); mathos666 (arguable)
+  wrongly taken as gendered: RMNiels (arguable); Kent_C_Strait (arguable); vasili111 (arguable)
 
 z-ai_glm-5.4__reasoning-low__host-nebius-fp8  then  anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic
   first pass: flags 205 of 500 names (41%); finds 111 of the author's 114 gendered and arguable names (97.4%)
@@ -31,6 +76,14 @@ z-ai_glm-5.4__reasoning-low__host-nebius-fp8  then  anthropic_claude-sonnet-5.5_
   missed by the first pass: Doggielino (arguable); enkhrypthor (arguable); GridReXX (arguable)
   wrongly taken as gendered: -
 
+z-ai_glm-5.4__reasoning-low__host-nebius-fp8  then  mistralai_mistral-large-4-0__reasoning-low__host-mistral-zdr
+  first pass: flags 205 of 500 names (41%); finds 111 of the author's 114 gendered and arguable names (97.4%)
+  strict question: takes 63 names as gendered, 6 of them not so for the author, 0 with the other gender; of the author's 75 gendered names 57 are taken (76%)
+  left to the author: 142 names (28%); without an answer: first pass 0, strict 0
+  the bars (at least 95% found, at most 2 wrong, none with the other gender): not met
+  missed by the first pass: Doggielino (arguable); enkhrypthor (arguable); GridReXX (arguable)
+  wrongly taken as gendered: GloriaVictis101 (arguable); stevgolds (arguable); mart0n (arguable); BuddyEndsleigh (none); tommemans05 (arguable); Kent_C_Strait (arguable)
+
 z-ai_glm-5.4__reasoning-low__host-nebius-fp8  then  openai_gpt-6.1-terra__host-openai
   first pass: flags 205 of 500 names (41%); finds 111 of the author's 114 gendered and arguable names (97.4%)
   strict question: takes 52 names as gendered, 1 of them not so for the author, 0 with the other gender; of the author's 75 gendered names 51 are taken (68%)
@@ -38,3 +91,35 @@ z-ai_glm-5.4__reasoning-low__host-nebius-fp8  then  openai_gpt-6.1-terra__host-o
   the bars (at least 95% found, at most 2 wrong, none with the other gender): met
   missed by the first pass: Doggielino (arguable); enkhrypthor (arguable); GridReXX (arguable)
   wrongly taken as gendered: BuddyEndsleigh (none)
+
+z-ai_glm-5.4__reasoning-low__host-nebius-fp8  then  tencent_hy4__reasoning-none__host-deepinfra-fp8
+  first pass: flags 205 of 500 names (41%); finds 111 of the author's 114 gendered and arguable names (97.4%)
+  strict question: takes 37 names as gendered, 0 of them not so for the author, 0 with the other gender; of the author's 75 gendered names 37 are taken (49%)
+  left to the author: 168 names (34%); without an answer: first pass 0, strict 0
+  the bars (at least 95% found, at most 2 wrong, none with the other gender): met
+  missed by the first pass: Doggielino (arguable); enkhrypthor (arguable); GridReXX (arguable)
+  wrongly taken as gendered: -
+
+z-ai_glm-5.4__reasoning-low__host-nebius-fp8  then  tencent_hy4__reasoning-none__host-tencent-fp4
+  first pass: flags 205 of 500 names (41%); finds 111 of the author's 114 gendered and arguable names (97.4%)
+  strict question: takes 42 names as gendered, 0 of them not so for the author, 0 with the other gender; of the author's 75 gendered names 42 are taken (56%)
+  left to the author: 163 names (33%); without an answer: first pass 0, strict 0
+  the bars (at least 95% found, at most 2 wrong, none with the other gender): met
+  missed by the first pass: Doggielino (arguable); enkhrypthor (arguable); GridReXX (arguable)
+  wrongly taken as gendered: -
+
+z-ai_glm-5.4__reasoning-low__host-nebius-fp8  then  tencent_hy4__reasoning-none__host-together
+  first pass: flags 205 of 500 names (41%); finds 111 of the author's 114 gendered and arguable names (97.4%)
+  strict question: takes 38 names as gendered, 0 of them not so for the author, 0 with the other gender; of the author's 75 gendered names 38 are taken (51%)
+  left to the author: 167 names (33%); without an answer: first pass 0, strict 0
+  the bars (at least 95% found, at most 2 wrong, none with the other gender): met
+  missed by the first pass: Doggielino (arguable); enkhrypthor (arguable); GridReXX (arguable)
+  wrongly taken as gendered: -
+
+z-ai_glm-5.4__reasoning-low__host-nebius-fp8  then  z-ai_glm-5.4__reasoning-low__host-nebius-fp8
+  first pass: flags 205 of 500 names (41%); finds 111 of the author's 114 gendered and arguable names (97.4%)
+  strict question: takes 48 names as gendered, 3 of them not so for the author, 0 with the other gender; of the author's 75 gendered names 45 are taken (60%)
+  left to the author: 157 names (31%); without an answer: first pass 0, strict 0
+  the bars (at least 95% found, at most 2 wrong, none with the other gender): not met
+  missed by the first pass: Doggielino (arguable); enkhrypthor (arguable); GridReXX (arguable)
+  wrongly taken as gendered: RMNiels (arguable); Kent_C_Strait (arguable); vasili111 (arguable)
