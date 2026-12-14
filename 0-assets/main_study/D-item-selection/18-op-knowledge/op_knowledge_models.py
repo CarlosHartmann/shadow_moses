@@ -414,7 +414,7 @@ def main() -> None:
             for refer_run in own:
                 chosen = [{**entry, "refer": ((selectors[refer_run].get(entry["item"]) or {}).get("parsed") or {}).get("refer")} for entry in with_links]
                 result = score(chosen, False, True, True)
-                paid = [runs["link"][link_run][item].get("cost") or 0 for item in result["link requests"]]
+                paid = [(runs["link"][link_run].get(item) or {}).get("cost") or 0 for item in result["link requests"]]  # a run that was cut off lacks answers
                 lines += lines_of(result, f"links looked at where referred ({link_run}; refer: {refer_run})", True)
                 lines[-1] += f", which cost {sum(paid):.2f} US dollars in that run ({1000 * sum(paid) / max(len(paid), 1):.2f} per 1,000)"
         for refer_run in own:   # nothing is looked at: a link that is referred counts as not looked at

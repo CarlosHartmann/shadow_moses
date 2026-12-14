@@ -37,8 +37,12 @@ openrouter:web_fetch, at most --lookups uses of them together. The answers are k
 data/models/link/RUN/ITEM.json like those of the other questions; an item with a readable answer
 is not asked again.
 
+--host fixes the endpoint that answers, as for the other questions (since 2026-12-12; the runs of
+2026-12-09 had none). What a search returns and what a page shows change, and links go, so this
+question cannot be repeated exactly whatever is fixed; the stored answers are the record.
+
 Run: poetry run python 0-assets/main_study/D-item-selection/18-op-knowledge/op_knowledge_links.py fetch
-     poetry run python 0-assets/main_study/D-item-selection/18-op-knowledge/op_knowledge_links.py ask --model MODEL [--reasoning low] [--budget 2]
+     poetry run python 0-assets/main_study/D-item-selection/18-op-knowledge/op_knowledge_links.py ask --model MODEL [--reasoning low] [--host HOST] [--budget 2]
      poetry run python 0-assets/main_study/D-item-selection/18-op-knowledge/op_knowledge_models.py score
 """
 
@@ -288,12 +292,12 @@ def uses(others: list[dict]) -> int:
     return sum(str(part.get("type", "")).startswith("openrouter:") for part in others)
 
 
-def ask(model: str, reasoning: str, budget: float, workers: int, lookups: int, max_tokens: int) -> None:
+def ask(model: str, reasoning: str, budget: float, workers: int, lookups: int, max_tokens: int, host: str = "") -> None:
     import httpx
     if not os.environ.get(openrouter.KEY_VARIABLE):
         raise SystemExit(f"Set {openrouter.KEY_VARIABLE} to an OpenRouter key")
     system = (HERE / "prompts" / "link.txt").read_text().strip()
-    folder = models.RUNS / "link" / openrouter.run_name(model, reasoning, "prompt-" + hashlib.md5(system.encode()).hexdigest()[:8])
+    folder = models.RUNS / "link" / openrouter.run_name(model, reasoning, "prompt-" + hashlib.md5(system.encode()).hexdigest()[:8], host)
     folder.mkdir(parents=True, exist_ok=True)
     table: dict[str, list[dict]] = {}
     for row in read_table():
@@ -316,7 +320,7 @@ def ask(model: str, reasoning: str, budget: float, workers: int, lookups: int, m
         content = [{"type": "input_text", "text": text}] + [
             {"type": "input_image", "detail": "auto", "image_url": "data:image/jpeg;base64," + base64.b64encode((FOLDER / file).read_bytes()).decode()} for file in files]
         body = {"model": model, "instructions": system, "input": [{"type": "message", "role": "user", "content": content}], "max_output_tokens": max_tokens,
-                "max_tool_calls": lookups, "provider": {"data_collection": "deny"},
+                "max_tool_calls": lookups, "provider": openrouter.provider(host),
                 "tools": [{"type": "openrouter:web_search", "parameters": {"max_results": 5}}, {"type": "openrouter:web_fetch", "parameters": {"max_content_tokens": 6000}}]}
         if reasoning != "default":
             body["reasoning"] = {"effort": reasoning}
@@ -332,7 +336,7 @@ def ask(model: str, reasoning: str, budget: float, workers: int, lookups: int, m
         usage = response.get("usage") or {}
         parsed, problem = parse(answer)
         path.write_text(json.dumps({
-            "item": item["item"], "model": response.get("model"), "answer": answer, "parsed": parsed, "problem": problem, "status": response.get("status"),
+            "item": item["item"], "model": response.get("model"), "provider": response.get("provider"), "host": host, "answer": answer, "parsed": parsed, "problem": problem, "status": response.get("status"),
             "images": files, "tool uses": uses(others), "searches": (usage.get("server_tool_use_details") or {}).get("web_search_requests"), "output": others,
             "prompt_tokens": usage.get("input_tokens"), "completion_tokens": usage.get("output_tokens"),
             "reasoning_tokens": (usage.get("output_tokens_details") or {}).get("reasoning_tokens"),
@@ -363,13 +367,14 @@ def main() -> None:
     asking.add_argument("--reasoning", default="default", choices=openrouter.REASONING)
     asking.add_argument("--budget", type=float, default=1.0, help="stop when the run has cost this much (US dollars)")
     asking.add_argument("--workers", type=int, default=6)
+    asking.add_argument("--host", default="", help="the one endpoint that may answer (shared/openrouter.py); the runs of 2026-12-09 had none")
     asking.add_argument("--lookups", type=int, default=4, help="the most uses of the tools in one request")
     asking.add_argument("--max-tokens", type=int, default=3000)
     args = parser.parse_args()
     if args.command == "fetch":
         fetch(args.again)
     else:
-        ask(args.model, args.reasoning, args.budget, args.workers, args.lookups, args.max_tokens)
+        ask(args.model, args.reasoning, args.budget, args.workers, args.lookups, args.max_tokens, args.host)
 
 
 if __name__ == "__main__":
