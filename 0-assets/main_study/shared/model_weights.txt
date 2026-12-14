@@ -1,0 +1,24 @@
+The models with published weights that the study uses: where the weights are, under what licence, and at what revision
+Looked up on 2026-12-13 at the author's word ("Licenses: do look into them please"), by an instance of Claude from the pages named here; the three revisions and the missing repository were checked again by Claude the same day with
+  curl -s https://huggingface.co/api/models/ORG/NAME        (the field `sha` is the revision of the main branch)
+  curl -s https://openrouter.ai/api/v1/models               (the fields `hugging_face_id` and `is_open_weight` of a model)
+What a licence allows is given as the licence words it; it is no legal advice. To be looked up again before the first package is read: a repository can change.
+
+z-ai/glm-5.4 (step 17b)
+- No published weights were found. OpenRouter marks the model as open-weight and names the repository zai-org/GLM-5.4; that address answers as an address that does not exist (HTTP 401, the same as for a made-up name), so the repository is absent or private. ModelScope has no GLM-5.4 either, the maker's GitHub page lists downloads up to GLM-5.3, and the maker's page on GLM-5.4 speaks of the API alone. A secondary source says that the weights are to be published, without a date.
+- So there is no licence and no revision to state, and the runs of this model cannot be repeated on the weights by anybody else today. At OpenRouter it is served by 12 endpoints (fp8: Z.AI, Nebius, BaseTen); where they have the weights from is not known.
+- The newest model of the line with published weights is zai-org/GLM-5.3 (licence "glm-5.3", a licence of its own, not read; revision ba32f8c19c8738e2c57c71798c601d477a7bf844). It was not tested in this study.
+
+tencent/hy4 (step 18: the text and the strict question on user names; step 19 beside the deciding model)
+- Weights: https://huggingface.co/tencent/Hy4 (BF16, the instruction model, which is the model of the OpenRouter id) and tencent/Hy4-FP8 (the maker's FP8 form); tencent/Hy4-base is the model before instruction tuning and not what is used. 770 billion parameters, 49 billion active per token.
+- Revision of tencent/Hy4: d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d (2026-11-26). Two commits; the second changed the readme alone, the weight files are those of 2026-11-20. tencent/Hy4-FP8: 78037597c0ed338334957bd94f881f6853cf5dc5.
+- Licence: "Tencent Hy License, Version 1.0" (https://huggingface.co/tencent/Hy4/blob/main/LICENSE), derived from Apache 2.0 and, in its own words, not Apache 2.0. It grants a "perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work". No clause on research; no territory is excluded (earlier Hunyuan licences excluded the European Union, the United Kingdom and South Korea; this one does not); no clause on what the model writes; no list of forbidden uses. The one added condition concerns companies that sell access to the model and have more than 50 million US dollars of revenue or 100 million users a month. Who passes the weights on has to pass the licence on.
+- Not read: the system card that the model's page links (the file could not be fetched).
+- The host of the study's runs, tencent/fp4: the maker publishes BF16 and FP8 and no 4-bit form (a 4-bit GGUF file exists at AngelSlim/Hy4-GGUF "for testing"; whether the endpoint runs it is not known). So what tencent/fp4 answers with are not weights that anybody can download. deepinfra/fp8 states the precision of the published FP8 form.
+
+qwen/qwen4-35b-a3b (step 18: the first pass over the user names, `refer`, the links)
+- Weights: https://huggingface.co/Qwen/Qwen4-35B-A3B (BF16) and Qwen/Qwen4-35B-A3B-FP8. 35 billion parameters, 3 billion active.
+- Revision: c93e56b88723044caa5fb44d752795e41f7a0cc8 (2026-12-08). 13 commits since 2026-12-03. On 2026-12-07 three of the 33 weight files were replaced ("Update MTP weights"); the maker says that this module only speeds up the writing and that "the main model weights remain unchanged", which was not checked on the files. The study's runs of this model were made from 2026-12-09 on, after that change; which revision the host (featherless/bf16) serves is not stated by it.
+- Licence: Apache License 2.0, unchanged (the file differs from the Apache text by the copyright line alone). No limit on the field of use, no territory excluded, nothing on what the model writes.
+
+openai/gpt-6.1-terra (step 19, the numbered words): no published weights.
