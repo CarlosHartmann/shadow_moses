@@ -41,7 +41,7 @@ To do:
 - P2. The form of the interval test for H8, which is a proposal in the analysis plan.
 - P3. Where the answers are published and in what form the Reddit data terms allow (see D9).
 - P4. The article and the preregistration say the same. Open in the article, which is the author's to edit: H8 is about young commenters; the marks that were missed (the first pass and the strict question on names, hy4 on the anaphora); the further measurements on second halves; the flaw of H9; that the weights of glm-5.4 are not published; the reference Bjorkman 2017.
-- P5. The points marked [open] in the draft are D2 to D6 and P1 to P3. When they are settled the draft is read once as a whole by the author and rendered again (F-analysis/preregistration_draft.pdf is the draft of 13 December).
+- P5. The points marked [open] in the draft are D2 to D6 and P1 to P3. When they are settled the draft is read once as a whole by the author and rendered as a PDF for filing (no rendering is kept in the repository).
 
 ### Open without holding anything up
 
