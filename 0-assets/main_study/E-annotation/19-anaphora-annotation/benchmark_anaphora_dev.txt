@@ -1,7 +1,7 @@
 The questions about the anaphora on the dev half of the author's benchmark (the comments 1 to 107 of the page; anaphora_models.py score --half dev)
 107 comments, 52 of them with numbered words (191 words, 71 of which the author counts); 3 comments with other expressions.
 A comment without numbered words is exact for every run: nothing is asked about it.
-The prompts: words prompt-ab093369, word prompt-bc747450, other prompt-3c065a56. Runs with an earlier wording are not listed.
+The prompts: words prompt-ab093369, word prompt-bc747450, other prompt-25d1a8d5. Runs with an earlier wording are not listed.
 
 words/anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic__prompt-ab093369: 52 answers; per request 1,586 tokens read, 94 written, 1.3 seconds, 4.11 US dollars per 1,000 requests
 words/mistralai_mistral-large-4-0__reasoning-low__host-mistral-zdr__prompt-ab093369: 52 answers; per request 1,157 tokens read, 1,808 written, 15.9 seconds, 4.61 US dollars per 1,000 requests
@@ -20,9 +20,10 @@ word/tencent_hy4__reasoning-none__host-deepinfra-fp8__prompt-bc747450: 191 answe
 word/tencent_hy4__reasoning-none__host-tencent-fp4__prompt-bc747450: 191 answers; per request 1,223 tokens read, 8 written, 1.8 seconds, 0.41 US dollars per 1,000 requests
 word/tencent_hy4__reasoning-none__host-together__prompt-bc747450: 191 answers; per request 1,223 tokens read, 8 written, 0.7 seconds, 0.71 US dollars per 1,000 requests
 word/z-ai_glm-5.4__reasoning-low__host-nebius-fp8__prompt-bc747450: 191 answers; per request 1,199 tokens read, 17 written, 15.7 seconds, 0.94 US dollars per 1,000 requests
-other/anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic__prompt-3c065a56: 107 answers; per request 1,299 tokens read, 21 written, 0.8 seconds, 2.81 US dollars per 1,000 requests
-other/openai_gpt-6.1-terra__host-openai__prompt-3c065a56: 107 answers; per request 899 tokens read, 35 written, 1.6 seconds, 1.19 US dollars per 1,000 requests
-other/z-ai_glm-5.4__reasoning-low__host-nebius-fp8__prompt-3c065a56: 107 answers; per request 913 tokens read, 12 written, 6.9 seconds, 1.02 US dollars per 1,000 requests
+other/openai_gpt-6.1-terra__host-openai__prompt-25d1a8d5: 107 answers; per request 1,070 tokens read, 31 written, 2.1 seconds, 1.38 US dollars per 1,000 requests
+other/qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16__prompt-25d1a8d5: 107 answers; per request 1,130 tokens read, 121 written, 1.9 seconds, 0.11 US dollars per 1,000 requests
+other/tencent_hy4__reasoning-none__host-tencent-fp4__prompt-25d1a8d5: 107 answers; per request 1,107 tokens read, 6 written, 3.0 seconds, 0.38 US dollars per 1,000 requests
+other/z-ai_glm-5.4__reasoning-low__host-nebius-fp8__prompt-25d1a8d5: 107 answers; per request 1,084 tokens read, 12 written, 1.8 seconds, 1.15 US dollars per 1,000 requests
 
 words: anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic
   comments exactly as the author has them: 105 of 107 (98%); of those with numbered words 50 of 52 (96%)
@@ -211,18 +212,25 @@ word: z-ai_glm-5.4__reasoning-low__host-nebius-fp8
   the bars (at least 90% of the comments exact, at most 3 forms of they otherwise): met; with 90% of the comments with numbered words in place of the first: met
   comments that differ: B0023, B0082, B0131
 
-other: anthropic_claude-sonnet-5.5__reasoning-low__host-anthropic
-  comments with the author's expressions and no others: 105 of 107; of the author's 3 expressions 1 are found; 1 are given that the author does not have
-    B0013: the author the guy | the model the guy you’re spending this time on
+other: openai_gpt-6.1-terra__host-openai
+  comments with the author's expressions and no others: 107 of 107; of the author's 3 expressions 3 are found; 0 are given that the author does not have
+
+other: qwen_qwen4-35b-a3b__reasoning-low__host-featherless-bf16
+  comments with the author's expressions and no others: 103 of 107; of the author's 3 expressions 0 are found; 3 are given that the author does not have
+    B0013: the author the guy | the model the guy you're spending this time on
+    B0051: the author her husband | the model -
+    B0093: the author - | the model Isabella, someone brave enough to tell their side
     B0131: the author their friend | the model -
 
-other: openai_gpt-6.1-terra__host-openai
-  comments with the author's expressions and no others: 105 of 107; of the author's 3 expressions 2 are found; 3 are given that the author does not have
-    B0011: the author - | the model a responsible adult
-    B0013: the author the guy | the model the guy you’re spending this time on, a troll
+other: tencent_hy4__reasoning-none__host-tencent-fp4
+  comments with the author's expressions and no others: 102 of 107; of the author's 3 expressions 1 are found; 3 are given that the author does not have
+    B0013: the author the guy | the model The OP, the guy
+    B0030: the author - | the model this man
+    B0033: the author - | the model this guy
+    B0051: the author her husband | the model -
+    B0131: the author their friend | the model -
 
 other: z-ai_glm-5.4__reasoning-low__host-nebius-fp8
-  comments with the author's expressions and no others: 104 of 107; of the author's 3 expressions 1 are found; 3 are given that the author does not have
-    B0013: the author the guy | the model the guy you’re spending this time on
+  comments with the author's expressions and no others: 105 of 107; of the author's 3 expressions 2 are found; 2 are given that the author does not have
     B0079: the author - | the model she, her ex husband
     B0131: the author their friend | the model -
