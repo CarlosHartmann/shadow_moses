@@ -1,0 +1,282 @@
+The smallest quota per cell with which a test finds its difference in at least 80% of the simulated data sets (power.tsv; power.py summary).
+Per line: the quota; the qualifying comments of the two sides (or of all groups); the comments read; the error of the difference in points.
+A test that does not get there has the most it reaches, with the quota at which it does. `none` is the share of data sets with a finding where there is no difference (2.5% is right).
+
+H1 trend; at most 1 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  50 (90%); 5,964 and 0 comments; 90,502 read; none 2.0%
+  share 0.12, subreddits 0.25: quota  50 (89%); 5,963 and 0 comments; 90,506 read; none 3.0%
+  share 0.12, subreddits 0.5: quota  50 (82%); 5,963 and 0 comments; 90,573 read; none 2.2%
+  share 0.2, subreddits 0.0: quota  75 (87%); 8,259 and 0 comments; 125,346 read; none 1.3%
+  share 0.2, subreddits 0.25: quota  75 (84%); 8,258 and 0 comments; 125,328 read; none 2.2%
+  share 0.2, subreddits 0.5: quota 125 (82%); 12,011 and 0 comments; 182,364 read; none 2.0%
+H3 women, men; at most 1 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  75 (88%); 780 and 812 comments; 24,174 read; error 1.63 points; none 2.0%
+  share 0.12, subreddits 0.25: quota  75 (85%); 779 and 812 comments; 24,150 read; error 1.65 points; none 3.0%
+  share 0.12, subreddits 0.5: quota  75 (83%); 779 and 813 comments; 24,215 read; error 1.72 points; none 2.5%
+  share 0.2, subreddits 0.0: quota 100 (82%); 1,017 and 1,063 comments; 31,570 read; error 1.76 points; none 2.2%
+  share 0.2, subreddits 0.25: quota 100 (82%); 1,018 and 1,063 comments; 31,598 read; error 1.80 points; none 2.8%
+  share 0.2, subreddits 0.5: quota 150 (84%); 1,468 and 1,544 comments; 45,745 read; error 1.65 points; none 3.3%
+H3 women, men; at most 2 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  75 (85%); 799 and 848 comments; 24,991 read; error 1.60 points; none 2.8%
+  share 0.12, subreddits 0.25: quota  75 (84%); 800 and 849 comments; 25,020 read; error 1.62 points; none 3.0%
+  share 0.12, subreddits 0.5: quota  75 (84%); 800 and 848 comments; 25,028 read; error 1.68 points; none 2.8%
+  share 0.2, subreddits 0.0: quota 100 (84%); 1,049 and 1,106 comments; 32,689 read; error 1.72 points; none 1.5%
+  share 0.2, subreddits 0.25: quota 100 (84%); 1,049 and 1,106 comments; 32,720 read; error 1.75 points; none 3.5%
+  share 0.2, subreddits 0.5: quota 125 (82%); 1,299 and 1,356 comments; 40,319 read; error 1.72 points; none 2.5%
+H3 women, men; at most 3 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  75 (87%); 817 and 858 comments; 25,445 read; error 1.57 points; none 1.5%
+  share 0.12, subreddits 0.25: quota  75 (88%); 817 and 858 comments; 25,477 read; error 1.61 points; none 3.3%
+  share 0.12, subreddits 0.5: quota  75 (85%); 817 and 858 comments; 25,393 read; error 1.67 points; none 3.3%
+  share 0.2, subreddits 0.0: quota 100 (84%); 1,067 and 1,132 comments; 33,380 read; error 1.71 points; none 2.5%
+  share 0.2, subreddits 0.25: quota 125 (86%); 1,317 and 1,392 comments; 41,024 read; error 1.59 points; none 1.5%
+  share 0.2, subreddits 0.5: quota 125 (82%); 1,317 and 1,391 comments; 41,153 read; error 1.71 points; none 2.8%
+H3 women, men; at most 5 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  75 (91%); 838 and 870 comments; 25,939 read; error 1.56 points; none 2.2%
+  share 0.12, subreddits 0.25: quota  75 (89%); 838 and 870 comments; 25,983 read; error 1.59 points; none 1.8%
+  share 0.12, subreddits 0.5: quota  75 (88%); 838 and 870 comments; 25,943 read; error 1.66 points; none 3.5%
+  share 0.2, subreddits 0.0: quota 100 (84%); 1,092 and 1,144 comments; 33,893 read; error 1.68 points; none 3.3%
+  share 0.2, subreddits 0.25: quota 100 (82%); 1,093 and 1,145 comments; 33,930 read; error 1.73 points; none 0.5%
+  share 0.2, subreddits 0.5: quota 125 (81%); 1,342 and 1,420 comments; 41,919 read; error 1.69 points; none 2.2%
+H3 women, men; at most 10 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  75 (87%); 847 and 885 comments; 26,292 read; error 1.54 points; none 2.8%
+  share 0.12, subreddits 0.25: quota  75 (88%); 847 and 887 comments; 26,332 read; error 1.57 points; none 3.0%
+  share 0.12, subreddits 0.5: quota  75 (86%); 848 and 886 comments; 26,323 read; error 1.65 points; none 2.2%
+  share 0.2, subreddits 0.0: quota 100 (89%); 1,121 and 1,162 comments; 34,691 read; error 1.66 points; none 3.0%
+  share 0.2, subreddits 0.25: quota 100 (82%); 1,122 and 1,161 comments; 34,625 read; error 1.70 points; none 3.3%
+  share 0.2, subreddits 0.5: quota 125 (81%); 1,384 and 1,436 comments; 42,781 read; error 1.67 points; none 2.8%
+H4 generations; at most 1 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  75 (89%); 2,159 and 0 comments; 32,765 read; none 4.3%
+  share 0.12, subreddits 0.25: quota  75 (85%); 2,159 and 0 comments; 32,754 read; none 1.5%
+  share 0.12, subreddits 0.5: quota  75 (80%); 2,157 and 0 comments; 32,771 read; none 4.3%
+  share 0.2, subreddits 0.0: quota 200 (86%); 4,301 and 0 comments; 65,229 read; none 3.0%
+  share 0.2, subreddits 0.25: quota 200 (83%); 4,300 and 0 comments; 65,188 read; none 2.0%
+  share 0.2, subreddits 0.5: not reached: 79% at quota 200 (79%); 4,298 and 0 comments; 65,204 read; none 3.5%
+H4 generations; at most 2 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  50 (86%); 1,706 and 0 comments; 25,921 read; none 2.5%
+  share 0.12, subreddits 0.25: quota  50 (87%); 1,706 and 0 comments; 25,858 read; none 2.5%
+  share 0.12, subreddits 0.5: quota  50 (85%); 1,708 and 0 comments; 25,948 read; none 3.3%
+  share 0.2, subreddits 0.0: quota  75 (81%); 2,400 and 0 comments; 36,377 read; none 2.0%
+  share 0.2, subreddits 0.25: quota 100 (85%); 3,050 and 0 comments; 46,229 read; none 2.8%
+  share 0.2, subreddits 0.5: quota 125 (85%); 3,651 and 0 comments; 55,496 read; none 3.5%
+H4 generations; at most 3 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  50 (91%); 1,796 and 0 comments; 27,267 read; none 3.5%
+  share 0.12, subreddits 0.25: quota  50 (89%); 1,796 and 0 comments; 27,259 read; none 2.0%
+  share 0.12, subreddits 0.5: quota  50 (88%); 1,796 and 0 comments; 27,245 read; none 3.0%
+  share 0.2, subreddits 0.0: quota  75 (84%); 2,518 and 0 comments; 38,184 read; none 3.0%
+  share 0.2, subreddits 0.25: quota  75 (84%); 2,519 and 0 comments; 38,202 read; none 2.2%
+  share 0.2, subreddits 0.5: quota 100 (84%); 3,211 and 0 comments; 48,657 read; none 3.0%
+H4 generations; at most 5 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  50 (94%); 1,921 and 0 comments; 29,139 read; none 3.7%
+  share 0.12, subreddits 0.25: quota  50 (92%); 1,919 and 0 comments; 29,125 read; none 3.5%
+  share 0.12, subreddits 0.5: quota  50 (92%); 1,919 and 0 comments; 29,107 read; none 3.3%
+  share 0.2, subreddits 0.0: quota  75 (86%); 2,673 and 0 comments; 40,479 read; none 2.0%
+  share 0.2, subreddits 0.25: quota  75 (86%); 2,670 and 0 comments; 40,568 read; none 3.5%
+  share 0.2, subreddits 0.5: quota  75 (82%); 2,671 and 0 comments; 40,512 read; none 2.2%
+H4 generations; at most 10 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  25 (81%); 1,095 and 0 comments; 16,662 read; none 3.5%
+  share 0.12, subreddits 0.25: quota  25 (82%); 1,096 and 0 comments; 16,644 read; none 3.0%
+  share 0.12, subreddits 0.5: quota  50 (96%); 2,044 and 0 comments; 31,006 read; none 2.2%
+  share 0.2, subreddits 0.0: quota  50 (86%); 2,045 and 0 comments; 31,021 read; none 1.5%
+  share 0.2, subreddits 0.25: quota  50 (81%); 2,045 and 0 comments; 31,077 read; none 2.8%
+  share 0.2, subreddits 0.5: quota  75 (90%); 2,889 and 0 comments; 43,819 read; none 2.0%
+H4 Z, millennial; at most 1 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  75 (86%); 752 and 781 comments; 23,262 read; error 1.67 points; none 2.5%
+  share 0.12, subreddits 0.25: quota  75 (83%); 752 and 780 comments; 23,328 read; error 1.68 points; none 3.5%
+  share 0.12, subreddits 0.5: quota  75 (83%); 752 and 780 comments; 23,239 read; error 1.75 points; none 2.8%
+  share 0.2, subreddits 0.0: quota 125 (86%); 1,203 and 1,235 comments; 37,049 read; error 1.62 points; none 2.5%
+  share 0.2, subreddits 0.25: quota 125 (86%); 1,205 and 1,235 comments; 37,036 read; error 1.66 points; none 1.8%
+  share 0.2, subreddits 0.5: quota 150 (88%); 1,427 and 1,443 comments; 43,618 read; error 1.67 points; none 1.8%
+H4 Z, millennial; at most 2 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  75 (88%); 761 and 801 comments; 23,731 read; error 1.66 points; none 1.8%
+  share 0.12, subreddits 0.25: quota  75 (87%); 761 and 801 comments; 23,670 read; error 1.68 points; none 1.0%
+  share 0.12, subreddits 0.5: quota  75 (84%); 761 and 801 comments; 23,666 read; error 1.72 points; none 2.5%
+  share 0.2, subreddits 0.0: quota 125 (88%); 1,254 and 1,300 comments; 38,725 read; error 1.58 points; none 2.5%
+  share 0.2, subreddits 0.25: quota 125 (85%); 1,254 and 1,300 comments; 38,739 read; error 1.62 points; none 3.3%
+  share 0.2, subreddits 0.5: quota 150 (86%); 1,480 and 1,538 comments; 45,754 read; error 1.61 points; none 3.7%
+H4 Z, millennial; at most 3 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  75 (83%); 763 and 816 comments; 23,971 read; error 1.66 points; none 1.8%
+  share 0.12, subreddits 0.25: quota  75 (84%); 763 and 815 comments; 23,954 read; error 1.67 points; none 2.2%
+  share 0.12, subreddits 0.5: quota  75 (82%); 763 and 815 comments; 23,966 read; error 1.73 points; none 2.5%
+  share 0.2, subreddits 0.0: quota 100 (80%); 1,013 and 1,065 comments; 31,556 read; error 1.77 points; none 1.5%
+  share 0.2, subreddits 0.25: quota 125 (85%); 1,263 and 1,315 comments; 39,082 read; error 1.63 points; none 2.2%
+  share 0.2, subreddits 0.5: quota 125 (82%); 1,263 and 1,316 comments; 39,147 read; error 1.70 points; none 2.0%
+H4 Z, millennial; at most 5 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  75 (86%); 767 and 837 comments; 24,317 read; error 1.65 points; none 2.2%
+  share 0.12, subreddits 0.25: quota  75 (83%); 766 and 837 comments; 24,319 read; error 1.65 points; none 4.0%
+  share 0.12, subreddits 0.5: quota  75 (82%); 766 and 836 comments; 24,262 read; error 1.71 points; none 4.0%
+  share 0.2, subreddits 0.0: quota 100 (81%); 1,016 and 1,087 comments; 31,895 read; error 1.76 points; none 2.8%
+  share 0.2, subreddits 0.25: quota 100 (80%); 1,016 and 1,087 comments; 31,974 read; error 1.79 points; none 1.3%
+  share 0.2, subreddits 0.5: quota 125 (83%); 1,266 and 1,338 comments; 39,556 read; error 1.72 points; none 2.5%
+H4 Z, millennial; at most 10 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  75 (84%); 769 and 850 comments; 24,510 read; error 1.64 points; none 3.0%
+  share 0.12, subreddits 0.25: quota  75 (85%); 768 and 850 comments; 24,541 read; error 1.66 points; none 3.3%
+  share 0.12, subreddits 0.5: quota  75 (84%); 769 and 850 comments; 24,549 read; error 1.71 points; none 2.2%
+  share 0.2, subreddits 0.0: quota 125 (86%); 1,269 and 1,370 comments; 39,987 read; error 1.58 points; none 3.3%
+  share 0.2, subreddits 0.25: quota 125 (86%); 1,268 and 1,370 comments; 40,040 read; error 1.61 points; none 2.2%
+  share 0.2, subreddits 0.5: quota 125 (84%); 1,269 and 1,369 comments; 40,029 read; error 1.71 points; none 4.3%
+H4 millennial, X; at most 1 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota 125 (81%); 1,234 and 573 comments; 27,468 read; error 1.63 points; none 3.3%
+  share 0.12, subreddits 0.25: quota 100 (81%); 1,011 and 574 comments; 24,053 read; error 1.70 points; none 2.2%
+  share 0.12, subreddits 0.5: quota 100 (80%); 1,012 and 574 comments; 24,094 read; error 1.70 points; none 3.0%
+  share 0.2, subreddits 0.0: not reached: 72% at quota 150 (72%); 1,445 and 574 comments; 30,575 read; error 1.97 points; none 3.3%
+  share 0.2, subreddits 0.25: not reached: 71% at quota 150 (71%); 1,444 and 575 comments; 30,617 read; error 1.98 points; none 2.2%
+  share 0.2, subreddits 0.5: not reached: 72% at quota 200 (72%); 1,809 and 576 comments; 36,157 read; error 1.91 points; none 2.8%
+H4 millennial, X; at most 2 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  75 (84%); 801 and 692 comments; 22,620 read; error 1.70 points; none 2.0%
+  share 0.12, subreddits 0.25: quota 100 (91%); 1,051 and 841 comments; 28,733 read; error 1.52 points; none 1.8%
+  share 0.12, subreddits 0.5: quota  75 (80%); 801 and 690 comments; 22,690 read; error 1.73 points; none 3.7%
+  share 0.2, subreddits 0.0: quota 150 (84%); 1,538 and 1,021 comments; 38,763 read; error 1.65 points; none 1.5%
+  share 0.2, subreddits 0.25: quota 125 (81%); 1,301 and 953 comments; 34,199 read; error 1.75 points; none 2.8%
+  share 0.2, subreddits 0.5: quota 150 (83%); 1,539 and 1,020 comments; 38,812 read; error 1.67 points; none 3.0%
+H4 millennial, X; at most 3 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  75 (86%); 816 and 737 comments; 23,564 read; error 1.66 points; none 2.8%
+  share 0.12, subreddits 0.25: quota  75 (85%); 816 and 737 comments; 23,522 read; error 1.66 points; none 2.5%
+  share 0.12, subreddits 0.5: quota  75 (84%); 816 and 738 comments; 23,553 read; error 1.69 points; none 2.8%
+  share 0.2, subreddits 0.0: quota 125 (84%); 1,316 and 1,089 comments; 36,485 read; error 1.66 points; none 2.8%
+  share 0.2, subreddits 0.25: quota 125 (83%); 1,315 and 1,088 comments; 36,478 read; error 1.67 points; none 2.0%
+  share 0.2, subreddits 0.5: quota 125 (83%); 1,316 and 1,087 comments; 36,529 read; error 1.70 points; none 2.5%
+H4 millennial, X; at most 5 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  75 (84%); 836 and 770 comments; 24,398 read; error 1.63 points; none 4.0%
+  share 0.12, subreddits 0.25: quota  75 (82%); 837 and 770 comments; 24,345 read; error 1.63 points; none 4.0%
+  share 0.12, subreddits 0.5: quota  75 (87%); 837 and 770 comments; 24,374 read; error 1.64 points; none 1.8%
+  share 0.2, subreddits 0.0: quota 125 (85%); 1,338 and 1,196 comments; 38,481 read; error 1.61 points; none 2.0%
+  share 0.2, subreddits 0.25: quota 100 (82%); 1,088 and 993 comments; 31,598 read; error 1.78 points; none 2.2%
+  share 0.2, subreddits 0.5: quota 125 (84%); 1,338 and 1,197 comments; 38,502 read; error 1.65 points; none 3.0%
+H4 millennial, X; at most 10 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  75 (89%); 850 and 809 comments; 25,195 read; error 1.61 points; none 3.3%
+  share 0.12, subreddits 0.25: quota  75 (84%); 850 and 809 comments; 25,171 read; error 1.60 points; none 2.8%
+  share 0.12, subreddits 0.5: quota  75 (86%); 850 and 809 comments; 25,155 read; error 1.62 points; none 3.0%
+  share 0.2, subreddits 0.0: quota 100 (82%); 1,118 and 1,042 comments; 32,822 read; error 1.74 points; none 2.8%
+  share 0.2, subreddits 0.25: quota 100 (80%); 1,119 and 1,041 comments; 32,777 read; error 1.74 points; none 2.2%
+  share 0.2, subreddits 0.5: quota 100 (81%); 1,118 and 1,042 comments; 32,788 read; error 1.78 points; none 2.8%
+H7 young, old; at most 1 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  75 (86%); 1,532 and 625 comments; 32,742 read; error 1.52 points; none 3.0%
+  share 0.12, subreddits 0.25: quota  75 (87%); 1,532 and 627 comments; 32,750 read; error 1.52 points; none 1.8%
+  share 0.12, subreddits 0.5: quota  75 (82%); 1,533 and 628 comments; 32,730 read; error 1.57 points; none 3.5%
+  share 0.2, subreddits 0.0: quota 150 (81%); 2,871 and 653 comments; 53,526 read; error 1.69 points; none 3.5%
+  share 0.2, subreddits 0.25: not reached: 79% at quota 150 (79%); 2,870 and 653 comments; 53,464 read; error 1.73 points; none 1.3%
+  share 0.2, subreddits 0.5: not reached: 77% at quota 200 (77%); 3,646 and 654 comments; 65,245 read; error 1.76 points; none 3.0%
+H7 young, old; at most 2 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  50 (84%); 1,061 and 645 comments; 25,862 read; error 1.60 points; none 3.3%
+  share 0.12, subreddits 0.25: quota  50 (84%); 1,062 and 645 comments; 25,901 read; error 1.62 points; none 2.5%
+  share 0.12, subreddits 0.5: quota  50 (84%); 1,062 and 645 comments; 25,875 read; error 1.66 points; none 2.2%
+  share 0.2, subreddits 0.0: quota 100 (86%); 2,062 and 988 comments; 46,347 read; error 1.55 points; none 1.8%
+  share 0.2, subreddits 0.25: quota 100 (84%); 2,062 and 987 comments; 46,324 read; error 1.57 points; none 3.3%
+  share 0.2, subreddits 0.5: quota 100 (84%); 2,062 and 987 comments; 46,281 read; error 1.67 points; none 1.3%
+H7 young, old; at most 3 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  50 (87%); 1,076 and 720 comments; 27,272 read; error 1.54 points; none 3.3%
+  share 0.12, subreddits 0.25: quota  50 (89%); 1,076 and 721 comments; 27,198 read; error 1.55 points; none 3.3%
+  share 0.12, subreddits 0.5: quota  50 (84%); 1,076 and 721 comments; 27,289 read; error 1.60 points; none 3.7%
+  share 0.2, subreddits 0.0: quota  75 (84%); 1,579 and 942 comments; 38,164 read; error 1.64 points; none 2.2%
+  share 0.2, subreddits 0.25: quota  75 (84%); 1,579 and 942 comments; 38,216 read; error 1.67 points; none 1.5%
+  share 0.2, subreddits 0.5: quota 100 (84%); 2,079 and 1,132 comments; 48,691 read; error 1.59 points; none 2.2%
+H7 young, old; at most 5 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  50 (93%); 1,085 and 833 comments; 29,164 read; error 1.49 points; none 2.0%
+  share 0.12, subreddits 0.25: quota  50 (89%); 1,085 and 832 comments; 29,145 read; error 1.51 points; none 2.0%
+  share 0.12, subreddits 0.5: quota  50 (87%); 1,085 and 835 comments; 29,124 read; error 1.54 points; none 2.2%
+  share 0.2, subreddits 0.0: quota  75 (88%); 1,602 and 1,068 comments; 40,526 read; error 1.59 points; none 2.0%
+  share 0.2, subreddits 0.25: quota  75 (86%); 1,603 and 1,067 comments; 40,449 read; error 1.61 points; none 2.0%
+  share 0.2, subreddits 0.5: quota  75 (82%); 1,602 and 1,067 comments; 40,562 read; error 1.68 points; none 3.7%
+H7 young, old; at most 10 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  50 (92%); 1,094 and 950 comments; 31,062 read; error 1.45 points; none 1.3%
+  share 0.12, subreddits 0.25: quota  50 (93%); 1,094 and 951 comments; 31,050 read; error 1.46 points; none 2.8%
+  share 0.12, subreddits 0.5: quota  50 (92%); 1,094 and 951 comments; 31,007 read; error 1.49 points; none 4.0%
+  share 0.2, subreddits 0.0: quota  50 (82%); 1,093 and 951 comments; 30,993 read; error 1.78 points; none 3.0%
+  share 0.2, subreddits 0.25: quota  75 (86%); 1,618 and 1,270 comments; 43,839 read; error 1.54 points; none 1.8%
+  share 0.2, subreddits 0.5: quota  75 (83%); 1,619 and 1,272 comments; 43,919 read; error 1.61 points; none 2.5%
+H5 L1, L2; at most 1 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  75 (86%); 875 and 775 comments; 50,809 read; error 1.64 points; none 2.0%
+  share 0.12, subreddits 0.25: quota  75 (82%); 875 and 775 comments; 50,823 read; error 1.66 points; none 1.8%
+  share 0.12, subreddits 0.5: quota  75 (86%); 875 and 775 comments; 50,793 read; error 1.67 points; none 3.7%
+  share 0.2, subreddits 0.0: quota 125 (88%); 1,425 and 1,226 comments; 81,401 read; error 1.60 points; none 1.5%
+  share 0.2, subreddits 0.25: quota 125 (89%); 1,425 and 1,225 comments; 81,316 read; error 1.61 points; none 3.0%
+  share 0.2, subreddits 0.5: quota 125 (86%); 1,425 and 1,225 comments; 81,476 read; error 1.63 points; none 3.0%
+H6 progressive, conservative; at most 1 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  50 (84%); 903 and 651 comments; 23,567 read; error 1.67 points; none 1.5%
+  share 0.12, subreddits 0.25: quota  50 (81%); 904 and 651 comments; 23,600 read; error 1.69 points; none 2.8%
+  share 0.12, subreddits 0.5: quota  75 (84%); 1,208 and 680 comments; 28,681 read; error 1.63 points; none 2.2%
+  share 0.2, subreddits 0.0: not reached: 74% at quota 75 (74%); 1,207 and 680 comments; 28,647 read; error 1.90 points; none 2.2%
+  share 0.2, subreddits 0.25: not reached: 76% at quota 200 (76%); 1,402 and 681 comments; 31,616 read; error 1.89 points; none 1.8%
+  share 0.2, subreddits 0.5: not reached: 71% at quota 125 (71%); 1,400 and 681 comments; 31,605 read; error 2.00 points; none 2.5%
+H6 progressive, conservative; at most 2 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  50 (90%); 1,000 and 874 comments; 28,439 read; error 1.51 points; none 3.0%
+  share 0.12, subreddits 0.25: quota  50 (91%); 1,001 and 873 comments; 28,457 read; error 1.54 points; none 3.5%
+  share 0.12, subreddits 0.5: quota  50 (86%); 1,000 and 873 comments; 28,438 read; error 1.59 points; none 3.0%
+  share 0.2, subreddits 0.0: quota  75 (90%); 1,405 and 1,099 comments; 37,989 read; error 1.62 points; none 2.8%
+  share 0.2, subreddits 0.25: quota  75 (82%); 1,406 and 1,100 comments; 38,001 read; error 1.66 points; none 2.8%
+  share 0.2, subreddits 0.5: quota 100 (84%); 1,763 and 1,188 comments; 44,788 read; error 1.68 points; none 2.5%
+H6 progressive, conservative; at most 3 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  50 (92%); 1,039 and 949 comments; 30,174 read; error 1.48 points; none 3.5%
+  share 0.12, subreddits 0.25: quota  50 (90%); 1,039 and 948 comments; 30,103 read; error 1.48 points; none 1.8%
+  share 0.12, subreddits 0.5: quota  50 (89%); 1,038 and 948 comments; 30,121 read; error 1.54 points; none 3.5%
+  share 0.2, subreddits 0.0: quota  75 (91%); 1,480 and 1,271 comments; 41,726 read; error 1.55 points; none 3.5%
+  share 0.2, subreddits 0.25: quota  75 (83%); 1,480 and 1,272 comments; 41,709 read; error 1.58 points; none 2.5%
+  share 0.2, subreddits 0.5: quota  75 (82%); 1,480 and 1,271 comments; 41,777 read; error 1.70 points; none 2.5%
+H6 progressive, conservative; at most 5 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  50 (96%); 1,072 and 1,006 comments; 31,562 read; error 1.45 points; none 1.8%
+  share 0.12, subreddits 0.25: quota  50 (93%); 1,073 and 1,004 comments; 31,547 read; error 1.45 points; none 4.0%
+  share 0.12, subreddits 0.5: quota  50 (91%); 1,072 and 1,006 comments; 31,576 read; error 1.50 points; none 2.5%
+  share 0.2, subreddits 0.0: quota  75 (92%); 1,551 and 1,410 comments; 44,939 read; error 1.49 points; none 3.3%
+  share 0.2, subreddits 0.25: quota  75 (89%); 1,552 and 1,408 comments; 44,972 read; error 1.53 points; none 4.8%
+  share 0.2, subreddits 0.5: quota  75 (86%); 1,552 and 1,410 comments; 44,900 read; error 1.62 points; none 2.8%
+H6 progressive, conservative; at most 10 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  50 (94%); 1,100 and 1,044 comments; 32,569 read; error 1.41 points; none 3.0%
+  share 0.12, subreddits 0.25: quota  50 (95%); 1,101 and 1,043 comments; 32,570 read; error 1.43 points; none 2.8%
+  share 0.12, subreddits 0.5: quota  50 (90%); 1,101 and 1,044 comments; 32,503 read; error 1.47 points; none 2.8%
+  share 0.2, subreddits 0.0: quota  75 (93%); 1,607 and 1,507 comments; 47,275 read; error 1.45 points; none 1.8%
+  share 0.2, subreddits 0.25: quota  50 (83%); 1,101 and 1,044 comments; 32,575 read; error 1.76 points; none 1.5%
+  share 0.2, subreddits 0.5: quota  75 (88%); 1,608 and 1,507 comments; 47,238 read; error 1.58 points; none 3.3%
+H8 user names, 1 per 5 unknown; at most 1 per user and year; yield measured (0.066)
+  share 0.2, subreddits 0.0: quota  50 (84%); 598 and 2,983 comments; 90,453 read; error 1.80 points
+  share 0.2, subreddits 0.25: quota  50 (85%); 596 and 2,984 comments; 90,623 read; error 1.80 points
+  share 0.2, subreddits 0.5: quota  50 (86%); 596 and 2,980 comments; 90,497 read; error 1.80 points
+  share 0.4, subreddits 0.0: quota  75 (82%); 826 and 4,127 comments; 125,319 read; error 1.87 points
+  share 0.4, subreddits 0.25: quota  75 (85%); 827 and 4,129 comments; 125,297 read; error 1.86 points
+  share 0.4, subreddits 0.5: quota  75 (84%); 826 and 4,126 comments; 125,290 read; error 1.86 points
+H8 user names, 1 per 10 unknown; at most 1 per user and year; yield measured (0.066)
+  share 0.2, subreddits 0.0: quota 100 (88%); 511 and 5,118 comments; 155,306 read; error 1.85 points
+  share 0.2, subreddits 0.25: quota 100 (84%); 513 and 5,116 comments; 155,326 read; error 1.86 points
+  share 0.2, subreddits 0.5: quota 100 (82%); 510 and 5,117 comments; 155,358 read; error 1.86 points
+  share 0.4, subreddits 0.0: quota 150 (85%); 687 and 6,858 comments; 208,323 read; error 1.95 points
+  share 0.4, subreddits 0.25: quota 150 (81%); 686 and 6,862 comments; 208,366 read; error 1.94 points
+  share 0.4, subreddits 0.5: quota 150 (86%); 687 and 6,862 comments; 208,315 read; error 1.95 points
+H1 trend; at most 1 per user and year; yield low (0.040)
+  share 0.2, subreddits 0.25: quota 100 (85%); 8,929 and 0 comments; 223,181 read
+H3 women, men; at most 5 per user and year; yield low (0.040)
+  share 0.2, subreddits 0.25: quota 100 (82%); 1,056 and 1,117 comments; 54,340 read; error 1.75 points
+H4 generations; at most 5 per user and year; yield low (0.040)
+  share 0.2, subreddits 0.25: quota  75 (81%); 2,464 and 0 comments; 61,609 read
+H4 Z, millennial; at most 5 per user and year; yield low (0.040)
+  share 0.2, subreddits 0.25: quota 125 (85%); 1,255 and 1,303 comments; 63,942 read; error 1.63 points
+H4 millennial, X; at most 5 per user and year; yield low (0.040)
+  share 0.2, subreddits 0.25: quota 125 (85%); 1,303 and 1,041 comments; 58,565 read; error 1.70 points
+H7 young, old; at most 5 per user and year; yield low (0.040)
+  share 0.2, subreddits 0.25: quota  75 (82%); 1,562 and 900 comments; 61,552 read; error 1.70 points
+H5 L1, L2; at most 1 per user and year; yield low (0.040)
+  share 0.2, subreddits 0.25: quota 125 (82%); 1,380 and 1,131 comments; 126,514 read; error 1.67 points
+H6 progressive, conservative; at most 5 per user and year; yield low (0.040)
+  share 0.2, subreddits 0.25: quota  75 (90%); 1,450 and 1,205 comments; 66,369 read; error 1.61 points
+H8 user names, 1 per 5 unknown; at most 1 per user and year; yield low (0.040)
+  share 0.2, subreddits 0.25: quota  50 (82%); 539 and 2,689 comments; 134,769 read; error 1.89 points
+H8 user names, 1 per 10 unknown; at most 1 per user and year; yield low (0.040)
+  share 0.2, subreddits 0.25: quota 125 (84%); 526 and 5,249 comments; 262,543 read; error 1.85 points
+H1 trend; at most 1 per user and year; yield measured (0.066)
+  share 0.35, subreddits 0.0: quota 100 (80%); 10,236 and 0 comments; 155,357 read
+  share 0.35, subreddits 0.25: quota 125 (81%); 12,010 and 0 comments; 182,293 read
+  share 0.35, subreddits 0.5: not reached: 66% at quota 200 (66%); 16,953 and 0 comments; 257,352 read
+  share 0.5, subreddits 0.0: quota 125 (84%); 12,011 and 0 comments; 182,173 read
+  share 0.5, subreddits 0.25: quota 200 (84%); 16,962 and 0 comments; 257,310 read
+  share 0.5, subreddits 0.5: not reached: 59% at quota 200 (59%); 16,954 and 0 comments; 257,215 read
+H1 trend, baseline 4 times; at most 1 per user and year; yield measured (0.066)
+  share 0.12, subreddits 0.0: quota  25 (82%); 4,186 and 0 comments; 63,517 read; none 2.2%
+  share 0.12, subreddits 0.25: quota  25 (81%); 4,187 and 0 comments; 63,639 read; none 4.0%
+  share 0.12, subreddits 0.5: quota  50 (91%); 7,748 and 0 comments; 117,660 read; none 3.7%
+  share 0.2, subreddits 0.0: quota  50 (89%); 7,750 and 0 comments; 117,593 read; none 2.8%
+  share 0.2, subreddits 0.25: quota  50 (86%); 7,751 and 0 comments; 117,514 read; none 3.3%
+  share 0.2, subreddits 0.5: not reached: 79% at quota 125 (79%); 16,193 and 0 comments; 245,860 read; none 3.5%
+  share 0.35, subreddits 0.0: quota  75 (85%); 10,842 and 0 comments; 164,656 read; none 2.2%
+  share 0.35, subreddits 0.25: quota  75 (80%); 10,843 and 0 comments; 164,582 read; none 3.0%
+  share 0.35, subreddits 0.5: not reached: 62% at quota 125 (62%); 16,196 and 0 comments; 245,789 read; none 3.0%
+  share 0.5, subreddits 0.0: quota  75 (83%); 10,846 and 0 comments; 164,513 read; none 3.0%
+  share 0.5, subreddits 0.25: quota 125 (80%); 16,199 and 0 comments; 245,775 read; none 2.8%
+  share 0.5, subreddits 0.5: not reached: 58% at quota 125 (58%); 16,189 and 0 comments; 245,906 read; none 3.5%
