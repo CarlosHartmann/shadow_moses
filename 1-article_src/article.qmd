@@ -101,6 +101,8 @@ Q15: Is SGU _they_ also used, and increasingly so, where OP's gender is known or
 
 Q16: Do users whose group membership shows only in their comment history differ in their share of SGU _they_ from users who display it as a flair?
 
+Q17: What can be observed in the data about the novel form _themself_?
+
 
 # Notes
 
