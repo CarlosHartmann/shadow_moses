@@ -130,6 +130,101 @@ class LineTests(unittest.TestCase):
             self.assertIn(task[2], power.YIELD)
 
 
+class LevelsTests(unittest.TestCase):
+    """power_levels.py, the display levels of H9, on a made-up table of comments."""
+
+    @classmethod
+    def setUpClass(cls):
+        import tempfile
+
+        import duckdb
+        import power_levels
+
+        cls.levels = power_levels
+        cls.folder = Path(tempfile.mkdtemp())
+        rows = []  # id, author, subreddit, month, groups, shown, group_subreddit, any_flair
+
+        def add(author, count, subreddit, month, groups, shown=(), group_subreddit=False, any_flair=False):
+            rows.extend((f"{author}-{subreddit}-{month}-{number}", author, subreddit, month, list(groups), list(shown), group_subreddit, any_flair) for number in range(count))
+
+        for user in range(30):  # 30 users with both levels: 4 comments with the flair, 12 without any, in 20 subreddits
+            name = f"both{user}"
+            add(name, 4, "home", "2016-03", ["political_progressive"], ["political"], True, True)
+            for place in range(12):
+                add(name, 1, f"else{(user + place) % 20}", "2016-05", ["political_progressive"])
+        add("early", 3, "home", "2015-05", ["political_progressive"], ["political"], True, True)  # before June 2015: no level
+        add("early", 3, "else0", "2015-04", ["political_progressive"])
+        add("only_shown", 5, "home", "2017-01", ["gender_political_progressive"], ["gender_political"], True, True)  # one level alone
+        add("only_elsewhere", 5, "else1", "2017-01", ["gender_political_progressive"])
+        add("two_sides", 2, "home", "2017-01", ["political_progressive", "political_conservative"], ["political"], True, True)  # both groups of a family
+        add("two_sides", 2, "else2", "2017-01", ["political_progressive", "political_conservative"])
+        add("both0", 6, "flaired", "2016-06", ["political_progressive"], (), False, True)  # an unrelated subreddit, but with a flair: neither level
+        add("both0", 6, "home", "2016-07", ["political_progressive"], (), True, False)  # the group's subreddit without the flair: neither level
+        add("other_flair", 3, "home", "2016-03", ["political_progressive", "gender_female"], ["gender"], True, True)  # the flair of another family: not level 1
+        add("other_flair", 3, "else3", "2016-03", ["political_progressive", "gender_female"])
+        cls.targets = cls.folder / "targets.parquet"
+        con = duckdb.connect()
+        con.execute("CREATE TABLE t (id VARCHAR, author VARCHAR, subreddit VARCHAR, month VARCHAR, groups VARCHAR[], shown VARCHAR[], group_subreddit BOOLEAN, any_flair BOOLEAN)")
+        con.executemany("INSERT INTO t VALUES (?, ?, ?, ?, ?, ?, ?, ?)", rows)
+        con.execute(f"COPY t TO '{cls.targets}' (FORMAT parquet)")
+        cls.said = power_levels.write_lists(cls.targets, caps=(0, 2), folder=cls.folder, table=cls.folder / "lists.tsv")
+
+    def test_the_levels_and_who_has_both(self):
+        import duckdb
+
+        con = duckdb.connect()
+        self.levels.load_levels(con, str(self.targets))
+        self.assertEqual(con.execute("SELECT level, count(*), count(DISTINCT author) FROM levels GROUP BY level ORDER BY level").fetchall(),
+                         [("level_1", 120, 30), ("level_2", 360, 30)])
+        self.assertEqual(con.execute("SELECT DISTINCT year FROM levels").fetchall(), [("2016",)])
+        self.assertEqual(con.execute("SELECT count(*) FROM levels WHERE subreddit IN ('flaired') OR (subreddit = 'home' AND level = 'level_2')").fetchone()[0], 0)
+
+    def test_the_caps(self):
+        whole = power.stored_lists(self.folder / "lists_levels_cap_0.npz")
+        capped = power.stored_lists(self.folder / "lists_levels_cap_2.npz")
+        self.assertEqual(len(whole[("level_1", "2016")][0]), 120)  # level 1 lies in one subreddit and is not held to a tenth
+        self.assertEqual(len(capped[("level_1", "2016")][0]), 60)
+        self.assertLessEqual(len(capped[("level_2", "2016")][0]), 60)  # the cap per subreddit takes some more
+        self.assertTrue((np.bincount(capped[("level_2", "2016")][0]) <= 2).all())
+        users, subreddits, length = whole[("level_2", "2016")]
+        self.assertEqual(length, len(users))
+        self.assertLessEqual(np.bincount(subreddits).max(), len(users) / 10)  # level 2 is held to a tenth per subreddit
+        self.assertTrue((np.bincount(capped[("level_1", "2016")][0]) <= 2).all())
+
+    def test_a_data_set_reads_level_1_whole_and_level_2_to_its_quota(self):
+        lists = power.stored_lists(self.folder / "lists_levels_cap_0.npz")
+        data = self.levels.data_set(np.random.default_rng(4), lists, 10, 0.2, 0.2, 0.25, 0.05)
+        self.assertEqual(data["sides"][1], 10)
+        self.assertEqual(data["X"].shape[1], 2)  # one year: the constant and the level
+        self.assertLess(data["read"], 120 + len(lists[("level_2", "2016")][0]))
+        self.assertGreaterEqual(data["read"], 120 + 10)
+        self.assertEqual(data["X"][:, 1].sum(), data["sides"][0])
+
+    def test_the_errors_for_users_alone_are_a_covariance(self):
+        rng = np.random.default_rng(5)
+        n = 3_000
+        X = np.column_stack([np.ones(n), rng.integers(0, 2, n).astype(float)])
+        y = (rng.random(n) < 0.3).astype(float)
+        user = np.arange(n)
+        beta, _, bread = power.logistic(X, y)
+        covariance = self.levels.by_users(X, y, user, beta)
+        self.assertAlmostEqual(covariance[1, 1], bread[1, 1], delta=0.1 * bread[1, 1])  # every user once: the plain errors
+        self.assertGreater(self.levels.by_users(X, y, user // 10, beta)[0, 0], 0)
+
+    def test_the_grid_and_the_summary(self):
+        grid = self.levels.grid()
+        self.assertEqual(len(grid), len(set(grid)))
+        self.assertTrue(all(cap in self.levels.CAPS and yield_name in power.YIELD for cap, yield_name, *_ in grid))
+        self.assertTrue(all(any(task[4] == 0.0 and task[:4] + task[5:] == other[:4] + other[5:] for task in grid) for other in grid[:40]))
+        row = {"cap per user, level and year (0: none)": "0", "yield": "measured", "share": "0.2", "sd of subreddits": "0.25", "quota of level 2 per year": "400",
+               "comments of level 1": "1500", "of level 2": "2800", "comments read": "66000", "error of the difference in points": "1.50",
+               "spread of the estimates in points": "2.00"}
+        rows = [row | {"difference": "0.0", "found": "0.050", "found if the errors allow for users alone": "0.200"},
+                row | {"difference": "0.05", "found": "0.700", "found if the errors allow for users alone": "0.900"}]
+        said = self.levels.summary(rows)
+        self.assertIn("no cap per user; yield measured (0.066)", said)
+        self.assertIn("5: 70%; none 5.0%; 1,500 and 2,800 comments; 66,000 read; error 1.50 (2.00) [5: 90%; none 20.0%]", said[-1])
+
 
 if __name__ == "__main__":
     unittest.main()
