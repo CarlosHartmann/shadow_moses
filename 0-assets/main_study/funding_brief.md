@@ -6,7 +6,7 @@ State of 13 December 2026. Written for a reader who searches for funding bodies.
 
 One author is preparing a corpus-linguistic study of how Reddit commenters refer in the third person to "OP" (the original poster, the person who started a discussion): with singular "they", with "he" or "she", by repeating "OP", or with another expression. The data run from January 2010 to September 2021. The study is to be preregistered before any result is looked at.
 
-Funding is sought for the processing of Reddit comments by language models: about 680 to 1,550 US dollars for the part costed so far. That is small by the standards of research grants, so small-grant schemes, open-science funds and compute or API credit programmes fit better than project grants.
+Funding is sought for the processing of Reddit comments by language models: about 850 to 1,940 US dollars for the part costed so far, and about 1,050 to 2,350 with hypothesis 9. That is small by the standards of research grants, so small-grant schemes, open-science funds and compute or API credit programmes fit better than project grants.
 
 ## Field and keywords
 
