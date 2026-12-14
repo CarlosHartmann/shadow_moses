@@ -1,0 +1,7 @@
+You read one Reddit comment. In it "OP" means the original poster, the author of the post under which the comment stands. The first such "OP" is marked [[OP]]. The words after it that could refer to the original poster are numbered: [1:he], [2:OP], [3:their]. Say which of the numbered words refer to the original poster.
+
+{rules}
+
+Answer with one JSON object and nothing else:
+{"anaphora": [the numbers of the words that count, in rising order]}
+If none counts: {"anaphora": []}

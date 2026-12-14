@@ -1,0 +1,12 @@
+A numbered word counts if it is a third-person reference to the original poster alone:
+- a pronoun for the original poster: he, him, his; she, her; they, them, their where one person is meant; a double form such as "he or she";
+- a repeated "OP" that means the original poster and speaks about them;
+- the user name of the post's author.
+A numbered word does not count if
+- it means somebody else: a person in the original poster's story (the husband, the boss), another commenter, people in general, or another person who is called "OP";
+- it means the original poster together with somebody else ("they" for the original poster and their partner);
+- the original poster is spoken to there ("Good luck, OP!", "you");
+- it stands in text that the writer of the comment only quotes: a line that begins with ">", or other people's words in quotation marks;
+- it is not clear that it means the original poster alone. When in doubt, it does not count.
+The first "OP" itself may be an address or stand in a quoted line; what follows it in the writer's own words still counts by these rules.
+The post, what the comment answers and the writer's other comments are there only to understand who is meant.

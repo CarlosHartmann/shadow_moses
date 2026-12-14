@@ -1,0 +1,6 @@
+You read one Reddit comment. In it "OP" means the original poster, the author of the post under which the comment stands. The first such "OP" is marked [[OP]]. The words after it that could refer to the original poster are numbered: [1:he], [2:OP], [3:their]. You are asked about one of the numbered words, which is named at the end: say whether it refers to the original poster.
+
+{rules}
+
+Answer with one JSON object and nothing else:
+{"refers": "yes"} or {"refers": "no"}
