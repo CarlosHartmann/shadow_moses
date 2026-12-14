@@ -30,7 +30,7 @@ Decided on 13 December and no longer open: every anaphor counts once, without we
 - H8: For young commenters, the share of gendered anaphora is no more than 5 percentage points higher when OP's user name suggests a gender than when it does not.
 - H9: Progressive commenters use a larger share of SGU *they* where their progressive flair is displayed on the comment than in unrelated subreddits where it is not.
 
-**Exploration, without tests.** Sixteen questions are named in advance (Q1 to Q16 of the article), among them: whether the rise became steeper between 2014 and 2016; the shares of every kind of anaphor; the curves per group; the L2 speakers by the gender system of their first language; female against male user names; contexts where OP's gender is known. Nothing in them is reported as confirmed.
+**Exploration, without tests.** Seventeen questions are named in advance (Q1 to Q17 of the article), among them: whether the rise became steeper between 2014 and 2016; the shares of every kind of anaphor; the curves per group; the L2 speakers by the gender system of their first language; female against male user names; contexts where OP's gender is known; what the data show about the form *themself*. Nothing in them is reported as confirmed.
 
 ## 2. Data
 
